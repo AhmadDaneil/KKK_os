@@ -613,7 +613,7 @@
                                     </div>
                                 </dl>
 
-                                @if ((auth()->user()->isOperationManagement() || auth()->user()->isDesignLeader()) && ! $order->isAssignmentLocked() && ! request()->attributes->get('staff_overview_mode', false))
+                                @if ((auth()->user()->isOperationManagement() || auth()->user()->isDesignLeader()) && \App\Services\Design\AssignDesignJobService::canAssign($job, $order) && ! request()->attributes->get('staff_overview_mode', false))
                                     <form method="POST" action="{{ route($operationRoutePrefix.'design-jobs.assign', $job) }}" class="staff-form">
                                         @csrf
                                         <label for="design-assignee-{{ $job->id }}">Assign design to</label>
