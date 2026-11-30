@@ -34,7 +34,7 @@ def layer(index: int, name: str, font: str = "", flags: int = 0, section=None) -
 
 
 class PsdPreviewFontAuditTest(unittest.TestCase):
-    def test_minimalist_and_songket_names_use_master_text_boxes(self):
+    def test_minimalist_songket_and_islamic_names_use_master_text_boxes(self):
         selected = {
             "&": {"rect": [220, 470, 280, 530]},
             "singkatanlelaki": {"font": "Belladonia", "layer": 1, "groups": [],
@@ -44,7 +44,7 @@ class PsdPreviewFontAuditTest(unittest.TestCase):
                                       "rect": [210, 600, 310, 900],
                                       "runs": [{"text": "Awanis", "pixel_size": 100}]},
         }
-        for code in ("CKM-900", "CKS-900"):
+        for code in ("CKM-900", "CKS-900", "CKI-900"):
             with self.subTest(code=code):
                 _, css, _ = builder.build({code: {"items": {"kad depan": {
                     "width": 1000, "height": 1000, "selected": selected}}}})
@@ -58,6 +58,27 @@ class PsdPreviewFontAuditTest(unittest.TestCase):
                 self.assertIn("left: 75% !important", bride)
                 self.assertIn("top: 25.5% !important", groom)
                 self.assertIn("top: 25.5% !important", bride)
+
+    def test_islamic_lower_name_crosses_ampersand_above_calendar(self):
+        def name(rect):
+            return {"font": "ChopinScript", "layer": 1, "groups": [], "rect": rect,
+                    "runs": [{"text": "Syafiq", "pixel_size": 240}]}
+
+        product = {"width": 1200, "height": 1800, "selected": {
+            "&": {"rect": [898, 531, 1055, 674]},
+            "singkatanlelaki": name([658, 310, 915, 885]),
+            "singkatanperempuan": name([916, 243, 1170, 953]),
+        }}
+        _, css, _ = builder.build({"CKI-801": {"items": {"kad depan": product}}})
+        groom = next(line for line in css.splitlines()
+                     if '[data-font-design-code="CKI-801"][data-design-artwork]' in line
+                     and ".desa-card-custom-couple > span:first-child" in line)
+        bride = next(line for line in css.splitlines()
+                     if '[data-font-design-code="CKI-801"][data-design-artwork]' in line
+                     and ".desa-card-custom-couple > span:last-child" in line)
+        self.assertIn("top: 43.694444% !important", groom)
+        self.assertIn("top: 57.944444% !important", bride)
+        self.assertIn("transform: translate(-50%, -50%) !important", bride)
 
     def test_horizontal_names_have_equal_clearance_from_ampersand(self):
         fields = {"groom_display": {"rect": [200, 100, 300, 400]},
