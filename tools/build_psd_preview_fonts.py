@@ -119,7 +119,8 @@ def field_selector(code: str, slot: str, field: str) -> str:
     return root + '[data-font-design-code="' + code + '"] [data-preview-field="' + field + '"]'
 
 
-def horizontal_name_anchors(product: dict[str, Any], fields: dict[str, Any], slot: str) -> list[dict[str, Any]] | None:
+def horizontal_name_anchors(product: dict[str, Any], fields: dict[str, Any], slot: str,
+                            code: str = "") -> list[dict[str, Any]] | None:
     if slot not in {"card-front", "arrow-left", "arrow-right", "bunting", "sticker", "banner"}:
         return None
     amp = product["selected"].get("&")
@@ -136,7 +137,10 @@ def horizontal_name_anchors(product: dict[str, Any], fields: dict[str, Any], slo
         return None
     canvas_width = product["width"]
     gap = max(canvas_width * 0.015, min((right - left) * 0.75, canvas_width * 0.05))
-    left_edge, right_edge = left - gap, right + gap
+    name_axis = sum(center[0] for center in centers) / len(centers)
+    amp_axis = (left + right) / 2
+    x_shift = name_axis - amp_axis if code.startswith("CKA-") else 0
+    left_edge, right_edge = left - gap + x_shift, right + gap + x_shift
     width = min(left_edge, canvas_width - right_edge) - canvas_width * 0.05
     if width <= 0:
         return None
@@ -159,7 +163,8 @@ def vertical_name_anchors(product: dict[str, Any], fields: dict[str, Any], slot:
     if not min(center[1] for center in centers) < (top + bottom) / 2 < max(center[1] for center in centers):
         return None
     canvas_width, canvas_height = product["width"], product["height"]
-    x = (left + right) / 2
+    x = (sum(center[0] for center in centers) / len(centers)
+         if code.startswith("CKA-") else (left + right) / 2)
     width = min(max(box[3] - box[1] for box in boxes) / 0.88,
                 2 * (min(x, canvas_width - x) - canvas_width * 0.05))
     if width <= 0:
@@ -284,7 +289,7 @@ def build(catalog: dict[str, Any]) -> tuple[str, str, list[dict[str, Any]]]:
                 # Ampersand-edge anchors shift the names into nearby artwork.
                 anchors = None
                 if not code.startswith(("CKM-", "CKS-")) or code == "CKM-011":
-                    anchors = (horizontal_name_anchors(product, fields, slot)
+                    anchors = (horizontal_name_anchors(product, fields, slot, code)
                                or vertical_name_anchors(product, fields, slot, code))
                 for index, (box, center) in enumerate(zip(boxes, centers)):
                     x, y = center
@@ -347,10 +352,6 @@ def build(catalog: dict[str, Any]) -> tuple[str, str, list[dict[str, Any]]]:
         "    text-overflow: clip;",
         "}",
         "",
-        "/* CKA-004 sticker PNG Master uses serif lettering; its PSD has older script text. */",
-        '.live-product[data-preview-artwork-slot="sticker"][data-font-design-code="CKA-004"] .desa-product-copy-couple > span { font-family: "PSD TimesNewRomanPSMT", serif !important; font-weight: 400 !important; --psd-font-size: 12.7 !important; font-size: 12.7cqw !important; }',
-        '.live-product[data-preview-artwork-slot="sticker"][data-font-design-code="CKA-004"][data-design-artwork]:not(.has-live-customer-photo) .desa-product-copy-couple > span:last-child { top: 60% !important; }',
-        '.live-product[data-preview-artwork-slot="sticker"][data-font-design-code="CKA-004"] .desa-product-copy-date > span { font-family: "PSD TimesNewRomanPSMT", serif !important; font-weight: 400 !important; font-size: 5.1cqw !important; }',
     ])
     return "\n".join(common) + "\n", "\n".join(items) + "\n", report
 
