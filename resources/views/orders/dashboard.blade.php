@@ -1579,12 +1579,15 @@ document.addEventListener('DOMContentLoaded', function () {
 
         const artworkThemes = new Set(['akikah', 'arch', 'cartoon', 'desa', 'garden', 'islamic', 'minimalist', 'nostalgia', 'portrait', 'rusty', 'songket']);
         const artworkBase = @json(asset('images/designs'));
-        const artworkAssetVersion = @json((string) max(
-            filemtime(public_path('css/customer-preview-layout.css')),
-            filemtime(public_path('css/customer-rusty-layout.css')),
-            filemtime(public_path('images/designs/rusty/CKR-003/arrow-right.webp')),
-            filemtime(public_path('images/designs/arch/CKA-004/sticker.webp'))
-        ));
+        @php
+            $artworkAssetVersion = (string) max(
+                filemtime(public_path('css/customer-preview-layout.css')),
+                filemtime(public_path('css/customer-rusty-layout.css')),
+                filemtime(public_path('images/designs/rusty/CKR-003/arrow-right.webp')),
+                filemtime(public_path('images/designs/arch/CKA-004/sticker.webp'))
+            );
+        @endphp
+        const artworkAssetVersion = @json($artworkAssetVersion);
         const artworkDesignCodes = JSON.parse(form.dataset.designCodeOptions || '{}');
         const unavailableArtwork = {};
 
