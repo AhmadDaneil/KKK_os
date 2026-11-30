@@ -70,7 +70,7 @@
         'DESIGN_APPROVED' => 'Review balance payment', 'BALANCE_PENDING' => 'Review balance payment',
         'READY_FOR_PRINT' => 'Start production', 'PRINTING' => 'Update or complete production',
         'PRINTED' => 'Start packing', 'READY_FOR_PACKING' => 'Start packing',
-        'PACKING' => 'Verify items and complete packing', 'PACKED' => 'Arrange handover or pickup',
+        'PACKING' => 'Upload proof and complete packing', 'PACKED' => 'Arrange handover or pickup',
         'READY_FOR_PICKUP' => 'Notify customer about pickup', 'SHIPPED' => 'Track delivery',
         'COMPLETED' => 'No further action required',
         'CANCELLED' => 'No operational action; record retained for audit',
@@ -1119,36 +1119,8 @@
                                 <dd>{{ $order->packingJob->packed_at?->timezone(config('app.display_timezone'))->format('Y-m-d H:i') ?? '-' }}</dd>
                             </div>
                         </dl>
-                        @if ($order->packingJob->items->isNotEmpty())
-                            <div class="staff-detail-group">
-                                <h4>Packing Item List</h4>
-
-                                <div class="staff-contact-list staff-packing-checklist">
-                                    @foreach ($order->packingJob->items as $item)
-                                        <div @class(['staff-contact-row', 'is-verified' => $item->verified_present])>
-                                            <div class="staff-packing-item-name">
-                                                <span>Package {{ $item->side === 'LELAKI' ? 'Groom' : 'Bride' }}</span>
-                                                <small>{{ $item->verified_present ? 'Item checked and confirmed complete' : 'Not yet checked' }}</small>
-                                            </div>
-
-                                            @if ($item->verified_present)
-                                                <strong class="staff-verified-badge"><span aria-hidden="true">✓</span> Confirmed</strong>
-                                            @elseif (auth()->user()->isOperationManagement() && $order->packingJob->status === 'PACKING')
-                                                <form method="POST" action="{{ route($operationRoutePrefix.'packing-jobs.items.verify', ['packingJob' => $order->packingJob, 'packingItem' => $item]) }}" class="staff-workflow-form js-staff-confirmation-form" data-confirm-title="Verify item {{ $item->side === 'LELAKI' ? 'Groom' : 'Bride' }}?" data-confirm-message="Make sure all cards for the package {{ $item->side === 'LELAKI' ? 'Groom' : 'Bride' }} are present, complete and in good condition before confirming." data-confirm-button="Yes, verify item">
-                                                    @csrf
-                                                    <button type="submit" class="staff-button staff-verify-button"><span aria-hidden="true">✓</span> Verify Item</button>
-                                                </form>
-                                            @else
-                                                <strong class="staff-unverified-badge">Not yet verified</strong>
-                                            @endif
-                                        </div>
-                                    @endforeach
-                                </div>
-                            </div>
-                        @endif
-
                         @php
-                            $packingStart = $order->packingJob->events->where('event_type', 'PACKING_STARTED')->sortByDesc('id')->first();
+                            $packingStart = $order->packingJob->events->whereIn('event_type', ['PACKING_STARTED', 'PACKING_CHECKLIST_CONFIRMED'])->sortByDesc('id')->first();
                             $confirmedPackingChecklist = $packingStart?->metadata['package_checklist'] ?? [];
                         @endphp
                         @if ($confirmedPackingChecklist !== [])
@@ -1184,7 +1156,7 @@
                         @endif
 
                         @if (auth()->user()->isOperationManagement())
-                            @if ($order->packingJob->status === 'READY_FOR_PACKING')
+                            @if ($order->packingJob->status === 'READY_FOR_PACKING' || ($order->packingJob->status === 'PACKING' && $confirmedPackingChecklist === []))
                                 <form method="POST" action="{{ route($operationRoutePrefix.'packing-jobs.start', $order->packingJob) }}" class="staff-packing-complete-form js-staff-confirmation-form" data-confirm-title="Start packing?" data-confirm-message="Confirm that every package item has been checked. Your checklist and packing start time will be recorded." data-confirm-button="Yes, start packing">
                                     @csrf
                                     <fieldset class="staff-packing-checklist">
@@ -1199,11 +1171,11 @@
                                             <p>No package items are configured. Complete the package quantities before starting packing.</p>
                                         @endforelse
                                     </fieldset>
-                                    <button type="submit" class="staff-button staff-button-primary" @disabled(empty($packingChecklist))>Start Packing</button>
+                                    <button type="submit" class="staff-button staff-button-primary" @disabled(empty($packingChecklist))>{{ $order->packingJob->status === 'PACKING' ? 'Confirm Checklist' : 'Start Packing' }}</button>
                                 </form>
                             @endif
                             @if ($order->packingJob->status === 'PACKING')
-                                @if ($order->packingJob->items->every(fn ($item) => $item->verified_present))
+                                @if ($confirmedPackingChecklist !== [] || $order->packingJob->items->every(fn ($item) => $item->verified_present))
                                     <form method="POST" enctype="multipart/form-data" action="{{ route($operationRoutePrefix.'packing-jobs.mark-packed', $order->packingJob) }}" class="staff-packing-complete-form js-staff-confirmation-form" data-confirm-title="Upload proof and mark packing complete?" data-confirm-message="{{ $order->fulfilment?->method === 'COURIER' ? 'Check that the packing photo, courier name and tracking number are correct. Packing will be marked complete after dispatch.' : 'Check that the photo shows all items packed. Packing will be marked complete for self pickup.' }}" data-confirm-button="Yes, mark packing complete">
                                         @csrf
                                         <label for="packing-proof">Photo proof of packed items</label>

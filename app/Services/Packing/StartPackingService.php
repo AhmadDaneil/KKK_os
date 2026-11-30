@@ -25,8 +25,12 @@ class StartPackingService
                 );
             }
 
-            if ($packingJob->status === 'PACKING') {
-                return $packingJob;
+            $alreadyPacking = $packingJob->status === 'PACKING';
+            if ($alreadyPacking) {
+                $confirmation = $packingJob->events()->whereIn('event_type', ['PACKING_STARTED', 'PACKING_CHECKLIST_CONFIRMED'])->latest('id')->first();
+                if ($checklist === [] || ! empty($confirmation?->metadata['package_checklist'])) {
+                    return $packingJob;
+                }
             }
 
             $order = $packingJob->order()->with('pricingSnapshot')->firstOrFail();
@@ -43,8 +47,8 @@ class StartPackingService
             ]);
 
             $packingJob->events()->create([
-                'event_type' => 'PACKING_STARTED',
-                'from_status' => 'READY_FOR_PACKING',
+                'event_type' => $alreadyPacking ? 'PACKING_CHECKLIST_CONFIRMED' : 'PACKING_STARTED',
+                'from_status' => $alreadyPacking ? 'PACKING' : 'READY_FOR_PACKING',
                 'to_status' => 'PACKING',
                 'actor_user_id' => $actor?->id,
                 'occurred_at' => now(),
