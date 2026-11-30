@@ -174,6 +174,11 @@ def vertical_name_anchors(product: dict[str, Any], fields: dict[str, Any], slot:
         above = center[1] < (top + bottom) / 2
         y = top - gap if above else bottom + gap
         height = min(box[2] - box[0], y - upper_limit if above else lower_limit - y)
+        if code.startswith("CKA-") and above:
+            # The Arch Master places the upper name over the ampersand too.
+            # Holding it above the ampersand moves it noticeably too high.
+            y = box[2]
+            height = min(box[2] - box[0], y - upper_limit)
         if code.startswith("CKA-") and not above:
             # Arch Master artwork lets the lower name overlap the translucent
             # ampersand. Anchoring it below the ampersand moves it onto the
