@@ -111,6 +111,19 @@ class PsdPreviewFontAuditTest(unittest.TestCase):
 
         self.assertAlmostEqual(21.4, anchors[1]["height"])
 
+    def test_cartoon_stacked_names_follow_master_text_boxes(self):
+        fields = {"groom_display": {"rect": [100, 300, 200, 700]},
+                  "bride_display": {"rect": [220, 320, 320, 680]}}
+        product = {"width": 1000, "height": 1000,
+                   "selected": {"&": {"rect": [150, 490, 270, 550]}}}
+
+        anchors = builder.vertical_name_anchors(product, fields, "card-front", "CKC-001")
+
+        self.assertEqual([500, 500], [anchor["x"] for anchor in anchors])
+        self.assertEqual([200, 220], [anchor["y"] for anchor in anchors])
+        self.assertEqual([100, 100], [anchor["height"] for anchor in anchors])
+        self.assertEqual(["bottom", "top"], [anchor["vertical_align"] for anchor in anchors])
+
     def test_arch_lower_name_uses_master_text_box_above_calendar(self):
         fields = {"groom_display": {"rect": [1069, 814, 1569, 1671]},
                   "bride_display": {"rect": [1613, 786, 2092, 1691]},
