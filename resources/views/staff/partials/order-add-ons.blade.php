@@ -3,7 +3,7 @@
     <div class="staff-card">
         <p>Select an item and quantity. Its price will be added to the existing order invoice and remaining balance.</p>
         @if ($addOnBlockingReason === null)
-            <p>Any existing payment bill keeps its original amount. Additional Add-On charges can be paid after that bill is completed or reviewed.</p>
+            <p>The customer payment buttons include the current balance and all added items. Any unpaid older bill is replaced when the customer starts the updated payment.</p>
             <form method="POST" action="{{ route($operationRoutePrefix.'orders.add-ons.store', $order) }}" class="staff-add-on-form" data-staff-add-on-form>
                 @csrf
                 <input type="hidden" name="request_id" value="{{ old('request_id', (string) \Illuminate\Support\Str::uuid()) }}">

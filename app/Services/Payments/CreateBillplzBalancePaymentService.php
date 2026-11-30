@@ -12,7 +12,7 @@ class CreateBillplzBalancePaymentService
 {
     public const PAYABLE_STATUSES = ['DESIGN_APPROVED', 'BALANCE_PENDING', 'PAID', 'READY_FOR_PRINT', 'PRINTING', 'PRINTED', 'READY_FOR_PACKING'];
 
-    public function __construct(private BillplzPaymentGateway $gateway) {}
+    public function __construct(private BillplzPaymentGateway $gateway, private HandlePaymentCallbackService $callbacks) {}
 
     public function create(Order $order, string $paymentMethod = BillplzPaymentMethod::BILLPLZ): string
     {
@@ -50,41 +50,59 @@ class CreateBillplzBalancePaymentService
                 ]);
             }
 
-            $existing = PaymentTransaction::query()
-                ->where('order_id', $lockedOrder->id)
+            $pendingPayments = $lockedOrder->payments()
                 ->where('payment_type', 'BALANCE')
                 ->where('status', 'PENDING')
                 ->lockForUpdate()
-                ->latest('id')
-                ->first();
+                ->get();
 
-            if ($existing !== null) {
-                if ($existing->currency !== $snapshot->currency || $this->toSen((string) $existing->amount) <= 0 || $this->toSen((string) $existing->amount) > $this->toSen($amount)) {
-                    throw ValidationException::withMessages(['billplz' => 'The pending payment amount does not match the current remaining balance. Please contact Customer Service.']);
-                }
+            foreach ($pendingPayments as $existing) {
                 if ($existing->provider !== 'BILLPLZ') {
-                    throw ValidationException::withMessages([
-                        'billplz' => 'An existing balance payment is awaiting review. Please use that transaction.',
-                    ]);
+                    throw ValidationException::withMessages(['billplz' => 'An existing balance payment is awaiting review. Please use that transaction.']);
+                }
+                if ($existing->currency !== $snapshot->currency || $this->toSen((string) $existing->amount) <= 0) {
+                    throw ValidationException::withMessages(['billplz' => 'The pending payment currency or amount is invalid. Please contact Customer Service.']);
+                }
+                $paymentUrl = data_get($existing->metadata, 'billplz.checkout_url');
+                if ($pendingPayments->count() === 1 && (string) $existing->amount === $amount
+                    && BillplzPaymentMethod::fromPayment($existing) === $paymentMethod
+                    && is_string($paymentUrl) && $paymentUrl !== '') {
+                    return ['payment' => $existing, 'payment_url' => $paymentUrl, 'should_create_bill' => false];
+                }
+                if (blank($existing->provider_reference)) {
+                    throw ValidationException::withMessages(['billplz' => 'The bill is being prepared. Please resume shortly.']);
                 }
 
-                if (BillplzPaymentMethod::fromPayment($existing) !== $paymentMethod) {
-                    throw ValidationException::withMessages([
-                        'billplz' => 'A balance payment is already in progress with a different method. Continue that payment or wait for it to expire.',
-                    ]);
+                try {
+                    $verified = $this->gateway->retrievePaymentStatus($existing);
+                    if ($verified['status'] === 'PAID') {
+                        $this->callbacks->handle($verified);
+                        $snapshot->refresh();
+                        $amount = (string) $snapshot->outstanding_amount;
+                        if ($this->toSen($amount) <= 0) {
+                            return [
+                                'payment' => $existing,
+                                'payment_url' => route('payments.balance.return', ['reference' => $existing->public_reference]),
+                                'should_create_bill' => false,
+                            ];
+                        }
+
+                        continue;
+                    }
+                    if ($verified['status'] !== 'CANCELLED') {
+                        $this->gateway->cancelUnpaidPayment($existing);
+                    }
+                } catch (BillplzPaymentException) {
+                    throw ValidationException::withMessages(['billplz' => 'The existing payment could not be refreshed. Please try again shortly.']);
                 }
 
-                $paymentUrl = $existing->metadata['billplz']['checkout_url'] ?? null;
-                if (is_string($paymentUrl) && $paymentUrl !== '') {
-                    return [
-                        'payment' => $existing,
-                        'payment_url' => $paymentUrl,
-                        'should_create_bill' => false,
-                    ];
-                }
-
-                throw ValidationException::withMessages([
-                    'billplz' => 'The bill is being prepared. Please resume shortly.',
+                $metadata = $existing->metadata ?? [];
+                $metadata['billplz']['checkout_status'] = 'SUPERSEDED';
+                $existing->update(['status' => 'FAILED', 'metadata' => $metadata]);
+                $existing->events()->create([
+                    'event_type' => 'BALANCE_PAYMENT_SUPERSEDED',
+                    'payload' => ['replacement_amount' => $amount, 'payment_method' => $paymentMethod],
+                    'occurred_at' => now(),
                 ]);
             }
 
