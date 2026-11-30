@@ -4,18 +4,15 @@ namespace App\Services\Packing;
 
 use App\Models\Order;
 use App\Models\PackingJob;
-use App\Services\Workflow\ResolveAutomaticAssigneeService;
 use Illuminate\Support\Facades\DB;
 use RuntimeException;
 
 class InitializePackingJobForOrderService
 {
-    public function __construct(private ResolveAutomaticAssigneeService $assignees) {}
-
     public function initialize(Order $order): PackingJob
     {
         return DB::transaction(function () use ($order) {
-            $order = Order::query()->whereKey($order->id)->lockForUpdate()->firstOrFail();
+            $order->refresh();
             $order->load('printJobs');
 
             if ($order->status !== 'PRINTED') {
@@ -34,21 +31,6 @@ class InitializePackingJobForOrderService
                 throw new RuntimeException(
                     "All print jobs for order {$order->order_id} must be PRINTED before packing."
                 );
-            }
-
-            if ($order->packing_assigned_user_id === null && ! $order->packingJob()->exists()) {
-                $leader = $this->assignees->omLeader();
-                if ($leader !== null) {
-                    $order->update(['packing_assigned_user_id' => $leader->id]);
-                    $order->statusEvents()->create([
-                        'event_type' => 'PACKING_FULFILMENT_STAFF_AUTO_ASSIGNED',
-                        'from_status' => $order->status,
-                        'to_status' => $order->status,
-                        'source' => 'SYSTEM',
-                        'occurred_at' => now(),
-                        'metadata' => ['assigned_user_id' => $leader->id, 'assignment_mode' => 'AUTOMATIC_OM_LEADER'],
-                    ]);
-                }
             }
 
             $packingJob = PackingJob::firstOrCreate(

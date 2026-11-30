@@ -9,7 +9,7 @@
     $canViewDigitalDesignerQueue = $staffUser->hasStaffRole(\App\Models\User::ROLE_DIGITAL_DESIGNER);
     $canViewProductionQueue = $canMonitorOperations || $staffUser->hasStaffRole(\App\Models\User::ROLE_PRODUCTION);
     $roleLabel = $staffUser->isAdmin() ? 'Admin' : match ($staffUser->role) {
-        \App\Models\User::ROLE_OM => $staffUser->isOmLeader() ? 'OM Leader' : 'Operations Management',
+        \App\Models\User::ROLE_OM => 'Operations Management',
         \App\Models\User::ROLE_CUSTOMER_SERVICE => 'Customer Service',
         \App\Models\User::ROLE_DIGITAL_DESIGNER => 'Digital Designer',
         \App\Models\User::ROLE_PRODUCTION => 'Production',
