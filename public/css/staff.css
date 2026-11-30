@@ -1649,3 +1649,14 @@ a.staff-pagination-link:hover {
 .staff-add-on-form input:not([type=hidden]), .staff-add-on-form select { box-sizing:border-box; width:100%; min-height:44px; padding:10px 12px; border:1px solid var(--staff-border); border-radius:8px; background:var(--staff-surface); color:inherit; font:inherit; }
 .staff-add-on-form p { margin:0; }
 .staff-add-on-form button { justify-self:start; }
+
+/* Add-On panel spacing */
+#order-add-ons { margin-bottom:24px; }
+#order-add-ons > .staff-card { padding:24px; }
+#order-add-ons > .staff-card > p:first-child { margin-top:0; }
+#order-add-ons > .staff-card > .staff-muted-text { margin-top:12px; }
+#order-add-ons > .staff-card > h3 { margin:20px 0 10px; }
+#order-add-ons > .staff-card > h3 + p { margin-top:0; }
+@media (max-width:560px) {
+    #order-add-ons > .staff-card { padding:18px; }
+}
