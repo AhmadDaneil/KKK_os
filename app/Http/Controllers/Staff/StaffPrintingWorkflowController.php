@@ -11,6 +11,7 @@ use App\Services\Printing\StartPrintingService;
 use App\Services\Printing\SyncOrderPrintStatusService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 use RuntimeException;
 use Symfony\Component\HttpFoundation\StreamedResponse;
@@ -24,16 +25,31 @@ class StaffPrintingWorkflowController extends Controller
         SyncOrderPrintStatusService $syncService
     ): RedirectResponse {
         $this->authorizeAssignedPrintingStaff($request, $printJob);
+        $startedBothPackages = false;
 
         try {
-            $service->start(
-                $printJob,
-                $request->user()
-            );
+            DB::transaction(function () use ($request, $printJob, $service, $syncService, &$startedBothPackages): void {
+                $order = $printJob->order()->lockForUpdate()->firstOrFail();
+                $jobs = PrintJob::query()->where('order_id', $order->id)->orderBy('id')->lockForUpdate()->get();
+                $clickedJob = $jobs->firstWhere('id', $printJob->id);
+                abort_unless($clickedJob !== null, 404);
+                $this->authorizeAssignedPrintingStaff($request, $clickedJob);
 
-            $syncService->sync(
-                $printJob->order
-            );
+                if ($order->isTerminalOperationalStatus()) {
+                    throw new RuntimeException('Printing cannot start for a completed or closed order.');
+                }
+
+                $startedBothPackages = (int) $order->package_count === 2
+                    && $jobs->count() === 2
+                    && $jobs->every(fn (PrintJob $job): bool => $job->assigned_user_id === $request->user()->id
+                        && in_array($job->status, ['READY_FOR_PRINT', 'PRINTING'], true));
+                $jobsToStart = $startedBothPackages ? $jobs : collect([$clickedJob]);
+                foreach ($jobsToStart as $job) {
+                    $service->start($job, $request->user());
+                }
+
+                $syncService->sync($order);
+            }, 3);
         } catch (RuntimeException $exception) {
             return back()->withErrors([
                 'print_job' => $exception->getMessage(),
@@ -42,7 +58,9 @@ class StaffPrintingWorkflowController extends Controller
 
         return back()->with(
             'status',
-            'Production started successfully.'
+            $startedBothPackages
+                ? 'Production started successfully for both packages.'
+                : 'Production started successfully.'
         );
     }
 
