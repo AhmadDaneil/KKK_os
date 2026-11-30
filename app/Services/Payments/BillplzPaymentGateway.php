@@ -233,6 +233,30 @@ class BillplzPaymentGateway implements PaymentGatewayContract
         ];
     }
 
+    public function cancelUnpaidPayment(PaymentTransaction $payment): void
+    {
+        $baseUrl = rtrim((string) config('services.billplz.base_url', ''), '/');
+        $secretKey = trim((string) config('services.billplz.secret_key', ''));
+        if ($payment->provider !== 'BILLPLZ' || blank($payment->provider_reference)
+            || $secretKey === '' || parse_url($baseUrl, PHP_URL_SCHEME) !== 'https'
+            || ! in_array(parse_url($baseUrl, PHP_URL_HOST), ['www.billplz-sandbox.com', 'www.billplz.com'], true)) {
+            throw new BillplzPaymentException('The Billplz cancellation configuration is invalid.', 'invalid_configuration');
+        }
+
+        try {
+            $response = Http::withBasicAuth($secretKey, '')
+                ->connectTimeout(5)
+                ->timeout(20)
+                ->delete($baseUrl.'/v3/bills/'.rawurlencode((string) $payment->provider_reference));
+        } catch (ConnectionException) {
+            throw new BillplzPaymentException('The existing payment could not be cancelled.', 'connection_failed');
+        }
+
+        if (! $response->successful()) {
+            throw new BillplzPaymentException('The existing payment could not be cancelled.', 'provider_rejected', $response->status());
+        }
+    }
+
     public function providerName(): string
     {
         return 'BILLPLZ';

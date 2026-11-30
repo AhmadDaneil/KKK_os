@@ -85,8 +85,9 @@ class AddOnProgressPaymentTest extends TestCase
         Http::preventStrayRequests();
 
         $this->get(route('public.orders.progress', ['order_id' => $order->order_id]))
-            ->assertSee('Continue payment')
-            ->assertDontSee('Pay remaining balance');
+            ->assertSee('Pay remaining balance · RM 10.00 · Online Transfer')
+            ->assertSee('Pay remaining balance · RM 10.00 · DuitNow QR')
+            ->assertDontSee('Continue payment');
         $this->post(route('orders.balance-payment.billplz.store', ['orderId' => $order->order_id]))
             ->assertRedirect('https://www.billplz-sandbox.com/bills/pending-hanger');
         $this->assertSame(3, $order->payments()->count());
@@ -133,66 +134,132 @@ class AddOnProgressPaymentTest extends TestCase
     }
 
     #[DataProvider('paymentMethods')]
-    public function test_pending_bill_can_finish_before_the_new_addon_balance_is_paid(string $method, string $suffix): void
+    public function test_checkout_replaces_the_old_bill_with_one_combined_payment(string $method, string $suffix): void
     {
-        $order = $this->printedOrder();
-        $order->update(['status' => 'BALANCE_PENDING']);
-        $payment = $order->payments()->where('payment_type', 'BALANCE')->sole();
-        $payment->update([
-            'provider' => 'BILLPLZ', 'provider_reference' => 'original-balance', 'status' => 'PENDING',
-            'public_reference' => Str::random(48),
-            'metadata' => ['billplz' => ['checkout_url' => 'https://www.billplz-sandbox.com/bills/original-balance'.$suffix, 'payment_method' => $method]],
-        ]);
-        app(SynchronizeOrderFinancialsService::class)->synchronize($order);
-        $this->addHanger($order);
+        $order = $this->pendingBalanceWithAddOn();
         Http::preventStrayRequests();
+        Http::fake([
+            'www.billplz-sandbox.com/api/v3/bills/original-balance' => Http::sequence()
+                ->push($this->oldBillStatus('due'))->push([], 200),
+            'www.billplz-sandbox.com/api/v3/bills' => Http::response([
+                'id' => 'combined-bill', 'collection_id' => 'test-collection', 'amount' => 14800,
+                'url' => 'https://www.billplz-sandbox.com/bills/combined-bill',
+            ]),
+        ]);
 
         $this->get(route('public.orders.progress', ['order_id' => $order->order_id]))
-            ->assertSee('RM 148.00')->assertSee('The existing payment is RM 138.00.')
-            ->assertSee('Continue payment');
+            ->assertSee('Pay remaining balance · RM 148.00 · Online Transfer')
+            ->assertSee('Pay remaining balance · RM 148.00 · DuitNow QR')
+            ->assertDontSee('Continue payment')
+            ->assertDontSee('additional Add-On balance will be available');
+        $this->post(route('orders.balance-payment.billplz.store', ['orderId' => $order->order_id]), ['payment_method' => $method, 'amount' => '0.01'])
+            ->assertRedirect('https://www.billplz-sandbox.com/bills/combined-bill'.$suffix);
+
+        $old = $order->payments()->where('provider_reference', 'original-balance')->sole();
+        $this->assertSame('138.00', $old->amount);
+        $this->assertSame('FAILED', $old->status);
+        $this->assertSame('SUPERSEDED', data_get($old->metadata, 'billplz.checkout_status'));
+        $this->assertSame('148.00', $order->payments()->where('provider_reference', 'combined-bill')->value('amount'));
+        Http::assertSent(fn ($request): bool => $request->method() === 'DELETE' && str_ends_with($request->url(), '/original-balance'));
+        Http::assertSent(fn ($request): bool => $request->method() === 'POST' && (int) $request->data()['amount'] === 14800);
+        $this->assertSame('148.00', $order->invoice()->value('balance_due'));
         $this->post(route('orders.balance-payment.billplz.store', ['orderId' => $order->order_id]), ['payment_method' => $method])
-            ->assertRedirect('https://www.billplz-sandbox.com/bills/original-balance'.$suffix);
+            ->assertRedirect('https://www.billplz-sandbox.com/bills/combined-bill'.$suffix);
+        Http::assertSentCount(3);
 
-        Http::assertNothingSent();
-        $this->assertSame('138.00', $payment->fresh()->amount);
-        $this->assertSame(2, $order->payments()->count());
-
-        app(HandlePaymentCallbackService::class)->handle(['provider' => 'BILLPLZ', 'provider_reference' => 'original-balance', 'status' => 'PAID', 'amount_sen' => 13800]);
-        $this->assertSame('BALANCE_PENDING', $order->fresh()->status);
-        $this->assertSame('10.00', $order->invoice()->value('balance_due'));
-        $this->get(route('public.orders.progress', ['order_id' => $order->order_id]))
-            ->assertSee('Pay remaining balance')->assertSee('RM 10.00');
-        Http::fake(['www.billplz-sandbox.com/*' => Http::response([
-            'id' => 'extra-addon', 'collection_id' => 'test-collection', 'amount' => 1000,
-            'url' => 'https://www.billplz-sandbox.com/bills/extra-addon',
-        ])]);
-        $this->post(route('orders.balance-payment.billplz.store', ['orderId' => $order->order_id]), ['payment_method' => $method])
-            ->assertRedirect('https://www.billplz-sandbox.com/bills/extra-addon'.$suffix);
-
-        $this->assertSame('10.00', $order->payments()->where('provider_reference', 'extra-addon')->value('amount'));
-        Http::assertSentCount(1);
-        app(HandlePaymentCallbackService::class)->handle(['provider' => 'BILLPLZ', 'provider_reference' => 'extra-addon', 'status' => 'PAID', 'amount_sen' => 1000]);
+        app(HandlePaymentCallbackService::class)->handle(['provider' => 'BILLPLZ', 'provider_reference' => 'combined-bill', 'status' => 'PAID', 'amount_sen' => 14800]);
         $this->assertSame('0.00', $order->invoice()->value('balance_due'));
         $this->assertSame('198.00', $order->invoice()->value('amount_paid'));
     }
 
-    public function test_a_pending_bill_larger_than_the_balance_cannot_be_resumed(): void
+    public function test_cancellation_failure_does_not_create_another_bill(): void
     {
-        $order = $this->printedOrder();
-        $this->addHanger($order);
-        $order->payments()->create([
-            'payment_type' => 'BALANCE', 'provider' => 'BILLPLZ', 'amount' => '20.00',
-            'currency' => 'MYR', 'status' => 'PENDING', 'public_reference' => Str::random(48),
-            'metadata' => ['billplz' => ['checkout_url' => 'https://www.billplz-sandbox.com/bills/too-large', 'payment_method' => 'BILLPLZ']],
-        ]);
+        $order = $this->pendingBalanceWithAddOn();
         Http::preventStrayRequests();
+        Http::fake([
+            'www.billplz-sandbox.com/api/v3/bills/original-balance' => Http::sequence()
+                ->push($this->oldBillStatus('due'))->push([], 422),
+        ]);
         $this->get(route('public.orders.progress', ['order_id' => $order->order_id]));
 
         $this->post(route('orders.balance-payment.billplz.store', ['orderId' => $order->order_id]))
             ->assertSessionHasErrors('billplz');
 
-        Http::assertNothingSent();
-        $this->assertSame('10.00', $order->invoice()->value('balance_due'));
+        Http::assertSentCount(2);
+        $this->assertSame(2, $order->payments()->count());
+        $this->assertSame('PENDING', $order->payments()->where('provider_reference', 'original-balance')->value('status'));
+        $this->assertSame('148.00', $order->invoice()->value('balance_due'));
+    }
+
+    public function test_payment_received_before_replacement_is_deducted_from_the_combined_total(): void
+    {
+        $order = $this->pendingBalanceWithAddOn();
+        Http::preventStrayRequests();
+        Http::fake([
+            'www.billplz-sandbox.com/api/v3/bills/original-balance' => Http::response($this->oldBillStatus('paid')),
+            'www.billplz-sandbox.com/api/v3/bills' => Http::response([
+                'id' => 'remaining-addon', 'collection_id' => 'test-collection', 'amount' => 1000,
+                'url' => 'https://www.billplz-sandbox.com/bills/remaining-addon',
+            ]),
+        ]);
+        $this->get(route('public.orders.progress', ['order_id' => $order->order_id]));
+
+        $this->post(route('orders.balance-payment.billplz.store', ['orderId' => $order->order_id]))
+            ->assertRedirect('https://www.billplz-sandbox.com/bills/remaining-addon');
+
+        $this->assertSame('PAID', $order->payments()->where('provider_reference', 'original-balance')->value('status'));
+        $this->assertSame('10.00', $order->payments()->where('provider_reference', 'remaining-addon')->value('amount'));
+        $this->assertSame('188.00', $order->invoice()->value('amount_paid'));
+        Http::assertSentCount(2);
+        Http::assertNotSent(fn ($request): bool => $request->method() === 'DELETE');
+    }
+
+    public function test_switching_payment_method_replaces_the_unpaid_bill_without_changing_the_balance(): void
+    {
+        $order = $this->pendingBalanceWithAddOn();
+        $order->payments()->where('provider_reference', 'original-balance')->update(['amount' => '148.00']);
+        $bill = $this->oldBillStatus('due');
+        $bill['amount'] = 14800;
+        Http::preventStrayRequests();
+        Http::fake([
+            'www.billplz-sandbox.com/api/v3/bills/original-balance' => Http::sequence()->push($bill)->push([], 200),
+            'www.billplz-sandbox.com/api/v3/bills' => Http::response([
+                'id' => 'switched-qr', 'collection_id' => 'test-collection', 'amount' => 14800,
+                'url' => 'https://www.billplz-sandbox.com/bills/switched-qr',
+            ]),
+        ]);
+        $this->get(route('public.orders.progress', ['order_id' => $order->order_id]));
+
+        $this->post(route('orders.balance-payment.billplz.store', ['orderId' => $order->order_id]), ['payment_method' => 'DUITNOW_QR'])
+            ->assertRedirect('https://www.billplz-sandbox.com/bills/switched-qr?auto_submit=true');
+
+        $this->assertSame(1, $order->payments()->where('status', 'PENDING')->count());
+        $this->assertSame('148.00', $order->invoice()->value('balance_due'));
+        Http::assertSentCount(3);
+    }
+
+    private function pendingBalanceWithAddOn(): Order
+    {
+        $order = $this->printedOrder();
+        $order->update(['status' => 'BALANCE_PENDING']);
+        $order->payments()->where('payment_type', 'BALANCE')->sole()->update([
+            'provider' => 'BILLPLZ', 'provider_reference' => 'original-balance', 'status' => 'PENDING',
+            'public_reference' => Str::random(48),
+            'metadata' => ['billplz' => ['checkout_url' => 'https://www.billplz-sandbox.com/bills/original-balance', 'payment_method' => 'BILLPLZ']],
+        ]);
+        app(SynchronizeOrderFinancialsService::class)->synchronize($order);
+        $this->addHanger($order);
+
+        return $order->fresh();
+    }
+
+    /** @return array<string, mixed> */
+    private function oldBillStatus(string $state): array
+    {
+        return [
+            'id' => 'original-balance', 'collection_id' => 'test-collection', 'state' => $state,
+            'paid' => $state === 'paid', 'amount' => 13800, 'paid_amount' => $state === 'paid' ? 13800 : 0,
+        ];
     }
 
     private function addHanger(Order $order): void
