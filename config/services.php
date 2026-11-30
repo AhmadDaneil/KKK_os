@@ -49,6 +49,11 @@ return [
     ],
 
     'wabot' => [
+        'payment_reminders' => [
+            'enabled' => env('WABOT_PAYMENT_REMINDERS_ENABLED', false),
+            'test_mode' => env('WABOT_PAYMENT_REMINDERS_TEST_MODE', false),
+            'channel' => env('WABOT_PAYMENT_REMINDERS_CHANNEL', 'kingkadkahwin'),
+        ],
         'token' => env('WABOT_API_TOKEN'),
         'inbound_api_key' => env('WABOT_INBOUND_API_KEY'),
         'royalicious_automation_probe_token' => env('WABOT_RYC_AUTOMATION_PROBE_TOKEN'),
