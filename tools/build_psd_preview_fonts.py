@@ -346,6 +346,10 @@ def build(catalog: dict[str, Any]) -> tuple[str, str, list[dict[str, Any]]]:
         "    overflow: visible;",
         "    text-overflow: clip;",
         "}",
+        "",
+        "/* CKA-004 sticker PNG Master uses serif lettering; its PSD has older script text. */",
+        '.live-product[data-preview-artwork-slot="sticker"][data-font-design-code="CKA-004"] .desa-product-copy-couple > span { font-family: "PSD TimesNewRomanPSMT", serif !important; font-weight: 400 !important; --psd-font-size: 12.7 !important; font-size: 12.7cqw !important; }',
+        '.live-product[data-preview-artwork-slot="sticker"][data-font-design-code="CKA-004"] .desa-product-copy-date > span { font-family: "PSD TimesNewRomanPSMT", serif !important; font-weight: 400 !important; font-size: 5.1cqw !important; }',
     ])
     return "\n".join(common) + "\n", "\n".join(items) + "\n", report
 

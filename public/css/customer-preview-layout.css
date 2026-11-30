@@ -8510,6 +8510,8 @@
 
 .live-product--sticker .desa-product-copy-date .desa-sticker-day { display: none; }
 .live-product--sticker[data-design-code^="CKR-"] .desa-product-copy-date .desa-sticker-day { display: block; }
+.live-product--sticker[data-design-code^="CKA-"] .desa-product-copy-date .desa-sticker-day { display: block !important; }
+.live-product--sticker[data-design-code^="CKA-"] .desa-product-copy-date { flex-direction: column; align-items: center; gap: .02em; }
 
 /* PSD-measured date anchors; date field typography remains in customer-psd-item-fonts.css. */
 [data-design-code="CKR-001"][data-preview-artwork-slot="arrow-left"] { --preview-date-x: 49.758065%; --preview-date-y: 64.709236%; }
