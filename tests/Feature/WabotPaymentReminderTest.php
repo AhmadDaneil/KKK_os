@@ -25,6 +25,9 @@ class WabotPaymentReminderTest extends TestCase
             'services.wabot.payment_reminders.enabled' => true,
             'services.wabot.payment_reminders.test_mode' => true,
             'services.wabot.payment_reminders.channel' => 'kingkadkahwin',
+            'services.wabot.payment_reminders.public_url' => 'https://167.71.196.30',
+            'services.wabot.payment_reminders.templates.royalicious' => 'payment_balance_reminder',
+            'services.wabot.payment_reminders.templates.kingkadkahwin' => 'payment_balance_reminder',
             'services.wabot.base_url' => 'https://app.wabot.my',
             'services.wabot.channels.royalicious' => ['instance_id' => 'royalicious-test-bot', 'access_token' => 'royalicious-test-secret'],
             'services.wabot.channels.kingkadkahwin' => ['instance_id' => 'kkk-live-bot', 'access_token' => 'kkk-live-secret'],
@@ -47,10 +50,11 @@ class WabotPaymentReminderTest extends TestCase
         Http::assertSentCount(1);
         Http::assertSent(fn ($request): bool => $request['instance_id'] === 'royalicious-test-bot'
             && $request['number'] === '60123456789'
-            && str_contains($request['message'], 'RM 148.00')
-            && str_contains($request['message'], 'UJIAN ROYALICIOUS')
-            && str_contains($request['message'], route('public.orders.progress', ['order_id' => $order->order_id])));
-        $this->assertDatabaseHas('wabot_message_logs', ['order_id' => $order->id, 'status' => 'SENT', 'attempts' => 1]);
+            && $request['type'] === 'template'
+            && $request['template'] === 'payment_balance_reminder'
+            && $request['variables'] === ['Reminder Customer', $order->displayCustomerReference(), '148.00', 'https://167.71.196.30/semak-progress?order_id='.$order->order_id]
+            && ! isset($request['message']));
+        $this->assertDatabaseHas('wabot_message_logs', ['order_id' => $order->id, 'status' => 'ACCEPTED', 'attempts' => 1]);
         $event = $order->statusEvents()->where('event_type', 'WABOT_PAYMENT_REMINDER_REQUESTED')->sole();
         $this->assertSame($cs->id, $event->actor_user_id);
         $this->assertSame('royalicious', $event->metadata['channel']);
@@ -75,7 +79,7 @@ class WabotPaymentReminderTest extends TestCase
 
         Http::assertSentCount(1);
         Http::assertSent(fn ($request): bool => $request['instance_id'] === 'kkk-live-bot'
-            && ! str_contains($request['message'], 'UJIAN'));
+            && $request['type'] === 'template' && $request['template'] === 'payment_balance_reminder');
     }
 
     #[DataProvider('ineligibleOrders')]
@@ -188,6 +192,53 @@ class WabotPaymentReminderTest extends TestCase
 
         $this->actingAs($cs, 'staff')->post(route('staff.orders.payment-reminder', $order), ['request_id' => (string) Str::uuid()])
             ->assertSessionHasErrors('customer_phone');
+
+        Http::assertNothingSent();
+        $this->assertDatabaseMissing('wabot_message_logs', ['order_id' => $order->id]);
+    }
+
+    public function test_tunnel_request_host_never_appears_in_customer_payment_link(): void
+    {
+        [$order, $cs] = $this->approvedDepositOrder();
+        Http::preventStrayRequests();
+        Http::fake(['app.wabot.my/api/send' => Http::response([
+            'status' => 'success',
+            'message' => 'Message sent successfully via Official API',
+            'details' => ['provider' => 'wabot_pro', 'queue_id' => 'test-queue-id', 'message_id' => 'test-message-id'],
+        ], 200)]);
+
+        $this->actingAs($cs, 'staff')->post('http://localhost:8080/staff/orders/'.$order->id.'/payment-reminder', ['request_id' => (string) Str::uuid()])
+            ->assertRedirect()
+            ->assertSessionHasNoErrors()
+            ->assertSessionHas('status', 'Payment Reminder diterima oleh Wabot untuk penghantaran. Penerimaan oleh customer belum disahkan; semak Queue Message di Wabot.');
+
+        Http::assertSentCount(1);
+        Http::assertSent(fn ($request): bool => $request['variables'][3] === 'https://167.71.196.30/semak-progress?order_id='.$order->order_id);
+        $this->assertDatabaseHas('wabot_message_logs', ['order_id' => $order->id, 'status' => 'ACCEPTED']);
+        $this->assertDatabaseMissing('wabot_message_logs', ['order_id' => $order->id, 'status' => 'SENT']);
+    }
+
+    public function test_reminder_does_not_fall_back_to_freeform_without_an_approved_template(): void
+    {
+        [$order, $cs] = $this->approvedDepositOrder();
+        config(['services.wabot.payment_reminders.templates.royalicious' => '']);
+        Http::preventStrayRequests();
+
+        $this->actingAs($cs, 'staff')->post(route('staff.orders.payment-reminder', $order), ['request_id' => (string) Str::uuid()])
+            ->assertSessionHasErrors('payment_reminder');
+
+        Http::assertNothingSent();
+        $this->assertDatabaseMissing('wabot_message_logs', ['order_id' => $order->id]);
+    }
+
+    public function test_a_local_payment_url_blocks_the_reminder_before_sending(): void
+    {
+        [$order, $cs] = $this->approvedDepositOrder();
+        config(['services.wabot.payment_reminders.public_url' => 'https://localhost:8080']);
+        Http::preventStrayRequests();
+
+        $this->actingAs($cs, 'staff')->post(route('staff.orders.payment-reminder', $order), ['request_id' => (string) Str::uuid()])
+            ->assertSessionHasErrors('payment_reminder');
 
         Http::assertNothingSent();
         $this->assertDatabaseMissing('wabot_message_logs', ['order_id' => $order->id]);
