@@ -6,7 +6,7 @@
     $canViewDigitalDesignerQueue = $dashboardUser->hasStaffRole(\App\Models\User::ROLE_DIGITAL_DESIGNER);
     $canViewProductionQueue = $canMonitorOperations || $dashboardUser->hasStaffRole(\App\Models\User::ROLE_PRODUCTION);
     $roleLabels = [
-        'OPERATION_MANAGEMENT' => 'Operations Management',
+        'OPERATION_MANAGEMENT' => $dashboardUser->isOmLeader() ? 'OM Leader' : 'Operations Management',
         'DESIGNER' => 'Designer',
         'DIGITAL_DESIGNER' => 'Digital Designer',
         'PRODUCTION' => 'Production',
