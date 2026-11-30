@@ -23,6 +23,9 @@ class StaffJobAssignmentController extends Controller
         DesignJob $designJob,
         AssignDesignJobService $service
     ): RedirectResponse|JsonResponse {
+        $actor = $request->user();
+        abort_unless($actor->isOperationManagement()
+            || ($actor->isDesignLeader() && (int) $designJob->assigned_user_id === (int) $actor->id), 403);
         $this->ensureOrderIsAssignable($designJob->order);
         $assignee = $this->validatedAssignee(
             $request,
@@ -34,6 +37,11 @@ class StaffJobAssignmentController extends Controller
             $assignee,
             $request->user()
         );
+
+        if ($actor->isDesignLeader()) {
+            return redirect()->route('staff.orders.index', ['workstream' => 'design'])
+                ->with('status', 'Design job assigned successfully.');
+        }
 
         return $this->assignmentResponse($request, 'Design job assigned successfully.', $assignee);
     }
@@ -89,6 +97,7 @@ class StaffJobAssignmentController extends Controller
                     fn ($query) => $query
                         ->whereIn('role', $roles)
                         ->where('is_active', true)
+                        ->when($request->user()->isDesignLeader(), fn ($query) => $query->where('is_design_lead', false))
                 ),
             ],
         ]);
