@@ -73,6 +73,14 @@ Route::post('/tempahan/{brand}', [BrandBookingController::class, 'store'])
     ->middleware('throttle:6,1')->block(90, 10)
     ->name('public.orders.brand-booking.store');
 
+Route::get('/tempahan/{brand}/kuantiti', [BrandBookingController::class, 'quantities'])
+    ->whereIn('brand', ['kingkadkahwin', 'destinasi-raja-sehari', 'cetaking', 'royalicious'])
+    ->name('public.orders.brand-booking.quantities');
+Route::post('/tempahan/{brand}/bayar', [BrandBookingController::class, 'checkout'])
+    ->whereIn('brand', ['kingkadkahwin', 'destinasi-raja-sehari', 'cetaking', 'royalicious'])
+    ->middleware('throttle:6,1')->block(90, 10)
+    ->name('public.orders.brand-booking.checkout');
+
 Route::get('/tempah/{brand}', [PublicOrderController::class, 'create'])
     ->whereIn('brand', ['kingkadkahwin', 'destinasi-raja-sehari', 'cetaking', 'royalicious'])
     ->name('public.orders.create.brand');
