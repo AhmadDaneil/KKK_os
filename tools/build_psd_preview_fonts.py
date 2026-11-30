@@ -145,7 +145,7 @@ def horizontal_name_anchors(product: dict[str, Any], fields: dict[str, Any], slo
              "align": "right" if center[0] < (left + right) / 2 else "left"} for center in centers]
 
 
-def vertical_name_anchors(product: dict[str, Any], fields: dict[str, Any], slot: str) -> list[dict[str, Any]] | None:
+def vertical_name_anchors(product: dict[str, Any], fields: dict[str, Any], slot: str, code: str = "") -> list[dict[str, Any]] | None:
     if slot not in {"card-front", "arrow-left", "arrow-right", "bunting", "sticker", "banner"}:
         return None
     amp = product["selected"].get("&")
@@ -174,6 +174,12 @@ def vertical_name_anchors(product: dict[str, Any], fields: dict[str, Any], slot:
         above = center[1] < (top + bottom) / 2
         y = top - gap if above else bottom + gap
         height = min(box[2] - box[0], y - upper_limit if above else lower_limit - y)
+        if code.startswith("CKA-") and not above:
+            # Arch Master artwork lets the lower name overlap the translucent
+            # ampersand. Anchoring it below the ampersand moves it onto the
+            # calendar, especially on arrow posters. Follow its source box.
+            y = box[0]
+            height = min((box[2] - box[0]) * 0.85, lower_limit - y)
         if height <= 0:
             return None
         anchors.append({"x": x, "y": y, "width": width, "height": height,
@@ -274,7 +280,7 @@ def build(catalog: dict[str, Any]) -> tuple[str, str, list[dict[str, Any]]]:
                 anchors = None
                 if not code.startswith(("CKM-", "CKS-")) or code == "CKM-011":
                     anchors = (horizontal_name_anchors(product, fields, slot)
-                               or vertical_name_anchors(product, fields, slot))
+                               or vertical_name_anchors(product, fields, slot, code))
                 for index, (box, center) in enumerate(zip(boxes, centers)):
                     x, y = center
                     if horizontal:

@@ -107,6 +107,19 @@ class PsdPreviewFontAuditTest(unittest.TestCase):
 
         self.assertAlmostEqual(21.4, anchors[1]["height"])
 
+    def test_arch_lower_name_uses_master_text_box_above_calendar(self):
+        fields = {"groom_display": {"rect": [1069, 814, 1569, 1671]},
+                  "bride_display": {"rect": [1613, 786, 2092, 1691]},
+                  "event_date": {"rect": [2354, 765, 2421, 1375]}}
+        product = {"width": 2480, "height": 3508,
+                   "selected": {"&": {"rect": [1427, 1061, 1868, 1495]}}}
+
+        anchors = builder.vertical_name_anchors(product, fields, "arrow-left", "CKA-001")
+
+        self.assertEqual(1613, anchors[1]["y"])
+        self.assertAlmostEqual(479 * 0.85, anchors[1]["height"])
+        self.assertLess(anchors[1]["y"] + anchors[1]["height"], fields["event_date"]["rect"][0])
+
     def test_rear_card_size_uses_its_own_source_scale(self):
         product = {"width": 1200, "selected": {"namaayah": {
             "runs": [{"text": "Father", "pixel_size": 48}]}}}
