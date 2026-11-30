@@ -1766,13 +1766,13 @@ document.addEventListener('DOMContentLoaded', function () {
 
             const theme = value(prefix + '[design][theme]', 'songket').toLowerCase();
             const designCode = value(prefix + '[design][design_code]', '');
-            if (theme === 'songket' || theme === 'minimalist') {
+            if (theme === 'songket' || theme === 'minimalist' || theme === 'islamic') {
                 const masterWeddingTitle = designCardTitle(cardTitle) === 'MAJLIS PERKAHWINAN';
                 scope.querySelectorAll('[data-preview-field="card_title_malay"]').forEach(function (title) {
                     const slot = title.closest('[data-preview-artwork-slot]')?.dataset.previewArtworkSlot;
-                    if (slot === 'banner') {
+                    if (slot === 'banner' && theme !== 'islamic') {
                         title.textContent = masterWeddingTitle ? 'Majlis Perkahwinan' : 'Majlis Kesyukuran';
-                    } else if (slot === 'card-front' || slot === 'bunting' || slot?.startsWith('arrow-')) {
+                    } else if (slot === 'card-front' || slot === 'banner' || slot === 'bunting' || slot?.startsWith('arrow-')) {
                         title.textContent = masterWeddingTitle ? 'Walimatul Urus' : 'Majlis Kesyukuran';
                     }
                 });
