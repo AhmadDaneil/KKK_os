@@ -132,6 +132,69 @@ class AddOnProgressPaymentTest extends TestCase
             ->assertDontSee('Pay remaining balance');
     }
 
+    #[DataProvider('paymentMethods')]
+    public function test_pending_bill_can_finish_before_the_new_addon_balance_is_paid(string $method, string $suffix): void
+    {
+        $order = $this->printedOrder();
+        $order->update(['status' => 'BALANCE_PENDING']);
+        $payment = $order->payments()->where('payment_type', 'BALANCE')->sole();
+        $payment->update([
+            'provider' => 'BILLPLZ', 'provider_reference' => 'original-balance', 'status' => 'PENDING',
+            'public_reference' => Str::random(48),
+            'metadata' => ['billplz' => ['checkout_url' => 'https://www.billplz-sandbox.com/bills/original-balance'.$suffix, 'payment_method' => $method]],
+        ]);
+        app(SynchronizeOrderFinancialsService::class)->synchronize($order);
+        $this->addHanger($order);
+        Http::preventStrayRequests();
+
+        $this->get(route('public.orders.progress', ['order_id' => $order->order_id]))
+            ->assertSee('RM 148.00')->assertSee('The existing payment is RM 138.00.')
+            ->assertSee('Continue payment');
+        $this->post(route('orders.balance-payment.billplz.store', ['orderId' => $order->order_id]), ['payment_method' => $method])
+            ->assertRedirect('https://www.billplz-sandbox.com/bills/original-balance'.$suffix);
+
+        Http::assertNothingSent();
+        $this->assertSame('138.00', $payment->fresh()->amount);
+        $this->assertSame(2, $order->payments()->count());
+
+        app(HandlePaymentCallbackService::class)->handle(['provider' => 'BILLPLZ', 'provider_reference' => 'original-balance', 'status' => 'PAID', 'amount_sen' => 13800]);
+        $this->assertSame('BALANCE_PENDING', $order->fresh()->status);
+        $this->assertSame('10.00', $order->invoice()->value('balance_due'));
+        $this->get(route('public.orders.progress', ['order_id' => $order->order_id]))
+            ->assertSee('Pay remaining balance')->assertSee('RM 10.00');
+        Http::fake(['www.billplz-sandbox.com/*' => Http::response([
+            'id' => 'extra-addon', 'collection_id' => 'test-collection', 'amount' => 1000,
+            'url' => 'https://www.billplz-sandbox.com/bills/extra-addon',
+        ])]);
+        $this->post(route('orders.balance-payment.billplz.store', ['orderId' => $order->order_id]), ['payment_method' => $method])
+            ->assertRedirect('https://www.billplz-sandbox.com/bills/extra-addon'.$suffix);
+
+        $this->assertSame('10.00', $order->payments()->where('provider_reference', 'extra-addon')->value('amount'));
+        Http::assertSentCount(1);
+        app(HandlePaymentCallbackService::class)->handle(['provider' => 'BILLPLZ', 'provider_reference' => 'extra-addon', 'status' => 'PAID', 'amount_sen' => 1000]);
+        $this->assertSame('0.00', $order->invoice()->value('balance_due'));
+        $this->assertSame('198.00', $order->invoice()->value('amount_paid'));
+    }
+
+    public function test_a_pending_bill_larger_than_the_balance_cannot_be_resumed(): void
+    {
+        $order = $this->printedOrder();
+        $this->addHanger($order);
+        $order->payments()->create([
+            'payment_type' => 'BALANCE', 'provider' => 'BILLPLZ', 'amount' => '20.00',
+            'currency' => 'MYR', 'status' => 'PENDING', 'public_reference' => Str::random(48),
+            'metadata' => ['billplz' => ['checkout_url' => 'https://www.billplz-sandbox.com/bills/too-large', 'payment_method' => 'BILLPLZ']],
+        ]);
+        Http::preventStrayRequests();
+        $this->get(route('public.orders.progress', ['order_id' => $order->order_id]));
+
+        $this->post(route('orders.balance-payment.billplz.store', ['orderId' => $order->order_id]))
+            ->assertSessionHasErrors('billplz');
+
+        Http::assertNothingSent();
+        $this->assertSame('10.00', $order->invoice()->value('balance_due'));
+    }
+
     private function addHanger(Order $order): void
     {
         $cs = User::factory()->create(['role' => User::ROLE_CUSTOMER_SERVICE, 'is_active' => true]);

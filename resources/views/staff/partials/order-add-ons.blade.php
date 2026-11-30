@@ -3,6 +3,7 @@
     <div class="staff-card">
         <p>Select an item and quantity. Its price will be added to the existing order invoice and remaining balance.</p>
         @if ($addOnBlockingReason === null)
+            <p>Any existing payment bill keeps its original amount. Additional Add-On charges can be paid after that bill is completed or reviewed.</p>
             <form method="POST" action="{{ route($operationRoutePrefix.'orders.add-ons.store', $order) }}" class="staff-add-on-form" data-staff-add-on-form>
                 @csrf
                 <input type="hidden" name="request_id" value="{{ old('request_id', (string) \Illuminate\Support\Str::uuid()) }}">
@@ -29,7 +30,7 @@
             <div class="staff-packing-item">
                 <div><strong>{{ $item->description }}</strong><p>{{ $item->quantity }} × RM {{ number_format((float) $item->unit_price, 2) }}</p></div>
                 <strong>RM {{ number_format((float) $item->line_total, 2) }}</strong>
-                @if ($addOnBlockingReason === null)
+                @if ($addOnRemovalBlockingReason === null)
                     <form method="POST" action="{{ route($operationRoutePrefix.'orders.add-ons.destroy', ['order' => $order, 'orderItem' => $item]) }}" class="staff-workflow-form js-staff-confirmation-form" data-confirm-title="Remove this Add-On?" data-confirm-message="This item will be removed from the order, invoice and packing checklist. The remaining balance will be recalculated." data-confirm-button="Yes, remove Add-On" data-confirm-tone="danger">
                         @csrf
                         @method('DELETE')

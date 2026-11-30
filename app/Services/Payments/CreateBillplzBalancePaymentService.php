@@ -59,7 +59,7 @@ class CreateBillplzBalancePaymentService
                 ->first();
 
             if ($existing !== null) {
-                if ((string) $existing->amount !== $amount) {
+                if ($existing->currency !== $snapshot->currency || $this->toSen((string) $existing->amount) <= 0 || $this->toSen((string) $existing->amount) > $this->toSen($amount)) {
                     throw ValidationException::withMessages(['billplz' => 'The pending payment amount does not match the current remaining balance. Please contact Customer Service.']);
                 }
                 if ($existing->provider !== 'BILLPLZ') {
