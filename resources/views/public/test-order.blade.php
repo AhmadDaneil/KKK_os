@@ -22,12 +22,12 @@
 
     <main class="form-page">
         <section class="form-intro">
-            <p class="eyebrow">Testing only</p>
-            <h1>Place a test order</h1>
-            <p>Complete the form to create a staging order and continue to Billplz Sandbox.</p>
+            <p class="eyebrow">Booking preview</p>
+            <h1>Create a test booking</h1>
+            <p>Choose your package and enter your details to try the booking process.</p>
             <div class="landing-resume-order" role="note">
-                <strong>Sandbox payment only</strong>
-                <p>This test checkout cannot use a live Billplz payment link.</p>
+                <strong>Test payment environment</strong>
+                <p>Payments on this page are processed through Billplz Sandbox.</p>
             </div>
         </section>
 
