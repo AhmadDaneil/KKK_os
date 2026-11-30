@@ -86,7 +86,9 @@ class StaffPackingWorkflowController extends Controller
     ): RedirectResponse {
         $this->authorizePackingOperation($request, $packingJob);
         $checklist = [];
-        if ($packingJob->status === 'READY_FOR_PACKING') {
+        $confirmation = $packingJob->events()->whereIn('event_type', ['PACKING_STARTED', 'PACKING_CHECKLIST_CONFIRMED'])->latest('id')->first();
+        if ($packingJob->status === 'READY_FOR_PACKING'
+            || ($packingJob->status === 'PACKING' && empty($confirmation?->metadata['package_checklist']))) {
             $checklist = $checklistBuilder->build($packingJob->order);
             if ($checklist === []) {
                 return back()->withErrors(['packing_job' => 'No package items are configured. Complete the package quantities before starting packing.']);
