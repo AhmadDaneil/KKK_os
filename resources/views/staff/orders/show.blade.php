@@ -3,7 +3,7 @@
     $logoutRoute = $isAdminPortal ? 'admin.logout' : 'staff.logout';
     $ordersIndexRoute = $isAdminPortal ? 'admin.orders.index' : 'staff.orders.index';
     $operationRoutePrefix = $isAdminPortal ? 'admin.' : 'staff.';
-    $hasFullQueueView = auth()->user()->canMonitorAllDepartments();
+    $hasFullQueueView = auth()->user()->canMonitorAllDepartments() || auth()->user()->isProductionLeader();
     $displayCustomerReference = $order->displayCustomerReference();
     $displayOrderIdentifier = $displayCustomerReference ?: $order->order_id;
     $displayOrderIdentifierLabel = $displayCustomerReference ? 'Customer Reference' : 'Order ID';
@@ -144,7 +144,7 @@
                         {{ $order->package_count }}
                         {{ $order->package_count === 1 ? 'package' : 'packages' }}
                     </div>
-                    @if ($order->invoice && (auth()->user()->isAdmin() || auth()->user()->hasStaffRole(\App\Models\User::ROLE_OM) || auth()->user()->hasStaffRole(\App\Models\User::ROLE_PRODUCTION)))
+                    @if ($order->invoice?->issued_at && $order->booking_payment_status === 'PAID' && (auth()->user()->isAdmin() || auth()->user()->hasStaffRole(\App\Models\User::ROLE_OM) || auth()->user()->hasStaffRole(\App\Models\User::ROLE_PRODUCTION)))
                         <a class="staff-button" href="{{ route(request()->routeIs('admin.orders.*') ? 'admin.invoices.print' : 'staff.invoices.print', $order->invoice) }}" target="_blank" rel="noopener">View Invoice</a>
                         <a class="staff-button staff-button-primary" href="{{ route(request()->routeIs('admin.orders.*') ? 'admin.invoices.download' : 'staff.invoices.download', $order->invoice) }}">
                             Download Invoice
