@@ -3,21 +3,25 @@
 namespace App\Http\Controllers;
 
 use App\Models\Order;
+use App\Services\Orders\BuildTestOrderQuantityOptionsService;
 use App\Services\Orders\CreateOrderService;
 use App\Services\Orders\NormalizeCustomerPhoneService;
 use App\Services\Payments\CreateBillplzBookingPaymentService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
+use Illuminate\Validation\Rule;
+use Illuminate\Validation\ValidationException;
 
 class BrandBookingController extends Controller
 {
-    public function create(string $brand): Response
+    public function create(string $brand, BuildTestOrderQuantityOptionsService $quantityOptions): Response
     {
         $channel = $this->channel($brand);
         $this->ensureCheckoutEnabled();
 
         return response()->view('public.brand-order', [
+            'quantityOptions' => $quantityOptions->build(),
             'brand' => $brand,
             'brandName' => $channel['name'],
             'referencePrefix' => config("kingkadkahwin.booking.reference_prefixes.{$brand}"),
@@ -29,20 +33,42 @@ class BrandBookingController extends Controller
         Request $request,
         string $brand,
         CreateOrderService $orders,
+        BuildTestOrderQuantityOptionsService $quantityOptions,
         NormalizeCustomerPhoneService $phones,
         CreateBillplzBookingPaymentService $payments,
     ): RedirectResponse {
         $this->channel($brand);
         $this->ensureCheckoutEnabled();
 
+        $options = $quantityOptions->build();
+        $selected = $options[(string) $request->input('package_type')] ?? ['single' => [], 'pairs' => []];
         $validated = $request->validate([
             'package_count' => ['required', 'integer', 'in:1,2'],
             'side' => ['exclude_unless:package_count,1', 'required', 'string', 'in:LELAKI,PEREMPUAN'],
             'package_type' => ['required', 'string', 'in:PUTERI_MANIS,JELATA'],
+            'payment_plan' => ['required', Rule::in(['DEPOSIT', 'FULL'])],
+            'card_quantity' => ['exclude_unless:package_count,1', 'required', 'integer', Rule::in(array_column($selected['single'], 'quantity'))],
+            'two_package_quantities' => ['exclude_unless:package_count,2', 'required', 'string', Rule::in(array_column($selected['pairs'], 'value'))],
+            'package_format' => ['exclude_unless:package_count,2', 'required', 'string', 'in:SEPARATE,FOLDED'],
+            'first_event_side' => ['exclude_unless:package_count,2', 'required', 'string', 'in:LELAKI,PEREMPUAN'],
             'customer_name' => ['required', 'string', 'max:255'],
             'customer_email' => ['required', 'email', 'max:255'],
             'customer_phone' => ['required', 'string', 'regex:/^01\d{8,9}$/'],
         ]);
+        $amount = (int) $validated['package_count'] === 1
+            ? collect($selected['single'])->firstWhere('quantity', (int) $validated['card_quantity'])['amount']
+            : collect($selected['pairs'])->firstWhere('value', $validated['two_package_quantities'])['amount'];
+        $deposit = (int) $validated['package_count'] === 1 ? 50 : 100;
+        if ($validated['payment_plan'] === 'DEPOSIT' && (float) $amount < $deposit) {
+            throw ValidationException::withMessages(['payment_plan' => 'The package price is lower than its deposit. Choose full payment or a higher card quantity.']);
+        }
+        if ((int) $validated['package_count'] === 1) {
+            $validated['side_quantities'] = [$validated['side'] => (int) $validated['card_quantity']];
+        } else {
+            [$groom, $bride] = array_map('intval', explode(':', $validated['two_package_quantities']));
+            $validated['side_quantities'] = ['LELAKI' => $groom, 'PEREMPUAN' => $bride];
+        }
+
         $validated['customer_name'] = trim($validated['customer_name']);
         $validated['customer_email'] = strtolower(trim($validated['customer_email']));
         $validated['customer_phone'] = $phones->normalize($validated['customer_phone']);
@@ -59,9 +85,6 @@ class BrandBookingController extends Controller
                 ...$validated,
                 'source' => 'WABOT',
                 'wabot_channel' => $brand,
-                'payment_plan' => 'DEPOSIT',
-                'package_format' => $validated['package_count'] === 2 ? 'SEPARATE' : null,
-                'first_event_side' => $validated['package_count'] === 2 ? 'PEREMPUAN' : null,
             ]);
             $request->session()->put($sessionKey, $order->id);
         }
