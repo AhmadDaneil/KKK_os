@@ -164,7 +164,7 @@ def vertical_name_anchors(product: dict[str, Any], fields: dict[str, Any], slot:
         return None
     canvas_width, canvas_height = product["width"], product["height"]
     x = (sum(center[0] for center in centers) / len(centers)
-         if code.startswith("CKA-") else (left + right) / 2)
+         if code.startswith(("CKA-", "CKC-")) else (left + right) / 2)
     width = min(max(box[3] - box[1] for box in boxes) / 0.88,
                 2 * (min(x, canvas_width - x) - canvas_width * 0.05))
     if width <= 0:
@@ -190,6 +190,11 @@ def vertical_name_anchors(product: dict[str, Any], fields: dict[str, Any], slot:
             # calendar, especially on arrow posters. Follow its source box.
             y = box[0]
             height = min((box[2] - box[0]) * 0.85, lower_limit - y)
+        if code.startswith("CKC-"):
+            # Cartoon names cross the printed ampersand in the Master. Keep
+            # their original text-box edges and full height for font fitting.
+            y = box[2] if above else box[0]
+            height = box[2] - box[0]
         if height <= 0:
             return None
         anchors.append({"x": x, "y": y, "width": width, "height": height,

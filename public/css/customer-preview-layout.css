@@ -7505,7 +7505,7 @@
     mask-image: url("/images/designs/portrait/CKP-001/bunting-aligned-photo-mask.webp");
 }
 
-/* Cartoon product fields measured from their own PSDs, using Desa-style name spacing. */
+/* Cartoon product title and date positions measured from each Master PSD. */
 .live-product[data-design-code="CKC-001"][data-preview-artwork-slot="arrow-right"]:not(.has-live-customer-photo) { --cartoon-name-x: 49.979839%; --cartoon-name-y: 25.413341%; --cartoon-name-gap: 5.741585%; --cartoon-date-x: 50.050403%; --cartoon-date-y: 40.179590%; }
 .live-product[data-design-code="CKC-001"][data-preview-artwork-slot="arrow-left"]:not(.has-live-customer-photo) { --cartoon-name-x: 49.979839%; --cartoon-name-y: 25.413341%; --cartoon-name-gap: 5.741585%; --cartoon-date-x: 50.050403%; --cartoon-date-y: 40.179590%; }
 .live-product[data-design-code="CKC-001"][data-preview-artwork-slot="banner"]:not(.has-live-customer-photo) { --cartoon-name-x: 69.120370%; --cartoon-name-y: 45.074074%; --cartoon-name-gap: 3.079710%; --cartoon-date-x: 68.935185%; --cartoon-date-y: 74.185185%; }
