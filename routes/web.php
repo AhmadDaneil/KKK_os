@@ -476,6 +476,9 @@ Route::middleware(['auth:staff', 'active.staff'])
                 '/print-jobs/{printJob}/mark-printed',
                 [StaffPrintingWorkflowController::class, 'markPrinted']
             )->name('print-jobs.mark-printed');
+
+            Route::post('/orders/{order}/print-jobs/mark-both-printed', [StaffPrintingWorkflowController::class, 'markBothPrinted'])
+                ->name('orders.print-jobs.mark-both-printed');
         });
 
         /*

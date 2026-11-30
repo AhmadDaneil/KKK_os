@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Staff;
 
 use App\Http\Controllers\Controller;
+use App\Models\Order;
 use App\Models\PrintJob;
 use App\Models\User;
 use App\Services\Packing\InitializePackingJobForOrderService;
@@ -15,6 +16,7 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 use RuntimeException;
 use Symfony\Component\HttpFoundation\StreamedResponse;
+use Symfony\Component\HttpKernel\Exception\HttpExceptionInterface;
 
 class StaffPrintingWorkflowController extends Controller
 {
@@ -96,6 +98,50 @@ class StaffPrintingWorkflowController extends Controller
             'status',
             'Production completed successfully.'
         );
+    }
+
+    public function markBothPrinted(
+        Request $request,
+        Order $order,
+        MarkPrintJobPrintedService $service,
+        SyncOrderPrintStatusService $syncService,
+        InitializePackingJobForOrderService $initializePacking,
+    ): RedirectResponse {
+        abort_unless($request->user()->hasStaffRole(User::ROLE_PRODUCTION), 403);
+
+        try {
+            DB::transaction(function () use ($request, $order, $service, $syncService, $initializePacking): void {
+                $order = Order::query()->whereKey($order->id)->lockForUpdate()->firstOrFail();
+                $jobs = PrintJob::query()->where('order_id', $order->id)->orderBy('id')->lockForUpdate()->get();
+                abort_unless($jobs->isNotEmpty()
+                    && $jobs->every(fn (PrintJob $job): bool => $job->assigned_user_id === $request->user()->id), 404);
+
+                if ($order->isTerminalOperationalStatus()) {
+                    throw new RuntimeException('Printing cannot be completed for a completed or closed order.');
+                }
+                if ((int) $order->package_count !== 2 || $jobs->count() !== 2) {
+                    throw new RuntimeException('Mark Both as Complete requires an order with two package print jobs.');
+                }
+                if ($jobs->every(fn (PrintJob $job): bool => $job->status === 'PRINTED')) {
+                    return;
+                }
+                if ($jobs->contains(fn (PrintJob $job): bool => $job->status !== 'PRINTING')) {
+                    throw new RuntimeException('Both packages must be printing before they can be completed together.');
+                }
+
+                foreach ($jobs as $job) {
+                    $service->markPrinted($job, $request->user());
+                }
+                $order = $syncService->sync($order);
+                $initializePacking->initialize($order);
+            }, 3);
+        } catch (HttpExceptionInterface $exception) {
+            throw $exception;
+        } catch (RuntimeException $exception) {
+            return back()->withErrors(['print_job' => $exception->getMessage()]);
+        }
+
+        return back()->with('status', 'Production completed successfully for both packages.');
     }
 
     public function showProgressFile(

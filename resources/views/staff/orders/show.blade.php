@@ -1091,6 +1091,17 @@
                             </div>
                         @endforelse
                     </div>
+
+                    @if ((int) $order->package_count === 2
+                        && auth()->user()->hasStaffRole(\App\Models\User::ROLE_PRODUCTION)
+                        && $order->printJobs->count() === 2
+                        && $order->printJobs->every(fn ($printJob) => $printJob->assigned_user_id === auth()->id() && $printJob->status === 'PRINTING')
+                        && ! $order->isAssignmentLocked())
+                        <form method="POST" action="{{ route('staff.orders.print-jobs.mark-both-printed', $order) }}" class="staff-batch-review-form js-staff-confirmation-form" data-confirm-title="Mark both packages as complete?" data-confirm-message="Confirm that all cards for both packages have been printed and checked. Both print jobs will be completed and the order will proceed to packing." data-confirm-button="Yes, mark both as complete" data-confirm-tone="danger">
+                            @csrf
+                            <button type="submit" class="staff-button staff-button-primary">Mark Both as Complete</button>
+                        </form>
+                    @endif
                 </section>
             @endif
 
