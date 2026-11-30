@@ -15,12 +15,12 @@ class StaffPaymentReminderController extends Controller
         abort_unless($request->user()->isCustomerService(), 403);
         $data = $request->validate(['request_id' => ['required', 'uuid']]);
         $log = $reminders->send($order, $request->user(), $data['request_id']);
-        if ($log->status !== 'SENT') {
+        if (! in_array($log->status, ['ACCEPTED', 'SENT'], true)) {
             return back()->withErrors(['payment_reminder' => $log->status === 'FAILED'
                 ? 'Wabot menolak penghantaran reminder. Sila semak sambungan dan cuba semula selepas refresh.'
                 : 'Status penghantaran belum dapat disahkan. Semak Wabot sebelum menghantar semula.']);
         }
 
-        return back()->with('status', 'Payment Reminder diterima oleh Wabot untuk penghantaran.');
+        return back()->with('status', 'Payment Reminder diterima oleh Wabot untuk penghantaran. Penerimaan oleh customer belum disahkan; semak Queue Message di Wabot.');
     }
 }

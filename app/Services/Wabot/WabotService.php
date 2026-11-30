@@ -10,6 +10,28 @@ class WabotService
     /** @return array{success: bool, retryable: bool, http_status: int|null, response: string|null, error_code: string|null} */
     public function sendText(string $channel, string $phone, string $message): array
     {
+        return $this->sendPayload($channel, $phone, ['type' => 'text', 'message' => $message]);
+    }
+
+    /**
+     * @param  list<string>  $variables
+     * @return array{success: bool, retryable: bool, http_status: int|null, response: string|null, error_code: string|null}
+     */
+    public function sendTemplate(string $channel, string $phone, string $template, array $variables): array
+    {
+        return $this->sendPayload($channel, $phone, [
+            'type' => 'template',
+            'template' => $template,
+            'variables' => $variables,
+        ]);
+    }
+
+    /**
+     * @param  array{type: string, message?: string, template?: string, variables?: list<string>}  $payload
+     * @return array{success: bool, retryable: bool, http_status: int|null, response: string|null, error_code: string|null}
+     */
+    private function sendPayload(string $channel, string $phone, array $payload): array
+    {
         $channelCredentials = config('services.wabot.channels.'.$channel, []);
         $baseUrl = rtrim(trim((string) config('services.wabot.base_url')), '/');
         $instanceId = trim((string) ($channelCredentials['instance_id'] ?? ''));
@@ -25,8 +47,7 @@ class WabotService
         try {
             $response = Http::asJson()->connectTimeout(5)->timeout(15)->post($baseUrl.'/api/send', [
                 'number' => $phone,
-                'type' => 'text',
-                'message' => $message,
+                ...$payload,
                 'instance_id' => $instanceId,
                 'access_token' => $accessToken,
             ]);
@@ -38,7 +59,6 @@ class WabotService
         $status = $response->status();
 
         if ($response->successful()) {
-            // Confirm the exact provider success contract against a real account response before refining this rule.
             return $this->result(true, false, $status, $body, null);
         }
 
