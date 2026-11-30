@@ -22,7 +22,7 @@
     <main class="form-page">
         <section class="form-intro">
             <p class="eyebrow">{{ $brandName }}</p>
-            <h1>Place your order</h1>
+            <h1>{{ $quantityStep ? 'Choose card quantity' : 'Place your order' }}</h1>
             <p>Choose your package and enter your details to begin your order.</p>
             @if ($isSandbox)
             <div class="landing-resume-order" role="note">
@@ -30,16 +30,16 @@
                 <p>Payments on this page are processed through Billplz Sandbox.</p>
             </div>
             @endif
-            <p>Your order reference will begin with <strong>{{ $referencePrefix }}</strong> after payment is confirmed.</p>
         </section>
 
-        <form class="public-form" method="POST" action="{{ route('public.orders.brand-booking.store', ['brand' => $brand]) }}">
+        <form class="public-form" method="POST" action="{{ route($quantityStep ? 'public.orders.brand-booking.checkout' : 'public.orders.brand-booking.store', ['brand' => $brand]) }}">
             @csrf
             <p class="field-help"><span class="required-marker" aria-hidden="true">*</span> Fields marked * must be completed.</p>
             @if ($errors->any())
                 <div class="form-alert" role="alert">Please review the information below.</div>
             @endif
 
+            @unless ($quantityStep)
             <fieldset>
                 <legend>Number of packages <span class="required-marker" aria-hidden="true">*</span></legend>
                 <div class="choice-grid">
@@ -74,6 +74,36 @@
                 @error('side')<p class="field-error">{{ $message }}</p>@enderror
             </fieldset>
 
+            <fieldset>
+                <label for="test-payment-plan">Payment</label>
+                <select id="test-payment-plan" name="payment_plan" required>
+                    <option value="DEPOSIT" @selected(old('payment_plan', 'DEPOSIT') === 'DEPOSIT')>Deposit payment</option>
+                    <option value="FULL" @selected(old('payment_plan') === 'FULL')>Full card package payment</option>
+                </select>
+                <p class="field-help" id="booking-payment-help">Pay RM50 for one package or RM100 for two packages now. Any remaining card balance is due after design approval. Postage and add-ons are excluded from this checkout.</p>
+                @error('payment_plan')<p class="field-error">{{ $message }}</p>@enderror
+            </fieldset>
+
+            <label for="test-customer-name">Customer name <span class="required-marker" aria-hidden="true">*</span></label>
+            <input id="test-customer-name" name="customer_name" value="{{ old('customer_name') }}" autocomplete="name" required>
+            @error('customer_name')<p class="field-error">{{ $message }}</p>@enderror
+
+            <div class="two-columns">
+                <div>
+                    <label for="test-customer-email">Email <span class="required-marker" aria-hidden="true">*</span></label>
+                    <input id="test-customer-email" type="email" name="customer_email" value="{{ old('customer_email') }}" autocomplete="email" required>
+                    @error('customer_email')<p class="field-error">{{ $message }}</p>@enderror
+                </div>
+                <div>
+                    <label for="test-customer-phone">Phone number <span class="required-marker" aria-hidden="true">*</span></label>
+                    <input id="test-customer-phone" type="tel" name="customer_phone" value="{{ old('customer_phone') }}" placeholder="0123456789" pattern="01[0-9]{8,9}" inputmode="numeric" minlength="10" maxlength="11" autocomplete="tel" required>
+                    @error('customer_phone')<p class="field-error">{{ $message }}</p>@enderror
+                </div>
+            </div>
+
+            @else
+            <p>{{ $bookingDetails['package_type'] === 'PUTERI_MANIS' ? 'Puteri Manis' : 'Jelata' }} · {{ $bookingDetails['package_count'] }} package(s)</p>
+            <a href="{{ route('public.orders.brand-booking.create', ['brand' => $brand]) }}">← Back to booking details</a>
             <fieldset id="test-two-package-options" hidden>
                 <div class="dropdown-field">
                     <label for="test-package-format">Package format <span class="required-marker" aria-hidden="true">*</span></label>
@@ -91,16 +121,6 @@
                     </select>
                     @error('first_event_side')<p class="field-error">{{ $message }}</p>@enderror
                 </div>
-            </fieldset>
-
-            <fieldset>
-                <label for="test-payment-plan">Payment</label>
-                <select id="test-payment-plan" name="payment_plan" required>
-                    <option value="DEPOSIT" @selected(old('payment_plan', 'DEPOSIT') === 'DEPOSIT')>Deposit payment</option>
-                    <option value="FULL" @selected(old('payment_plan') === 'FULL')>Full card package payment</option>
-                </select>
-                <p class="field-help">Deposit: RM50 for one package or RM100 for two packages; the remaining card balance is due after design approval. Full payment covers the selected cards, so no card balance is due later. Postage and add-ons are excluded from this checkout.</p>
-                @error('payment_plan')<p class="field-error">{{ $message }}</p>@enderror
             </fieldset>
 
             <fieldset id="test-single-quantity-field" hidden>
@@ -141,79 +161,54 @@
                 @error('two_package_quantities')<p class="field-error">{{ $message }}</p>@enderror
             </fieldset>
 
-            <label for="test-customer-name">Customer name <span class="required-marker" aria-hidden="true">*</span></label>
-            <input id="test-customer-name" name="customer_name" value="{{ old('customer_name') }}" autocomplete="name" required>
-            @error('customer_name')<p class="field-error">{{ $message }}</p>@enderror
-
-            <div class="two-columns">
-                <div>
-                    <label for="test-customer-email">Email <span class="required-marker" aria-hidden="true">*</span></label>
-                    <input id="test-customer-email" type="email" name="customer_email" value="{{ old('customer_email') }}" autocomplete="email" required>
-                    @error('customer_email')<p class="field-error">{{ $message }}</p>@enderror
-                </div>
-                <div>
-                    <label for="test-customer-phone">Phone number <span class="required-marker" aria-hidden="true">*</span></label>
-                    <input id="test-customer-phone" type="tel" name="customer_phone" value="{{ old('customer_phone') }}" placeholder="0123456789" pattern="01[0-9]{8,9}" inputmode="numeric" minlength="10" maxlength="11" autocomplete="tel" required>
-                    @error('customer_phone')<p class="field-error">{{ $message }}</p>@enderror
-                </div>
-            </div>
+            @endunless
 
             @error('payment')<p class="field-error" role="alert">{{ $message }}</p>@enderror
-            <button class="button button-primary submit-button" type="submit">Continue to payment →</button>
-            <p class="privacy-note">Choose deposit or full card package payment. Postage and add-ons are calculated separately.</p>
+            <button class="button button-primary submit-button" type="submit">{{ $quantityStep ? 'Continue to payment →' : 'Continue →' }}</button>
+            <p class="privacy-note">Your confirmed order reference will begin with {{ $referencePrefix }}. Postage and add-ons are calculated separately.</p>
         </form>
     </main>
 
     <script>
         const packageInputs = document.querySelectorAll('input[name="package_count"]');
-        const packageType = document.getElementById('package-type');
         const sideField = document.getElementById('test-side-field');
-        const twoPackageOptions = document.getElementById('test-two-package-options');
-        const singleQuantityField = document.getElementById('test-single-quantity-field');
-        const singleQuantitySelect = document.getElementById('test-card-quantity');
-        const twoQuantityField = document.getElementById('test-two-quantity-field');
-        const twoQuantitySelect = document.getElementById('test-two-package-quantities');
+        const packageType = document.getElementById('package-type');
+        const quantityStep = @json($quantityStep);
 
         function updatePackageFields() {
-            const selected = document.querySelector('input[name="package_count"]:checked');
-            const twoPackagesSelected = selected?.value === '2';
-
+            const twoPackagesSelected = document.querySelector('input[name="package_count"]:checked')?.value === '2';
             sideField.hidden = twoPackagesSelected;
             sideField.querySelector('select').disabled = twoPackagesSelected;
+        }
+
+        if (!quantityStep) {
+            packageInputs.forEach((input) => input.addEventListener('change', updatePackageFields));
+            updatePackageFields();
+            const paymentPlan = document.getElementById('test-payment-plan');
+            function updatePaymentHelp() {
+                document.getElementById('booking-payment-help').textContent = paymentPlan.value === 'FULL'
+                    ? 'Choose card quantity on the next page, then pay the full card package price. Postage and add-ons are excluded from this checkout.'
+                    : 'Pay RM50 for one package or RM100 for two packages now. Any remaining card balance is due after design approval. Postage and add-ons are excluded from this checkout.';
+            }
+            paymentPlan.addEventListener('change', updatePaymentHelp);
+            updatePaymentHelp();
+        } else {
+            const details = @json($bookingDetails ?? []);
+            const twoPackagesSelected = Number(details.package_count) === 2;
+            const twoPackageOptions = document.getElementById('test-two-package-options');
             twoPackageOptions.hidden = !twoPackagesSelected;
-            singleQuantityField.hidden = twoPackagesSelected || !packageType.value;
-            singleQuantitySelect.disabled = twoPackagesSelected;
-            twoQuantityField.hidden = !twoPackagesSelected || !packageType.value;
-            twoQuantitySelect.disabled = !twoPackagesSelected;
-            twoPackageOptions.querySelectorAll('select').forEach((select) => {
-                select.disabled = !twoPackagesSelected;
+            twoPackageOptions.querySelectorAll('select').forEach((select) => { select.disabled = !twoPackagesSelected; });
+            [['test-single-quantity-field', twoPackagesSelected], ['test-two-quantity-field', !twoPackagesSelected]].forEach(([id, hidden]) => {
+                const field = document.getElementById(id);
+                field.hidden = hidden;
+                field.querySelector('select').disabled = hidden;
+                field.querySelector('select').required = !hidden;
             });
-
-            updateQuantityOptions();
-        }
-
-        function updateQuantityOptions() {
-            [singleQuantitySelect, twoQuantitySelect].forEach((select) => {
-                const selectedOption = select.selectedOptions[0];
-                const selectedPackageType = selectedOption?.dataset.packageType;
-
-                Array.from(select.options).forEach((option) => {
-                    const matchesPackage = !option.dataset.packageType
-                        || option.dataset.packageType === packageType.value;
-
-                    option.hidden = !matchesPackage;
-                    option.disabled = !matchesPackage;
-                });
-
-                if (selectedPackageType && selectedPackageType !== packageType.value) {
-                    select.value = '';
-                }
+            document.querySelectorAll('option[data-package-type]').forEach((option) => {
+                option.hidden = option.dataset.packageType !== details.package_type;
+                option.disabled = option.hidden;
             });
         }
-
-        packageInputs.forEach((input) => input.addEventListener('change', updatePackageFields));
-        packageType.addEventListener('change', updatePackageFields);
-        updatePackageFields();
     </script>
     @include('public.partials.theme-toggle')
 </body>
