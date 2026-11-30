@@ -18,6 +18,7 @@ use Illuminate\Notifications\Notifiable;
     'is_active',
     'is_design_lead',
     'is_primary_production',
+    'is_om_lead',
     'staff_theme',
 ])]
 #[Hidden(['password', 'remember_token'])]
@@ -108,6 +109,13 @@ class User extends Authenticatable
             && $this->is_primary_production;
     }
 
+    public function isOmLeader(): bool
+    {
+        return $this->isActiveStaff()
+            && $this->role === self::ROLE_OM
+            && $this->is_om_lead;
+    }
+
     public function isCustomerService(): bool
     {
         return $this->isActiveStaff()
@@ -140,6 +148,7 @@ class User extends Authenticatable
             'is_active' => 'boolean',
             'is_design_lead' => 'boolean',
             'is_primary_production' => 'boolean',
+            'is_om_lead' => 'boolean',
         ];
     }
 }
