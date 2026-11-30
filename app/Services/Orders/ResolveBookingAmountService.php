@@ -41,7 +41,7 @@ class ResolveBookingAmountService
             ]);
         }
 
-        $amount = $order->source === 'TEST' && $order->payment_plan === 'FULL'
+        $amount = in_array($order->source, ['TEST', 'WABOT'], true) && $order->payment_plan === 'FULL'
             ? $this->packagePriceResolver->resolve($order)['amount']
             : $expectedAmount;
 

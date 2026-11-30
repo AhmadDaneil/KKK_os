@@ -54,8 +54,14 @@ class CreateOrderService
                 $data['side'] ?? null
             );
 
+            if (in_array($order->source, ['TEST', 'WABOT'], true) && ! empty($data['side_quantities'])) {
+                foreach ((array) $data['side_quantities'] as $side => $quantity) {
+                    $order->packageSides()->where('side', $side)->update(['card_quantity' => (int) $quantity]);
+                }
+                $order->forceFill(['card_quantity' => array_sum(array_map('intval', $data['side_quantities']))])->save();
+            }
+
             return $order->fresh();
         });
     }
 }
-

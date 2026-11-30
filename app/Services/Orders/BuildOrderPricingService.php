@@ -65,7 +65,7 @@ class BuildOrderPricingService
             ]
             : $this->postageCalculator->quote($order);
         $postageCents = $this->toCents($delivery['amount']);
-        $depositCents = $order->source === 'TEST' && $order->payment_plan === 'FULL'
+        $depositCents = in_array($order->source, ['TEST', 'WABOT'], true) && $order->payment_plan === 'FULL'
             ? $packageCents
             : $this->toCents((string) $profile->deposit_value);
 
