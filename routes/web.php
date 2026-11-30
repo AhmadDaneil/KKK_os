@@ -48,6 +48,7 @@ use App\Http\Controllers\Staff\StaffOrderLifecycleController;
 use App\Http\Controllers\Staff\StaffOrderProductionAssignmentController;
 use App\Http\Controllers\Staff\StaffOrderProgressUpdateController;
 use App\Http\Controllers\Staff\StaffPackingWorkflowController;
+use App\Http\Controllers\Staff\StaffPaymentReminderController;
 use App\Http\Controllers\Staff\StaffPhotoshopController;
 use App\Http\Controllers\Staff\StaffPrintingWorkflowController;
 use App\Models\User;
@@ -304,6 +305,8 @@ Route::middleware(['auth:staff', 'active.staff'])
     ->prefix('staff')
     ->name('staff.')
     ->group(function () {
+        Route::post('/orders/{order}/payment-reminder', StaffPaymentReminderController::class)
+            ->middleware('throttle:6,1')->name('orders.payment-reminder');
         Route::get('/', [StaffDashboardController::class, 'index'])
             ->name('dashboard');
 
