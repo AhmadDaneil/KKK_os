@@ -74,7 +74,7 @@ class PublicOrderJourneyTest extends TestCase
             ->assertDontSee('<details open', false);
     }
 
-    public function test_landing_page_renders_social_icons_and_routes_customer_service_through_wabot(): void
+    public function test_landing_page_renders_social_icons_without_floating_customer_support(): void
     {
         config()->set('kingkadkahwin.social.instagram', 'https://instagram.example/kkk');
         config()->set('kingkadkahwin.social.facebook', 'https://facebook.example/kkk');
@@ -84,8 +84,7 @@ class PublicOrderJourneyTest extends TestCase
             ->assertSee('social-instagram', false)
             ->assertSee('social-facebook', false)
             ->assertDontSee('social-whatsapp', false)
-            ->assertSee('customer-service-button', false)
-            ->assertSee(route('public.orders.create', ['purpose' => 'support']), false)
+            ->assertDontSee('customer-service-button', false)
             ->assertSee('<svg', false);
     }
 

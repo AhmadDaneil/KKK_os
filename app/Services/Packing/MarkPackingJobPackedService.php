@@ -32,9 +32,11 @@ class MarkPackingJobPackedService
                 );
             }
 
-            if ($packingJob->items->contains(fn ($item) => ! $item->verified_present)) {
+            $confirmation = $packingJob->events()->whereIn('event_type', ['PACKING_STARTED', 'PACKING_CHECKLIST_CONFIRMED'])->latest('id')->first();
+            $checklist = $confirmation?->metadata['package_checklist'] ?? [];
+            if ($checklist === [] && $packingJob->items->contains(fn ($item) => ! $item->verified_present)) {
                 throw new RuntimeException(
-                    "All packing items must be verified before packing job {$packingJob->id} can become PACKED."
+                    "Confirm the package checklist before packing job {$packingJob->id} can become PACKED."
                 );
             }
 
@@ -50,7 +52,8 @@ class MarkPackingJobPackedService
                 'actor_user_id' => $actor?->id,
                 'occurred_at' => now(),
                 'metadata' => [
-                    'verified_item_count' => $packingJob->items->count(),
+                    'verified_item_count' => $packingJob->items->where('verified_present', true)->count(),
+                    'package_checklist' => $checklist,
                 ],
             ]);
 
