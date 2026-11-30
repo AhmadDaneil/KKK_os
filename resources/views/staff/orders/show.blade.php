@@ -935,7 +935,13 @@
             @endif
 
             @if (($canAssignProduction ?? false) && ! $order->isAssignmentLocked() && (auth()->user()->isOperationManagement() || (auth()->user()->isProductionLeader() && (int) $order->printing_assigned_user_id === (int) auth()->id())) && ! request()->attributes->get('staff_overview_mode', false))
+                @php
+                    $canAssignPrintingStage = \App\Services\Orders\AssignOrderProductionStaffService::canAssignPrinting($order);
+                    $canAssignPackingStage = auth()->user()->isOperationManagement() && \App\Services\Orders\AssignOrderProductionStaffService::canAssignPackingAndFulfilment($order);
+                @endphp
+                @if ($canAssignPrintingStage || $canAssignPackingStage)
                 <section class="staff-section">
+                    @if ($canAssignPrintingStage)
                     <h2 class="staff-section-title">Production Assignment</h2>
 
                     <div class="staff-work-grid">
@@ -958,7 +964,9 @@
                         </form>
                     </div>
 
-                    @if (auth()->user()->isOperationManagement())
+                    @endif
+
+                    @if ($canAssignPackingStage)
                     <h2 class="staff-section-title">Assign Operations Management to Packing</h2>
 
                     <div class="staff-work-grid">
@@ -982,6 +990,7 @@
                     </div>
                     @endif
                 </section>
+                @endif
             @endif
 
             @if ($order->relationLoaded('printJobs'))

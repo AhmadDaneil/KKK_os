@@ -17,6 +17,18 @@ class AssignOrderProductionStaffService
         private InitializePrintJobsForOrderService $initializePrintJobs,
     ) {}
 
+    public static function canAssignPrinting(Order $order): bool
+    {
+        return AssignPrintJobService::canAssignForOrder($order)
+            && $order->printJobs->every(fn ($job): bool => AssignPrintJobService::canAssign($job, $order));
+    }
+
+    public static function canAssignPackingAndFulfilment(Order $order): bool
+    {
+        return AssignPackingJobService::canAssignForOrder($order)
+            && (! $order->packingJob || AssignPackingJobService::canAssign($order->packingJob, $order));
+    }
+
     public function assignPrinting(Order $order, User $assignee, User $actor): Order
     {
         return DB::transaction(function () use ($order, $assignee, $actor): Order {
@@ -28,6 +40,7 @@ class AssignOrderProductionStaffService
                     && $assignee->role === User::ROLE_PRODUCTION
                     && ! $assignee->is_primary_production, 403);
             }
+            abort_unless(self::canAssignPrinting($order), 422, 'Production assignment is only available before printing is completed.');
             $previousUserId = $order->printing_assigned_user_id;
 
             $order->update(['printing_assigned_user_id' => $assignee->id]);
@@ -52,7 +65,8 @@ class AssignOrderProductionStaffService
     public function assignPackingAndFulfilment(Order $order, User $assignee, User $actor): Order
     {
         return DB::transaction(function () use ($order, $assignee, $actor): Order {
-            $order->refresh();
+            $order = Order::query()->whereKey($order->id)->lockForUpdate()->firstOrFail();
+            abort_unless(self::canAssignPackingAndFulfilment($order), 422, 'Packing assignment is only available before packing is completed.');
             $previousUserId = $order->packing_assigned_user_id;
 
             $order->update(['packing_assigned_user_id' => $assignee->id]);
