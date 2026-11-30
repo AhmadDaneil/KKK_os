@@ -23,7 +23,7 @@
         <section class="form-intro">
             <p class="eyebrow">{{ $brandName }}</p>
             <h1>Place your order</h1>
-            <p>Choose your package, card quantity and payment option to begin your order.</p>
+            <p>Choose your package and enter your details to begin your order.</p>
             @if ($isSandbox)
             <div class="landing-resume-order" role="note">
                 <strong>Test payment environment</strong>
@@ -35,12 +35,13 @@
 
         <form class="public-form" method="POST" action="{{ route('public.orders.brand-booking.store', ['brand' => $brand]) }}">
             @csrf
+            <p class="field-help"><span class="required-marker" aria-hidden="true">*</span> Fields marked * must be completed.</p>
             @if ($errors->any())
                 <div class="form-alert" role="alert">Please review the information below.</div>
             @endif
 
             <fieldset>
-                <legend>Number of packages</legend>
+                <legend>Number of packages <span class="required-marker" aria-hidden="true">*</span></legend>
                 <div class="choice-grid">
                     <label class="choice-card">
                         <input type="radio" name="package_count" value="1" @checked(old('package_count', '1') == '1')>
@@ -55,17 +56,17 @@
             </fieldset>
 
             <fieldset>
-                <label for="package-type">Card package</label>
+                <label for="package-type">Card package <span class="required-marker" aria-hidden="true">*</span></label>
                 <select id="package-type" name="package_type" required>
                     <option value="">Choose a package</option>
-                    <option value="PUTERI_MANIS" @selected(old('package_type') === 'PUTERI_MANIS')>Puteri Manis</option>
-                    <option value="JELATA" @selected(old('package_type') === 'JELATA')>Jelata</option>
+                    <option value="PUTERI_MANIS" @selected(old('package_type') === 'PUTERI_MANIS')>Puteri Manis (Full package)</option>
+                    <option value="JELATA" @selected(old('package_type') === 'JELATA')>Jelata (card and envelope only)</option>
                 </select>
                 @error('package_type')<p class="field-error">{{ $message }}</p>@enderror
             </fieldset>
 
             <fieldset id="test-side-field">
-                <label for="test-side">Package side</label>
+                <label for="test-side">Package side <span class="required-marker" aria-hidden="true">*</span></label>
                 <select id="test-side" name="side">
                     <option value="LELAKI" @selected(old('side', 'LELAKI') === 'LELAKI')>Groom's side</option>
                     <option value="PEREMPUAN" @selected(old('side') === 'PEREMPUAN')>Bride's side</option>
@@ -73,9 +74,9 @@
                 @error('side')<p class="field-error">{{ $message }}</p>@enderror
             </fieldset>
 
-            <div id="test-two-package-options" hidden>
+            <fieldset id="test-two-package-options" hidden>
                 <div class="dropdown-field">
-                    <label for="test-package-format">Package format</label>
+                    <label for="test-package-format">Package format <span class="required-marker" aria-hidden="true">*</span></label>
                     <select id="test-package-format" name="package_format">
                         <option value="SEPARATE" @selected(old('package_format', 'SEPARATE') === 'SEPARATE')>Separate packages</option>
                         <option value="FOLDED" @selected(old('package_format') === 'FOLDED')>Combined package — folded card</option>
@@ -83,17 +84,27 @@
                     @error('package_format')<p class="field-error">{{ $message }}</p>@enderror
                 </div>
                 <div class="dropdown-field">
-                    <label for="test-first-event-side">Whose event is first?</label>
+                    <label for="test-first-event-side">Whose event is first? <span class="required-marker" aria-hidden="true">*</span></label>
                     <select id="test-first-event-side" name="first_event_side">
                         <option value="LELAKI" @selected(old('first_event_side', 'LELAKI') === 'LELAKI')>Groom's side</option>
                         <option value="PEREMPUAN" @selected(old('first_event_side') === 'PEREMPUAN')>Bride's side</option>
                     </select>
                     @error('first_event_side')<p class="field-error">{{ $message }}</p>@enderror
                 </div>
-            </div>
+            </fieldset>
 
-            <div id="test-single-quantity-field">
-                <label for="test-card-quantity">Card quantity</label>
+            <fieldset>
+                <label for="test-payment-plan">Payment</label>
+                <select id="test-payment-plan" name="payment_plan" required>
+                    <option value="DEPOSIT" @selected(old('payment_plan', 'DEPOSIT') === 'DEPOSIT')>Deposit payment</option>
+                    <option value="FULL" @selected(old('payment_plan') === 'FULL')>Full card package payment</option>
+                </select>
+                <p class="field-help">Deposit: RM50 for one package or RM100 for two packages; the remaining card balance is due after design approval. Full payment covers the selected cards, so no card balance is due later. Postage and add-ons are excluded from this checkout.</p>
+                @error('payment_plan')<p class="field-error">{{ $message }}</p>@enderror
+            </fieldset>
+
+            <fieldset id="test-single-quantity-field" hidden>
+                <label for="test-card-quantity">Card quantity <span class="required-marker" aria-hidden="true">*</span></label>
                 <select id="test-card-quantity" name="card_quantity">
                     <option value="">Choose card quantity</option>
                     @foreach ($quantityOptions as $packageType => $options)
@@ -109,10 +120,10 @@
                     @endforeach
                 </select>
                 @error('card_quantity')<p class="field-error">{{ $message }}</p>@enderror
-            </div>
+            </fieldset>
 
-            <div id="test-two-quantity-field" hidden>
-                <label for="test-two-package-quantities">Card quantities for both sides</label>
+            <fieldset id="test-two-quantity-field" hidden>
+                <label for="test-two-package-quantities">Card quantities for both sides <span class="required-marker" aria-hidden="true">*</span></label>
                 <select id="test-two-package-quantities" name="two_package_quantities" disabled>
                     <option value="">Choose quantities</option>
                     @foreach ($quantityOptions as $packageType => $options)
@@ -128,30 +139,20 @@
                     @endforeach
                 </select>
                 @error('two_package_quantities')<p class="field-error">{{ $message }}</p>@enderror
-            </div>
-
-            <fieldset>
-                <label for="test-payment-plan">Payment</label>
-                <select id="test-payment-plan" name="payment_plan" required>
-                    <option value="DEPOSIT" @selected(old('payment_plan', 'DEPOSIT') === 'DEPOSIT')>Deposit payment</option>
-                    <option value="FULL" @selected(old('payment_plan') === 'FULL')>Full card package payment</option>
-                </select>
-                <p class="field-help">Deposit: RM50 for one package or RM100 for two packages; the remaining card balance is due after design approval. Full payment covers the selected cards, so no card balance is due later. Postage and add-ons are excluded from this checkout.</p>
-                @error('payment_plan')<p class="field-error">{{ $message }}</p>@enderror
             </fieldset>
 
-            <label for="test-customer-name">Customer name</label>
+            <label for="test-customer-name">Customer name <span class="required-marker" aria-hidden="true">*</span></label>
             <input id="test-customer-name" name="customer_name" value="{{ old('customer_name') }}" autocomplete="name" required>
             @error('customer_name')<p class="field-error">{{ $message }}</p>@enderror
 
             <div class="two-columns">
                 <div>
-                    <label for="test-customer-email">Email</label>
+                    <label for="test-customer-email">Email <span class="required-marker" aria-hidden="true">*</span></label>
                     <input id="test-customer-email" type="email" name="customer_email" value="{{ old('customer_email') }}" autocomplete="email" required>
                     @error('customer_email')<p class="field-error">{{ $message }}</p>@enderror
                 </div>
                 <div>
-                    <label for="test-customer-phone">Phone number</label>
+                    <label for="test-customer-phone">Phone number <span class="required-marker" aria-hidden="true">*</span></label>
                     <input id="test-customer-phone" type="tel" name="customer_phone" value="{{ old('customer_phone') }}" placeholder="0123456789" pattern="01[0-9]{8,9}" inputmode="numeric" minlength="10" maxlength="11" autocomplete="tel" required>
                     @error('customer_phone')<p class="field-error">{{ $message }}</p>@enderror
                 </div>
@@ -180,9 +181,9 @@
             sideField.hidden = twoPackagesSelected;
             sideField.querySelector('select').disabled = twoPackagesSelected;
             twoPackageOptions.hidden = !twoPackagesSelected;
-            singleQuantityField.hidden = twoPackagesSelected;
+            singleQuantityField.hidden = twoPackagesSelected || !packageType.value;
             singleQuantitySelect.disabled = twoPackagesSelected;
-            twoQuantityField.hidden = !twoPackagesSelected;
+            twoQuantityField.hidden = !twoPackagesSelected || !packageType.value;
             twoQuantitySelect.disabled = !twoPackagesSelected;
             twoPackageOptions.querySelectorAll('select').forEach((select) => {
                 select.disabled = !twoPackagesSelected;
@@ -211,7 +212,7 @@
         }
 
         packageInputs.forEach((input) => input.addEventListener('change', updatePackageFields));
-        packageType.addEventListener('change', updateQuantityOptions);
+        packageType.addEventListener('change', updatePackageFields);
         updatePackageFields();
     </script>
     @include('public.partials.theme-toggle')
