@@ -612,7 +612,7 @@
                                     </div>
                                 </dl>
 
-                                @if (auth()->user()->isOperationManagement() && ! $order->isAssignmentLocked() && ! request()->attributes->get('staff_overview_mode', false))
+                                @if ((auth()->user()->isOperationManagement() || auth()->user()->isDesignLeader()) && ! $order->isAssignmentLocked() && ! request()->attributes->get('staff_overview_mode', false))
                                     <form method="POST" action="{{ route($operationRoutePrefix.'design-jobs.assign', $job) }}" class="staff-form">
                                         @csrf
                                         <label for="design-assignee-{{ $job->id }}">Assign design to</label>
@@ -621,7 +621,8 @@
                                                 <option value="{{ $designer->id }}" @selected((int) $job->assigned_user_id === (int) $designer->id)>{{ $designer->name }}{{ $designer->is_design_lead ? ' — Leader Designer' : ' — Designer' }}</option>
                                             @endforeach
                                         </select>
-                                        <button class="staff-button" type="submit">Assign Design</button>
+                                        <button class="staff-button" type="submit" @disabled($designStaff->isEmpty())>Assign Design</button>
+                                        @if ($designStaff->isEmpty())<p class="staff-muted-text">No active designers are available. Contact Admin to activate a designer account.</p>@endif
                                     </form>
                                 @endif
                                 @php

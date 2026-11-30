@@ -94,6 +94,13 @@ class User extends Authenticatable
         return $this->isActiveStaff() && in_array($this->role, [self::ROLE_ADMIN, self::ROLE_OM], true);
     }
 
+    public function isDesignLeader(): bool
+    {
+        return $this->isActiveStaff()
+            && $this->role === self::ROLE_DESIGNER
+            && $this->is_design_lead;
+    }
+
     public function isCustomerService(): bool
     {
         return $this->isActiveStaff()
