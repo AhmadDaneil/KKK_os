@@ -11,11 +11,11 @@
 </head>
 <body class="utility-page brand-start-order">
     <header class="site-header compact-header">
-        <a class="brand" href="{{ route('home') }}">
+        <a class="brand" href="{{ route('home', ['brand' => $brand]) }}">
             <span><b>{{ $brandName }}</b><small>Beautiful cards, meaningful memories</small></span>
         </a>
         <nav aria-label="Order page navigation">
-            <a class="header-link nav-progress" href="{{ route('home') }}">← Back to home</a>
+            <a class="header-link nav-progress" href="{{ route('home', ['brand' => $brand]) }}">← Back to home</a>
         </nav>
     </header>
 

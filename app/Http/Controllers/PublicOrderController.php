@@ -18,6 +18,12 @@ class PublicOrderController extends Controller
 {
     public function landing(Request $request, CustomerOrderSessionAccessService $sessionAccess): Response
     {
+        $brand = $request->query('brand', $request->session()->get('customer_booking_brand'));
+        if ($brand !== null) {
+            abort_unless(is_string($brand) && array_key_exists($brand, config('kingkadkahwin.booking.whatsapp_channels', [])), 404);
+            $request->session()->put('customer_booking_brand', $brand);
+        }
+
         $activeDraft = $sessionAccess->unfinishedDraft($request);
 
         if ($activeDraft && ! $sessionAccess->hasAccess($request, $activeDraft)) {
@@ -26,6 +32,8 @@ class PublicOrderController extends Controller
 
         return response()->view('public.landing', [
             'activeDraft' => $activeDraft,
+            'bookingBrand' => $brand,
+            'brandBookingEnabled' => $brand !== null && (bool) config('services.billplz.enabled'),
             'canTestOrder' => $this->sandboxCheckoutEnabled(),
         ])
             ->header('Cache-Control', 'private, no-store');

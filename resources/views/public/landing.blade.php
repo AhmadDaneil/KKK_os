@@ -12,7 +12,7 @@
 </head>
 <body class="brand-landing">
     <header class="site-header">
-        <a class="brand" href="{{ route('home') }}" aria-label="KingKadKahwin home">
+        <a class="brand" href="{{ route('home', $bookingBrand ? ['brand' => $bookingBrand] : []) }}" aria-label="KingKadKahwin home">
             <img class="brand-logo-image" src="{{ asset('images/landing/kingkadkahwin-logo.png') }}" alt="" width="62" height="62" decoding="async">
             <span><b>KingKadKahwin</b><small>Beautiful cards, meaningful memories</small></span>
         </a>
@@ -41,8 +41,8 @@
                 <div class="hero-actions">
                     @unless ($activeDraft)
                         <a class="button button-secondary" href="{{ route('public.orders.progress') }}"><span>Track Order</span></a>
-                        @if ($canTestOrder)
-                            <a class="button button-primary" href="{{ route('public.orders.test.create') }}"><span>Book Now</span><span class="button-arrow" aria-hidden="true">→</span></a>
+                        @if ($brandBookingEnabled || $canTestOrder)
+                            <a class="button button-primary" href="{{ $brandBookingEnabled ? route('public.orders.brand-booking.create', ['brand' => $bookingBrand]) : route('public.orders.test.create') }}"><span>Book Now</span><span class="button-arrow" aria-hidden="true">→</span></a>
                         @endif
                     @endunless
                     <a class="button button-secondary" href="{{ route('orders.access.create') }}"><span>Continue Existing Order</span><span class="button-arrow" aria-hidden="true">→</span></a>
