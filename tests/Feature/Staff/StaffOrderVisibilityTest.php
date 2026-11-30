@@ -26,6 +26,7 @@ use App\Services\Printing\StartPrintingService;
 use App\Services\Printing\SyncOrderPrintStatusService;
 use Database\Seeders\KkkPackagePriceCatalogSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use PHPUnit\Framework\Attributes\TestWith;
 use Tests\TestCase;
 
 class StaffOrderVisibilityTest extends TestCase
@@ -969,11 +970,17 @@ class StaffOrderVisibilityTest extends TestCase
             ->assertDontSee(route('staff.orders.photoshop.launch', $order), false);
     }
 
-    public function test_assigned_designer_can_download_photoshop_ready_csv(): void
+    #[TestWith([null, null])]
+    #[TestWith(['RYL261130-001', 'RYL261130-001'])]
+    #[TestWith(['RYC261130-001', 'RYL261130-001'])]
+    #[TestWith(['DRS261130-001', 'DRS261130-001'])]
+    #[TestWith(['CK261130-001', 'CK261130-001'])]
+    public function test_assigned_designer_can_download_photoshop_ready_csv(?string $reference, ?string $expectedReference): void
     {
         $designer = $this->staff(User::ROLE_DESIGNER);
         $admin = $this->staff(User::ROLE_ADMIN);
         $order = $this->confirmedOrder(1, 'LELAKI', 'Photoshop CSV Download');
+        $order->update(['customer_reference' => $reference]);
         $job = $this->initializeDesignJobs($order)->firstOrFail();
 
         app(AssignDesignJobService::class)->assign($job, $designer, $admin);
@@ -983,7 +990,7 @@ class StaffOrderVisibilityTest extends TestCase
 
         $response
             ->assertOk()
-            ->assertDownload($order->order_id.'_READY_TO_MERGE.csv');
+            ->assertDownload(($expectedReference ?? $order->order_id).'_READY_TO_MERGE.csv');
 
         $contents = file_get_contents($response->baseResponse->getFile()->getPathname());
 

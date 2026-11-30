@@ -22,7 +22,7 @@ class StaffPhotoshopController extends Controller
         $this->authorizeAssignedDesigner($request, $order);
 
         $directory = storage_path('app/private/photoshop-downloads');
-        $downloadName = $order->order_id.'_READY_TO_MERGE.csv';
+        $downloadName = ($order->displayCustomerReference() ?: $order->order_id).'_READY_TO_MERGE.csv';
         $path = $directory.DIRECTORY_SEPARATOR.Str::uuid().'.csv';
 
         try {
