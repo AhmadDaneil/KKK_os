@@ -79,10 +79,6 @@
                             @if ((float) ($balanceAmount ?? 0) > 0)<strong>RM {{ number_format((float) $balanceAmount, 2) }}</strong>@endif
                         </div>
 
-                        @if (($balance['status'] ?? null) === 'PENDING' && (float) ($balance['amount'] ?? 0) < (float) ($balanceAmount ?? 0))
-                            <p>The existing payment is RM {{ number_format((float) $balance['amount'], 2) }}. After it is confirmed, the additional Add-On balance will be available to pay.</p>
-                        @endif
-
                         @if (($balance['status'] ?? null) === 'PENDING')
                             @if (($balance['provider'] ?? null) === 'BILLPLZ')
                                 <div class="balance-status-message"><strong>Awaiting payment</strong><span>Complete your secure payment to continue your order.</span></div>
@@ -112,17 +108,7 @@
                                 <strong>Action required: pay the remaining balance</strong>
                                 <span>Please pay the current remaining balance, including any added items, to continue your order.</span>
                             </div>
-                            @if (($balance['status'] ?? null) === 'PENDING' && ($balance['provider'] ?? null) === 'BILLPLZ')
-                                @if (! empty($balance['checkout_url']))
-                                    <a class="button button-primary" href="{{ $balance['checkout_url'] }}">Continue payment</a>
-                                @else
-                                    <form method="POST" action="{{ route('orders.balance-payment.billplz.store', ['orderId' => $orderId]) }}">
-                                        @csrf
-                                        <input type="hidden" name="payment_method" value="{{ $balance['payment_method'] ?? 'BILLPLZ' }}">
-                                        <button class="button button-primary" type="submit">Continue payment</button>
-                                    </form>
-                                @endif
-                            @elseif (config('services.billplz.enabled') && $balanceBillplzAmount !== null && (float) $balanceBillplzAmount > 0)
+                            @if (config('services.billplz.enabled') && $balanceBillplzAmount !== null && (float) $balanceBillplzAmount > 0)
                                 <div class="payment-method-actions">
                                     <form method="POST" action="{{ route('orders.balance-payment.billplz.store', ['orderId' => $orderId]) }}">
                                         @csrf
