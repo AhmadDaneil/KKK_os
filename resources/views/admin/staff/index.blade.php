@@ -65,6 +65,7 @@
             <div class="admin-workflow-options">
                 <label class="admin-workflow-option" data-workflow-role="{{ implode(',', \App\Models\User::DESIGNER_ROLES) }}"><input type="checkbox" name="is_design_lead" value="1" @checked(old('is_design_lead'))><span><strong>Lead Designer</strong><small>Receive design tasks automatically</small></span></label>
                 <label class="admin-workflow-option" data-workflow-role="PRODUCTION"><input type="checkbox" name="is_primary_production" value="1" @checked(old('is_primary_production'))><span><strong>Lead Production Staff</strong><small>Receive printing tasks automatically</small></span></label>
+                <label class="admin-workflow-option" data-workflow-role="OPERATION_MANAGEMENT"><input type="checkbox" name="is_om_lead" value="1" @checked(old('is_om_lead'))><span><strong>OM Leader</strong><small>Receive packing and fulfilment tasks automatically</small></span></label>
             </div>
             <div><label for="new-password">Temporary Password</label><input id="new-password" type="password" name="password" minlength="8" required></div>
             <div><label for="new-password-confirmation">Repeat Password</label><input id="new-password-confirmation" type="password" name="password_confirmation" minlength="8" required></div>
@@ -97,6 +98,7 @@
                             <div class="admin-workflow-options">
                                 <label class="admin-workflow-option" data-workflow-role="{{ implode(',', \App\Models\User::DESIGNER_ROLES) }}"><input type="checkbox" name="is_design_lead" value="1" @checked($staff->is_design_lead)><span><strong>Lead Designer</strong><small>Receive design tasks automatically</small></span></label>
                                 <label class="admin-workflow-option" data-workflow-role="PRODUCTION"><input type="checkbox" name="is_primary_production" value="1" @checked($staff->is_primary_production)><span><strong>Lead Production Staff</strong><small>Receive printing tasks automatically</small></span></label>
+                                <label class="admin-workflow-option" data-workflow-role="OPERATION_MANAGEMENT"><input type="checkbox" name="is_om_lead" value="1" @checked($staff->is_om_lead)><span><strong>OM Leader</strong><small>Receive packing and fulfilment tasks automatically</small></span></label>
                             </div>
                             <div class="admin-form-submit"><button class="admin-button admin-button-primary admin-action-hover" type="submit">Save Changes</button></div>
                         </form>

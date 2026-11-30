@@ -50,6 +50,7 @@ class AdminStaffController extends Controller
             'password' => ['required', 'confirmed', Password::min(8)],
             'is_design_lead' => ['nullable', 'boolean'],
             'is_primary_production' => ['nullable', 'boolean'],
+            'is_om_lead' => ['nullable', 'boolean'],
         ]);
 
         $data = $this->normaliseWorkflowRoles($request, $data, true);
@@ -57,6 +58,7 @@ class AdminStaffController extends Controller
         $this->ensureExclusiveWorkflowRoles($staff);
         $auditLog->record($request, 'STAFF_ACCOUNT_CREATED', $request->user(), $staff, [
             'role' => $staff->role,
+            'is_om_lead' => $staff->is_om_lead,
         ]);
 
         return back()->with('admin_success', 'Staff account created successfully.');
@@ -73,6 +75,7 @@ class AdminStaffController extends Controller
             'is_active' => ['required', 'boolean'],
             'is_design_lead' => ['nullable', 'boolean'],
             'is_primary_production' => ['nullable', 'boolean'],
+            'is_om_lead' => ['nullable', 'boolean'],
         ]);
 
         if ($request->user()->is($user) && ($data['role'] !== User::ROLE_ADMIN || ! $data['is_active'])) {
@@ -92,12 +95,12 @@ class AdminStaffController extends Controller
         }
 
         $data = $this->normaliseWorkflowRoles($request, $data, (bool) $data['is_active']);
-        $before = $user->only(['name', 'email', 'role', 'is_active', 'is_design_lead', 'is_primary_production']);
+        $before = $user->only(['name', 'email', 'role', 'is_active', 'is_design_lead', 'is_primary_production', 'is_om_lead']);
         $user->update($data);
         $this->ensureExclusiveWorkflowRoles($user);
         $auditLog->record($request, 'STAFF_ACCOUNT_UPDATED', $request->user(), $user, [
             'before' => $before,
-            'after' => $user->only(['name', 'email', 'role', 'is_active', 'is_design_lead', 'is_primary_production']),
+            'after' => $user->only(['name', 'email', 'role', 'is_active', 'is_design_lead', 'is_primary_production', 'is_om_lead']),
         ]);
 
         return back()->with('admin_success', 'Staff details updated successfully.');
@@ -164,11 +167,22 @@ class AdminStaffController extends Controller
             && $data['role'] === User::ROLE_PRODUCTION
             && $request->boolean('is_primary_production');
 
+        $data['is_om_lead'] = $isActive
+            && $data['role'] === User::ROLE_OM
+            && $request->boolean('is_om_lead');
+
         return $data;
     }
 
     private function ensureExclusiveWorkflowRoles(User $staff): void
     {
+        if ($staff->is_om_lead) {
+            User::query()
+                ->where('role', User::ROLE_OM)
+                ->where('id', '!=', $staff->id)
+                ->update(['is_om_lead' => false]);
+        }
+
         if ($staff->is_design_lead) {
             User::query()
                 ->whereIn('role', User::DESIGNER_ROLES)
