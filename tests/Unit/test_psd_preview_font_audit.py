@@ -73,6 +73,10 @@ class PsdPreviewFontAuditTest(unittest.TestCase):
         self.assertEqual(anchors, builder.horizontal_name_anchors(product, fields, "banner"))
         self.assertIsNone(builder.horizontal_name_anchors(product, fields, "wooden-hanger"))
 
+        product["selected"]["&"]["rect"] = [220, 490, 280, 550]
+        arch_anchors = builder.horizontal_name_anchors(product, fields, "banner", "CKA-001")
+        self.assertEqual([425, 575], [anchor["x"] for anchor in arch_anchors])
+
     def test_stacked_names_keep_their_source_positions(self):
         fields = {"groom_display": {"rect": [100, 300, 200, 700]},
                   "bride_display": {"rect": [400, 300, 500, 700]}}
@@ -116,6 +120,7 @@ class PsdPreviewFontAuditTest(unittest.TestCase):
 
         anchors = builder.vertical_name_anchors(product, fields, "arrow-left", "CKA-001")
 
+        self.assertEqual([1240.5, 1240.5], [anchor["x"] for anchor in anchors])
         self.assertEqual(1569, anchors[0]["y"])
         self.assertEqual(1613, anchors[1]["y"])
         self.assertAlmostEqual(479 * 0.85, anchors[1]["height"])
