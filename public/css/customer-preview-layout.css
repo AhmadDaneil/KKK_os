@@ -10394,3 +10394,19 @@
 [data-design-code="CKS-209"][data-preview-artwork-slot="bunting"] .songket-monogram-initial--bride { left: 58.38%; top: 35.44%; }
 [data-design-code="CKS-209"][data-preview-artwork-slot="sticker"] .songket-monogram-initial--groom { left: 46.67%; top: 35.29%; }
 [data-design-code="CKS-209"][data-preview-artwork-slot="sticker"] .songket-monogram-initial--bride { left: 53.11%; top: 37.85%; }
+
+/* Arch PSDs use dark lettering except the four light-lettered designs. */
+:is(.wedding-card-front, .live-product)[data-design-artwork][data-design-code^="CKA-"][data-preview-artwork-slot]:not([data-preview-artwork-slot="wooden-hanger"]) {
+    --arch-copy-ink: #191613;
+}
+
+:is(.wedding-card-front, .live-product)[data-design-artwork]:is([data-design-code="CKA-008"], [data-design-code="CKA-017"], [data-design-code="CKA-018"], [data-design-code="CKA-023"])[data-preview-artwork-slot]:not([data-preview-artwork-slot="wooden-hanger"]) {
+    --arch-copy-ink: #f7f3ee;
+}
+
+:is(.wedding-card-front, .live-product)[data-design-artwork][data-design-code^="CKA-"][data-preview-artwork-slot]:not([data-preview-artwork-slot="wooden-hanger"]) :is(.desa-card-custom-copy, .desa-product-custom-copy),
+:is(.wedding-card-front, .live-product)[data-design-artwork][data-design-code^="CKA-"][data-preview-artwork-slot]:not([data-preview-artwork-slot="wooden-hanger"]) :is(.desa-card-custom-copy, .desa-product-custom-copy) :is([data-preview-field], .desa-card-custom-title, .desa-product-copy-kicker) {
+    color: var(--arch-copy-ink) !important;
+    -webkit-text-stroke: 0 !important;
+    text-shadow: none !important;
+}
