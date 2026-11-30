@@ -11,6 +11,7 @@ use App\Services\Design\MarkDesignReadyService;
 use App\Services\Design\SyncOrderDesignStatusService;
 use App\Services\Design\WatermarkArtworkPreviewService;
 use App\Services\Printing\InitializePrintJobsForOrderService;
+use App\Services\Printing\SyncOrderPrintStatusService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -29,7 +30,8 @@ class StaffBatchArtworkController extends Controller
         MarkDesignReadyService $service,
         SyncOrderDesignStatusService $sync,
         ApproveArtworkService $approve,
-        InitializePrintJobsForOrderService $initializePrintJobs
+        InitializePrintJobsForOrderService $initializePrintJobs,
+        SyncOrderPrintStatusService $syncPrintStatus
     ): RedirectResponse {
         $jobs = $order->designJobs()
             ->where('assigned_user_id', $request->user()->id)
@@ -44,7 +46,7 @@ class StaffBatchArtworkController extends Controller
         }
 
         try {
-            DB::transaction(function () use ($jobs, $service, $request, $approve, $sync, $order): void {
+            DB::transaction(function () use ($jobs, $service, $request, $approve, $sync, $order, $initializePrintJobs, $syncPrintStatus): void {
                 foreach ($jobs as $job) {
                     $service->markReady($job, $request->user());
                 }
@@ -53,14 +55,15 @@ class StaffBatchArtworkController extends Controller
                     $approve->approve($job->fresh(), $request->user());
                 }
 
-                $sync->sync($order);
+                $order = $sync->sync($order);
+
+                if (in_array($order->status, ['DESIGN_APPROVED', 'PAID'], true)) {
+                    $initializePrintJobs->initialize($order);
+                    if ($order->status === 'PAID') {
+                        $syncPrintStatus->sync($order);
+                    }
+                }
             });
-
-            $order->refresh();
-
-            if ($order->status === 'DESIGN_APPROVED') {
-                $initializePrintJobs->initialize($order);
-            }
         } catch (RuntimeException $exception) {
             return back()->withErrors([
                 'design_job' => $exception->getMessage(),
