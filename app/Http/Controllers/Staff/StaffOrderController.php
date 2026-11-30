@@ -360,6 +360,7 @@ class StaffOrderController extends Controller
             'staffAddOnOptions' => $user->canMonitorAllDepartments() ? $addOnCatalog->options() : [],
             'staffOrderAddOns' => $user->canMonitorAllDepartments() ? $order->items()->where('item_type', 'ADDON')->get() : collect(),
             'addOnBlockingReason' => $user->canMonitorAllDepartments() ? $addOns->blockingReason($order) : null,
+            'addOnRemovalBlockingReason' => $user->canMonitorAllDepartments() ? $addOns->blockingReason($order, forRemoval: true) : null,
             'packingChecklist' => $order->packingJob?->status === 'READY_FOR_PACKING' && $user->isOperationManagement()
                 ? $packingChecklist->build($order)
                 : [],

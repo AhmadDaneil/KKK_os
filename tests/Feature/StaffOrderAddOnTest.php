@@ -130,15 +130,24 @@ class StaffOrderAddOnTest extends TestCase
         return [['COMPLETED'], ['CANCELLED'], ['ARCHIVED'], ['PACKING'], ['PACKED'], ['SHIPPED']];
     }
 
-    public function test_additions_are_blocked_while_balance_checkout_is_pending(): void
+    public function test_additions_update_the_invoice_while_an_existing_balance_checkout_is_pending(): void
     {
         [$order, $cs] = $this->pricedOrder();
-        $order->payments()->create(['payment_type' => 'BALANCE', 'provider' => 'TEST', 'amount' => '138.00', 'currency' => 'MYR', 'status' => 'PENDING']);
-        $this->actingAs($cs, 'staff');
+        $order->update(['status' => 'BALANCE_PENDING']);
+        $payment = $order->payments()->create(['payment_type' => 'BALANCE', 'provider' => 'TEST', 'provider_reference' => 'pending-before-add-on', 'amount' => '138.00', 'currency' => 'MYR', 'status' => 'PENDING']);
+        $this->actingAs($cs, 'staff')->get(route('staff.orders.show', $order->order_id))->assertSee('Add Add-On');
 
-        $this->add($order)->assertSessionHasErrors('add_on');
+        $this->add($order)->assertSessionHasNoErrors();
 
-        $this->assertSame('188.00', $order->pricingSnapshot()->value('total_amount'));
+        $this->assertSame('207.00', $order->pricingSnapshot()->value('total_amount'));
+        $this->assertSame('157.00', $order->invoice()->value('balance_due'));
+        $this->assertSame('138.00', $payment->fresh()->amount);
+        $this->assertSame('PENDING', $payment->fresh()->status);
+        $this->get(route('staff.orders.show', $order->order_id))->assertSee('Add Add-On')->assertDontSee('Remove Add-On');
+        app(HandlePaymentCallbackService::class)->handle(['provider' => 'TEST', 'provider_reference' => 'pending-before-add-on', 'status' => 'PAID']);
+        $this->assertSame('BALANCE_PENDING', $order->fresh()->status);
+        $this->assertSame('19.00', $order->invoice()->value('balance_due'));
+        $this->assertSame('188.00', $order->invoice()->value('amount_paid'));
     }
 
     public function test_items_added_before_confirmation_are_included_when_pricing_snapshot_is_created(): void
