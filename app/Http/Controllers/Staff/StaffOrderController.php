@@ -326,6 +326,15 @@ class StaffOrderController extends Controller
             ];
         }
 
+        if ($user->isDesignLeader() && ! $request->attributes->get('staff_overview_mode', false)) {
+            $assignmentOptions['designStaff'] = User::query()
+                ->where('role', User::ROLE_DESIGNER)
+                ->where('is_active', true)
+                ->where('is_design_lead', false)
+                ->orderBy('name')
+                ->get(['id', 'name', 'is_design_lead']);
+        }
+
         return view('staff.orders.show', [
             'order' => $order,
             'orderProgress' => $progressBuilder->build($order),

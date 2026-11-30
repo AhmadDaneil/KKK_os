@@ -333,6 +333,10 @@ Route::middleware(['auth:staff', 'active.staff'])
             ->name('progress-updates.attachment');
         Route::get('/design-jobs/{designJob}/proof', [StaffArtworkProofController::class, 'show'])
             ->name('design-jobs.proof.show');
+        Route::post('/design-jobs/{designJob}/assign', [StaffJobAssignmentController::class, 'assignDesign'])
+            ->middleware('staff.role:ADMIN,'.User::ROLE_OM.','.User::ROLE_DESIGNER)
+            ->name('design-jobs.assign');
+
         Route::post('/orders/{order}/progress-updates', [StaffOrderProgressUpdateController::class, 'store'])
             ->middleware('staff.role:DESIGNER,PRODUCTION,'.User::ROLE_OM)
             ->name('orders.progress-updates.store');
@@ -361,10 +365,6 @@ Route::middleware(['auth:staff', 'active.staff'])
                 ->name('orders.assign-printing');
             Route::post('/orders/{order}/assign-packing-fulfilment', [StaffOrderProductionAssignmentController::class, 'assignPackingAndFulfilment'])
                 ->name('orders.assign-packing-fulfilment');
-            Route::post(
-                '/design-jobs/{designJob}/assign',
-                [StaffJobAssignmentController::class, 'assignDesign']
-            )->name('design-jobs.assign');
             Route::post(
                 '/print-jobs/{printJob}/assign',
                 [StaffJobAssignmentController::class, 'assignPrinting']
