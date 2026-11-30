@@ -255,6 +255,11 @@ def build(catalog: dict[str, Any]) -> tuple[str, str, list[dict[str, Any]]]:
                 rule = selector + " { font-family: " + family + "; font-weight: " + str(weight)
                 rule += "; font-style: " + ("italic" if italic else "normal")
                 pixel_size = shared_size if field in name_fields else primary_run.get("pixel_size", 0)
+                if code.startswith("CKC-") and slot != "wooden-hanger" and field in name_fields:
+                    # Amalfi Coast's browser glyphs render about one third taller
+                    # than the same type size in the exported Cartoon Master.
+                    # Match the visible lettering while keeping the PSD anchors.
+                    pixel_size *= 0.75
                 if pixel_size > 0:
                     rule += "; --psd-font-size: " + format(pixel_size / product["width"] * 100, ".8g")
                     rule += "; font-size: " + format(pixel_size / product["width"] * 100, ".8g") + "cqw" + ("" if field in name_fields else " !important")

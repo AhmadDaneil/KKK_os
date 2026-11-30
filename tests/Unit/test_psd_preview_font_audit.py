@@ -124,6 +124,32 @@ class PsdPreviewFontAuditTest(unittest.TestCase):
         self.assertEqual([100, 100], [anchor["height"] for anchor in anchors])
         self.assertEqual(["bottom", "top"], [anchor["vertical_align"] for anchor in anchors])
 
+    def test_cartoon_script_size_matches_exported_master(self):
+        def name(rect, font):
+            return {"rect": rect, "font": font, "layer": 1, "groups": [],
+                    "runs": [{"text": "Syafiq", "pixel_size": 100}]}
+
+        front = {"width": 1000, "height": 1500, "selected": {
+            "&": {"rect": [150, 490, 270, 550]},
+            "singkatanlelaki": name([100, 300, 200, 700], "AmalfiCoast"),
+            "singkatanperempuan": name([220, 320, 320, 680], "AmalfiCoast"),
+        }}
+        hanger = {"width": 1000, "height": 600, "selected": {
+            "singkatanlelaki": name([100, 100, 220, 400], "WeddingnightRegular"),
+            "singkatanperempuan": name([100, 600, 220, 900], "WeddingnightRegular"),
+        }}
+        _, css, _ = builder.build({"CKC-001": {"items": {
+            "kad depan": front, "wooden hanger": hanger}}})
+
+        front_rule = next(line for line in css.splitlines()
+                          if '[data-font-design-code="CKC-001"] [data-preview-field="groom_display"]' in line
+                          and "wedding-card-front" in line)
+        hanger_rule = next(line for line in css.splitlines()
+                           if '[data-font-design-code="CKC-001"] [data-preview-field="groom_display"]' in line
+                           and 'wooden-hanger' in line)
+        self.assertIn("--psd-font-size: 7.5; font-size: 7.5cqw", front_rule)
+        self.assertIn("--psd-font-size: 10; font-size: 10cqw", hanger_rule)
+
     def test_arch_lower_name_uses_master_text_box_above_calendar(self):
         fields = {"groom_display": {"rect": [1069, 814, 1569, 1671]},
                   "bride_display": {"rect": [1613, 786, 2092, 1691]},
