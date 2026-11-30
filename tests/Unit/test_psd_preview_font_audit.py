@@ -116,6 +116,7 @@ class PsdPreviewFontAuditTest(unittest.TestCase):
 
         anchors = builder.vertical_name_anchors(product, fields, "arrow-left", "CKA-001")
 
+        self.assertEqual(1569, anchors[0]["y"])
         self.assertEqual(1613, anchors[1]["y"])
         self.assertAlmostEqual(479 * 0.85, anchors[1]["height"])
         self.assertLess(anchors[1]["y"] + anchors[1]["height"], fields["event_date"]["rect"][0])
