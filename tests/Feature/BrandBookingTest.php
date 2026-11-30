@@ -43,6 +43,11 @@ class BrandBookingTest extends TestCase
         ])]);
         Queue::fake([SendWabotBookingConfirmation::class]);
 
+        $this->get('/?brand='.$brand)->assertOk()
+            ->assertSee(route('public.orders.brand-booking.create', ['brand' => $brand]), false)
+            ->assertSee(route('public.orders.progress'), false);
+        $this->get('/')->assertOk()
+            ->assertSee(route('public.orders.brand-booking.create', ['brand' => $brand]), false);
         $this->get('/tempahan/'.$brand)->assertOk()->assertSee($name)
             ->assertSee($prefix)->assertSee('Test payment environment');
         $this->assertDatabaseCount('orders', 0);
@@ -212,6 +217,21 @@ class BrandBookingTest extends TestCase
         $this->assertSame('test@example.com', $order->customer_email);
         $this->assertSame('royalicious', $order->wabot_channel);
         Http::assertSentCount(1);
+    }
+
+    public function test_landing_brand_switches_explicitly_and_rejects_unknown_brands(): void
+    {
+        Http::preventStrayRequests();
+        $this->get('/?brand=royalicious')->assertOk()
+            ->assertSee(route('public.orders.brand-booking.create', ['brand' => 'royalicious']), false);
+        $this->get('/?brand=cetaking')->assertOk()
+            ->assertSee(route('public.orders.brand-booking.create', ['brand' => 'cetaking']), false);
+        $this->get('/')->assertOk()
+            ->assertSee(route('public.orders.brand-booking.create', ['brand' => 'cetaking']), false);
+        $this->get('/?brand=unknown')->assertNotFound();
+        $this->get('/?brand[]=royalicious')->assertNotFound();
+        $this->assertDatabaseCount('orders', 0);
+        Http::assertNothingSent();
     }
 
     private function submitBooking(string $brand, array $payload): TestResponse
