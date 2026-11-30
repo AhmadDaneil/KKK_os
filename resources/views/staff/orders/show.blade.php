@@ -613,7 +613,7 @@
                                     </div>
                                 </dl>
 
-                                @if ((auth()->user()->isOperationManagement() || auth()->user()->isDesignLeader()) && \App\Services\Design\AssignDesignJobService::canAssign($job, $order) && ! request()->attributes->get('staff_overview_mode', false))
+                                @if ((auth()->user()->canManageOrderAssignments() || auth()->user()->isDesignLeader()) && \App\Services\Design\AssignDesignJobService::canAssign($job, $order) && ! request()->attributes->get('staff_overview_mode', false))
                                     <form method="POST" action="{{ route($operationRoutePrefix.'design-jobs.assign', $job) }}" class="staff-form">
                                         @csrf
                                         <label for="design-assignee-{{ $job->id }}">Assign design to</label>
@@ -934,10 +934,10 @@
             </section>
             @endif
 
-            @if (($canAssignProduction ?? false) && ! $order->isAssignmentLocked() && (auth()->user()->isOperationManagement() || (auth()->user()->isProductionLeader() && (int) $order->printing_assigned_user_id === (int) auth()->id())) && ! request()->attributes->get('staff_overview_mode', false))
+            @if (($canAssignProduction ?? false) && ! $order->isAssignmentLocked() && (auth()->user()->canManageOrderAssignments() || (auth()->user()->isProductionLeader() && (int) $order->printing_assigned_user_id === (int) auth()->id())) && ! request()->attributes->get('staff_overview_mode', false))
                 @php
                     $canAssignPrintingStage = \App\Services\Orders\AssignOrderProductionStaffService::canAssignPrinting($order);
-                    $canAssignPackingStage = auth()->user()->isOperationManagement() && \App\Services\Orders\AssignOrderProductionStaffService::canAssignPackingAndFulfilment($order);
+                    $canAssignPackingStage = auth()->user()->canManageOrderAssignments() && \App\Services\Orders\AssignOrderProductionStaffService::canAssignPackingAndFulfilment($order);
                 @endphp
                 @if ($canAssignPrintingStage || $canAssignPackingStage)
                 <section class="staff-section">

@@ -19,7 +19,7 @@ class DesignAssignmentStageGuardTest extends TestCase
     public function test_assignment_is_hidden_and_rejected_once_design_has_started_or_finished(string $portal, string $role, string $orderStatus, string $jobStatus): void
     {
         [$order, $leader, $target] = $this->designOrder();
-        $actor = $role === User::ROLE_DESIGNER ? $leader : User::factory()->create(['role' => $role, 'is_active' => true]);
+        $actor = $role === User::ROLE_DESIGNER ? $leader : User::factory()->create(['role' => $role, 'is_active' => true, 'is_om_lead' => $role === User::ROLE_OM]);
         $order->update(['status' => $orderStatus]);
         $order->designJobs()->update(['status' => $jobStatus]);
         $job = $order->designJobs()->firstOrFail();
@@ -61,7 +61,7 @@ class DesignAssignmentStageGuardTest extends TestCase
     public function test_management_can_still_assign_design_work_that_has_not_started(string $status): void
     {
         [$order, , $target] = $this->designOrder();
-        $om = User::factory()->create(['role' => User::ROLE_OM, 'is_active' => true]);
+        $om = User::factory()->create(['role' => User::ROLE_OM, 'is_active' => true, 'is_om_lead' => true]);
         $order->update(['status' => $status]);
         $order->designJobs()->update(['status' => 'READY_FOR_DESIGN']);
         $job = $order->designJobs()->firstOrFail();
@@ -97,7 +97,7 @@ class DesignAssignmentStageGuardTest extends TestCase
     public function test_a_job_with_a_start_time_cannot_be_reassigned_even_if_its_status_is_ready(): void
     {
         [$order, $leader, $target] = $this->designOrder();
-        $actor = User::factory()->create(['role' => User::ROLE_OM, 'is_active' => true]);
+        $actor = User::factory()->create(['role' => User::ROLE_OM, 'is_active' => true, 'is_om_lead' => true]);
         $order->designJobs()->update(['started_at' => now()]);
         $job = $order->designJobs()->firstOrFail();
 

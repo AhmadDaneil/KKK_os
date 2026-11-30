@@ -109,6 +109,11 @@ class User extends Authenticatable
             && $this->is_primary_production;
     }
 
+    public function canManageOrderAssignments(): bool
+    {
+        return $this->isAdmin() || $this->isOmLeader();
+    }
+
     public function isOmLeader(): bool
     {
         return $this->isActiveStaff()

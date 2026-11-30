@@ -17,7 +17,7 @@ class DesignAssignmentControlTest extends TestCase
     #[DataProvider('portals')]
     public function test_management_can_reassign_the_default_leader_job(string $portal, string $role): void
     {
-        $manager = User::factory()->create(['role' => $role, 'is_active' => true]);
+        $manager = User::factory()->create(['role' => $role, 'is_active' => true, 'is_om_lead' => $role === User::ROLE_OM]);
         $leader = User::factory()->create(['role' => User::ROLE_DESIGNER, 'is_active' => true, 'is_design_lead' => true]);
         $designer = User::factory()->create(['role' => User::ROLE_DESIGNER, 'is_active' => true, 'is_design_lead' => false]);
         $digital = User::factory()->create(['role' => User::ROLE_DIGITAL_DESIGNER, 'is_active' => true]);

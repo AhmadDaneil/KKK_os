@@ -22,7 +22,7 @@ class OrderAssignmentStageGuardTest extends TestCase
     public function test_completed_production_cannot_be_reassigned(string $portal, string $role, string $orderStatus, string $jobStatus): void
     {
         [$order, $owner] = $this->orderWithPrintJobs();
-        $actor = User::factory()->create(['role' => $role, 'is_active' => true, 'is_primary_production' => $role === User::ROLE_PRODUCTION]);
+        $actor = User::factory()->create(['role' => $role, 'is_active' => true, 'is_om_lead' => $role === User::ROLE_OM, 'is_primary_production' => $role === User::ROLE_PRODUCTION]);
         $target = User::factory()->create(['role' => User::ROLE_PRODUCTION, 'is_active' => true, 'is_primary_production' => false]);
         $order->update(['status' => $orderStatus, 'printing_assigned_user_id' => $actor->id]);
         $job = $order->printJobs()->firstOrFail();
@@ -54,7 +54,7 @@ class OrderAssignmentStageGuardTest extends TestCase
     public function test_completed_packing_cannot_be_reassigned(string $portal, string $role, string $orderStatus, string $jobStatus): void
     {
         [$order] = $this->orderWithPrintJobs();
-        $actor = User::factory()->create(['role' => $role, 'is_active' => true]);
+        $actor = User::factory()->create(['role' => $role, 'is_active' => true, 'is_om_lead' => $role === User::ROLE_OM]);
         $target = User::factory()->create(['role' => User::ROLE_OM, 'is_active' => true]);
         $order->update(['status' => $orderStatus, 'packing_assigned_user_id' => $actor->id]);
         $job = PackingJob::create(['order_id' => $order->id, 'status' => $jobStatus, 'assigned_user_id' => $actor->id]);
@@ -85,7 +85,7 @@ class OrderAssignmentStageGuardTest extends TestCase
     public function test_direct_print_assignment_rejects_a_completed_job_without_changing_its_owner(): void
     {
         [$order, $owner] = $this->orderWithPrintJobs();
-        $actor = User::factory()->create(['role' => User::ROLE_OM, 'is_active' => true]);
+        $actor = User::factory()->create(['role' => User::ROLE_OM, 'is_active' => true, 'is_om_lead' => true]);
         $target = User::factory()->create(['role' => User::ROLE_PRODUCTION, 'is_active' => true]);
         $order->update(['status' => 'PRINTING']);
         $job = $order->printJobs()->firstOrFail();
@@ -101,7 +101,7 @@ class OrderAssignmentStageGuardTest extends TestCase
     public function test_production_assignment_remains_available_during_active_work(string $orderStatus, string $jobStatus): void
     {
         [$order] = $this->orderWithPrintJobs();
-        $actor = User::factory()->create(['role' => User::ROLE_OM, 'is_active' => true]);
+        $actor = User::factory()->create(['role' => User::ROLE_OM, 'is_active' => true, 'is_om_lead' => true]);
         $target = User::factory()->create(['role' => User::ROLE_PRODUCTION, 'is_active' => true]);
         $order->update(['status' => $orderStatus]);
         $order->printJobs()->update(['status' => $jobStatus]);
@@ -123,7 +123,7 @@ class OrderAssignmentStageGuardTest extends TestCase
     public function test_packing_assignment_remains_available_after_production_until_packing_finishes(string $status, ?string $jobStatus): void
     {
         [$order] = $this->orderWithPrintJobs();
-        $actor = User::factory()->create(['role' => User::ROLE_OM, 'is_active' => true]);
+        $actor = User::factory()->create(['role' => User::ROLE_OM, 'is_active' => true, 'is_om_lead' => true]);
         $target = User::factory()->create(['role' => User::ROLE_OM, 'is_active' => true]);
         $order->update(['status' => $status]);
         if ($jobStatus !== null) {

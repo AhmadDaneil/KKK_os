@@ -18,7 +18,7 @@ class StaffOrderProductionAssignmentController extends Controller
         Order $order,
         AssignOrderProductionStaffService $service
     ): RedirectResponse|JsonResponse {
-        abort_unless($request->user()->isOperationManagement()
+        abort_unless($request->user()->canManageOrderAssignments()
             || ($request->user()->isProductionLeader()
                 && (int) $order->printing_assigned_user_id === (int) $request->user()->id), 403);
         $this->ensureOrderIsAssignable($order);
@@ -52,7 +52,7 @@ class StaffOrderProductionAssignmentController extends Controller
 
     private function authorizeManager(Request $request): void
     {
-        abort_unless($request->user()?->isOperationManagement(), 403);
+        abort_unless($request->user()?->canManageOrderAssignments(), 403);
     }
 
     private function ensureDesignIsApproved(Order $order): void
