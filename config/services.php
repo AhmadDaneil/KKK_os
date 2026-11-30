@@ -53,6 +53,11 @@ return [
             'enabled' => env('WABOT_PAYMENT_REMINDERS_ENABLED', false),
             'test_mode' => env('WABOT_PAYMENT_REMINDERS_TEST_MODE', false),
             'channel' => env('WABOT_PAYMENT_REMINDERS_CHANNEL', 'kingkadkahwin'),
+            'public_url' => env('WABOT_PAYMENT_REMINDERS_PUBLIC_URL', env('APP_URL')),
+            'templates' => [
+                'royalicious' => env('WABOT_PAYMENT_REMINDERS_ROYALICIOUS_TEMPLATE', ''),
+                'kingkadkahwin' => env('WABOT_PAYMENT_REMINDERS_KINGKADKAHWIN_TEMPLATE', ''),
+            ],
         ],
         'token' => env('WABOT_API_TOKEN'),
         'inbound_api_key' => env('WABOT_INBOUND_API_KEY'),

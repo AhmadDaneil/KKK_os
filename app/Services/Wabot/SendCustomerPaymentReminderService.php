@@ -30,7 +30,21 @@ class SendCustomerPaymentReminderService
             $this->reject('Sambungan Wabot untuk Payment Reminder belum diaktifkan.');
         }
 
-        $prepared = DB::transaction(function () use ($order, $actor, $requestId, $testMode, $channel): array {
+        $template = trim((string) config("services.wabot.payment_reminders.templates.{$channel}"));
+        if ($template === '') {
+            $this->reject('Template reminder baki yang diluluskan belum dikonfigurasi untuk bot ini.');
+        }
+        $publicUrl = rtrim(trim((string) config('services.wabot.payment_reminders.public_url')), '/');
+        $host = strtolower((string) parse_url($publicUrl, PHP_URL_HOST));
+        if (parse_url($publicUrl, PHP_URL_SCHEME) !== 'https'
+            || $host === '' || $host === 'localhost' || str_ends_with($host, '.localhost')
+            || in_array($host, ['127.0.0.1', '::1'], true)
+            || parse_url($publicUrl, PHP_URL_USER) !== null || parse_url($publicUrl, PHP_URL_PASS) !== null
+            || parse_url($publicUrl, PHP_URL_QUERY) !== null || parse_url($publicUrl, PHP_URL_FRAGMENT) !== null) {
+            $this->reject('Alamat awam HTTPS untuk pautan Payment Reminder belum dikonfigurasi dengan betul.');
+        }
+
+        $prepared = DB::transaction(function () use ($order, $actor, $requestId, $testMode, $channel, $template, $publicUrl): array {
             $order = Order::query()->whereKey($order->id)->lockForUpdate()->firstOrFail();
             $type = 'PAYMENT_REMINDER_'.str_replace('-', '', $requestId);
             $existing = WabotMessageLog::query()->where('order_id', $order->id)->where('message_type', $type)->first();
@@ -75,13 +89,8 @@ class SendCustomerPaymentReminderService
             $phone = $this->phones->normalize((string) $order->customer_phone);
             $amount = (string) $snapshot->outstanding_amount;
             $reference = $order->displayCustomerReference() ?: $order->order_id;
-            $url = route('public.orders.progress', ['order_id' => $order->order_id]);
-            $message = ($testMode ? "[UJIAN ROYALICIOUS]\n\n" : '')
-                ."Salam {$order->customer_name}, design tempahan anda telah siap.\n\n"
-                ."No. tempahan: {$reference}\n"
-                .'Baki bayaran: RM '.number_format((float) $amount, 2)." (termasuk Add-On, jika ada).\n\n"
-                ."Deposit anda telah diterima. Mohon jelaskan baki melalui pautan berikut:\n{$url}\n\n"
-                .'Jika anda sudah membuat bayaran, sila abaikan mesej ini sementara pengesahan diproses. Terima kasih daripada KingKadKahwin.';
+            $url = $publicUrl.route('public.orders.progress', ['order_id' => $order->order_id], false);
+            $variables = [(string) $order->customer_name, $reference, number_format((float) $amount, 2, '.', ''), $url];
             $log = WabotMessageLog::create([
                 'order_id' => $order->id, 'payment_transaction_id' => $deposit->id, 'phone' => $phone,
                 'message_type' => $type, 'status' => 'SENDING', 'attempts' => 1, 'requested_at' => now(),
@@ -89,24 +98,24 @@ class SendCustomerPaymentReminderService
             $order->statusEvents()->create([
                 'event_type' => 'WABOT_PAYMENT_REMINDER_REQUESTED', 'from_status' => $order->status, 'to_status' => $order->status,
                 'actor_user_id' => $actor->id, 'source' => 'STAFF', 'occurred_at' => now(),
-                'metadata' => ['message_log_id' => $log->id, 'channel' => $channel, 'test_mode' => $testMode, 'balance' => $amount],
+                'metadata' => ['message_log_id' => $log->id, 'channel' => $channel, 'test_mode' => $testMode, 'balance' => $amount, 'template' => $template],
             ]);
 
-            return ['log' => $log, 'send' => true, 'channel' => $channel, 'message' => $message];
+            return ['log' => $log, 'send' => true, 'channel' => $channel, 'template' => $template, 'variables' => $variables];
         });
 
         $log = $prepared['log'];
         if (! $prepared['send']) {
             return $log;
         }
-        $result = $this->wabot->sendText($prepared['channel'], $log->phone, $prepared['message']);
+        $result = $this->wabot->sendTemplate($prepared['channel'], $log->phone, $prepared['template'], $prepared['variables']);
         $body = json_decode((string) $result['response'], true);
         $accepted = $result['success'] && is_array($body)
             && (in_array($body['status'] ?? null, ['success', true], true) || ($body['success'] ?? null) === true);
         $rejected = is_array($body) && (in_array($body['status'] ?? null, ['error', 'failed', false], true) || ($body['success'] ?? null) === false);
         $unknown = $result['retryable'] || ($result['success'] && ! $accepted && ! $rejected);
         $log->update([
-            'status' => $accepted ? 'SENT' : ($unknown ? 'UNKNOWN' : 'FAILED'),
+            'status' => $accepted ? 'ACCEPTED' : ($unknown ? 'UNKNOWN' : 'FAILED'),
             'http_status' => $result['http_status'], 'provider_response' => $result['response'],
             'error_code' => $accepted ? null : ($result['error_code'] ?: 'PROVIDER_NOT_CONFIRMED'),
             'sent_at' => $accepted ? now() : null,
