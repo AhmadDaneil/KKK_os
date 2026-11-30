@@ -16,6 +16,14 @@ class AssignDesignJobService
         $actor ??= $assignee;
 
         return DB::transaction(function () use ($designJob, $assignee, $actor) {
+            $designJob = DesignJob::query()->whereKey($designJob->id)->lockForUpdate()->firstOrFail();
+            if ($actor->isDesignLeader()) {
+                abort_unless((int) $designJob->assigned_user_id === (int) $actor->id
+                    && $assignee->isActiveStaff()
+                    && $assignee->role === User::ROLE_DESIGNER
+                    && ! $assignee->is_design_lead, 403);
+            }
+            abort_if($designJob->order->isAssignmentLocked(), 422, 'Completed or closed orders cannot be reassigned.');
             $previousUserId = $designJob->assigned_user_id;
 
             $designJob->update([
