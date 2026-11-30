@@ -79,6 +79,10 @@
                             @if ((float) ($balanceAmount ?? 0) > 0)<strong>RM {{ number_format((float) $balanceAmount, 2) }}</strong>@endif
                         </div>
 
+                        @if (($balance['status'] ?? null) === 'PENDING' && (float) ($balance['amount'] ?? 0) < (float) ($balanceAmount ?? 0))
+                            <p>The existing payment is RM {{ number_format((float) $balance['amount'], 2) }}. After it is confirmed, the additional Add-On balance will be available to pay.</p>
+                        @endif
+
                         @if (($balance['status'] ?? null) === 'PENDING')
                             @if (($balance['provider'] ?? null) === 'BILLPLZ')
                                 <div class="balance-status-message"><strong>Awaiting payment</strong><span>Complete your secure payment to continue your order.</span></div>

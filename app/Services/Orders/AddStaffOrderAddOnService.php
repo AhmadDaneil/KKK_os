@@ -14,14 +14,14 @@ class AddStaffOrderAddOnService
 {
     public function __construct(private OrderAddOnCatalogService $catalog, private SynchronizeOrderFinancialsService $financials) {}
 
-    public function blockingReason(Order $order): ?string
+    public function blockingReason(Order $order, bool $forRemoval = false): ?string
     {
         $order->loadMissing(['packingJob', 'payments']);
         if ($order->isAssignmentLocked() || in_array($order->status, ['PACKING', 'PACKED', 'READY_FOR_FULFILMENT', 'READY_FOR_PICKUP', 'SHIPPED'], true)
             || ($order->packingJob && $order->packingJob->status !== 'READY_FOR_PACKING')) {
             return 'Add-ons can only be changed before packing starts and while the order is active.';
         }
-        if ($order->payments->contains(fn ($payment): bool => $payment->payment_type === 'BALANCE' && $payment->status === 'PENDING')) {
+        if ($forRemoval && $order->payments->contains(fn ($payment): bool => $payment->payment_type === 'BALANCE' && $payment->status === 'PENDING')) {
             return 'A balance payment is in progress. Complete or review that payment before changing Add-On items.';
         }
 
@@ -93,7 +93,7 @@ class AddStaffOrderAddOnService
         DB::transaction(function () use ($order, $item, $actor): void {
             $lockedOrder = Order::query()->whereKey($order->id)->lockForUpdate()->firstOrFail();
             $lockedItem = $lockedOrder->items()->whereKey($item->id)->where('item_type', 'ADDON')->lockForUpdate()->firstOrFail();
-            if ($reason = $this->blockingReason($lockedOrder)) {
+            if ($reason = $this->blockingReason($lockedOrder, forRemoval: true)) {
                 throw ValidationException::withMessages(['add_on' => $reason]);
             }
             $amountCents = $this->cents((string) $lockedItem->line_total);
