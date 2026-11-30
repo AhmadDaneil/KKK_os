@@ -96,7 +96,7 @@
                         @endif
                     </section>
                 @endif
-                @if (in_array(($orderStatus ?? null), ['DESIGN_APPROVED', 'BALANCE_PENDING'], true) && ($balance['status'] ?? null) !== 'PAID')
+                @if (($canPayAdditionalBalance ?? false) && ($balance['status'] ?? null) !== 'PAID')
                     <div class="balance-payment-notice">
                         @if (($balance['status'] ?? null) === 'PENDING' && ($balance['provider'] ?? null) !== 'BILLPLZ')
                             <div>
@@ -106,7 +106,7 @@
                         @else
                             <div>
                                 <strong>Action required: pay the remaining balance</strong>
-                                <span>The design check is complete. Pay the remaining balance so your order can proceed to printing.</span>
+                                <span>Please pay the current remaining balance, including any added items, to continue your order.</span>
                             </div>
                             @if (($balance['status'] ?? null) === 'PENDING' && ($balance['provider'] ?? null) === 'BILLPLZ')
                                 @if (! empty($balance['checkout_url']))

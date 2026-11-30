@@ -1,0 +1,159 @@
+<?php
+
+namespace Tests\Feature;
+
+use App\Models\Order;
+use App\Models\User;
+use App\Services\Orders\AddStaffOrderAddOnService;
+use App\Services\Orders\CreateOrderService;
+use App\Services\Payments\HandlePaymentCallbackService;
+use App\Services\Payments\SynchronizeOrderFinancialsService;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Str;
+use PHPUnit\Framework\Attributes\DataProvider;
+use Tests\TestCase;
+
+class AddOnProgressPaymentTest extends TestCase
+{
+    use RefreshDatabase;
+
+    protected function setUp(): void
+    {
+        parent::setUp();
+        config([
+            'app.url' => 'https://167.71.196.30',
+            'services.billplz.enabled' => true,
+            'services.billplz.duitnow_qr_enabled' => true,
+            'services.billplz.secret_key' => 'test-secret',
+            'services.billplz.collection_id' => 'test-collection',
+            'services.billplz.base_url' => 'https://www.billplz-sandbox.com/api',
+        ]);
+    }
+
+    #[DataProvider('paymentMethods')]
+    public function test_printed_order_can_pay_added_hanger_from_progress_without_rewinding_status(string $method, string $suffix): void
+    {
+        $order = $this->printedOrder();
+        $this->addHanger($order);
+        Http::preventStrayRequests();
+        Http::fake(['www.billplz-sandbox.com/*' => Http::response([
+            'id' => 'hanger-bill', 'collection_id' => 'test-collection', 'amount' => 1000,
+            'url' => 'https://www.billplz-sandbox.com/bills/hanger-bill',
+        ])]);
+
+        $this->get(route('public.orders.progress', ['order_id' => $order->order_id]))
+            ->assertSee('Printing Completed')
+            ->assertSee('Pay remaining balance · RM 10.00 · Online Transfer')
+            ->assertSee('Pay remaining balance · RM 10.00 · DuitNow QR')
+            ->assertDontSee('Full payment confirmed')
+            ->assertDontSee('customer-service-button', false);
+        $this->post(route('orders.balance-payment.billplz.store', ['orderId' => $order->order_id]), [
+            'payment_method' => $method, 'amount' => '0.01',
+        ])->assertRedirect('https://www.billplz-sandbox.com/bills/hanger-bill'.$suffix);
+        $payment = $order->payments()->where('provider_reference', 'hanger-bill')->sole();
+        $this->assertSame('10.00', $payment->amount);
+        $this->assertTrue($payment->metadata['preserve_workflow_status']);
+        $this->assertSame('PRINTED', $order->fresh()->status);
+        Http::assertSent(fn ($request): bool => (int) $request->data()['amount'] === 1000);
+        Http::assertSentCount(1);
+
+        app(HandlePaymentCallbackService::class)->handle([
+            'provider' => 'BILLPLZ', 'provider_reference' => 'hanger-bill', 'status' => 'PAID', 'amount_sen' => 1000,
+        ]);
+        $this->assertSame('PRINTED', $order->fresh()->status);
+        $this->assertSame('0.00', $order->pricingSnapshot()->value('outstanding_amount'));
+        $this->assertSame('198.00', $order->invoice()->value('amount_paid'));
+        $this->get(route('public.orders.progress', ['order_id' => $order->order_id]))
+            ->assertDontSee('Pay remaining balance');
+    }
+
+    public static function paymentMethods(): array
+    {
+        return [['BILLPLZ', ''], ['DUITNOW_QR', '?auto_submit=true']];
+    }
+
+    public function test_printed_order_resumes_its_existing_gateway_payment_without_creating_another(): void
+    {
+        $order = $this->printedOrder();
+        $this->addHanger($order);
+        $order->payments()->create([
+            'payment_type' => 'BALANCE', 'provider' => 'BILLPLZ', 'amount' => '10.00',
+            'currency' => 'MYR', 'status' => 'PENDING', 'public_reference' => Str::random(48),
+            'metadata' => ['billplz' => ['checkout_url' => 'https://www.billplz-sandbox.com/bills/pending-hanger', 'payment_method' => 'BILLPLZ']],
+        ]);
+        Http::preventStrayRequests();
+
+        $this->get(route('public.orders.progress', ['order_id' => $order->order_id]))
+            ->assertSee('Continue payment')
+            ->assertDontSee('Pay remaining balance');
+        $this->post(route('orders.balance-payment.billplz.store', ['orderId' => $order->order_id]))
+            ->assertRedirect('https://www.billplz-sandbox.com/bills/pending-hanger');
+        $this->assertSame(3, $order->payments()->count());
+        Http::assertNothingSent();
+    }
+
+    public function test_pending_manual_payment_shows_review_message_without_another_checkout(): void
+    {
+        $order = $this->printedOrder();
+        $this->addHanger($order);
+        $order->payments()->create([
+            'payment_type' => 'BALANCE', 'provider' => 'MANUAL_QR', 'amount' => '10.00', 'currency' => 'MYR', 'status' => 'PENDING',
+        ]);
+
+        $this->get(route('public.orders.progress', ['order_id' => $order->order_id]))
+            ->assertSee('Balance payment is under review')
+            ->assertDontSee('Pay remaining balance')
+            ->assertDontSee('Continue payment');
+    }
+
+    public function test_order_with_no_balance_or_closed_status_does_not_show_checkout(): void
+    {
+        $order = $this->printedOrder();
+        $this->get(route('public.orders.progress', ['order_id' => $order->order_id]))
+            ->assertDontSee('Pay remaining balance')
+            ->assertDontSee('Action required: pay the remaining balance');
+        $this->addHanger($order);
+        $order->update(['status' => 'CANCELLED']);
+
+        $this->get(route('public.orders.progress', ['order_id' => $order->order_id]))
+            ->assertDontSee('Pay remaining balance')
+            ->assertDontSee('Action required: pay the remaining balance');
+    }
+
+    public function test_gateway_disabled_does_not_offer_checkout(): void
+    {
+        $order = $this->printedOrder();
+        $this->addHanger($order);
+        config(['services.billplz.enabled' => false]);
+
+        $this->get(route('public.orders.progress', ['order_id' => $order->order_id]))
+            ->assertSee('RM 10.00')
+            ->assertDontSee('Pay remaining balance');
+    }
+
+    private function addHanger(Order $order): void
+    {
+        $cs = User::factory()->create(['role' => User::ROLE_CUSTOMER_SERVICE, 'is_active' => true]);
+        app(AddStaffOrderAddOnService::class)->add($order, $cs, 'WOODEN_HANGER_ENGRAVED', 1, null, (string) Str::uuid());
+    }
+
+    private function printedOrder(): Order
+    {
+        $order = app(CreateOrderService::class)->create([
+            'package_count' => 1, 'side' => 'LELAKI', 'package_type' => 'PUTERI_MANIS',
+            'customer_name' => 'Progress Customer', 'customer_email' => 'progress@example.test', 'customer_phone' => '0123456789',
+        ]);
+        $order->forceFill(['status' => 'PRINTED', 'booking_payment_status' => 'PAID', 'card_quantity' => 200])->save();
+        $order->packageSides()->update(['card_quantity' => 200]);
+        $order->pricingSnapshot()->create([
+            'currency' => 'MYR', 'subtotal' => '188.00', 'total_amount' => '188.00',
+            'booking_amount' => '50.00', 'paid_amount' => '188.00', 'outstanding_amount' => '0.00', 'calculation_snapshot' => [],
+        ]);
+        $order->payments()->create(['payment_type' => 'BOOKING_DEPOSIT', 'provider' => 'TEST', 'amount' => '50.00', 'currency' => 'MYR', 'status' => 'PAID']);
+        $order->payments()->create(['payment_type' => 'BALANCE', 'provider' => 'TEST', 'amount' => '138.00', 'currency' => 'MYR', 'status' => 'PAID']);
+        app(SynchronizeOrderFinancialsService::class)->synchronize($order);
+
+        return $order->fresh();
+    }
+}
