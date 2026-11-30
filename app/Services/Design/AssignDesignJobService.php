@@ -12,7 +12,8 @@ class AssignDesignJobService
     public static function canAssign(DesignJob $designJob, Order $order): bool
     {
         return ! $order->isAssignmentLocked()
-            && in_array($designJob->status, ['READY_FOR_DESIGN', 'DESIGN_IN_PROGRESS', 'DESIGN_READY', 'CORRECTION_REQUESTED'], true)
+            && $designJob->status === 'READY_FOR_DESIGN'
+            && $designJob->started_at === null
             && in_array($order->status, ['DETAILS_CONFIRMED', 'READY_FOR_DESIGN', 'DESIGN_IN_PROGRESS', 'DESIGN_READY', 'CORRECTION_REQUESTED'], true);
     }
 
@@ -32,7 +33,7 @@ class AssignDesignJobService
                     && $assignee->role === User::ROLE_DESIGNER
                     && ! $assignee->is_design_lead, 403);
             }
-            abort_unless(self::canAssign($designJob, $order), 422, 'Design assignment is only available while design work is active.');
+            abort_unless(self::canAssign($designJob, $order), 422, 'Design assignment is only available before design work starts.');
             $previousUserId = $designJob->assigned_user_id;
 
             $designJob->update([
