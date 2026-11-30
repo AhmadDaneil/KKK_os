@@ -15,12 +15,54 @@ use Illuminate\Validation\ValidationException;
 
 class BrandBookingController extends Controller
 {
-    public function create(string $brand, BuildTestOrderQuantityOptionsService $quantityOptions): Response
+    public function create(string $brand): Response
     {
         $channel = $this->channel($brand);
         $this->ensureCheckoutEnabled();
 
         return response()->view('public.brand-order', [
+            'quantityStep' => false,
+            'brand' => $brand,
+            'brandName' => $channel['name'],
+            'referencePrefix' => config("kingkadkahwin.booking.reference_prefixes.{$brand}"),
+            'isSandbox' => parse_url((string) config('services.billplz.base_url'), PHP_URL_HOST) === 'www.billplz-sandbox.com',
+        ])->header('Cache-Control', 'private, no-store');
+    }
+
+    public function store(Request $request, string $brand): RedirectResponse
+    {
+        $this->channel($brand);
+        $this->ensureCheckoutEnabled();
+
+        $validated = $request->validate([
+            'package_count' => ['required', 'integer', 'in:1,2'],
+            'side' => ['exclude_unless:package_count,1', 'required', 'string', 'in:LELAKI,PEREMPUAN'],
+            'package_type' => ['required', 'string', 'in:PUTERI_MANIS,JELATA'],
+            'payment_plan' => ['required', Rule::in(['DEPOSIT', 'FULL'])],
+            'customer_name' => ['required', 'string', 'max:255'],
+            'customer_email' => ['required', 'email', 'max:255'],
+            'customer_phone' => ['required', 'string', 'regex:/^01\\d{8,9}$/'],
+        ]);
+        $request->session()->put("brand_booking_details.{$brand}", [
+            'details' => $validated,
+            'expires_at' => now()->addHours(2)->timestamp,
+        ]);
+
+        return redirect()->route('public.orders.brand-booking.quantities', ['brand' => $brand]);
+    }
+
+    public function quantities(Request $request, string $brand, BuildTestOrderQuantityOptionsService $quantityOptions): Response|RedirectResponse
+    {
+        $channel = $this->channel($brand);
+        $this->ensureCheckoutEnabled();
+        $draft = $request->session()->get("brand_booking_details.{$brand}");
+        if (! is_array($draft) || ($draft['expires_at'] ?? 0) <= now()->timestamp) {
+            return redirect()->route('public.orders.brand-booking.create', ['brand' => $brand]);
+        }
+
+        return response()->view('public.brand-order', [
+            'quantityStep' => true,
+            'bookingDetails' => $draft['details'],
             'quantityOptions' => $quantityOptions->build(),
             'brand' => $brand,
             'brandName' => $channel['name'],
@@ -29,7 +71,7 @@ class BrandBookingController extends Controller
         ])->header('Cache-Control', 'private, no-store');
     }
 
-    public function store(
+    public function checkout(
         Request $request,
         string $brand,
         CreateOrderService $orders,
@@ -39,6 +81,12 @@ class BrandBookingController extends Controller
     ): RedirectResponse {
         $this->channel($brand);
         $this->ensureCheckoutEnabled();
+
+        $draft = $request->session()->get("brand_booking_details.{$brand}");
+        if (! is_array($draft) || ($draft['expires_at'] ?? 0) <= now()->timestamp) {
+            return redirect()->route('public.orders.brand-booking.create', ['brand' => $brand]);
+        }
+        $request->merge($draft['details']);
 
         $options = $quantityOptions->build();
         $selected = $options[(string) $request->input('package_type')] ?? ['single' => [], 'pairs' => []];

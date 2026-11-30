@@ -11,6 +11,7 @@ use Database\Seeders\KkkPackagePriceCatalogSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Queue;
+use Illuminate\Testing\TestResponse;
 use PHPUnit\Framework\Attributes\DataProvider;
 use Tests\TestCase;
 
@@ -45,7 +46,7 @@ class BrandBookingTest extends TestCase
         $this->get('/tempahan/'.$brand)->assertOk()->assertSee($name)
             ->assertSee($prefix)->assertSee('Test payment environment');
         $this->assertDatabaseCount('orders', 0);
-        $this->post('/tempahan/'.$brand, [
+        $this->submitBooking($brand, [
             ...$this->payload(), 'brand' => 'cetaking', 'wabot_channel' => 'cetaking',
             'source' => 'TEST', 'amount' => '0.01',
         ])->assertRedirect('https://www.billplz-sandbox.com/bills/brand-booking-bill');
@@ -88,8 +89,8 @@ class BrandBookingTest extends TestCase
         ])]);
         $payload = [...$this->payload(), 'package_count' => 2, 'two_package_quantities' => '100:100', 'package_format' => 'SEPARATE', 'first_event_side' => 'PEREMPUAN'];
 
-        $this->post('/tempahan/royalicious', $payload)->assertRedirect();
-        $this->post('/tempahan/royalicious', $payload)->assertRedirect();
+        $this->submitBooking('royalicious', $payload)->assertRedirect();
+        $this->submitBooking('royalicious', $payload)->assertRedirect();
 
         $this->assertDatabaseCount('orders', 1);
         $this->assertDatabaseCount('payment_transactions', 1);
@@ -139,9 +140,9 @@ class BrandBookingTest extends TestCase
         $payload = [...$this->payload(), 'payment_plan' => $plan, 'package_count' => $count,
             'two_package_quantities' => '100:100', 'package_format' => 'FOLDED', 'first_event_side' => 'PEREMPUAN'];
 
-        $this->get('/tempahan/royalicious')->assertOk()->assertSee('Card quantity')
-            ->assertSee('Full card package payment')->assertSee('Whose event is first?');
-        $this->post('/tempahan/royalicious', $payload)->assertRedirect('https://www.billplz-sandbox.com/bills/quantity-bill');
+        $this->get('/tempahan/royalicious')->assertOk()->assertDontSee('Card quantity')
+            ->assertSee('Full card package payment')->assertDontSee('Whose event is first?');
+        $this->submitBooking('royalicious', $payload)->assertRedirect('https://www.billplz-sandbox.com/bills/quantity-bill');
         $order = Order::query()->sole();
         $this->assertSame($plan, $order->payment_plan);
         $this->assertSame($count * 100, $order->card_quantity);
@@ -168,12 +169,56 @@ class BrandBookingTest extends TestCase
         $this->seed(KkkPackagePriceCatalogSeeder::class);
         PriceCatalogItem::query()->where('code', 'JELATA_CARD_30')->update(['unit_price' => '49.00']);
         Http::preventStrayRequests();
-        $this->post('/tempahan/royalicious', [...$this->payload(), 'card_quantity' => 999999])
+        $this->submitBooking('royalicious', [...$this->payload(), 'card_quantity' => 999999])
             ->assertSessionHasErrors('card_quantity');
-        $this->post('/tempahan/royalicious', [...$this->payload(), 'package_type' => 'JELATA', 'card_quantity' => 30])
+        $this->submitBooking('royalicious', [...$this->payload(), 'package_type' => 'JELATA', 'card_quantity' => 30])
             ->assertSessionHasErrors('payment_plan');
         Http::assertNothingSent();
         $this->assertDatabaseCount('orders', 0);
+    }
+
+    public function test_first_step_does_not_create_an_order_or_payment_and_second_step_requires_its_session(): void
+    {
+        Http::preventStrayRequests();
+        $this->get('/tempahan/royalicious/kuantiti')->assertRedirect('/tempahan/royalicious');
+        $this->post('/tempahan/royalicious/bayar', $this->payload())->assertRedirect('/tempahan/royalicious');
+        $payload = $this->payload();
+        unset($payload['card_quantity']);
+        $this->post('/tempahan/royalicious', $payload)->assertRedirect('/tempahan/royalicious/kuantiti');
+        $this->get('/tempahan/royalicious/kuantiti')->assertOk()->assertSee('Card quantity');
+        $this->get('/tempahan/cetaking/kuantiti')->assertRedirect('/tempahan/cetaking');
+        $this->assertDatabaseCount('orders', 0);
+        Http::assertNothingSent();
+        $this->travel(3)->hours();
+        $this->post('/tempahan/royalicious/bayar', $this->payload())->assertRedirect('/tempahan/royalicious');
+    }
+
+    public function test_checkout_preserves_first_step_details_when_request_is_tampered_with(): void
+    {
+        $this->seed(KkkPackagePriceCatalogSeeder::class);
+        Http::preventStrayRequests();
+        Http::fake(['www.billplz-sandbox.com/*' => Http::response([
+            'id' => 'protected-bill', 'collection_id' => 'sandbox-collection', 'amount' => 5000,
+            'url' => 'https://www.billplz-sandbox.com/bills/protected-bill',
+        ])]);
+        $this->post('/tempahan/royalicious', $this->payload())->assertRedirect('/tempahan/royalicious/kuantiti');
+        $this->post('/tempahan/royalicious/bayar', [
+            'card_quantity' => 100, 'package_type' => 'JELATA', 'payment_plan' => 'FULL',
+            'customer_email' => 'changed@example.com', 'wabot_channel' => 'cetaking',
+        ])->assertRedirect('https://www.billplz-sandbox.com/bills/protected-bill');
+        $order = Order::query()->sole();
+        $this->assertSame('PUTERI_MANIS', $order->package_type);
+        $this->assertSame('DEPOSIT', $order->payment_plan);
+        $this->assertSame('test@example.com', $order->customer_email);
+        $this->assertSame('royalicious', $order->wabot_channel);
+        Http::assertSentCount(1);
+    }
+
+    private function submitBooking(string $brand, array $payload): TestResponse
+    {
+        $this->post('/tempahan/'.$brand, $payload)->assertRedirect('/tempahan/'.$brand.'/kuantiti');
+
+        return $this->post('/tempahan/'.$brand.'/bayar', $payload);
     }
 
     /** @return array<string, int|string> */
