@@ -34,6 +34,14 @@ class StaffOrderController extends Controller
         $workstream = $this->allowedWorkstream($user, $request->string('workstream')->toString());
 
         $query = $this->visibleOrdersFor($user);
+        if ($user->isProductionLeader()) {
+            $query->with('invoice');
+            if ($workstream === 'printing') {
+                $query->where(fn (Builder $assignedQuery) => $assignedQuery
+                    ->where('printing_assigned_user_id', $user->id)
+                    ->orWhereHas('printJobs', fn (Builder $jobQuery) => $jobQuery->where('assigned_user_id', $user->id)));
+            }
+        }
         $this->applyWorkstream($query, $workstream);
         $this->applyFilters($query, $request, $user);
 
@@ -59,7 +67,7 @@ class StaffOrderController extends Controller
         $statusOptions = Order::query()->whereNotNull('status');
         $statusOptions->where('status', '!=', 'DESIGN_READY');
 
-        if (! $user->canMonitorAllDepartments()) {
+        if (! $user->canMonitorAllDepartments() && ! $user->isProductionLeader()) {
             $statusOptions->where('status', '!=', 'DETAILS_INCOMPLETE');
         }
 
@@ -206,7 +214,7 @@ class StaffOrderController extends Controller
         $order->unsetRelation('printJobs');
         $order->unsetRelation('packingJob');
 
-        if ($user->canMonitorAllDepartments()) {
+        if ($user->canMonitorAllDepartments() || $user->isProductionLeader()) {
             $order->load([
                 'designJobs.assignedUser',
                 'designJobs.artworkVersions',
@@ -254,7 +262,7 @@ class StaffOrderController extends Controller
 
         $timelineEvents = collect();
 
-        if ($user->canMonitorAllDepartments()) {
+        if ($user->canMonitorAllDepartments() || $user->isProductionLeader()) {
             $timelineEvents = collect([
                 ...$order->statusEvents->map(fn ($event) => [
                     'event_type' => $event->event_type,
@@ -394,7 +402,7 @@ class StaffOrderController extends Controller
     {
         $query = Order::query();
 
-        if ($user->canMonitorAllDepartments()) {
+        if ($user->canMonitorAllDepartments() || $user->isProductionLeader()) {
             return $query;
         }
 
