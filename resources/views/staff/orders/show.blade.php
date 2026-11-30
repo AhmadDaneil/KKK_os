@@ -12,7 +12,6 @@
         $customerWhatsappNumber = '6'.$customerWhatsappNumber;
     }
     $customerFeedbackMessage = "Hello {$order->customer_name}, thank you for choosing KingKadKahwin. We would appreciate your feedback and are happy to help with any questions about order {$displayOrderIdentifier}.";
-    $customerPaymentReminder = "Hello {$order->customer_name}, this is a friendly reminder from KingKadKahwin about the outstanding balance or charges for order {$displayOrderIdentifier}. Please contact us if you need help.";
     $hasDesignJobs = $order->relationLoaded('designJobs');
     $assignedDesignJobs = $hasDesignJobs
         ? $order->designJobs->where('assigned_user_id', auth()->id())
@@ -270,8 +269,17 @@
                     @if (auth()->user()->isCustomerService() && $customerWhatsappNumber !== '')
                         <div class="staff-customer-contact-actions">
                             <a class="staff-button staff-button-primary" target="_blank" rel="noopener" href="https://wa.me/{{ $customerWhatsappNumber }}?text={{ rawurlencode($customerFeedbackMessage) }}">Message</a>
-                            <a class="staff-button" target="_blank" rel="noopener" href="https://wa.me/{{ $customerWhatsappNumber }}?text={{ rawurlencode($customerPaymentReminder) }}">Payment Reminder</a>
+                            <form method="POST" action="{{ route('staff.orders.payment-reminder', $order) }}" class="js-staff-confirmation-form" data-confirm-title="Hantar Payment Reminder?" data-confirm-message="Mesej baki bayaran akan dihantar melalui Wabot ke nombor customer ini." data-confirm-button="Hantar Reminder">
+                                @csrf
+                                <input type="hidden" name="request_id" value="{{ (string) \Illuminate\Support\Str::uuid() }}">
+                                <button class="staff-button" type="submit">Payment Reminder</button>
+                            </form>
                         </div>
+                        @if (config('services.wabot.payment_reminders.test_mode'))
+                            <p>Ujian royalicious: reminder boleh dihantar selepas design diluluskan tanpa menunggu 48 jam.</p>
+                        @endif
+                        @error('payment_reminder')<p role="alert">{{ $message }}</p>@enderror
+                        @error('customer_phone')<p role="alert">{{ $message }}</p>@enderror
                     @endif
                 </section>
             </div>
