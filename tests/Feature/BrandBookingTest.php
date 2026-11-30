@@ -4,6 +4,8 @@ namespace Tests\Feature;
 
 use App\Jobs\SendWabotBookingConfirmation;
 use App\Models\Order;
+use App\Models\PriceCatalogItem;
+use App\Services\Orders\BuildOrderPricingService;
 use App\Services\Payments\HandlePaymentCallbackService;
 use Database\Seeders\KkkPackagePriceCatalogSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -45,7 +47,7 @@ class BrandBookingTest extends TestCase
         $this->assertDatabaseCount('orders', 0);
         $this->post('/tempahan/'.$brand, [
             ...$this->payload(), 'brand' => 'cetaking', 'wabot_channel' => 'cetaking',
-            'source' => 'TEST', 'payment_plan' => 'FULL', 'amount' => '0.01',
+            'source' => 'TEST', 'amount' => '0.01',
         ])->assertRedirect('https://www.billplz-sandbox.com/bills/brand-booking-bill');
         $order = Order::query()->sole();
         $this->assertSame($brand, $order->wabot_channel);
@@ -84,7 +86,7 @@ class BrandBookingTest extends TestCase
             'id' => 'reused-bill', 'collection_id' => 'sandbox-collection', 'amount' => 10000,
             'url' => 'https://www.billplz-sandbox.com/bills/reused-bill',
         ])]);
-        $payload = [...$this->payload(), 'package_count' => 2];
+        $payload = [...$this->payload(), 'package_count' => 2, 'two_package_quantities' => '100:100', 'package_format' => 'SEPARATE', 'first_event_side' => 'PEREMPUAN'];
 
         $this->post('/tempahan/royalicious', $payload)->assertRedirect();
         $this->post('/tempahan/royalicious', $payload)->assertRedirect();
@@ -101,7 +103,7 @@ class BrandBookingTest extends TestCase
         $this->get('/tempahan/unknown')->assertNotFound();
         $this->post('/tempahan/unknown', $this->payload())->assertNotFound();
         $this->post('/tempahan/royalicious', [])->assertSessionHasErrors([
-            'package_count', 'package_type', 'customer_name', 'customer_email', 'customer_phone',
+            'package_count', 'package_type', 'payment_plan', 'customer_name', 'customer_email', 'customer_phone',
         ]);
         Http::assertNothingSent();
         $this->assertDatabaseCount('orders', 0);
@@ -125,11 +127,61 @@ class BrandBookingTest extends TestCase
             ->assertDontSee('Payments on this page are processed through Billplz Sandbox.');
     }
 
+    #[DataProvider('paymentChoices')]
+    public function test_latest_form_charges_catalog_price_and_saves_quantities(string $plan, int $count, string $amount, int $sen): void
+    {
+        $this->seed(KkkPackagePriceCatalogSeeder::class);
+        Http::preventStrayRequests();
+        Http::fake(['www.billplz-sandbox.com/*' => Http::response([
+            'id' => 'quantity-bill', 'collection_id' => 'sandbox-collection', 'amount' => $sen,
+            'url' => 'https://www.billplz-sandbox.com/bills/quantity-bill',
+        ])]);
+        $payload = [...$this->payload(), 'payment_plan' => $plan, 'package_count' => $count,
+            'two_package_quantities' => '100:100', 'package_format' => 'FOLDED', 'first_event_side' => 'PEREMPUAN'];
+
+        $this->get('/tempahan/royalicious')->assertOk()->assertSee('Card quantity')
+            ->assertSee('Full card package payment')->assertSee('Whose event is first?');
+        $this->post('/tempahan/royalicious', $payload)->assertRedirect('https://www.billplz-sandbox.com/bills/quantity-bill');
+        $order = Order::query()->sole();
+        $this->assertSame($plan, $order->payment_plan);
+        $this->assertSame($count * 100, $order->card_quantity);
+        $this->assertSame($amount, (string) $order->payments()->sole()->amount);
+        $this->assertSame(100, $order->packageSides()->firstWhere('side', 'PEREMPUAN')->card_quantity);
+        if ($count === 2) {
+            $this->assertSame('FOLDED', $order->package_format);
+            $this->assertSame('PEREMPUAN', $order->first_event_side);
+            $this->assertSame(100, $order->packageSides()->firstWhere('side', 'LELAKI')->card_quantity);
+        }
+        Http::assertSentCount(1);
+        Http::assertSent(fn ($request): bool => (int) $request['amount'] === $sen);
+        $quote = app(BuildOrderPricingService::class)->quote($order);
+        $this->assertSame($amount, $quote['deposit_amount']);
+    }
+
+    public static function paymentChoices(): array
+    {
+        return [['DEPOSIT', 1, '50.00', 5000], ['FULL', 1, '148.00', 14800], ['DEPOSIT', 2, '100.00', 10000], ['FULL', 2, '188.00', 18800]];
+    }
+
+    public function test_unlisted_quantity_and_underpriced_deposit_never_create_a_payment(): void
+    {
+        $this->seed(KkkPackagePriceCatalogSeeder::class);
+        PriceCatalogItem::query()->where('code', 'JELATA_CARD_30')->update(['unit_price' => '49.00']);
+        Http::preventStrayRequests();
+        $this->post('/tempahan/royalicious', [...$this->payload(), 'card_quantity' => 999999])
+            ->assertSessionHasErrors('card_quantity');
+        $this->post('/tempahan/royalicious', [...$this->payload(), 'package_type' => 'JELATA', 'card_quantity' => 30])
+            ->assertSessionHasErrors('payment_plan');
+        Http::assertNothingSent();
+        $this->assertDatabaseCount('orders', 0);
+    }
+
     /** @return array<string, int|string> */
     private function payload(): array
     {
         return [
             'package_count' => 1, 'package_type' => 'PUTERI_MANIS', 'side' => 'PEREMPUAN',
+            'payment_plan' => 'DEPOSIT', 'card_quantity' => 100,
             'customer_name' => 'Pelanggan Ujian', 'customer_email' => 'test@example.com',
             'customer_phone' => '0123456789',
         ];
