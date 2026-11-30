@@ -37,6 +37,14 @@ class ResolveAutomaticAssigneeService
             ?? throw new RuntimeException('Please activate a production staff member to receive automatically assigned print jobs.');
     }
 
+    public function omLeader(): ?User
+    {
+        return $this->activeStaff(User::ROLE_OM)
+            ->where('is_om_lead', true)
+            ->orderBy('id')
+            ->first();
+    }
+
     private function activeStaff(string|array $roles): Builder
     {
         return User::query()
