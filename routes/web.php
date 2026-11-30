@@ -7,6 +7,7 @@ use App\Http\Controllers\Admin\AdminPasswordResetController;
 use App\Http\Controllers\Admin\AdminStaffController;
 use App\Http\Controllers\BalancePaymentReturnController;
 use App\Http\Controllers\BookingPaymentReturnController;
+use App\Http\Controllers\BrandBookingController;
 use App\Http\Controllers\CustomerBalanceReceiptController;
 use App\Http\Controllers\CustomerBillplzBalancePaymentController;
 use App\Http\Controllers\CustomerBookingPaymentController;
@@ -64,6 +65,14 @@ Route::get('/kalendar/jakim', [PublicCalendarController::class, 'convert'])
 
 Route::get('/tempah', [PublicOrderController::class, 'create'])
     ->name('public.orders.create');
+Route::get('/tempahan/{brand}', [BrandBookingController::class, 'create'])
+    ->whereIn('brand', ['kingkadkahwin', 'destinasi-raja-sehari', 'cetaking', 'royalicious'])
+    ->name('public.orders.brand-booking.create');
+Route::post('/tempahan/{brand}', [BrandBookingController::class, 'store'])
+    ->whereIn('brand', ['kingkadkahwin', 'destinasi-raja-sehari', 'cetaking', 'royalicious'])
+    ->middleware('throttle:6,1')->block(90, 10)
+    ->name('public.orders.brand-booking.store');
+
 Route::get('/tempah/{brand}', [PublicOrderController::class, 'create'])
     ->whereIn('brand', ['kingkadkahwin', 'destinasi-raja-sehari', 'cetaking', 'royalicious'])
     ->name('public.orders.create.brand');
