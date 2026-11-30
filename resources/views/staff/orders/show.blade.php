@@ -144,7 +144,8 @@
                         {{ $order->package_count }}
                         {{ $order->package_count === 1 ? 'package' : 'packages' }}
                     </div>
-                    @if ($order->invoice && (auth()->user()->isAdmin() || auth()->user()->hasStaffRole(\App\Models\User::ROLE_OM)))
+                    @if ($order->invoice && (auth()->user()->isAdmin() || auth()->user()->hasStaffRole(\App\Models\User::ROLE_OM) || auth()->user()->hasStaffRole(\App\Models\User::ROLE_PRODUCTION)))
+                        <a class="staff-button" href="{{ route(request()->routeIs('admin.orders.*') ? 'admin.invoices.print' : 'staff.invoices.print', $order->invoice) }}" target="_blank" rel="noopener">View Invoice</a>
                         <a class="staff-button staff-button-primary" href="{{ route(request()->routeIs('admin.orders.*') ? 'admin.invoices.download' : 'staff.invoices.download', $order->invoice) }}">
                             Download Invoice
                         </a>
@@ -933,12 +934,12 @@
             </section>
             @endif
 
-            @if (($canAssignProduction ?? false) && ! $order->isAssignmentLocked() && auth()->user()->isOperationManagement() && ! request()->attributes->get('staff_overview_mode', false))
+            @if (($canAssignProduction ?? false) && ! $order->isAssignmentLocked() && (auth()->user()->isOperationManagement() || (auth()->user()->isProductionLeader() && (int) $order->printing_assigned_user_id === (int) auth()->id())) && ! request()->attributes->get('staff_overview_mode', false))
                 <section class="staff-section">
                     <h2 class="staff-section-title">Production Assignment</h2>
 
                     <div class="staff-work-grid">
-                        <form method="POST" action="{{ route($operationRoutePrefix.'orders.assign-printing', $order) }}" class="staff-card staff-assignment-form js-staff-confirmation-form js-async-assignment" data-confirm-assignment="Production Staff" data-confirm-mode="{{ $order->printing_assigned_user_id ? 'reassign' : 'assign' }}">
+                        <form method="POST" action="{{ route($operationRoutePrefix.'orders.assign-printing', $order) }}" class="staff-card staff-assignment-form js-staff-confirmation-form {{ auth()->user()->isProductionLeader() ? '' : 'js-async-assignment' }}" data-confirm-assignment="Production Staff" data-confirm-mode="{{ $order->printing_assigned_user_id ? 'reassign' : 'assign' }}">
                             @csrf
                             <div class="staff-card-heading">
                                 <h3>Production Staff</h3>
@@ -952,11 +953,12 @@
                                         <option value="{{ $staff->id }}" @selected($order->printing_assigned_user_id === $staff->id)>{{ $staff->name }}</option>
                                     @endforeach
                                 </select>
-                                <button type="submit" class="staff-button staff-button-small">{{ $order->printing_assigned_user_id ? 'Reassign' : 'Assign' }}</button>
+                                <button type="submit" class="staff-button staff-button-small" @disabled($productionStaff->isEmpty())>{{ $order->printing_assigned_user_id ? 'Reassign' : 'Assign' }}</button>
                             </div>
                         </form>
                     </div>
 
+                    @if (auth()->user()->isOperationManagement())
                     <h2 class="staff-section-title">Assign Operations Management to Packing</h2>
 
                     <div class="staff-work-grid">
@@ -978,6 +980,7 @@
                             </div>
                         </form>
                     </div>
+                    @endif
                 </section>
             @endif
 

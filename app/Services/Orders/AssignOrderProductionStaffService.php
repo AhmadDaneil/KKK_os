@@ -20,7 +20,14 @@ class AssignOrderProductionStaffService
     public function assignPrinting(Order $order, User $assignee, User $actor): Order
     {
         return DB::transaction(function () use ($order, $assignee, $actor): Order {
-            $order->refresh();
+            $order = Order::query()->whereKey($order->id)->lockForUpdate()->firstOrFail();
+            abort_if($order->isAssignmentLocked(), 422, 'Completed or closed orders cannot be reassigned.');
+            if ($actor->isProductionLeader()) {
+                abort_unless((int) $order->printing_assigned_user_id === (int) $actor->id
+                    && $assignee->isActiveStaff()
+                    && $assignee->role === User::ROLE_PRODUCTION
+                    && ! $assignee->is_primary_production, 403);
+            }
             $previousUserId = $order->printing_assigned_user_id;
 
             $order->update(['printing_assigned_user_id' => $assignee->id]);

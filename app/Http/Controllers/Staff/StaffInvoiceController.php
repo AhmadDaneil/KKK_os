@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Staff;
 use App\Http\Controllers\Controller;
 use App\Models\Invoice;
 use App\Models\Order;
+use App\Models\User;
 use App\Services\Invoices\BuildInvoiceLineItemsService;
 use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Http\Response;
@@ -34,6 +35,13 @@ class StaffInvoiceController extends Controller
     /** @return array<string, mixed> */
     private function invoiceViewData(Invoice $invoice): array
     {
+        $user = request()->user();
+        $order = $invoice->order;
+        abort_unless($user->isOperationManagement()
+            || ($user->hasStaffRole(User::ROLE_PRODUCTION)
+                && ((int) $order->printing_assigned_user_id === (int) $user->id
+                    || $order->printJobs()->where('assigned_user_id', $user->id)->exists())), 404);
+
         $lineItems = app(BuildInvoiceLineItemsService::class);
         $invoice->loadMissing([
             'order.items',

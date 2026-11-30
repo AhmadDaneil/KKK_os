@@ -18,12 +18,19 @@ class StaffOrderProductionAssignmentController extends Controller
         Order $order,
         AssignOrderProductionStaffService $service
     ): RedirectResponse|JsonResponse {
-        $this->authorizeManager($request);
+        abort_unless($request->user()->isOperationManagement()
+            || ($request->user()->isProductionLeader()
+                && (int) $order->printing_assigned_user_id === (int) $request->user()->id), 403);
         $this->ensureOrderIsAssignable($order);
         $this->ensureDesignIsApproved($order);
         $assignee = $this->validatedAssignee($request, User::ROLE_PRODUCTION);
 
         $service->assignPrinting($order, $assignee, $request->user());
+
+        if ($request->user()->isProductionLeader()) {
+            return redirect()->route('staff.orders.index', ['workstream' => 'printing'])
+                ->with('status', 'Production staff assigned successfully.');
+        }
 
         return $this->assignmentResponse($request, 'Production staff assigned successfully.', $assignee);
     }
@@ -79,6 +86,7 @@ class StaffOrderProductionAssignmentController extends Controller
                     fn ($query) => $query
                         ->where('role', $role)
                         ->where('is_active', true)
+                        ->when($request->user()->isProductionLeader(), fn ($query) => $query->where('is_primary_production', false))
                 ),
             ],
         ]);

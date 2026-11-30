@@ -335,6 +335,15 @@ class StaffOrderController extends Controller
                 ->get(['id', 'name', 'is_design_lead']);
         }
 
+        if ($user->isProductionLeader() && ! $request->attributes->get('staff_overview_mode', false)) {
+            $assignmentOptions['productionStaff'] = User::query()
+                ->where('role', User::ROLE_PRODUCTION)
+                ->where('is_active', true)
+                ->where('is_primary_production', false)
+                ->orderBy('name')
+                ->get(['id', 'name']);
+        }
+
         return view('staff.orders.show', [
             'order' => $order,
             'orderProgress' => $progressBuilder->build($order),

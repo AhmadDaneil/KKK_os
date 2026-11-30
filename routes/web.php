@@ -337,6 +337,16 @@ Route::middleware(['auth:staff', 'active.staff'])
             ->middleware('staff.role:ADMIN,'.User::ROLE_OM.','.User::ROLE_DESIGNER)
             ->name('design-jobs.assign');
 
+        Route::get('/invoices/{invoice}/print', [StaffInvoiceController::class, 'print'])
+            ->middleware('staff.role:ADMIN,'.User::ROLE_OM.','.User::ROLE_PRODUCTION)
+            ->name('invoices.print');
+        Route::get('/invoices/{invoice}/download', [StaffInvoiceController::class, 'download'])
+            ->middleware('staff.role:ADMIN,'.User::ROLE_OM.','.User::ROLE_PRODUCTION)
+            ->name('invoices.download');
+        Route::post('/orders/{order}/assign-printing', [StaffOrderProductionAssignmentController::class, 'assignPrinting'])
+            ->middleware('staff.role:ADMIN,'.User::ROLE_OM.','.User::ROLE_PRODUCTION)
+            ->name('orders.assign-printing');
+
         Route::post('/orders/{order}/progress-updates', [StaffOrderProgressUpdateController::class, 'store'])
             ->middleware('staff.role:DESIGNER,PRODUCTION,'.User::ROLE_OM)
             ->name('orders.progress-updates.store');
@@ -351,18 +361,10 @@ Route::middleware(['auth:staff', 'active.staff'])
         */
 
         Route::middleware('staff.role:ADMIN,'.User::ROLE_OM)->group(function () {
-            Route::get('/invoices/{invoice}/print', [StaffInvoiceController::class, 'print'])
-                ->middleware('staff.role:ADMIN,'.User::ROLE_OM)
-                ->name('invoices.print');
-            Route::get('/invoices/{invoice}/download', [StaffInvoiceController::class, 'download'])
-                ->middleware('staff.role:ADMIN,'.User::ROLE_OM)
-                ->name('invoices.download');
             Route::delete('/orders/{orderId}', [StaffOrderDeletionController::class, 'destroy'])
                 ->name('orders.destroy');
             Route::post('/orders/{order}/cancel', [StaffOrderLifecycleController::class, 'cancel'])
                 ->name('orders.cancel');
-            Route::post('/orders/{order}/assign-printing', [StaffOrderProductionAssignmentController::class, 'assignPrinting'])
-                ->name('orders.assign-printing');
             Route::post('/orders/{order}/assign-packing-fulfilment', [StaffOrderProductionAssignmentController::class, 'assignPackingAndFulfilment'])
                 ->name('orders.assign-packing-fulfilment');
             Route::post(
