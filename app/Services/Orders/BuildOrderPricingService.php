@@ -58,7 +58,8 @@ class BuildOrderPricingService
         $addOnCents = $addOnItems->sum(fn (OrderItem $item): int => $this->toCents((string) $item->line_total));
         $delivery = $this->postageCalculator->quote($order);
         $postageCents = $this->toCents($delivery['amount']);
-        $depositCents = $this->toCents((string) $profile->deposit_value);
+        $depositCents = $order->source === 'WABOT' && $order->payment_plan === 'FULL'
+            ? $packageCents : $this->toCents((string) $profile->deposit_value);
 
         if ($depositCents > ($packageCents + $addOnCents + $postageCents)) {
             throw ValidationException::withMessages([

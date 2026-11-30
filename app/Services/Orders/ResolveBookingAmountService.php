@@ -8,6 +8,8 @@ use Illuminate\Validation\ValidationException;
 
 class ResolveBookingAmountService
 {
+    public function __construct(private ResolvePackagePriceService $packagePriceResolver) {}
+
     /** @return array{amount: string, currency: string, profile: OrderPricingProfile} */
     public function resolve(Order $order): array
     {
@@ -38,7 +40,8 @@ class ResolveBookingAmountService
         }
 
         return [
-            'amount' => $expectedAmount,
+            'amount' => $order->source === 'WABOT' && $order->payment_plan === 'FULL'
+                ? $this->packagePriceResolver->resolve($order)['amount'] : $expectedAmount,
             'currency' => $profile->currency,
             'profile' => $profile,
         ];
