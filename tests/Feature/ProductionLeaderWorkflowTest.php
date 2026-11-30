@@ -83,7 +83,7 @@ class ProductionLeaderWorkflowTest extends TestCase
         $this->assertSame($leader->id, $event->actor_user_id);
         $this->assertSame($leader->id, $event->metadata['previous_assigned_user_id']);
         $this->assertSame($worker->id, $event->metadata['assigned_user_id']);
-        $this->get(route('staff.invoices.print', $order->invoice))->assertNotFound();
+        $this->get(route('staff.invoices.print', $order->invoice))->assertOk();
         $this->post(route('staff.orders.assign-printing', $order), ['assigned_user_id' => $worker->id])->assertForbidden();
         $this->actingAs($worker, 'staff')->get(route('staff.orders.index', ['workstream' => 'printing']))->assertSee($order->order_id);
         $this->get(route('staff.orders.show', $order->order_id))

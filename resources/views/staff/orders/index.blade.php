@@ -139,6 +139,8 @@
                     <p>
                         @if (auth()->user()->canMonitorAllDepartments())
                             {{ $attentionDescriptions[$attention] ?? $workstreamDescriptions[$workstream] ?? 'Monitor all orders and operational work in KKK OS.' }}
+                        @elseif (auth()->user()->isProductionLeader())
+                            {{ $workstream === 'printing' ? 'View production work assigned to you.' : 'View all orders in read-only mode and access their available invoices.' }}
                         @else
                             View orders with work assigned to you.
                         @endif
@@ -259,6 +261,10 @@
                             >
                                 Open &rarr;
                             </a>
+                            @if (auth()->user()->isProductionLeader() && $order->invoice?->issued_at && $order->booking_payment_status === 'PAID')
+                                <a href="{{ route('staff.invoices.print', $order->invoice) }}" class="staff-button staff-button-small" target="_blank" rel="noopener">View Invoice</a>
+                                <a href="{{ route('staff.invoices.download', $order->invoice) }}" class="staff-button staff-button-small">Download Invoice</a>
+                            @endif
 
                             @if (
                                 $order->status === 'DETAILS_INCOMPLETE'
@@ -282,7 +288,7 @@
                     <div class="staff-empty">
                         @if ($workstream)
                             No active orders in the {{ $workstreamLabel }} queue.
-                        @elseif (auth()->user()->canMonitorAllDepartments())
+                        @elseif (auth()->user()->canMonitorAllDepartments() || auth()->user()->isProductionLeader())
                             No orders available.
                         @else
                             No orders assigned to you.
