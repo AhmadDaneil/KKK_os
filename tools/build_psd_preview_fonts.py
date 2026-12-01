@@ -295,11 +295,11 @@ def build(catalog: dict[str, Any]) -> tuple[str, str, list[dict[str, Any]]]:
                 couple = ".desa-card-custom-couple" if slot == "card-front" else ".desa-product-copy-couple"
                 geometry.append(root + " " + couple + " { position: absolute !important; inset: 0 !important; width: 100% !important; height: 100% !important; margin: 0 !important; display: block !important; transform: none !important; }")
                 horizontal = abs(centers[0][1] - centers[1][1]) < max(b[2] - b[0] for b in boxes) * 0.65
-                # Minimalist, Songket, and Islamic use each name's source text box.
-                # Their Master artwork intentionally lets names cross the ampersand;
-                # anchoring outside it moves the lower Islamic name onto the calendar.
+                # Minimalist, Songket, Islamic, and Garden use each name's source
+                # text box. Their Master artwork lets names cross the ampersand;
+                # anchoring outside it can move Garden names toward the calendar.
                 anchors = None
-                if not code.startswith(("CKM-", "CKS-", "CKI-")) or code == "CKM-011":
+                if not code.startswith(("CKM-", "CKS-", "CKI-", "CKG-")) or code == "CKM-011":
                     anchors = (horizontal_name_anchors(product, fields, slot, code)
                                or vertical_name_anchors(product, fields, slot, code))
                 for index, (box, center) in enumerate(zip(boxes, centers)):

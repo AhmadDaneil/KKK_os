@@ -34,7 +34,7 @@ def layer(index: int, name: str, font: str = "", flags: int = 0, section=None) -
 
 
 class PsdPreviewFontAuditTest(unittest.TestCase):
-    def test_minimalist_songket_and_islamic_names_use_master_text_boxes(self):
+    def test_minimalist_songket_islamic_and_garden_names_use_master_text_boxes(self):
         selected = {
             "&": {"rect": [220, 470, 280, 530]},
             "singkatanlelaki": {"font": "Belladonia", "layer": 1, "groups": [],
@@ -44,7 +44,7 @@ class PsdPreviewFontAuditTest(unittest.TestCase):
                                       "rect": [210, 600, 310, 900],
                                       "runs": [{"text": "Awanis", "pixel_size": 100}]},
         }
-        for code in ("CKM-900", "CKS-900", "CKI-900"):
+        for code in ("CKM-900", "CKS-900", "CKI-900", "CKG-900"):
             with self.subTest(code=code):
                 _, css, _ = builder.build({code: {"items": {"kad depan": {
                     "width": 1000, "height": 1000, "selected": selected}}}})
