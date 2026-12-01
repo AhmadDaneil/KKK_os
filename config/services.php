@@ -50,10 +50,10 @@ return [
 
     'wabot' => [
         'progress_notifications' => [
-            'enabled' => env('WABOT_PROGRESS_NOTIFICATIONS_ENABLED', false),
+            'enabled' => env('WABOT_PROGRESS_NOTIFICATIONS_ENABLED', true),
             'public_url' => env('WABOT_PROGRESS_NOTIFICATIONS_PUBLIC_URL', env('APP_URL')),
             'templates' => [
-                'royalicious' => env('WABOT_PROGRESS_NOTIFICATIONS_ROYALICIOUS_TEMPLATE', ''),
+                'royalicious' => env('WABOT_PROGRESS_NOTIFICATIONS_ROYALICIOUS_TEMPLATE', 'order_progress_update'),
                 'kingkadkahwin' => env('WABOT_PROGRESS_NOTIFICATIONS_KINGKADKAHWIN_TEMPLATE', ''),
                 'destinasi-raja-sehari' => env('WABOT_PROGRESS_NOTIFICATIONS_DRS_TEMPLATE', ''),
                 'cetaking' => env('WABOT_PROGRESS_NOTIFICATIONS_CETAKING_TEMPLATE', ''),
