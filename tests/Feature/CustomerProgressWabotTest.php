@@ -174,6 +174,24 @@ class CustomerProgressWabotTest extends TestCase
         Http::assertNothingSent();
     }
 
+    public function test_addon_payments_each_notify_once_without_rewinding_production(): void
+    {
+        Http::fake(['wabot.example.test/api/send' => Http::response(['status' => 'success'])]);
+        $order = $this->order();
+        $order->updateQuietly(['status' => 'PRINTED']);
+        $payment = $order->payments()->create([
+            'payment_type' => 'BALANCE', 'provider' => 'BILLPLZ',
+            'provider_reference' => 'addon-test', 'amount' => '39.00',
+            'currency' => 'MYR', 'status' => 'PAID', 'paid_at' => now(),
+        ]);
+        $notifications = app(CustomerOrderWabotNotificationService::class);
+        $this->assertTrue($notifications->queueStatusUpdate($order, 'ADDON_PAID', $payment->id));
+        $this->assertFalse($notifications->queueStatusUpdate($order, 'ADDON_PAID', $payment->id));
+        $this->assertSame('PRINTED', $order->fresh()->status);
+        Http::assertSentCount(1);
+        Http::assertSent(fn ($request): bool => str_contains($request['variables'][2], 'Add-On'));
+    }
+
     private function order(): Order
     {
         $order = Order::create([

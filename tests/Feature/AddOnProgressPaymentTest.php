@@ -58,11 +58,28 @@ class AddOnProgressPaymentTest extends TestCase
         Http::assertSent(fn ($request): bool => (int) $request->data()['amount'] === 1000);
         Http::assertSentCount(1);
 
+        config([
+            'queue.default' => 'sync',
+            'services.wabot.progress_notifications.enabled' => true,
+            'services.wabot.progress_notifications.public_url' => 'https://167.71.196.30',
+            'services.wabot.progress_notifications.templates.royalicious' => 'order_progress_update',
+            'services.wabot.channels.royalicious.instance_id' => 'test-bot',
+            'services.wabot.channels.royalicious.access_token' => 'test-token',
+            'services.wabot.base_url' => 'https://wabot.example.test',
+        ]);
+        $order->updateQuietly(['wabot_channel' => 'royalicious']);
+        Http::fake(['wabot.example.test/api/send' => Http::response(['status' => 'success'])]);
+
         app(HandlePaymentCallbackService::class)->handle([
             'provider' => 'BILLPLZ', 'provider_reference' => 'hanger-bill', 'status' => 'PAID', 'amount_sen' => 1000,
         ]);
         $this->assertSame('PRINTED', $order->fresh()->status);
         $this->assertSame('0.00', $order->pricingSnapshot()->value('outstanding_amount'));
+        $this->assertDatabaseHas('wabot_message_logs', [
+            'payment_transaction_id' => $payment->id,
+            'message_type' => 'ORDER_PROGRESS_ADDON_PAYMENT_COMPLETE',
+            'status' => 'ACCEPTED',
+        ]);
         $this->assertSame('198.00', $order->invoice()->value('amount_paid'));
         $this->get(route('public.orders.progress', ['order_id' => $order->order_id]))
             ->assertDontSee('Pay remaining balance');

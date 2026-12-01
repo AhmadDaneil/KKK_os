@@ -15,6 +15,7 @@ class CustomerOrderWabotNotificationService
         'DESIGN_APPROVED' => 'DESIGN_COMPLETE',
         'BALANCE_PENDING' => 'DESIGN_COMPLETE',
         'PAID' => 'PAYMENT_COMPLETE',
+        'ADDON_PAID' => 'ADDON_PAYMENT_COMPLETE',
         'READY_FOR_PRINT' => 'PAYMENT_COMPLETE',
         'PRINTED' => 'PRINT_COMPLETE',
         'READY_FOR_PACKING' => 'PRINT_COMPLETE',
@@ -26,6 +27,7 @@ class CustomerOrderWabotNotificationService
     ];
 
     private const MESSAGES = [
+        'ADDON_PAYMENT_COMPLETE' => 'Bayaran Add-On anda telah diterima dan disahkan. Terima kasih.',
         'DETAILS_COMPLETE' => 'Maklumat tempahan dan deposit telah disahkan. Tempahan anda sedia untuk proses design.',
         'DESIGN_COMPLETE' => 'Proses design telah selesai. Sila semak tempahan untuk tindakan dan bayaran baki jika masih ada.',
         'PAYMENT_COMPLETE' => 'Bayaran penuh telah disahkan. Tempahan anda sedia untuk proses cetakan.',
@@ -41,7 +43,7 @@ class CustomerOrderWabotNotificationService
         private readonly NormalizeCustomerPhoneService $phones,
     ) {}
 
-    public function queueStatusUpdate(Order $order, string $status): bool
+    public function queueStatusUpdate(Order $order, string $status, ?int $paymentId = null): bool
     {
         $milestone = self::MILESTONES[$status] ?? null;
         $channel = (string) ($order->wabot_channel ?: 'kingkadkahwin');
@@ -54,7 +56,9 @@ class CustomerOrderWabotNotificationService
             return false;
         }
 
-        $payment = $order->payments()->where('payment_type', 'BOOKING_DEPOSIT')
+        $payment = $order->payments()
+            ->when($paymentId !== null, fn ($query) => $query->whereKey($paymentId),
+                fn ($query) => $query->where('payment_type', 'BOOKING_DEPOSIT'))
             ->where('status', 'PAID')->orderBy('id')->first();
         if ($payment === null) {
             return false;
@@ -87,7 +91,7 @@ class CustomerOrderWabotNotificationService
         $channel = (string) ($order->wabot_channel ?: 'kingkadkahwin');
         $milestone = substr($log->message_type, strlen('ORDER_PROGRESS_'));
         if (! isset(self::MESSAGES[$milestone]) || ! $this->isReady($channel)
-            || $order->booking_payment_status !== 'PAID' || $order->isTerminalOperationalStatus()) {
+            || $order->booking_payment_status !== 'PAID' || $order->status === 'CANCELLED') {
             $log->update(['status' => 'SKIPPED', 'error_code' => 'PROGRESS_NOT_DELIVERABLE']);
 
             return;
@@ -105,9 +109,13 @@ class CustomerOrderWabotNotificationService
         $publicUrl = rtrim((string) config('services.wabot.progress_notifications.public_url'), '/');
         $url = $publicUrl.route('public.orders.progress', ['order_id' => $reference], false);
         $name = preg_replace('/\\s+/u', ' ', trim((string) $order->customer_name)) ?: 'Pelanggan';
+        $message = self::MESSAGES[$milestone];
+        if ($milestone === 'COMPLETE' && $order->fulfilmentJob?->method === 'COURIER' && $order->fulfilmentJob->shipped_at) {
+            $message = self::MESSAGES['SHIPPED'].' Nombor tracking: '.$order->fulfilmentJob->tracking_number;
+        }
         $result = $this->wabot->sendTemplate($channel, $log->phone,
             (string) config("services.wabot.progress_notifications.templates.{$channel}"),
-            [$name, $reference, self::MESSAGES[$milestone], $url]);
+            [$name, $reference, $message, $url]);
         $body = json_decode((string) $result['response'], true);
         $accepted = $result['success'] && is_array($body)
             && (in_array($body['status'] ?? null, ['success', true], true) || ($body['success'] ?? null) === true);
