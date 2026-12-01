@@ -42,6 +42,21 @@
         @empty
             <p>No Add-Ons added yet.</p>
         @endforelse
+        @if ($canSubmitAddOnReminder)
+            <form
+                method="POST"
+                action="{{ route('staff.orders.add-ons.submit', $order) }}"
+                class="staff-workflow-form js-staff-confirmation-form"
+                data-confirm-title="Submit Add-On to customer?"
+                data-confirm-message="Wabot akan menghantar senarai Add-On dan baki bayaran terkini kepada customer untuk pembayaran."
+                data-confirm-button="Submit Add-On"
+            >
+                @csrf
+                <input type="hidden" name="request_id" value="{{ (string) \Illuminate\Support\Str::uuid() }}">
+                <button class="staff-button" type="submit">Submit Add-On</button>
+            </form>
+        @endif
+        @error('add_on_reminder')<p role="alert">{{ $message }}</p>@enderror
     </div>
 </section>
 <script>
@@ -64,3 +79,4 @@
     update(false);
 })();
 </script>
+
