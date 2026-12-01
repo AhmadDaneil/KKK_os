@@ -47,13 +47,13 @@
                 method="POST"
                 action="{{ route('staff.orders.add-ons.submit', $order) }}"
                 class="staff-workflow-form js-staff-confirmation-form"
-                data-confirm-title="Submit Add-On to customer?"
+                data-confirm-title="Send Add-On Payment Reminder?"
                 data-confirm-message="Wabot akan menghantar senarai Add-On dan baki bayaran terkini kepada customer untuk pembayaran."
-                data-confirm-button="Submit Add-On"
+                data-confirm-button="Send Reminder"
             >
                 @csrf
                 <input type="hidden" name="request_id" value="{{ (string) \Illuminate\Support\Str::uuid() }}">
-                <button class="staff-button" type="submit">Submit Add-On</button>
+                <button class="staff-button" type="submit">Add-on Payment Reminder</button>
             </form>
         @endif
         @error('add_on_reminder')<p role="alert">{{ $message }}</p>@enderror
