@@ -997,7 +997,7 @@ class StaffOrderVisibilityTest extends TestCase
         $this->assertIsString($contents);
         $this->assertStringStartsWith("\xEF\xBB\xBF", $contents);
         $this->assertStringContainsString('noinvoice,qtykad,tema,designcode', $contents);
-        $this->assertStringContainsString($order->order_id, $contents);
+        $this->assertStringContainsString($expectedReference ?? $order->order_id, $contents);
     }
 
     public function test_assigned_designer_can_launch_photoshop_but_other_designer_cannot(): void
