@@ -985,6 +985,11 @@ class StaffOrderVisibilityTest extends TestCase
 
         app(AssignDesignJobService::class)->assign($job, $designer, $admin);
 
+        $this->actingAs($designer, 'staff')
+            ->get(route('staff.orders.show', ['orderId' => $order->order_id]))
+            ->assertOk()
+            ->assertSee('data-save-filename="'.($expectedReference ?? $order->order_id).'_READY_TO_MERGE.csv"', false);
+
         $response = $this->actingAs($designer, 'staff')
             ->get(route('staff.orders.photoshop.csv', $order));
 
