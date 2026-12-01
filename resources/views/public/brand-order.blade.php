@@ -164,7 +164,15 @@
             @endunless
 
             @error('payment')<p class="field-error" role="alert">{{ $message }}</p>@enderror
-            <button class="button button-primary submit-button" type="submit">{{ $quantityStep ? 'Continue to payment →' : 'Continue →' }}</button>
+            <button class="button button-primary submit-button" type="submit" data-booking-submit>
+                @if ($quantityStep)
+                    {{ $brand === 'royalicious' && $bookingDetails['payment_plan'] === 'FULL' ? 'Pay & Create Order →' : 'Continue to payment →' }}
+                @elseif ($brand === 'royalicious')
+                    {{ old('payment_plan', 'DEPOSIT') === 'DEPOSIT' ? 'Pay & Create Order →' : 'Continue to card quantities →' }}
+                @else
+                    Continue →
+                @endif
+            </button>
             <p class="privacy-note">Your confirmed order reference will begin with {{ $referencePrefix }}. Postage and add-ons are calculated separately.</p>
         </form>
     </main>
@@ -188,7 +196,15 @@
             function updatePaymentHelp() {
                 document.getElementById('booking-payment-help').textContent = paymentPlan.value === 'FULL'
                     ? 'Choose card quantity on the next page, then pay the full card package price. Postage and add-ons are excluded from this checkout.'
-                    : 'Pay RM50 for one package or RM100 for two packages now. Any remaining card balance is due after design approval. Postage and add-ons are excluded from this checkout.';
+                    : (@json($brand === 'royalicious')
+                        ? 'Pay RM50 for one package or RM100 for two packages now. After payment, complete your card quantity and order details. Any remaining balance is due after design approval.'
+                        : 'Pay RM50 for one package or RM100 for two packages now. Any remaining card balance is due after design approval. Postage and add-ons are excluded from this checkout.');
+                const submitButton = document.querySelector('[data-booking-submit]');
+                if (submitButton && @json($brand === 'royalicious')) {
+                    submitButton.textContent = paymentPlan.value === 'DEPOSIT'
+                        ? 'Pay & Create Order →'
+                        : 'Continue to card quantities →';
+                }
             }
             paymentPlan.addEventListener('change', updatePaymentHelp);
             updatePaymentHelp();
