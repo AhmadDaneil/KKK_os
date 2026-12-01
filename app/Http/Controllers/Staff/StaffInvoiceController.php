@@ -55,6 +55,12 @@ class StaffInvoiceController extends Controller
         abort_if($invoice->issued_at === null || $invoice->order->booking_payment_status !== 'PAID', 404);
 
         $portalPrefix = request()->routeIs('admin.invoices.print') ? 'admin.' : 'staff.';
+        $depositAmount = $invoice->order->payments
+            ->where('payment_type', 'BOOKING_DEPOSIT')
+            ->where('status', 'PAID')
+            ->where('currency', $invoice->currency)
+            ->sum(fn ($payment): float => (float) $payment->amount);
+        $additionalPaymentAmount = max(0.0, round((float) $invoice->amount_paid - $depositAmount, 2));
 
         return [
             'invoice' => $invoice,
@@ -68,11 +74,8 @@ class StaffInvoiceController extends Controller
             'paymentAccountName' => config('invoice.payment_account_name'),
             'paymentAccountNumber' => config('invoice.payment_account_number'),
             'paymentInstruction' => config('invoice.payment_instruction'),
-            'depositAmount' => $invoice->order->payments
-                ->where('payment_type', 'BOOKING_DEPOSIT')
-                ->where('status', 'PAID')
-                ->where('currency', $invoice->currency)
-                ->sum(fn ($payment): float => (float) $payment->amount),
+            'depositAmount' => $depositAmount,
+            'additionalPaymentAmount' => $additionalPaymentAmount,
             'coupleNames' => $invoice->order->couples
                 ->map(fn ($couple): string => trim(implode(' & ', array_filter([
                     $couple->groom_name,
