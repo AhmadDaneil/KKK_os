@@ -4,7 +4,6 @@ namespace Tests\Feature\Staff;
 
 use App\Models\PackingJob;
 use App\Models\User;
-use App\Services\Packing\BuildPackingChecklistService;
 use App\Services\Design\ApproveArtworkService;
 use App\Services\Design\CreateArtworkVersionService;
 use App\Services\Design\InitializeDesignJobsForOrderService;
@@ -15,6 +14,7 @@ use App\Services\Orders\ConfirmOrderDetailsService;
 use App\Services\Orders\CreateOrderService;
 use App\Services\Orders\SaveOrderDraftService;
 use App\Services\Packing\AssignPackingJobService;
+use App\Services\Packing\BuildPackingChecklistService;
 use App\Services\Packing\InitializePackingJobForOrderService;
 use App\Services\Payments\CreateBalancePaymentService;
 use App\Services\Payments\HandlePaymentCallbackService;
@@ -216,7 +216,7 @@ class StaffPackingWorkflowTest extends TestCase
         $this->assertNotNull($job->packed_at);
         $this->assertNotNull($job->proof_storage_path);
         $this->assertSame('packing.jpg', $job->proof_original_name);
-        $this->assertSame('PACKED', $order->status);
+        $this->assertSame('READY_FOR_PICKUP', $order->status);
 
         $this->actingAs($operationManagement, 'staff')
             ->get(route('staff.packing-jobs.proof.show', $job))
@@ -290,7 +290,7 @@ class StaffPackingWorkflowTest extends TestCase
         $order->refresh();
 
         $this->assertSame('PACKED', $job->status);
-        $this->assertSame('PACKED', $order->status);
+        $this->assertSame('READY_FOR_PICKUP', $order->status);
 
         $this->assertTrue(
             $job->items()->get()->every(
@@ -1671,7 +1671,7 @@ class StaffPackingWorkflowTest extends TestCase
         $order->refresh();
         $fulfilmentJob->refresh();
 
-        $this->assertSame('PACKED', $order->status);
+        $this->assertSame('READY_FOR_PICKUP', $order->status);
         $this->assertSame('READY', $fulfilmentJob->status);
         $this->assertNull($fulfilmentJob->completion_reference);
         $this->assertNull($fulfilmentJob->collected_at);
@@ -1745,7 +1745,7 @@ class StaffPackingWorkflowTest extends TestCase
         $fulfilmentJob->refresh();
 
         $this->assertSame('PACKED', $job->status);
-        $this->assertSame('PACKED', $order->status);
+        $this->assertSame('READY_FOR_PICKUP', $order->status);
         $this->assertSame('READY', $fulfilmentJob->status);
         $this->assertNull($fulfilmentJob->completion_reference);
         $this->assertNull($fulfilmentJob->collected_at);

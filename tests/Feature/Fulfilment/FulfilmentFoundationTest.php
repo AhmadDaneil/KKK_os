@@ -57,7 +57,7 @@ class FulfilmentFoundationTest extends TestCase
         $this->assertDatabaseCount('fulfilment_jobs', 1);
         $this->assertSame('PICKUP', $job->method);
         $this->assertSame('READY', $job->status);
-        $this->assertSame('PACKED', $order->fresh()->status);
+        $this->assertSame('READY_FOR_PICKUP', $order->fresh()->status);
     }
 
     public function test_courier_order_creates_one_ready_fulfilment_job(): void
