@@ -13,6 +13,7 @@ use App\Services\Orders\BuildOrderPricingService;
 use App\Services\Orders\ConfirmOrderDetailsService;
 use App\Services\Printing\InitializePrintJobsForOrderService;
 use App\Services\Printing\SyncOrderPrintStatusService;
+use App\Services\Wabot\CustomerOrderWabotNotificationService;
 use Carbon\CarbonImmutable;
 use Carbon\Exceptions\InvalidFormatException;
 use Illuminate\Support\Facades\DB;
@@ -101,6 +102,10 @@ class HandlePaymentCallbackService
                         $order->update([
                             'status' => $outstanding > 0 ? 'BALANCE_PENDING' : 'PAID',
                         ]);
+                    }
+                    if ($becamePaid && (bool) data_get($payment->metadata, 'preserve_workflow_status', false)) {
+                        app(CustomerOrderWabotNotificationService::class)
+                            ->queueStatusUpdate($order->fresh(), 'ADDON_PAID', $payment->id);
                     }
                 } elseif ($payment->payment_type === 'BOOKING_DEPOSIT') {
                     $order = $payment->order()

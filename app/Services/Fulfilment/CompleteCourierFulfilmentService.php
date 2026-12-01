@@ -99,12 +99,11 @@ class CompleteCourierFulfilmentService
                 'metadata' => [
                     'courier_provider' => trim($courierProvider),
                     'tracking_number' => trim($trackingNumber),
-                    'packing_proof_storage_path' =>
-                        $job->packingJob->proof_storage_path,
+                    'packing_proof_storage_path' => $job->packingJob->proof_storage_path,
                 ],
             ]);
 
-            $job->order()->update([
+            $job->order->update([
                 'status' => 'COMPLETED',
             ]);
 

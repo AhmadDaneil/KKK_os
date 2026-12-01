@@ -457,7 +457,8 @@ class StaffPackingWorkflowController extends Controller
     ): void {
         abort_unless(
             $request->user()->role === User::ROLE_OM
-                || $packingJob->assigned_user_id === $request->user()->id,
+                || $packingJob->assigned_user_id === $request->user()->id
+                || ($packingJob->assigned_user_id === null && $request->user()->isOperationManagement()),
             404
         );
     }
@@ -467,7 +468,8 @@ class StaffPackingWorkflowController extends Controller
         PackingJob $packingJob
     ): void {
         abort_unless(
-            $packingJob->assigned_user_id === $request->user()->id,
+            $packingJob->assigned_user_id === $request->user()->id
+                || ($packingJob->assigned_user_id === null && $request->user()->isOperationManagement()),
             404
         );
     }
