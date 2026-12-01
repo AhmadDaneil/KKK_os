@@ -8452,6 +8452,20 @@
     overflow: visible;
 }
 
+/* PSD name coordinates for every Desa item are measured against the complete
+   artwork. Override older per-theme name rows before applying those boxes. */
+:is(.wedding-card-front, .live-product)[data-design-artwork][data-design-code^="CKD-"][data-font-design-code][data-preview-artwork-slot]:not(.has-customer-photo):not(.has-live-customer-photo) :is(.desa-card-custom-couple, .desa-product-copy-couple) {
+    position: absolute !important;
+    inset: 0 !important;
+    width: 100% !important;
+    max-width: none !important;
+    height: 100% !important;
+    display: block !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    transform: none !important;
+}
+
 /* New catalog themes use centered banner copy, while couple names keep their
    per-design anchors above so the printed ampersand in each artwork stays put. */
 .live-product--banner[data-preview-artwork-slot="banner"][data-design-artwork][data-design-code^="CKS-"],
