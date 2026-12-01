@@ -1308,7 +1308,8 @@
                             @endif
                             @if (
                                 $order->packingJob
-                                && $order->packingJob->assigned_user_id === auth()->id()
+                                && ($order->packingJob->assigned_user_id === auth()->id()
+                                    || ($order->packingJob->assigned_user_id === null && auth()->user()->isOperationManagement()))
                                 && $order->fulfilmentJob->status === 'READY'
                             )
                                 <div class="staff-detail-group">
