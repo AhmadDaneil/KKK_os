@@ -29,8 +29,13 @@ class BrandBookingController extends Controller
         ])->header('Cache-Control', 'private, no-store');
     }
 
-    public function store(Request $request, string $brand): RedirectResponse
-    {
+    public function store(
+        Request $request,
+        string $brand,
+        CreateOrderService $orders,
+        NormalizeCustomerPhoneService $phones,
+        CreateBillplzBookingPaymentService $payments,
+    ): RedirectResponse {
         $this->channel($brand);
         $this->ensureCheckoutEnabled();
 
@@ -43,6 +48,48 @@ class BrandBookingController extends Controller
             'customer_email' => ['required', 'email', 'max:255'],
             'customer_phone' => ['required', 'string', 'regex:/^01\\d{8,9}$/'],
         ]);
+        if ($brand === 'royalicious' && $validated['payment_plan'] === 'DEPOSIT') {
+            $validated['customer_name'] = trim($validated['customer_name']);
+            $validated['customer_email'] = strtolower(trim($validated['customer_email']));
+            $validated['customer_phone'] = $phones->normalize($validated['customer_phone']);
+            $fingerprint = hash('sha256', json_encode($validated, JSON_THROW_ON_ERROR));
+            $sessionKey = "brand_bookings.{$brand}.{$fingerprint}";
+            $orderId = $request->session()->get($sessionKey);
+            $order = $orderId === null ? null : Order::query()
+                ->whereKey($orderId)
+                ->where('source', 'WABOT')
+                ->where('wabot_channel', $brand)
+                ->where('status', 'DETAILS_INCOMPLETE')
+                ->first();
+
+            if ($order === null) {
+                $order = $orders->create([
+                    ...$validated,
+                    'source' => 'WABOT',
+                    'wabot_channel' => $brand,
+                ]);
+                $request->session()->put($sessionKey, $order->id);
+            }
+
+            if ($order->booking_payment_status === 'PAID') {
+                $paidPayment = $order->payments()
+                    ->where('payment_type', 'BOOKING_DEPOSIT')
+                    ->where('status', 'PAID')
+                    ->latest('id')
+                    ->first();
+
+                if ($paidPayment !== null) {
+                    return redirect()->route('payments.booking.return', [
+                        'reference' => $paidPayment->public_reference,
+                    ]);
+                }
+            }
+
+            $checkout = $payments->create($order);
+
+            return redirect()->away($checkout['payment_url']);
+        }
+
         $request->session()->put("brand_booking_details.{$brand}", [
             'details' => $validated,
             'expires_at' => now()->addHours(2)->timestamp,
