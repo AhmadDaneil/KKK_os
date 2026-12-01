@@ -12,10 +12,11 @@ class InitializeFulfilmentJobForOrderService
     public function initialize(Order $order): FulfilmentJob
     {
         return DB::transaction(function () use ($order) {
-            $order->refresh();
+            $order = Order::query()->whereKey($order->id)->lockForUpdate()->firstOrFail();
             $order->load(['fulfilment', 'packingJob']);
 
-            if ($order->status !== 'PACKED') {
+            $alreadyReadyForPickup = $order->status === 'READY_FOR_PICKUP' && $order->fulfilment?->method === 'PICKUP';
+            if ($order->status !== 'PACKED' && ! $alreadyReadyForPickup) {
                 throw new RuntimeException(
                     "Order {$order->order_id} must be PACKED before fulfilment can be initialized."
                 );
@@ -70,6 +71,18 @@ class InitializeFulfilmentJobForOrderService
                     'metadata' => [
                         'method' => $job->method,
                     ],
+                ]);
+            }
+
+            if ($job->method === 'PICKUP' && $job->status === 'READY' && $order->status === 'PACKED') {
+                $order->update(['status' => 'READY_FOR_PICKUP']);
+                $order->statusEvents()->create([
+                    'event_type' => 'PICKUP_READY',
+                    'from_status' => 'PACKED',
+                    'to_status' => 'READY_FOR_PICKUP',
+                    'source' => 'SYSTEM',
+                    'occurred_at' => now(),
+                    'metadata' => ['fulfilment_job_id' => $job->id],
                 ]);
             }
 
