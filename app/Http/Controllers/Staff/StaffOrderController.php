@@ -361,6 +361,11 @@ class StaffOrderController extends Controller
             'staffOrderAddOns' => $user->canMonitorAllDepartments() ? $order->items()->where('item_type', 'ADDON')->get() : collect(),
             'addOnBlockingReason' => $user->canMonitorAllDepartments() ? $addOns->blockingReason($order) : null,
             'addOnRemovalBlockingReason' => $user->canMonitorAllDepartments() ? $addOns->blockingReason($order, forRemoval: true) : null,
+            'canSubmitAddOnReminder' => $user->isCustomerService()
+                && $order->items()->where('item_type', 'ADDON')->exists()
+                && $addOns->blockingReason($order) === null
+                && $order->payments()->exists()
+                && (float) ($order->invoice?->balance_due ?? 0) > 0,
             'packingChecklist' => $order->packingJob?->status === 'READY_FOR_PACKING' && $user->isOperationManagement()
                 ? $packingChecklist->build($order)
                 : [],
