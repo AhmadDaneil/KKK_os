@@ -198,6 +198,7 @@ class StaffOrderController extends Controller
                 'couples',
                 'fulfilment',
                 'payments',
+                'pricingSnapshot',
                 'invoice',
                 'confirmation',
                 'fulfilmentJob.events.actor',
@@ -365,7 +366,7 @@ class StaffOrderController extends Controller
                 && $order->items()->where('item_type', 'ADDON')->exists()
                 && $addOns->blockingReason($order) === null
                 && $order->payments()->exists()
-                && (float) ($order->invoice?->balance_due ?? 0) > 0,
+                && (float) ($order->pricingSnapshot?->outstanding_amount ?? 0) > 0,
             'packingChecklist' => $order->packingJob?->status === 'READY_FOR_PACKING' && $user->isOperationManagement()
                 ? $packingChecklist->build($order)
                 : [],
