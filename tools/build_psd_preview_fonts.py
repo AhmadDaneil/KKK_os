@@ -239,6 +239,13 @@ def build(catalog: dict[str, Any]) -> tuple[str, str, list[dict[str, Any]]]:
                 continue
             slot = SLOTS[item]
             fields = fields_for_item(product["selected"], slot)
+            if code == "CKN-001" and slot == "bunting" and len(fields) < 2:
+                # The first Nostalgia bunting has rasterized lettering in its
+                # PSD. Its exported Master uses the same text layout and fonts
+                # as CKN-002, so reuse that text geometry for the live copy.
+                reference = catalog.get("CKN-002", {}).get("items", {}).get("banting")
+                if reference:
+                    fields = fields_for_item(reference["selected"], slot)
             name_fields = [field for field in ("groom_display", "bride_display") if field in fields]
             name_sizes = [run.get("pixel_size", 0) for field in name_fields for run in fields[field].get("runs", []) if run.get("pixel_size", 0) > 0]
             shared_size = min(name_sizes) if name_sizes else 0
@@ -295,11 +302,11 @@ def build(catalog: dict[str, Any]) -> tuple[str, str, list[dict[str, Any]]]:
                 couple = ".desa-card-custom-couple" if slot == "card-front" else ".desa-product-copy-couple"
                 geometry.append(root + " " + couple + " { position: absolute !important; inset: 0 !important; width: 100% !important; height: 100% !important; margin: 0 !important; display: block !important; transform: none !important; }")
                 horizontal = abs(centers[0][1] - centers[1][1]) < max(b[2] - b[0] for b in boxes) * 0.65
-                # Minimalist, Songket, Islamic, and Garden use each name's source
-                # text box. Their Master artwork lets names cross the ampersand;
-                # anchoring outside it can move Garden names toward the calendar.
+                # These Master designs use each name's own text box. Their
+                # lettering crosses the decorative ampersand, while anchoring
+                # outside it can move names toward the calendar.
                 anchors = None
-                if not code.startswith(("CKM-", "CKS-", "CKI-", "CKG-")) or code == "CKM-011":
+                if not code.startswith(("CKM-", "CKS-", "CKI-", "CKG-", "CKN-")) or code == "CKM-011":
                     anchors = (horizontal_name_anchors(product, fields, slot, code)
                                or vertical_name_anchors(product, fields, slot, code))
                 for index, (box, center) in enumerate(zip(boxes, centers)):
