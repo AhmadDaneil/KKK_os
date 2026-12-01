@@ -15,6 +15,7 @@ use App\Services\Packing\InitializePackingJobForOrderService;
 use App\Services\Packing\StartPackingService;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Storage;
 use PHPUnit\Framework\Attributes\DataProvider;
 use Tests\TestCase;
@@ -28,6 +29,22 @@ class PackingChecklistCompletionTest extends TestCase
     {
         Storage::fake('local');
         [$order, $job, $om] = $this->packingOrder($count);
+        config([
+            'queue.default' => 'sync',
+            'services.wabot.progress_notifications.enabled' => true,
+            'services.wabot.progress_notifications.public_url' => 'https://167.71.196.30',
+            'services.wabot.progress_notifications.templates.royalicious' => 'order_progress_update',
+            'services.wabot.channels.royalicious.instance_id' => 'test-bot',
+            'services.wabot.channels.royalicious.access_token' => 'test-token',
+            'services.wabot.base_url' => 'https://wabot.example.test',
+        ]);
+        Http::preventStrayRequests();
+        Http::fake(['wabot.example.test/api/send' => Http::response(['status' => 'success'])]);
+        $order->updateQuietly(['customer_phone' => '0123456789', 'wabot_channel' => 'royalicious', 'booking_payment_status' => 'PAID']);
+        $order->payments()->create([
+            'payment_type' => 'BOOKING_DEPOSIT', 'provider' => 'TEST', 'amount' => '50.00',
+            'currency' => 'MYR', 'status' => 'PAID',
+        ]);
         $checks = $this->checks($order);
         $this->actingAs($om, 'staff')->post(route('staff.packing-jobs.start', $job), ['packing_checks' => $checks])
             ->assertSessionHasNoErrors();
@@ -43,7 +60,10 @@ class PackingChecklistCompletionTest extends TestCase
         ])->assertRedirect()->assertSessionHasNoErrors();
 
         $this->assertSame('PACKED', $job->fresh()->status);
-        $this->assertSame('PACKED', $order->fresh()->status);
+        $this->assertDatabaseHas('wabot_message_logs', [
+            'order_id' => $order->id, 'message_type' => 'ORDER_PROGRESS_PACK_COMPLETE', 'status' => 'ACCEPTED',
+        ]);
+        $this->assertSame('READY_FOR_PICKUP', $order->fresh()->status);
         $this->assertNotNull($job->fresh()->packed_at);
         Storage::disk('local')->assertExists($job->fresh()->proof_storage_path);
         $event = $job->events()->where('event_type', 'PACKING_COMPLETED')->sole();

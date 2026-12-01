@@ -57,7 +57,7 @@ class MarkPackingJobPackedService
                 ],
             ]);
 
-            $packingJob->order()->update([
+            $packingJob->order->update([
                 'status' => 'PACKED',
             ]);
 
