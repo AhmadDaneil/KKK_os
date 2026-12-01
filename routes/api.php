@@ -1,10 +1,11 @@
 <?php
 
-use App\Http\Controllers\Api\RoyaliciousAutomationProbeController;
-use App\Http\Controllers\Api\RoyaliciousBookingWebhookController;
-use App\Http\Controllers\Api\RoyaliciousProductionBookingWebhookController;
 use App\Http\Controllers\Api\CetakingBookingWebhookController;
 use App\Http\Controllers\Api\CetakingProductionBookingWebhookController;
+use App\Http\Controllers\Api\RoyaliciousAutomationProbeController;
+use App\Http\Controllers\Api\RoyaliciousBookingWebhookController;
+use App\Http\Controllers\Api\RoyaliciousOrderProgressController;
+use App\Http\Controllers\Api\RoyaliciousProductionBookingWebhookController;
 use App\Http\Controllers\Api\WabotBalancePaymentController;
 use App\Http\Controllers\Api\WabotBookingIntentController;
 use App\Http\Controllers\Api\WabotOrderController;
@@ -45,3 +46,7 @@ Route::middleware(['wabot.auth', 'throttle:60,1'])->prefix('/v1/wabot')->group(f
     Route::post('/orders/{orderId}/balance-payment', [WabotBalancePaymentController::class, 'store'])
         ->name('api.wabot.orders.balance-payment.store');
 });
+
+Route::get('/v1/public/royalicious/order-progress', RoyaliciousOrderProgressController::class)
+    ->middleware('throttle:20,1')
+    ->name('api.public.royalicious.order-progress');
