@@ -49,6 +49,16 @@ return [
     ],
 
     'wabot' => [
+        'progress_notifications' => [
+            'enabled' => env('WABOT_PROGRESS_NOTIFICATIONS_ENABLED', false),
+            'public_url' => env('WABOT_PROGRESS_NOTIFICATIONS_PUBLIC_URL', env('APP_URL')),
+            'templates' => [
+                'royalicious' => env('WABOT_PROGRESS_NOTIFICATIONS_ROYALICIOUS_TEMPLATE', ''),
+                'kingkadkahwin' => env('WABOT_PROGRESS_NOTIFICATIONS_KINGKADKAHWIN_TEMPLATE', ''),
+                'destinasi-raja-sehari' => env('WABOT_PROGRESS_NOTIFICATIONS_DRS_TEMPLATE', ''),
+                'cetaking' => env('WABOT_PROGRESS_NOTIFICATIONS_CETAKING_TEMPLATE', ''),
+            ],
+        ],
         'payment_reminders' => [
             'enabled' => env('WABOT_PAYMENT_REMINDERS_ENABLED', false),
             'test_mode' => env('WABOT_PAYMENT_REMINDERS_TEST_MODE', false),
