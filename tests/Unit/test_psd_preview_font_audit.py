@@ -34,7 +34,7 @@ def layer(index: int, name: str, font: str = "", flags: int = 0, section=None) -
 
 
 class PsdPreviewFontAuditTest(unittest.TestCase):
-    def test_minimalist_songket_islamic_and_garden_names_use_master_text_boxes(self):
+    def test_minimalist_songket_islamic_garden_and_nostalgia_names_use_master_text_boxes(self):
         selected = {
             "&": {"rect": [220, 470, 280, 530]},
             "singkatanlelaki": {"font": "Belladonia", "layer": 1, "groups": [],
@@ -44,7 +44,7 @@ class PsdPreviewFontAuditTest(unittest.TestCase):
                                       "rect": [210, 600, 310, 900],
                                       "runs": [{"text": "Awanis", "pixel_size": 100}]},
         }
-        for code in ("CKM-900", "CKS-900", "CKI-900", "CKG-900"):
+        for code in ("CKM-900", "CKS-900", "CKI-900", "CKG-900", "CKN-900"):
             with self.subTest(code=code):
                 _, css, _ = builder.build({code: {"items": {"kad depan": {
                     "width": 1000, "height": 1000, "selected": selected}}}})
@@ -58,6 +58,26 @@ class PsdPreviewFontAuditTest(unittest.TestCase):
                 self.assertIn("left: 75% !important", bride)
                 self.assertIn("top: 25.5% !important", groom)
                 self.assertIn("top: 25.5% !important", bride)
+
+    def test_rasterized_nostalgia_bunting_uses_adjacent_master_text_layout(self):
+        def source(rect, font="Belladonia"):
+            return {"font": font, "layer": 1, "groups": [], "rect": rect,
+                    "runs": [{"text": "Syafiq", "pixel_size": 120}]}
+
+        original = {"width": 1200, "height": 2400, "selected": {"&": source([580, 510, 790, 690])}}
+        reference = {"width": 1200, "height": 2400, "selected": {
+            "singkatanlelaki": source([600, 170, 800, 550]),
+            "singkatanperempuan": source([600, 600, 800, 1040]),
+            "walimatul urus": source([350, 300, 450, 900], "HandBoys"),
+        }}
+        common, items, _ = builder.build({
+            "CKN-001": {"items": {"banting": original}},
+            "CKN-002": {"items": {"banting": reference}},
+        })
+
+        self.assertIn('data-font-design-code="CKN-001"] .desa-product-copy-kicker', common)
+        self.assertIn('data-font-design-code="CKN-001"][data-design-artwork]', items)
+        self.assertIn('left: 30% !important', items)
 
     def test_islamic_lower_name_crosses_ampersand_above_calendar(self):
         def name(rect):
