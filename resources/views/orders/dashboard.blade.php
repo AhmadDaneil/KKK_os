@@ -2784,11 +2784,15 @@ document.addEventListener('DOMContentLoaded', function () {
                         : banner.classList.contains('live-product--arrow') ? 0.12
                         : banner.classList.contains('live-product--hanger') ? 0.24
                         : banner.classList.contains('live-product--sticker') ? 0.20 : 0.16;
+                    const isDesaMaster = banner.dataset.designCode?.startsWith('CKD-');
                     const sourceHeight = parseFloat(style.getPropertyValue('--psd-name-height'));
-                    const maximumHeight = banner.getBoundingClientRect().height * (sourceHeight > 0 ? sourceHeight / 100 : stackedHeight > 0 ? stackedHeight / 100 : heightRatio);
+                    const maximumHeight = banner.getBoundingClientRect().height * (sourceHeight > 0 ? sourceHeight / 100 * (isDesaMaster ? 1.05 : 1) : stackedHeight > 0 ? stackedHeight / 100 : heightRatio);
                     const fittedMaximumHeight = isPhotoBunting
                         ? Math.min(maximumHeight, banner.getBoundingClientRect().height * 0.08)
                         : maximumHeight;
+                    // Desa's Master lettering fills the PSD text boxes. The wider
+                    // safety margin used by other themes shrinks its sample names.
+                    const widthFitRatio = isDesaMaster ? 0.98 : 0.88;
                     let low = 0.1;
                     let high = fittedMaximumSize;
                     for (let step = 0; step < 16; step++) {
@@ -2801,7 +2805,7 @@ document.addEventListener('DOMContentLoaded', function () {
                             + (metrics.actualBoundingBoxDescent || 0);
                         const spacing = (parseFloat(style.letterSpacing) || 0) * size / parseFloat(style.fontSize);
                         const totalWidth = inkWidth + Math.max(0, name.textContent.trim().length - 1) * spacing;
-                        if (totalWidth <= availableWidth * 0.88 && inkHeight <= fittedMaximumHeight) {
+                        if (totalWidth <= availableWidth * widthFitRatio && inkHeight <= fittedMaximumHeight) {
                             low = size;
                         } else {
                             high = size;
@@ -2819,8 +2823,8 @@ document.addEventListener('DOMContentLoaded', function () {
                             - fittedMetrics.actualBoundingBoxAscent + fittedMetrics.actualBoundingBoxDescent) / 2;
                         name.style.translate = '0 ' + (-inkOffset) + 'px';
                     }
-                    if (fittedWidth > availableWidth * 0.88) {
-                        name.style.scale = String(availableWidth * 0.88 / fittedWidth);
+                    if (fittedWidth > availableWidth * widthFitRatio) {
+                        name.style.scale = String(availableWidth * widthFitRatio / fittedWidth);
                     }
                 });
                 const fittedNames = names.filter(name => name.textContent.trim() && parseFloat(name.style.fontSize) > 0);
