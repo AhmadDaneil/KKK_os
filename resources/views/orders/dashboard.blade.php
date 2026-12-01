@@ -1766,7 +1766,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
             const theme = value(prefix + '[design][theme]', 'songket').toLowerCase();
             const designCode = value(prefix + '[design][design_code]', '');
-            if (theme === 'songket' || theme === 'minimalist' || theme === 'islamic' || theme === 'garden' || theme === 'nostalgia') {
+            if (theme === 'songket' || theme === 'minimalist' || theme === 'islamic' || theme === 'garden' || theme === 'nostalgia' || theme === 'desa') {
                 const masterWeddingTitle = designCardTitle(cardTitle) === 'MAJLIS PERKAHWINAN';
                 scope.querySelectorAll('[data-preview-field="card_title_malay"]').forEach(function (title) {
                     const slot = title.closest('[data-preview-artwork-slot]')?.dataset.previewArtworkSlot;

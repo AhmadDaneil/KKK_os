@@ -306,7 +306,7 @@ def build(catalog: dict[str, Any]) -> tuple[str, str, list[dict[str, Any]]]:
                 # lettering crosses the decorative ampersand, while anchoring
                 # outside it can move names toward the calendar.
                 anchors = None
-                if not code.startswith(("CKM-", "CKS-", "CKI-", "CKG-", "CKN-")) or code == "CKM-011":
+                if not code.startswith(("CKM-", "CKS-", "CKI-", "CKG-", "CKN-", "CKD-")) or code == "CKM-011":
                     anchors = (horizontal_name_anchors(product, fields, slot, code)
                                or vertical_name_anchors(product, fields, slot, code))
                 for index, (box, center) in enumerate(zip(boxes, centers)):
