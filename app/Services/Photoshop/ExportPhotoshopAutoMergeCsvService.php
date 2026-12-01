@@ -65,7 +65,12 @@ class ExportPhotoshopAutoMergeCsvService
                     $mergeJob,
                     $quantityResolver($mergeJob)
                 );
-                $row['output_id'] = $hasMockup ? $mergeJob->job_id : '';
+                if ($order !== null) {
+                    $row['noinvoice'] = mb_strtoupper($order->displayCustomerReference() ?: $order->order_id, 'UTF-8');
+                }
+                $row['output_id'] = $hasMockup
+                    ? $row['noinvoice'].($mergeJob->side === 'LELAKI' ? '-L' : '-P')
+                    : '';
                 $row['jumlah_hantaran'] = '';
 
                 if (! $hasMockup) {

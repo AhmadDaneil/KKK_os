@@ -13,6 +13,7 @@ use App\Services\Photoshop\GeneratePhotoshopCsvForOrderService;
 use App\Services\Photoshop\UnresolvedCardQuantityProvider;
 use Database\Seeders\KkkPackagePriceCatalogSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use PHPUnit\Framework\Attributes\TestWith;
 use RuntimeException;
 use Tests\TestCase;
 
@@ -55,7 +56,7 @@ class PhotoshopProductionExportWiringTest extends TestCase
         $rows = $this->readCsv($path);
 
         $this->assertCount(2, $rows); // header + 1 data row
-        $this->assertCount(28, $rows[0]);
+        $this->assertCount(33, $rows[0]);
         $this->assertSame('200', $rows[1][1]);
         $this->assertSame('PEREMPUAN', $rows[1][5]);
     }
@@ -77,16 +78,17 @@ class PhotoshopProductionExportWiringTest extends TestCase
 
         $rows = $this->readCsv($path);
 
-        $this->assertCount(4, $rows); // header + L + P + Cek Hantaran
-        $this->assertCount(30, $rows[0]);
+        $this->assertCount(3, $rows); // header + L + P with embedded Cek Hantaran
+        $this->assertCount(33, $rows[0]);
 
         $data = collect(array_slice($rows, 1))
             ->mapWithKeys(fn ($row) => [$row[5] => $row]);
 
-        $this->assertSame(['CEK_HANTARAN', 'LELAKI', 'PEREMPUAN'], $data->keys()->sort()->values()->all());
+        $this->assertSame(['LELAKI', 'PEREMPUAN'], $data->keys()->sort()->values()->all());
         $this->assertSame('300', $data['LELAKI'][1]);
         $this->assertSame('500', $data['PEREMPUAN'][1]);
-        $this->assertSame('10 dinar emas', $data['CEK_HANTARAN'][29]);
+        $mockup = $data->first(fn ($row): bool => $row[30] === 'CEK_HANTARAN');
+        $this->assertSame('10 DINAR EMAS', $mockup[29]);
 
         $this->assertNotSame(
             $data['LELAKI'][3],
@@ -125,6 +127,49 @@ class PhotoshopProductionExportWiringTest extends TestCase
             $order->fresh(),
             storage_path('framework/testing/photoshop-missing-hantaran.csv'),
         );
+    }
+
+    #[TestWith([1, 'RYL261130-001', 'RYL261130-001'])]
+    #[TestWith([2, 'RYL261130-001', 'RYL261130-001'])]
+    #[TestWith([2, 'RYC261130-001', 'RYL261130-001'])]
+    #[TestWith([2, 'DRS261130-001', 'DRS261130-001'])]
+    #[TestWith([1, null, null])]
+    #[TestWith([2, null, null])]
+    public function test_export_uses_current_invoice_reference_without_changing_existing_merge_jobs(
+        int $packageCount,
+        ?string $customerReference,
+        ?string $expectedReference,
+    ): void {
+        $order = $this->confirmedOrder($packageCount, $packageCount === 1 ? 'PEREMPUAN' : null);
+        app(GenerateMergeJobsForOrderService::class)->generate($order);
+        $originalJobs = $order->mergeJobs()->get()->map(fn (MergeJob $job): array => [
+            'job_id' => $job->job_id,
+            'canonical_payload' => $job->canonical_payload,
+        ])->all();
+        $order->update(['customer_reference' => $customerReference]);
+        $reference = $expectedReference ?? $order->order_id;
+        $path = storage_path('framework/testing/photoshop-invoice-reference.csv');
+
+        $this->serviceWithQuantity(200)->generate($order->fresh(), $path);
+
+        $rows = $this->readCsv($path);
+        $headers = array_shift($rows);
+        foreach ($rows as $row) {
+            $data = array_combine($headers, $row);
+            $this->assertSame($reference, $data['noinvoice']);
+            if ($packageCount === 2) {
+                $suffix = match ($data['majlis']) {
+                    'LELAKI' => '-L',
+                    'PEREMPUAN' => '-P',
+                    'CEK_HANTARAN' => '-CH',
+                };
+                $this->assertSame($reference.$suffix, $data['output_id']);
+            }
+        }
+        $this->assertSame($originalJobs, $order->mergeJobs()->get()->map(fn (MergeJob $job): array => [
+            'job_id' => $job->job_id,
+            'canonical_payload' => $job->canonical_payload,
+        ])->all());
     }
 
     private function serviceWithQuantity(int $quantity): GeneratePhotoshopCsvForOrderService
@@ -207,7 +252,7 @@ class PhotoshopProductionExportWiringTest extends TestCase
                     'day_name' => 'Sabtu',
                     'event_date' => '2026-12-26',
                     'hijri_date' => '16 REJAB 1448H',
-                    'meal_time' => '12.00 PM - 4.00 PM',
+                    'meal_time' => '12:00',
                     'bersanding_time' => '12.00 PM',
                     'venue_name' => 'Dewan Test',
                     'full_address' => $isLelaki ? 'Alamat Lelaki' : 'Alamat Perempuan',
