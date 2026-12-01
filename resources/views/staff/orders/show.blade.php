@@ -573,7 +573,7 @@
                                     class="staff-button"
                                     data-save-file
                                     data-save-file-type="csv"
-                                    data-save-filename="{{ $order->order_id }}_READY_TO_MERGE.csv"
+                                    data-save-filename="{{ $order->displayCustomerReference() ?: $order->order_id }}_READY_TO_MERGE.csv"
                                 >
                                     Download Customer CSV
                                 </a>
