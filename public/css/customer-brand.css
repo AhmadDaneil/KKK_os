@@ -2428,3 +2428,20 @@ body.brand-order-progress .order-lifecycle-heading .stage-day-counter {
 html[data-customer-theme="dark"] body.brand-order-progress .order-lifecycle-heading .stage-day-counter {
     color: #e2bd60;
 }
+
+
+/* Keep the supplied Royalicious artwork intact in the booking header. */
+body.brand-start-order .royalicious-booking-logo {
+    display: block;
+    width: 120px;
+    height: 120px;
+    object-fit: contain;
+    border-radius: 8px;
+}
+
+@media (max-width: 640px) {
+    body.brand-start-order .royalicious-booking-logo {
+        width: 96px;
+        height: 96px;
+    }
+}
