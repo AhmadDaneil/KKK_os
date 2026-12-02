@@ -181,6 +181,34 @@ class CustomerDashboardAccessTest extends TestCase
             ->assertSee('data-preview-field="card_title_jawi"', false);
     }
 
+    public function test_selected_event_title_is_saved_and_shown_for_each_package_side(): void
+    {
+        $order = app(CreateOrderService::class)->create([
+            'package_count' => 2,
+            'package_format' => 'SEPARATE',
+            'first_event_side' => 'PEREMPUAN',
+            'customer_name' => 'Event Title Customer',
+        ]);
+        $this->get(app(GenerateOrderAccessLinkService::class)->generate($order));
+
+        $this->post(route('orders.draft.update', ['orderId' => $order->order_id]), [
+            'sides' => [
+                'LELAKI' => ['design' => ['card_title_choice' => 'MAJLIS PERKAHWINAN']],
+                'PEREMPUAN' => ['design' => ['card_title_choice' => 'WALIMATUL URUS']],
+            ],
+        ])->assertRedirect()->assertSessionHasNoErrors();
+
+        $sides = $order->fresh('packageSides.design')->packageSides;
+        $this->assertSame('MAJLIS PERKAHWINAN', $sides->firstWhere('side', 'LELAKI')->design->card_title);
+        $this->assertSame('WALIMATUL URUS', $sides->firstWhere('side', 'PEREMPUAN')->design->card_title);
+
+        $this->get(route('orders.dashboard', ['orderId' => $order->order_id]))
+            ->assertSee('value="WALIMATUL URUS" selected', false)
+            ->assertSee('name="sides[PEREMPUAN][design][card_title]"', false)
+            ->assertSee('data-preview-field="card_title_malay">WALIMATUL URUS</span>', false)
+            ->assertSee('data-preview-field="card_title_malay">MAJLIS PERKAHWINAN</span>', false);
+    }
+
     public function test_customer_cannot_change_a_separate_package_draft_to_a_folded_card(): void
     {
         $order = app(CreateOrderService::class)->create([

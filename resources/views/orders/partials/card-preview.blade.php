@@ -51,14 +51,10 @@
             $storedCardTitle = $packageSide->design?->card_title;
             $normalizedCardTitle = strtoupper(trim((string) $storedCardTitle));
             $designCardTitle = match ($normalizedCardTitle) {
-                'WALIMATULURUS', 'WALIMATUL URUS', 'MAJLIS PERKAHWINAN' => 'MAJLIS PERKAHWINAN',
+                'WALIMATULURUS', 'WALIMATUL URUS' => 'WALIMATUL URUS',
+                'MAJLIS PERKAHWINAN' => 'MAJLIS PERKAHWINAN',
                 'KENDURI KESYUKURAN', 'MAJLIS KESYUKURAN' => 'MAJLIS KESYUKURAN',
                 default => 'MAJLIS PERKAHWINAN',
-            };
-            $jawiCardTitle = match ($normalizedCardTitle) {
-                'WALIMATULURUS', 'WALIMATUL URUS', 'MAJLIS PERKAHWINAN' => 'Wedding Ceremony',
-                'KENDURI KESYUKURAN', 'MAJLIS KESYUKURAN' => 'Thanksgiving Celebration',
-                default => 'Wedding Ceremony',
             };
         @endphp
         <div class="card-preview-wrap @if (! $loop->first) is-hidden @endif" data-card-preview="{{ $packageSide->side }}">
@@ -87,7 +83,7 @@
                 </div>
                 <div class="card-ornament ornament-top" aria-hidden="true"></div>
                 <div class="card-front-copy">
-                    <p class="card-title" data-preview-field="card_title">{{ $jawiCardTitle }}</p>
+                    <p class="card-title" data-preview-field="card_title">{{ $designCardTitle }}</p>
                     <img class="card-customer-photo-preview" data-live-photo-preview="portrait" alt="Uploaded customer photo preview" hidden>
                     <div class="card-couple-names">
                         @php
@@ -155,7 +151,7 @@
                         <text x="600" y="452" font-size="30">dengan segala hormatnya ingin menjemput</text>
                         <text x="600" y="481" font-size="30">Dato’/Datin/Tuan/Puan/Encik/Cik</text>
                         <rect x="263" y="504" width="674" height="43" rx="9" fill="#fff" stroke="#888" stroke-width="1" />
-                        <text x="600" y="592" font-size="30">sekeluarga ke majlis perkahwinan anakanda kami</text>
+                        <text x="600" y="592" font-size="30">sekeluarga ke <tspan data-preview-field="card_title_malay">{{ $designCardTitle }}</tspan> anakanda kami</text>
                         <text x="600" y="709" font-size="30">dengan pasangannya</text>
                         <text x="600" y="813" font-size="30">seperti ketetapan berikut :-</text>
                         <text x="585" y="1035" font-size="30" text-decoration="underline">JAMUAN MAKAN</text>
@@ -163,8 +159,8 @@
                         <text x="770" y="1240" font-size="40" font-weight="700">SILA SCAN</text>
                         <text x="770" y="1279" font-size="40" font-weight="700">QR CODE</text>
                         <text x="770" y="1307" font-size="27" font-weight="700">UNTUK LOKASI</text>
-                        <text x="770" y="1326" font-size="18" font-weight="700">MAJLIS PERKAHWINAN</text>
-                        <text x="770" y="1365" font-size="25" font-weight="700">LOKASI MAJLIS PERKAHWINAN :-</text>
+                        <text x="770" y="1326" font-size="18" font-weight="700" data-preview-field="card_title_malay">{{ $designCardTitle }}</text>
+                        <text x="770" y="1365" font-size="25" font-weight="700">LOKASI <tspan data-preview-field="card_title_malay">{{ $designCardTitle }}</tspan> :-</text>
                         <text x="600" y="1577" font-size="30">Semoga dengan kehadiran para hadirin akan memeriahkan</text>
                         <text x="600" y="1608" font-size="30">lagi majlis ini dan diberkati oleh-Nya..</text>
                     </g>
@@ -176,6 +172,13 @@
 
     @foreach ($previewPackageSides as $packageSide)
         @php
+            $storedCardTitle = $packageSide->design?->card_title;
+            $normalizedCardTitle = strtoupper(trim((string) $storedCardTitle));
+            $designCardTitle = match ($normalizedCardTitle) {
+                'WALIMATULURUS', 'WALIMATUL URUS' => 'WALIMATUL URUS',
+                'KENDURI KESYUKURAN', 'MAJLIS KESYUKURAN' => 'MAJLIS KESYUKURAN',
+                default => 'MAJLIS PERKAHWINAN',
+            };
             $hangerHostIsGroom = $packageSide->side === 'LELAKI';
             $hasIncludedWoodenHanger = ($order->package_type ?: $order->wabot_package_code) === 'PUTERI_MANIS'
                 || strtoupper((string) $packageSide->design?->theme) === 'PORTRAIT';
@@ -206,7 +209,7 @@
                     <img class="live-product-customer-photo" data-live-photo-preview="item" alt="Uploaded customer photo preview" hidden>
                     <div data-desa-product-placeholder>
                         <span class="live-product-label">Banner</span>
-                        <p data-preview-field="card_title">Wedding Reception</p>
+                        <p data-preview-field="card_title">{{ $designCardTitle }}</p>
                         <strong><span data-preview-field="groom_display">Groom</span> <i>&amp;</i> <span data-preview-field="bride_display">Bride</span></strong>
                         <small data-preview-field="event_date">Event Date</small>
                     </div>
@@ -219,7 +222,7 @@
                             <span data-preview-field="groom_display">Groom</span><b>&amp;</b><span data-preview-field="bride_display">Bride</span>
                         </div>
                         <div class="desa-product-custom-copy" data-desa-product-custom-copy hidden>
-                        <span class="desa-product-copy-kicker" data-preview-field="card_title_malay">WALIMATUL URUS</span>
+                        <span class="desa-product-copy-kicker" data-preview-field="card_title_malay">{{ $designCardTitle }}</span>
                         <strong class="desa-product-copy-couple"><span data-preview-field="groom_display">Groom</span><b class="desa-couple-ampersand-spacer" aria-hidden="true">&amp;</b><span data-preview-field="bride_display">Bride</span></strong>
                         <span class="desa-product-copy-date"><span data-preview-field="day_name_malay">HARI</span><span data-preview-field="event_date">TARIKH MAJLIS</span></span>
                     </div>
@@ -227,7 +230,7 @@
                     <img class="live-product-customer-photo" data-live-photo-preview="item" alt="Uploaded customer photo preview" hidden>
                     <div data-desa-product-placeholder>
                         <span class="live-product-label">Bunting</span>
-                        <p data-preview-field="card_title">Wedding Reception</p>
+                        <p data-preview-field="card_title">{{ $designCardTitle }}</p>
                         <strong><span data-preview-field="groom_display">Groom</span><i>&amp;</i><span data-preview-field="bride_display">Bride</span></strong>
                         <small><span data-preview-field="day_name">DAY</span> · <span data-preview-field="event_date">Event Date</span></small>
                     </div>
@@ -241,7 +244,7 @@
                             <span data-preview-field="groom_display">Groom</span><b>&amp;</b><span data-preview-field="bride_display">Bride</span>
                         </div>
                         <div class="desa-product-custom-copy" data-desa-product-custom-copy hidden>
-                        <span class="desa-product-copy-kicker" data-preview-field="card_title_malay">WALIMATUL URUS</span>
+                        <span class="desa-product-copy-kicker" data-preview-field="card_title_malay">{{ $designCardTitle }}</span>
                         <strong class="desa-product-copy-couple"><span data-preview-field="groom_display">Groom</span><b class="desa-couple-ampersand-spacer" aria-hidden="true">&amp;</b><span data-preview-field="bride_display">Bride</span></strong>
                         <span class="desa-product-copy-date"><span data-preview-field="day_name_malay">HARI</span><span data-preview-field="event_date">TARIKH MAJLIS</span></span>
                     </div>
@@ -265,7 +268,7 @@
                             <span data-preview-field="groom_display">Groom</span><b>&amp;</b><span data-preview-field="bride_display">Bride</span>
                         </div>
                         <div class="desa-product-custom-copy" data-desa-product-custom-copy hidden>
-                        <span class="desa-product-copy-kicker" data-preview-field="card_title_malay">WALIMATUL URUS</span>
+                        <span class="desa-product-copy-kicker" data-preview-field="card_title_malay">{{ $designCardTitle }}</span>
                         <strong class="desa-product-copy-couple"><span data-preview-field="groom_display">Groom</span><b class="desa-couple-ampersand-spacer" aria-hidden="true">&amp;</b><span data-preview-field="bride_display">Bride</span></strong>
                         <span class="desa-product-copy-date"><span data-preview-field="day_name_malay">HARI</span><span data-preview-field="event_date">TARIKH MAJLIS</span></span>
                     </div>
@@ -289,7 +292,7 @@
                             <span data-preview-field="groom_display">Groom</span><b>&amp;</b><span data-preview-field="bride_display">Bride</span>
                         </div>
                         <div class="desa-product-custom-copy" data-desa-product-custom-copy hidden>
-                        <span class="desa-product-copy-kicker portrait-sticker-title" data-preview-field="card_title_malay">WALIMATUL URUS</span>
+                        <span class="desa-product-copy-kicker portrait-sticker-title" data-preview-field="card_title_malay">{{ $designCardTitle }}</span>
                         <strong class="desa-product-copy-couple"><span data-preview-field="groom_display">Groom</span><b class="desa-couple-ampersand-spacer" aria-hidden="true">&amp;</b><span data-preview-field="bride_display">Bride</span></strong>
                         <span class="desa-product-copy-date"><span class="desa-sticker-day" data-preview-field="day_name_malay">HARI</span><span data-preview-field="event_date">TARIKH MAJLIS</span></span>
                     </div>
