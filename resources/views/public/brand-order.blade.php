@@ -13,10 +13,9 @@
     <header class="site-header compact-header">
         <a class="brand" href="{{ route('home', ['brand' => $brand]) }}">
             @if ($brand === 'royalicious')
-                <img class="royalicious-booking-logo" src="{{ asset('images/brands/royalicious-logo.png') }}" alt="Royalicious — A Gift to Remember" width="120" height="120">
-            @else
-                <span><b>{{ $brandName }}</b><small>Beautiful cards, meaningful memories</small></span>
+                <img class="royalicious-booking-logo" src="{{ asset('images/brands/royalicious-logo.png') }}" alt="Royalicious — A Gift to Remember" width="78" height="78" decoding="async">
             @endif
+            <span><b>{{ $brandName }}</b><small>Beautiful cards, meaningful memories</small></span>
         </a>
         <nav aria-label="Order page navigation">
             <a class="header-link nav-progress" href="{{ route('home', ['brand' => $brand]) }}">← Back to home</a>
