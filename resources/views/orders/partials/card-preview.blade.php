@@ -51,7 +51,7 @@
             $storedCardTitle = $packageSide->design?->card_title;
             $normalizedCardTitle = strtoupper(trim((string) $storedCardTitle));
             $designCardTitle = match ($normalizedCardTitle) {
-                'WALIMATULURUS', 'WALIMATUL URUS' => 'WALIMATUL URUS',
+                'WALIMATULURUS', 'WALIMATUL URUS' => 'MAJLIS PERKAHWINAN',
                 'MAJLIS PERKAHWINAN' => 'MAJLIS PERKAHWINAN',
                 'KENDURI KESYUKURAN', 'MAJLIS KESYUKURAN' => 'MAJLIS KESYUKURAN',
                 default => 'MAJLIS PERKAHWINAN',
@@ -179,7 +179,7 @@
             $storedCardTitle = $packageSide->design?->card_title;
             $normalizedCardTitle = strtoupper(trim((string) $storedCardTitle));
             $designCardTitle = match ($normalizedCardTitle) {
-                'WALIMATULURUS', 'WALIMATUL URUS' => 'WALIMATUL URUS',
+                'WALIMATULURUS', 'WALIMATUL URUS' => 'MAJLIS PERKAHWINAN',
                 'KENDURI KESYUKURAN', 'MAJLIS KESYUKURAN' => 'MAJLIS KESYUKURAN',
                 default => 'MAJLIS PERKAHWINAN',
             };

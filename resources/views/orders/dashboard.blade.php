@@ -478,7 +478,7 @@
     $selectedCardTitle = old("sides.$side.design.card_title", $packageSide?->design?->card_title);
     $normalizedCardTitle = strtoupper(trim((string) $selectedCardTitle));
     $selectedEventTitleChoice = match ($normalizedCardTitle) {
-        'WALIMATULURUS', 'WALIMATUL URUS' => 'WALIMATUL URUS',
+        'WALIMATULURUS', 'WALIMATUL URUS' => 'MAJLIS PERKAHWINAN',
         'MAJLIS PERKAHWINAN' => 'MAJLIS PERKAHWINAN',
         'KENDURI KESYUKURAN', 'MAJLIS KESYUKURAN' => 'MAJLIS KESYUKURAN',
         default => filled($selectedCardTitle) ? 'MAJLIS PERKAHWINAN' : '',
@@ -494,7 +494,6 @@
     >
         <option value="">-- Select event title --</option>
         <option value="MAJLIS PERKAHWINAN" @selected($selectedEventTitleChoice === 'MAJLIS PERKAHWINAN')>MAJLIS PERKAHWINAN</option>
-        <option value="WALIMATUL URUS" @selected($selectedEventTitleChoice === 'WALIMATUL URUS')>WALIMATUL URUS</option>
         <option value="MAJLIS KESYUKURAN" @selected($selectedEventTitleChoice === 'MAJLIS KESYUKURAN')>MAJLIS KESYUKURAN</option>
     </select>
 
@@ -1555,8 +1554,8 @@ document.addEventListener('DOMContentLoaded', function () {
         function designCardTitle(title) {
             const normalizedTitle = String(title || '').trim().toUpperCase().replace(/\s+/g, ' ');
             const malayTitles = {
-                'WALIMATULURUS': 'WALIMATUL URUS',
-                'WALIMATUL URUS': 'WALIMATUL URUS',
+                'WALIMATULURUS': 'MAJLIS PERKAHWINAN',
+                'WALIMATUL URUS': 'MAJLIS PERKAHWINAN',
                 'MAJLIS PERKAHWINAN': 'MAJLIS PERKAHWINAN',
                 'KENDURI KESYUKURAN': 'MAJLIS KESYUKURAN',
                 'MAJLIS KESYUKURAN': 'MAJLIS KESYUKURAN'
