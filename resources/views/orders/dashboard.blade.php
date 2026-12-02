@@ -2769,7 +2769,7 @@ document.addEventListener('DOMContentLoaded', function () {
                     const isPortraitMaster = banner.dataset.fontDesignCode?.startsWith('CKP-');
                     const availableWidth = (name.clientWidth
                         - parseFloat(style.paddingLeft || 0)
-                        - parseFloat(style.paddingRight || 0)) * (isPortraitMaster ? 1.35 : 1);
+                        - parseFloat(style.paddingRight || 0)) * (isPortraitMaster ? 1.3 : 1);
                     if (availableWidth <= 0 || !name.textContent.trim()) {
                         return;
                     }
@@ -2787,7 +2787,7 @@ document.addEventListener('DOMContentLoaded', function () {
                         : banner.classList.contains('live-product--sticker') ? 0.20 : 0.16;
                     const isDesaMaster = banner.dataset.designCode?.startsWith('CKD-');
                     const sourceHeight = parseFloat(style.getPropertyValue('--psd-name-height'));
-                    const maximumHeight = banner.getBoundingClientRect().height * (sourceHeight > 0 ? sourceHeight / 100 * (isPortraitMaster ? 1.6 : isDesaMaster ? 1.05 : 1) : stackedHeight > 0 ? stackedHeight / 100 : heightRatio);
+                    const maximumHeight = banner.getBoundingClientRect().height * (sourceHeight > 0 ? sourceHeight / 100 * (isPortraitMaster ? 1.35 : isDesaMaster ? 1.05 : 1) : stackedHeight > 0 ? stackedHeight / 100 : heightRatio);
                     const fittedMaximumHeight = isPhotoBunting
                         ? Math.min(maximumHeight, banner.getBoundingClientRect().height * 0.08)
                         : maximumHeight;
