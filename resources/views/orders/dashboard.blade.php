@@ -475,7 +475,8 @@
     $selectedCardTitle = old("sides.$side.design.card_title", $packageSide?->design?->card_title);
     $normalizedCardTitle = strtoupper(trim((string) $selectedCardTitle));
     $selectedEventTitleChoice = match ($normalizedCardTitle) {
-        'WALIMATULURUS', 'WALIMATUL URUS', 'MAJLIS PERKAHWINAN' => 'MAJLIS PERKAHWINAN',
+        'WALIMATULURUS', 'WALIMATUL URUS' => 'WALIMATUL URUS',
+        'MAJLIS PERKAHWINAN' => 'MAJLIS PERKAHWINAN',
         'KENDURI KESYUKURAN', 'MAJLIS KESYUKURAN' => 'MAJLIS KESYUKURAN',
         default => filled($selectedCardTitle) ? 'MAJLIS PERKAHWINAN' : '',
     };
@@ -490,6 +491,7 @@
     >
         <option value="">-- Select event title --</option>
         <option value="MAJLIS PERKAHWINAN" @selected($selectedEventTitleChoice === 'MAJLIS PERKAHWINAN')>MAJLIS PERKAHWINAN</option>
+        <option value="WALIMATUL URUS" @selected($selectedEventTitleChoice === 'WALIMATUL URUS')>WALIMATUL URUS</option>
         <option value="MAJLIS KESYUKURAN" @selected($selectedEventTitleChoice === 'MAJLIS KESYUKURAN')>MAJLIS KESYUKURAN</option>
     </select>
 
@@ -1547,34 +1549,17 @@ document.addEventListener('DOMContentLoaded', function () {
             }).format(date);
         }
 
-        function displayCardTitle(title) {
-            const normalizedTitle = String(title || '').trim().toUpperCase();
-            const legacyTranslations = {
-                'WALIMATULURUS': 'Wedding Ceremony',
-                'WALIMATUL URUS': 'Wedding Ceremony',
-                'MAJLIS PERKAHWINAN': 'Wedding Ceremony',
-                'KENDURI KESYUKURAN': 'Thanksgiving Celebration',
-                'MAJLIS KESYUKURAN': 'Thanksgiving Celebration'
-            };
-
-            return legacyTranslations[normalizedTitle] || 'Wedding Ceremony';
-        }
-
         function designCardTitle(title) {
             const normalizedTitle = String(title || '').trim().toUpperCase().replace(/\s+/g, ' ');
             const malayTitles = {
-                'WALIMATULURUS': 'MAJLIS PERKAHWINAN',
-                'WALIMATUL URUS': 'MAJLIS PERKAHWINAN',
+                'WALIMATULURUS': 'WALIMATUL URUS',
+                'WALIMATUL URUS': 'WALIMATUL URUS',
                 'MAJLIS PERKAHWINAN': 'MAJLIS PERKAHWINAN',
                 'KENDURI KESYUKURAN': 'MAJLIS KESYUKURAN',
                 'MAJLIS KESYUKURAN': 'MAJLIS KESYUKURAN'
             };
 
             return malayTitles[normalizedTitle] || 'MAJLIS PERKAHWINAN';
-        }
-
-        function jawiCardTitle(title) {
-            return displayCardTitle(title);
         }
 
         const artworkThemes = new Set(['akikah', 'arch', 'cartoon', 'desa', 'garden', 'islamic', 'minimalist', 'nostalgia', 'portrait', 'rusty', 'songket']);
@@ -1734,8 +1719,8 @@ document.addEventListener('DOMContentLoaded', function () {
             setText(scope, 'groom_display', groomDisplay);
             setText(scope, 'bride_display', brideDisplay);
             const cardTitle = value(prefix + '[design][card_title]', 'MAJLIS PERKAHWINAN');
-            setText(scope, 'card_title', displayCardTitle(cardTitle));
-            setText(scope, 'card_title_jawi', jawiCardTitle(cardTitle));
+            setText(scope, 'card_title', designCardTitle(cardTitle));
+            setText(scope, 'card_title_jawi', designCardTitle(cardTitle));
             setText(scope, 'card_title_malay', designCardTitle(cardTitle));
             setText(scope, 'father_name', value(prefix + '[parents][father_name]', "FATHER'S NAME"));
             setText(scope, 'mother_name', value(prefix + '[parents][mother_name]', "MOTHER'S NAME"));
@@ -1766,17 +1751,6 @@ document.addEventListener('DOMContentLoaded', function () {
 
             const theme = value(prefix + '[design][theme]', 'songket').toLowerCase();
             const designCode = value(prefix + '[design][design_code]', '');
-            if (theme === 'songket' || theme === 'minimalist' || theme === 'islamic' || theme === 'garden' || theme === 'nostalgia' || theme === 'desa' || theme === 'portrait') {
-                const masterWeddingTitle = designCardTitle(cardTitle) === 'MAJLIS PERKAHWINAN';
-                scope.querySelectorAll('[data-preview-field="card_title_malay"]').forEach(function (title) {
-                    const slot = title.closest('[data-preview-artwork-slot]')?.dataset.previewArtworkSlot;
-                    if (slot === 'banner' && theme !== 'islamic') {
-                        title.textContent = masterWeddingTitle ? 'Majlis Perkahwinan' : 'Majlis Kesyukuran';
-                    } else if (slot === 'card-front' || slot === 'bunting' || slot?.startsWith('arrow-') || (theme === 'portrait' && slot === 'sticker' && designCode.trim().toUpperCase() === 'CKP-005')) {
-                        title.textContent = masterWeddingTitle ? 'Walimatul Urus' : 'Majlis Kesyukuran';
-                    }
-                });
-            }
             scope.querySelectorAll('[data-live-product-theme], .wedding-card-front').forEach(function (item) {
                 item.setAttribute('data-theme', theme);
             });
@@ -2861,7 +2835,7 @@ document.addEventListener('DOMContentLoaded', function () {
             if (!context) {
                 return;
             }
-            document.querySelectorAll('[data-design-code^="CKM-"], [data-design-code^="CKS-"]').forEach(function (preview) {
+            document.querySelectorAll('[data-design-code]').forEach(function (preview) {
                 const title = preview.querySelector('.desa-card-custom-title, .desa-product-copy-subtitle, .desa-product-copy-kicker');
                 if (!title) {
                     return;
