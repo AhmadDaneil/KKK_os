@@ -3083,6 +3083,20 @@
 
 /* Portrait */
 
+.live-product--sticker[data-design-artwork] .portrait-sticker-title {
+    display: none;
+}
+
+.live-product--sticker[data-design-artwork][data-design-code="CKP-005"] .portrait-sticker-title {
+    display: block;
+    top: 8.05%;
+    left: 50%;
+    width: 50%;
+    margin: 0;
+    text-align: center;
+    text-transform: none;
+}
+
 [data-preview-artwork-slot="arrow-right"][data-design-code="CKP-001"],
 [data-preview-artwork-slot="arrow-left"][data-design-code="CKP-001"] {
     --preview-couple-x: 49.96%;
