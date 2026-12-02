@@ -34,6 +34,40 @@ def layer(index: int, name: str, font: str = "", flags: int = 0, section=None) -
 
 
 class PsdPreviewFontAuditTest(unittest.TestCase):
+    def test_portrait_names_keep_master_boxes_with_uploaded_photo(self):
+        def name(rect):
+            return {"font": "ChopinScript", "layer": 1, "groups": [], "rect": rect,
+                    "runs": [{"text": "Syafiq", "pixel_size": 100}]}
+
+        product = {"width": 1000, "height": 1500, "selected": {
+            "singkatanlelaki": name([300, 100, 450, 400]),
+            "singkatanperempuan": name([310, 600, 470, 900]),
+            "&": {"rect": [320, 465, 440, 535]},
+        }}
+        _, css, _ = builder.build({"CKP-001": {"items": {"kad depan": product, "banner": product}}})
+
+        self.assertIn('[data-font-design-code="CKP-001"][data-design-artwork] .desa-card-custom-couple', css)
+        self.assertIn('[data-font-design-code="CKP-001"][data-design-artwork] .desa-product-copy-couple', css)
+        self.assertNotIn('[data-font-design-code="CKP-001"][data-design-artwork]:not(.has-customer-photo)', css)
+        self.assertNotIn('[data-font-design-code="CKP-001"][data-design-artwork]:not(.has-live-customer-photo)', css)
+        self.assertIn('left: 25% !important; top: 25.5% !important', css)
+
+    def test_portrait_stacked_names_stay_stacked_with_uploaded_photo(self):
+        def name(rect):
+            return {"font": "Baskerville-SemiBold", "layer": 1, "groups": [], "rect": rect,
+                    "runs": [{"text": "Syafiq", "pixel_size": 90}]}
+
+        product = {"width": 1000, "height": 1500, "selected": {
+            "singkatanlelaki": name([100, 300, 200, 700]),
+            "singkatanperempuan": name([220, 300, 320, 700]),
+        }}
+        _, css, _ = builder.build({"CKP-005": {"items": {"kad depan": product, "banner": product}}})
+
+        self.assertNotIn('[data-font-design-code="CKP-005"].has-customer-photo', css)
+        self.assertNotIn('[data-font-design-code="CKP-005"].has-live-customer-photo', css)
+        self.assertIn('left: 50% !important; top: 10% !important', css)
+        self.assertIn('left: 50% !important; top: 18% !important', css)
+
     def test_master_names_use_source_text_boxes_across_themes(self):
         selected = {
             "&": {"rect": [220, 470, 280, 530]},
