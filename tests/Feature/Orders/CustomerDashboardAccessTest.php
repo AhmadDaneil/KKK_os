@@ -85,10 +85,11 @@ class CustomerDashboardAccessTest extends TestCase
             ->assertSee('data-preview-artwork-slot="vip-card"', false)
             ->assertSee('CKD-008')
             ->assertSee('CKI-824')
-            ->assertSee("const artworkThemes = new Set(['akikah', 'arch', 'cartoon', 'desa'", false);
+            ->assertSee("const artworkThemes = new Set(['arch', 'cartoon', 'desa'", false)
+            ->assertDontSee('CKQ-001');
 
         $slots = ['arrow-left', 'arrow-right', 'banner', 'bunting', 'card-back', 'card-front', 'sticker', 'wooden-hanger'];
-        $codeCounts = ['AKIKAH' => 8, 'ARCH' => 24, 'CARTOON' => 24, 'DESA' => 8, 'GARDEN' => 8, 'ISLAMIC' => 24, 'NOSTALGIA' => 8, 'PORTRAIT' => 8];
+        $codeCounts = ['ARCH' => 24, 'CARTOON' => 24, 'DESA' => 8, 'GARDEN' => 8, 'ISLAMIC' => 24, 'NOSTALGIA' => 8, 'PORTRAIT' => 8];
         $missingArtwork = ['CKP-003' => 'banner'];
 
         foreach ($codeCounts as $theme => $count) {
@@ -112,6 +113,49 @@ class CustomerDashboardAccessTest extends TestCase
                 }
             }
         }
+    }
+
+    public function test_retired_akikah_design_requires_a_new_theme_selection(): void
+    {
+        $order = app(CreateOrderService::class)->create([
+            'package_count' => 1,
+            'side' => 'LELAKI',
+        ]);
+        $order->packageSides()->firstOrFail()->design()->updateOrCreate([], [
+            'theme' => 'AKIKAH',
+            'design_code' => 'CKQ-001',
+        ]);
+        $this->get(app(GenerateOrderAccessLinkService::class)->generate($order));
+
+        $this->get(route('orders.dashboard', ['orderId' => $order->order_id]))
+            ->assertOk()
+            ->assertDontSee('AKIKAH')
+            ->assertDontSee('CKQ-001')
+            ->assertSee('<option value="">-- Select theme --</option>', false);
+    }
+
+    public function test_retired_akikah_theme_and_code_are_rejected_when_saving_a_draft(): void
+    {
+        $order = app(CreateOrderService::class)->create([
+            'package_count' => 1,
+            'side' => 'LELAKI',
+        ]);
+        $this->get(app(GenerateOrderAccessLinkService::class)->generate($order));
+
+        $this->post(route('orders.draft.update', ['orderId' => $order->order_id]), [
+            'sides' => [
+                'LELAKI' => [
+                    'design' => ['theme' => 'AKIKAH', 'design_code' => 'CKQ-001'],
+                ],
+            ],
+        ])->assertSessionHasErrors([
+            'sides.LELAKI.design.theme',
+            'sides.LELAKI.design.design_code',
+        ]);
+
+        $design = $order->fresh('packageSides.design')->packageSides->firstWhere('side', 'LELAKI')->design;
+        $this->assertNull($design->theme);
+        $this->assertNull($design->design_code);
     }
 
     public function test_invalid_token_is_rejected(): void

@@ -97,7 +97,7 @@ def fields_for_item(selected: dict[str, Any], slot: str = "") -> dict[str, Any]:
         "day_name_malay": pick("hari"),
         "event_date": pick("tarikh", "tarikh copy"),
         "card_title_malay": pick("majlis perkahwinan", "majlis perkahwinan copy", "walimatul urus",
-                                 "majlis akikah dan kesyukuran", "majlis akikah", "wedding ceremony",
+                                 "wedding ceremony",
                                  "ke majlis perkahwinan"),
     }
     return {field: value for field, value in fields.items() if value is not None}

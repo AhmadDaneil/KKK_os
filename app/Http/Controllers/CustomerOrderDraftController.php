@@ -73,8 +73,8 @@ class CustomerOrderDraftController extends Controller
             'first_event_side' => ['sometimes', 'string', 'in:LELAKI,PEREMPUAN'],
             'jumlah_hantaran' => [(int) $order->package_count === 2 ? 'sometimes' : 'prohibited', 'nullable', 'string', 'max:255'],
 
-            'sides.LELAKI.design.theme' => ['nullable', 'string', 'max:255'],
-            'sides.LELAKI.design.design_code' => ['nullable', 'string', 'max:100'],
+            'sides.LELAKI.design.theme' => ['nullable', 'string', 'max:255', 'not_regex:/^AKIKAH$/i'],
+            'sides.LELAKI.design.design_code' => ['nullable', 'string', 'max:100', 'not_regex:/^CKQ-\d{3}$/i'],
             'sides.LELAKI.design.card_title' => ['nullable', 'string', 'max:255'],
             'sides.LELAKI.design.card_title_choice' => ['nullable', 'string', 'in:MAJLIS PERKAHWINAN,WALIMATUL URUS,MAJLIS KESYUKURAN'],
             'sides.LELAKI.design.card_image' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:10240'],
@@ -101,8 +101,8 @@ class CustomerOrderDraftController extends Controller
             'sides.LELAKI.event.contacts.*.contact_phone' => ['nullable', 'string', 'regex:/^01\d{8,9}$/'],
             'sides.LELAKI.card_quantity' => ['sometimes', 'nullable', 'integer', 'min:1'],
 
-            'sides.PEREMPUAN.design.theme' => ['nullable', 'string', 'max:255'],
-            'sides.PEREMPUAN.design.design_code' => ['nullable', 'string', 'max:100'],
+            'sides.PEREMPUAN.design.theme' => ['nullable', 'string', 'max:255', 'not_regex:/^AKIKAH$/i'],
+            'sides.PEREMPUAN.design.design_code' => ['nullable', 'string', 'max:100', 'not_regex:/^CKQ-\d{3}$/i'],
             'sides.PEREMPUAN.design.card_title' => ['nullable', 'string', 'max:255'],
             'sides.PEREMPUAN.design.card_title_choice' => ['nullable', 'string', 'in:MAJLIS PERKAHWINAN,WALIMATUL URUS,MAJLIS KESYUKURAN'],
             'sides.PEREMPUAN.design.card_image' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:10240'],

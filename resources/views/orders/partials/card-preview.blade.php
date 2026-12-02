@@ -56,9 +56,13 @@
                 'KENDURI KESYUKURAN', 'MAJLIS KESYUKURAN' => 'MAJLIS KESYUKURAN',
                 default => 'MAJLIS PERKAHWINAN',
             };
+            $previewTheme = strtoupper((string) $packageSide->design?->theme);
+            $previewTheme = array_key_exists($previewTheme, config('kingkadkahwin.design_codes', []))
+                ? strtolower($previewTheme)
+                : 'songket';
         @endphp
         <div class="card-preview-wrap @if (! $loop->first) is-hidden @endif" data-card-preview="{{ $packageSide->side }}">
-            <article class="wedding-card wedding-card-front" data-card-face="front" data-preview-artwork-slot="card-front" data-theme="{{ strtolower($packageSide->design?->theme ?: 'songket') }}">
+            <article class="wedding-card wedding-card-front" data-card-face="front" data-preview-artwork-slot="card-front" data-theme="{{ $previewTheme }}">
                 <img class="desa-card-artwork" data-desa-card-artwork alt="" hidden>
                 <img class="catalog-preview-photo" data-live-photo-preview="artwork" alt="Uploaded customer photo preview" hidden>
                 <div class="desa-card-name-overlay" data-desa-card-name-overlay hidden>

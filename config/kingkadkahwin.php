@@ -7,7 +7,6 @@ $designCodeRange = static fn (string $prefix, int $first, int $last): array => a
 
 return [
     'design_codes' => [
-        'AKIKAH' => $designCodeRange('CKQ', 1, 8),
         'ARCH' => $designCodeRange('CKA', 1, 24),
         'CARTOON' => $designCodeRange('CKC', 1, 24),
         'DESA' => $designCodeRange('CKD', 1, 8),

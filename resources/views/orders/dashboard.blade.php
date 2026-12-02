@@ -407,6 +407,10 @@
             $selectedTheme = old("sides.$side.design.theme", $packageSide?->design?->theme);
             $selectedDesignCode = old("sides.$side.design.design_code", $packageSide?->design?->design_code);
             $designCodeOptions = config('kingkadkahwin.design_codes', []);
+            if (! array_key_exists(strtoupper((string) $selectedTheme), $designCodeOptions)) {
+                $selectedTheme = '';
+                $selectedDesignCode = '';
+            }
             $selectedDesignCodes = $designCodeOptions[strtoupper((string) $selectedTheme)] ?? [];
             $normalizedSelectedDesignCode = strtoupper((string) $selectedDesignCode);
         @endphp
@@ -415,7 +419,6 @@
     <option value="">-- Select theme --</option>
 
     @foreach ([
-        'AKIKAH',
         'PORTRAIT',
         'ARCH',
         'CARTOON',
@@ -1562,7 +1565,7 @@ document.addEventListener('DOMContentLoaded', function () {
             return malayTitles[normalizedTitle] || 'MAJLIS PERKAHWINAN';
         }
 
-        const artworkThemes = new Set(['akikah', 'arch', 'cartoon', 'desa', 'garden', 'islamic', 'minimalist', 'nostalgia', 'portrait', 'rusty', 'songket']);
+        const artworkThemes = new Set(['arch', 'cartoon', 'desa', 'garden', 'islamic', 'minimalist', 'nostalgia', 'portrait', 'rusty', 'songket']);
         const artworkBase = @json(asset('images/designs'));
         @php
             $artworkAssetVersion = (string) max(
