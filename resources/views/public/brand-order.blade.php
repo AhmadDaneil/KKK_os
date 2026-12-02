@@ -9,7 +9,7 @@
     <link rel="stylesheet" href="{{ asset('css/customer-service.css') }}?v={{ filemtime(public_path('css/customer-service.css')) }}">
     <link rel="stylesheet" href="{{ asset('css/customer-brand.css') }}?v={{ filemtime(public_path('css/customer-brand.css')) }}">
 </head>
-<body class="utility-page brand-start-order">
+<body class="utility-page brand-start-order brand-start-order--{{ $brand }}">
     <header class="site-header compact-header">
         <a class="brand" href="{{ route('home', ['brand' => $brand]) }}">
             @if ($brand === 'royalicious')

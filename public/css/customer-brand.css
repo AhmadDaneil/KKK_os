@@ -143,6 +143,10 @@ body.brand-start-order.utility-page {
     background: linear-gradient(180deg, #f4efe3 0, #f3f4f1 380px);
 }
 
+body.brand-start-order--royalicious .site-header .brand img {
+    display: none;
+}
+
 body.brand-order-progress .progress-search,
 body.brand-customer-flow :is(.review-header, .review-card, .review-item, .order-card, .package-summary, .order-summary, .artwork-card, .action-panel, .history-panel) {
     border-color: var(--brand-line);
