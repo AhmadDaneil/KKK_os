@@ -50,7 +50,8 @@ class PsdPreviewFontAuditTest(unittest.TestCase):
         self.assertIn('[data-font-design-code="CKP-001"][data-design-artwork] .desa-product-copy-couple', css)
         self.assertNotIn('[data-font-design-code="CKP-001"][data-design-artwork]:not(.has-customer-photo)', css)
         self.assertNotIn('[data-font-design-code="CKP-001"][data-design-artwork]:not(.has-live-customer-photo)', css)
-        self.assertIn('left: 25% !important; top: 25.5% !important', css)
+        self.assertIn('left: 25% !important; top: 25% !important', css)
+        self.assertIn('left: 75% !important; top: 26% !important', css)
 
     def test_portrait_stacked_names_stay_stacked_with_uploaded_photo(self):
         def name(rect):

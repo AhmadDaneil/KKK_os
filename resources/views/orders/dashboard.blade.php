@@ -1649,7 +1649,7 @@ document.addEventListener('DOMContentLoaded', function () {
                 ornaments.forEach(function (ornament) {
                     ornament.hidden = hasArtwork;
                 });
-                const artworkVersion = ['arch', 'minimalist', 'rusty'].includes(theme) ? '?v=' + artworkAssetVersion : '';
+                const artworkVersion = ['arch', 'minimalist', 'portrait', 'rusty'].includes(theme) ? '?v=' + artworkAssetVersion : '';
                 syncArtworkImage(artwork, hasArtwork ? assetBase + 'card-front.webp' + artworkVersion : '', normalizedCode + ' ' + themeName + ' card front');
                 syncArtworkPhotoMask(front, hasArtwork && theme === 'portrait' ? assetBase + 'card-front-photo-mask.webp' : '');
             }
@@ -1667,7 +1667,7 @@ document.addEventListener('DOMContentLoaded', function () {
                 customNameCopy.hidden = false;
                 back.toggleAttribute('data-design-artwork', hasBackArtwork);
                 back.toggleAttribute('data-catalog-artwork', hasBackArtwork && isCatalogArtwork);
-                const artworkVersion = ['arch', 'minimalist', 'rusty'].includes(theme) ? '?v=' + artworkAssetVersion : '';
+                const artworkVersion = ['arch', 'minimalist', 'portrait', 'rusty'].includes(theme) ? '?v=' + artworkAssetVersion : '';
                 syncArtworkImage(artwork, hasBackArtwork ? assetBase + 'card-back.webp' + artworkVersion : '', normalizedCode + ' ' + themeName + ' card back');
             }
 
@@ -1698,7 +1698,7 @@ document.addEventListener('DOMContentLoaded', function () {
                 genericNameCopy.hidden = shouldShowArtwork;
                 productCustomNameCopy.hidden = !shouldShowArtwork;
                 placeholder.hidden = shouldShowArtwork || isUnavailable;
-                const artworkVersion = ['arch', 'minimalist', 'rusty'].includes(theme)
+                const artworkVersion = ['arch', 'minimalist', 'portrait', 'rusty'].includes(theme)
                     ? '?v=' + artworkAssetVersion
                     : (normalizedCode === 'CKS-209' && type === 'sticker'
                         ? '?v=7ea10273d5954369'
@@ -1766,13 +1766,13 @@ document.addEventListener('DOMContentLoaded', function () {
 
             const theme = value(prefix + '[design][theme]', 'songket').toLowerCase();
             const designCode = value(prefix + '[design][design_code]', '');
-            if (theme === 'songket' || theme === 'minimalist' || theme === 'islamic' || theme === 'garden' || theme === 'nostalgia' || theme === 'desa') {
+            if (theme === 'songket' || theme === 'minimalist' || theme === 'islamic' || theme === 'garden' || theme === 'nostalgia' || theme === 'desa' || theme === 'portrait') {
                 const masterWeddingTitle = designCardTitle(cardTitle) === 'MAJLIS PERKAHWINAN';
                 scope.querySelectorAll('[data-preview-field="card_title_malay"]').forEach(function (title) {
                     const slot = title.closest('[data-preview-artwork-slot]')?.dataset.previewArtworkSlot;
                     if (slot === 'banner' && theme !== 'islamic') {
                         title.textContent = masterWeddingTitle ? 'Majlis Perkahwinan' : 'Majlis Kesyukuran';
-                    } else if (slot === 'card-front' || slot === 'banner' || slot === 'bunting' || slot?.startsWith('arrow-')) {
+                    } else if (slot === 'card-front' || slot === 'bunting' || slot?.startsWith('arrow-') || (theme === 'portrait' && slot === 'sticker' && designCode.trim().toUpperCase() === 'CKP-005')) {
                         title.textContent = masterWeddingTitle ? 'Walimatul Urus' : 'Majlis Kesyukuran';
                     }
                 });

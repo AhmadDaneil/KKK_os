@@ -313,7 +313,7 @@ def build(catalog: dict[str, Any]) -> tuple[str, str, list[dict[str, Any]]]:
                                or vertical_name_anchors(product, fields, slot, code))
                 for index, (box, center) in enumerate(zip(boxes, centers)):
                     x, y = center
-                    if horizontal:
+                    if horizontal and not code.startswith("CKP-"):
                         y = sum(c[1] for c in centers) / 2
                     width = (box[3] - box[1]) / product["width"] * 100 / 0.88
                     alignment = "center"
