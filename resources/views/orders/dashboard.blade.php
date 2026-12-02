@@ -2766,9 +2766,10 @@ document.addEventListener('DOMContentLoaded', function () {
                     name.style.removeProperty('scale');
                     name.style.removeProperty('translate');
                     const style = getComputedStyle(name);
-                    const availableWidth = name.clientWidth
+                    const isPortraitMaster = banner.dataset.fontDesignCode?.startsWith('CKP-');
+                    const availableWidth = (name.clientWidth
                         - parseFloat(style.paddingLeft || 0)
-                        - parseFloat(style.paddingRight || 0);
+                        - parseFloat(style.paddingRight || 0)) * (isPortraitMaster ? 1.35 : 1);
                     if (availableWidth <= 0 || !name.textContent.trim()) {
                         return;
                     }
@@ -2786,13 +2787,13 @@ document.addEventListener('DOMContentLoaded', function () {
                         : banner.classList.contains('live-product--sticker') ? 0.20 : 0.16;
                     const isDesaMaster = banner.dataset.designCode?.startsWith('CKD-');
                     const sourceHeight = parseFloat(style.getPropertyValue('--psd-name-height'));
-                    const maximumHeight = banner.getBoundingClientRect().height * (sourceHeight > 0 ? sourceHeight / 100 * (isDesaMaster ? 1.05 : 1) : stackedHeight > 0 ? stackedHeight / 100 : heightRatio);
+                    const maximumHeight = banner.getBoundingClientRect().height * (sourceHeight > 0 ? sourceHeight / 100 * (isPortraitMaster ? 1.6 : isDesaMaster ? 1.05 : 1) : stackedHeight > 0 ? stackedHeight / 100 : heightRatio);
                     const fittedMaximumHeight = isPhotoBunting
                         ? Math.min(maximumHeight, banner.getBoundingClientRect().height * 0.08)
                         : maximumHeight;
-                    // Desa's Master lettering fills the PSD text boxes. The wider
-                    // safety margin used by other themes shrinks its sample names.
-                    const widthFitRatio = isDesaMaster ? 0.98 : 0.88;
+                    // Portrait's exported artwork uses larger names than some
+                    // of its PSD placeholder text boxes, especially CKP-001.
+                    const widthFitRatio = isPortraitMaster || isDesaMaster ? 0.98 : 0.88;
                     let low = 0.1;
                     let high = fittedMaximumSize;
                     for (let step = 0; step < 16; step++) {
