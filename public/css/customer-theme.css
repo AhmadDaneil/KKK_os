@@ -1804,3 +1804,48 @@ html[data-customer-theme="dark"] .wedding-card-back .card-social-logo {
     left: 49%;
 }
 
+
+/* Brush-edge photo masks for uploaded Banner and Bunting photos. */
+.live-product--banner:not([data-theme="portrait"]) .live-product-customer-photo {
+    clip-path: polygon(
+        0 2%, 2% 1%, 4% 3%, 7% 0%, 10% 2%, 13% 1%, 16% 3%, 20% 1%,
+        24% 2%, 27% 0%, 31% 3%, 35% 1%, 39% 2%, 43% 0%, 47% 2%, 51% 1%,
+        55% 3%, 59% 1%, 63% 2%, 67% 0%, 71% 3%, 75% 1%, 79% 2%, 83% 0%,
+        87% 3%, 91% 1%, 95% 3%, 98% 1%, 100% 3%,
+        98% 6%, 100% 9%, 97% 12%, 99% 15%, 96% 19%, 100% 22%, 97% 26%,
+        99% 30%, 95% 34%, 98% 38%, 94% 42%, 97% 46%, 93% 50%, 98% 54%,
+        94% 58%, 97% 62%, 92% 66%, 96% 70%, 91% 74%, 95% 78%, 90% 82%,
+        94% 86%, 89% 90%, 93% 94%, 88% 97%, 84% 100%,
+        79% 98%, 75% 100%, 70% 98%, 66% 100%, 61% 98%, 56% 100%,
+        51% 98%, 46% 100%, 41% 98%, 36% 100%, 31% 98%, 26% 100%,
+        21% 98%, 16% 100%, 11% 98%, 7% 100%, 3% 98%, 0 100%,
+        1% 96%, 0 92%, 2% 88%, 0 84%, 1% 80%, 0 76%, 2% 72%,
+        0 68%, 1% 63%, 0 59%, 2% 55%, 0 51%, 1% 46%, 0 42%,
+        2% 38%, 0 34%, 1% 30%, 0 26%, 2% 22%, 0 18%, 1% 14%,
+        0 10%, 2% 6%, 0 2%
+    );
+}
+
+.live-product--banting:not([data-theme="portrait"])[data-catalog-artwork] {
+    --preview-default-photo-y: 38%;
+    --preview-default-photo-height: 62%;
+}
+
+.live-product--banting:not([data-theme="portrait"])[data-catalog-artwork] > .live-product-customer-photo:not([hidden]) {
+    top: 38%;
+    left: 0;
+    width: 100%;
+    height: 62%;
+    object-position: center center;
+    clip-path: polygon(
+        0 11%, 3% 8%, 6% 11%, 9% 5%, 12% 9%, 16% 4%, 19% 8%,
+        23% 5%, 27% 10%, 31% 4%, 35% 8%, 39% 3%, 43% 9%, 47% 5%,
+        51% 9%, 55% 3%, 59% 8%, 63% 4%, 67% 10%, 71% 5%, 75% 9%,
+        79% 3%, 83% 8%, 87% 4%, 91% 10%, 95% 5%, 98% 9%, 100% 7%,
+        100% 100%, 0 100%
+    );
+}
+
+.live-product--banting:not([data-theme="portrait"])[data-catalog-artwork] .desa-product-copy-date {
+    top: var(--preview-bunting-date-safe-y);
+}
