@@ -4,9 +4,7 @@
     "type": "module",
     "scripts": {
         "build": "vite build",
-        "dev": "vite",
-        "build:customer-preview": "node tools/build-customer-preview-css.mjs",
-        "check:customer-preview": "node tools/build-customer-preview-css.mjs --check"
+        "dev": "vite"
     },
     "devDependencies": {
         "@tailwindcss/vite": "^4.0.0",

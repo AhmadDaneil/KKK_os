@@ -1,6 +1,0 @@
-/* @preview-order 1740 */
-
-
-:is(.wedding-card-front, .live-product)[data-design-artwork][data-design-code^="CKS-"] :is(.desa-card-custom-copy, .desa-product-custom-copy) {
-    color: #fff;
-}

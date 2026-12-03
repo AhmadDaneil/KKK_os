@@ -1,7 +1,0 @@
-/* @preview-order 3335 */
-
-:is(.wedding-card-front, .live-product)[data-design-artwork][data-design-code^="CKG-"][data-preview-artwork-slot] :is(.desa-card-custom-copy, .desa-product-custom-copy) :is(.desa-card-custom-couple, .desa-product-copy-couple) > span { color: var(--garden-name-color) !important; -webkit-text-stroke: 0; text-shadow: none; }/* @preview-order 3336 */
-
-:is(.wedding-card-front, .live-product)[data-design-artwork][data-design-code^="CKG-"][data-preview-artwork-slot] :is(.desa-card-custom-copy, .desa-product-custom-copy) :is(.desa-card-custom-title, .desa-product-copy-kicker, .desa-product-copy-subtitle) { color: var(--garden-title-color) !important; -webkit-text-stroke: 0; text-shadow: none; }/* @preview-order 3337 */
-
-:is(.wedding-card-front, .live-product)[data-design-artwork][data-design-code^="CKG-"][data-preview-artwork-slot] :is(.desa-card-custom-copy, .desa-product-custom-copy) :is([data-preview-field="day_name_malay"], [data-preview-field="event_date"]) { color: var(--garden-date-color) !important; -webkit-text-stroke: 0; text-shadow: none; }
