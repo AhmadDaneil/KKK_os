@@ -1,0 +1,7 @@
+/* @preview-order 3 */
+
+.live-product[data-design-code^="CKR-"][data-preview-artwork-slot="wooden-hanger"][data-design-artwork] [data-preview-field="day_name_malay"] { display: none !important; }/* @preview-order 989 */
+
+[data-design-code^="CKR-"]:not(.has-customer-photo):not(.has-live-customer-photo) [data-preview-field="groom_display"], [data-design-code^="CKR-"]:not(.has-customer-photo):not(.has-live-customer-photo) [data-preview-field="bride_display"] { translate: none !important; }/* @preview-order 991 */
+
+.live-product[data-design-code^="CKR-"][data-design-artwork][data-preview-artwork-slot]:not(.has-customer-photo):not(.has-live-customer-photo) .desa-product-copy-couple > [data-preview-field="groom_display"], .live-product[data-design-code^="CKR-"][data-design-artwork][data-preview-artwork-slot]:not(.has-customer-photo):not(.has-live-customer-photo) .desa-product-copy-couple > [data-preview-field="bride_display"] { transform: translate(-50%, -50%) !important; translate: none !important; }

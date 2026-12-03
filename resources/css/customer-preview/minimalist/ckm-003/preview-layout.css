@@ -1,0 +1,33 @@
+/* @preview-order 646 */
+
+.live-product--banner[data-design-code="CKM-003"] { --banner-name-anchor-x: 49.675926%; --banner-name-anchor-y: 48.370370%; --banner-name-amp-width: 2.833333%; }/* @preview-order 1758 */
+
+[data-design-code="CKM-003"][data-preview-artwork-slot="card-front"] { --preview-couple-x: 39.229167%; --preview-couple-y: 42.555556%; --preview-couple-width: 47.000000%; --preview-date-x: 51.208333%; --preview-date-y: 83.444444%; --preview-date-width: 42.833333%; --preview-ampersand-visibility: hidden; }/* @preview-order 1759 */
+
+[data-design-code="CKM-003"][data-preview-artwork-slot="banner"] { --preview-date-x: 49.490741%; --preview-date-y: 77.481481%; --preview-date-width: 28.166667%; --preview-ampersand-visibility: hidden; }/* @preview-order 1760 */
+
+[data-design-code="CKM-003"][data-preview-artwork-slot="bunting"] { --preview-couple-x: 39.666667%; --preview-couple-y: 41.770833%; --preview-couple-width: 50.833333%; --preview-date-x: 50.708333%; --preview-date-y: 85.250000%; --preview-date-width: 42.833333%; --preview-ampersand-visibility: hidden; }/* @preview-order 1761 */
+
+[data-design-code="CKM-003"][data-preview-artwork-slot="arrow-left"] { --preview-couple-x: 46.693548%; --preview-couple-y: 33.138540%; --preview-couple-width: 61.766129%; --preview-date-x: 42.046371%; --preview-date-y: 62.842075%; --preview-date-width: 46.524194%; --preview-ampersand-visibility: hidden; }/* @preview-order 1762 */
+
+[data-design-code="CKM-003"][data-preview-artwork-slot="arrow-right"] { --preview-couple-x: 46.693548%; --preview-couple-y: 33.138540%; --preview-couple-width: 61.766129%; --preview-date-x: 42.046371%; --preview-date-y: 62.842075%; --preview-date-width: 46.524194%; --preview-ampersand-visibility: hidden; }/* @preview-order 1763 */
+
+[data-design-code="CKM-003"][data-preview-artwork-slot="sticker"] { --preview-couple-x: 38.135593%; --preview-couple-y: 45.762712%; --preview-couple-width: 50.915254%; --preview-date-x: 37.994350%; --preview-date-y: 82.344633%; --preview-date-width: 47.525424%; --preview-ampersand-visibility: hidden; }/* @preview-order 1764 */
+
+[data-design-code="CKM-003"][data-preview-artwork-slot="wooden-hanger"] { --preview-couple-x: 49.444444%; --preview-couple-y: 50.454545%; --preview-couple-width: 77.644444%; --preview-ampersand-width: 12.707499%; --preview-date-x: 50.177778%; --preview-date-y: 70.946970%; --preview-date-width: 48.222222%; --preview-ampersand-visibility: hidden; }/* @preview-order 1914 */
+
+[data-design-code="CKM-003"][data-preview-artwork-slot="card-back"] { --preview-father-x: 49.916667%; --preview-father-y: 15.638889%; --preview-mother-x: 50.125000%; --preview-mother-y: 21.444444%; --preview-groom-x: 50.083333%; --preview-groom-y: 36.000000%; --preview-bride-x: 50.166667%; --preview-bride-y: 41.888889%; }/* @preview-order 1983 */
+
+:is(.wedding-card-front, .live-product)[data-design-artwork][data-design-code="CKM-003"][data-preview-artwork-slot="card-front"]:not(.has-customer-photo):not(.has-live-customer-photo) { --preview-copy-ink: #3a1f0f; }/* @preview-order 1984 */
+
+:is(.wedding-card-front, .live-product)[data-design-artwork][data-design-code="CKM-003"][data-preview-artwork-slot="banner"]:not(.has-customer-photo):not(.has-live-customer-photo) { --preview-copy-ink: #3a1f0f; }/* @preview-order 1985 */
+
+:is(.wedding-card-front, .live-product)[data-design-artwork][data-design-code="CKM-003"][data-preview-artwork-slot="bunting"]:not(.has-customer-photo):not(.has-live-customer-photo) { --preview-copy-ink: #3a1f0f; }/* @preview-order 1986 */
+
+:is(.wedding-card-front, .live-product)[data-design-artwork][data-design-code="CKM-003"][data-preview-artwork-slot="arrow-left"]:not(.has-customer-photo):not(.has-live-customer-photo) { --preview-copy-ink: #3a1f0f; }/* @preview-order 1987 */
+
+:is(.wedding-card-front, .live-product)[data-design-artwork][data-design-code="CKM-003"][data-preview-artwork-slot="arrow-right"]:not(.has-customer-photo):not(.has-live-customer-photo) { --preview-copy-ink: #3a1f0f; }/* @preview-order 1988 */
+
+:is(.wedding-card-front, .live-product)[data-design-artwork][data-design-code="CKM-003"][data-preview-artwork-slot="sticker"]:not(.has-customer-photo):not(.has-live-customer-photo) { --preview-copy-ink: #3a1f0f; }/* @preview-order 1989 */
+
+:is(.wedding-card-front, .live-product)[data-design-artwork][data-design-code="CKM-003"][data-preview-artwork-slot="wooden-hanger"]:not(.has-customer-photo):not(.has-live-customer-photo) { --preview-copy-ink: #221e1f; }

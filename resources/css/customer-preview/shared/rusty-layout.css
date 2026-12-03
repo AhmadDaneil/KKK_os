@@ -1,0 +1,10 @@
+/* @preview-order 0 */
+/* Rusty preview placement measured from each visible master PSD layer. *//* @preview-order 1 */
+
+/* Master artwork already carries the headings, calendar icons and arrows. *//* @preview-order 2 */
+
+/* Match each master PSD text layer while keeping script descenders clear of the calendar. *//* @preview-order 988 */
+
+/* Use the measured PSD positions; the generic font metric adjustment shifts script glyphs unevenly. *//* @preview-order 990 */
+
+/* Master coordinates use the centre of each name; override the older first/last-child baseline anchors. */

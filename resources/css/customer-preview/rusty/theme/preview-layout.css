@@ -1,0 +1,43 @@
+/* @preview-order 1561 */
+
+[data-design-code^="CKR-"][data-preview-artwork-slot="card-front"],
+[data-design-code^="CKR-"][data-preview-artwork-slot="banner"],
+[data-design-code^="CKR-"][data-preview-artwork-slot="bunting"],
+[data-design-code^="CKR-"][data-preview-artwork-slot^="arrow-"],
+[data-design-code^="CKR-"][data-preview-artwork-slot="sticker"],
+[data-design-code^="CKR-"][data-preview-artwork-slot="wooden-hanger"] {
+    --preview-ampersand-visibility: hidden;
+}/* @preview-order 1562 */
+
+
+[data-design-code^="CKR-"][data-preview-artwork-slot="card-front"],
+[data-design-code^="CKR-"][data-preview-artwork-slot="banner"],
+[data-design-code^="CKR-"][data-preview-artwork-slot="bunting"],
+[data-design-code^="CKR-"][data-preview-artwork-slot^="arrow-"],
+[data-design-code^="CKR-"][data-preview-artwork-slot="sticker"] {
+    --preview-title-display: none;
+    --preview-kicker-display: none;
+    --preview-quote-display: none;
+}/* @preview-order 1564 */
+
+.live-product--sticker[data-design-code^="CKR-"] .desa-product-copy-date .desa-sticker-day { display: block; }/* @preview-order 1736 */
+
+[data-design-code^="CKR-"][data-preview-artwork-slot="card-front"],
+[data-design-code^="CKR-"][data-preview-artwork-slot="banner"],
+[data-design-code^="CKR-"][data-preview-artwork-slot="bunting"],
+[data-design-code^="CKR-"][data-preview-artwork-slot^="arrow-"],
+[data-design-code^="CKR-"][data-preview-artwork-slot="sticker"],
+[data-design-code^="CKR-"][data-preview-artwork-slot="wooden-hanger"] {
+    --preview-date-width: 84%;
+}/* @preview-order 1737 */
+
+
+.live-product--sticker[data-design-code^="CKR-"] .desa-product-copy-date {
+    flex-direction: column;
+    gap: .05em;
+    text-align: center;
+}/* @preview-order 1739 */
+
+:is(.wedding-card-front, .live-product)[data-design-artwork][data-design-code^="CKR-"] :is(.desa-card-custom-copy, .desa-product-custom-copy) {
+    color: #191613;
+}

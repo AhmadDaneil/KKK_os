@@ -1,0 +1,113 @@
+/* @preview-order 299 */
+
+
+[data-preview-artwork-slot="arrow-right"][data-design-code="CKI-805"],
+[data-preview-artwork-slot="arrow-left"][data-design-code="CKI-805"] {
+    --preview-couple-x: 50.3%;
+    --preview-couple-y: 43.19%;
+    --preview-couple-width: 84%;
+    --preview-ampersand-width: 10.13%;
+    --preview-ampersand-visibility: hidden;
+    --preview-kicker-x: 49.55%;
+    --preview-kicker-y: 26.16%;
+    --preview-date-x: 50.5%;
+    --preview-date-y: 67.86%;
+    --preview-aspect-ratio: 620 / 877;
+}/* @preview-order 300 */
+
+
+[data-preview-artwork-slot="banner"][data-design-code="CKI-805"] {
+    --preview-couple-x: 49.88%;
+    --preview-couple-y: 47.02%;
+    --preview-couple-width: 65%;
+    --preview-ampersand-width: 7.85%;
+    --preview-ampersand-visibility: hidden;
+    --preview-kicker-display: none;
+    --preview-quote-display: none;
+    --preview-title-display: none;
+    --preview-date-x: 49.86%;
+    --preview-date-y: 77.63%;
+    --preview-aspect-ratio: 2 / 1;
+}/* @preview-order 301 */
+
+
+[data-preview-artwork-slot="bunting"][data-design-code="CKI-805"] {
+    --preview-couple-x: 49.95%;
+    --preview-couple-y: 46.53%;
+    --preview-couple-width: 84%;
+    --preview-ampersand-width: 13.45%;
+    --preview-ampersand-visibility: hidden;
+    --preview-kicker-x: 49%;
+    --preview-kicker-y: 28.48%;
+    --preview-date-x: 50.2%;
+    --preview-date-y: 69.47%;
+    --preview-aspect-ratio: 1 / 2;
+}/* @preview-order 302 */
+
+
+[data-preview-artwork-slot="card-front"][data-design-code="CKI-805"] {
+    --preview-couple-x: 50.16%;
+    --preview-couple-y: 51.45%;
+    --preview-couple-width: 72%;
+    --preview-ampersand-width: 15.04%;
+    --preview-ampersand-visibility: hidden;
+    --preview-title-x: 49.84%;
+    --preview-title-y: 31.02%;
+    --preview-date-x: 50.46%;
+    --preview-date-y: 79.47%;
+    --preview-aspect-ratio: 2 / 3;
+}/* @preview-order 303 */
+
+
+[data-preview-artwork-slot="sticker"][data-design-code="CKI-805"] {
+    --preview-couple-x: 49.3%;
+    --preview-couple-y: 54.38%;
+    --preview-couple-width: 72%;
+    --preview-ampersand-width: 13.74%;
+    --preview-ampersand-visibility: hidden;
+    --preview-kicker-display: none;
+    --preview-title-display: none;
+    --preview-date-x: 49.43%;
+    --preview-date-y: 91.38%;
+    --preview-aspect-ratio: 1 / 1;
+}/* @preview-order 624 */
+
+.live-product--banner[data-design-code="CKI-805"] { --banner-name-anchor-x: 49.879630%; --banner-name-anchor-y: 47.018519%; --banner-name-amp-width: 5.092593%; }/* @preview-order 1094 */
+
+:is(.live-product, .wedding-card-front)[data-design-code="CKI-805"][data-preview-artwork-slot="arrow-right"]:not(.has-live-customer-photo) { --islamic-groom-x: 50.262097%; --islamic-groom-y: 36.374002%; --islamic-groom-width: 38.627199%; --islamic-groom-height: 10.718358; --islamic-bride-x: 50.423387%; --islamic-bride-y: 46.978335%; --islamic-bride-width: 47.608138%; --islamic-bride-height: 10.604333; }/* @preview-order 1095 */
+
+:is(.live-product, .wedding-card-front)[data-design-code="CKI-805"][data-preview-artwork-slot="arrow-left"]:not(.has-live-customer-photo) { --islamic-groom-x: 50.262097%; --islamic-groom-y: 36.374002%; --islamic-groom-width: 38.627199%; --islamic-groom-height: 10.718358; --islamic-bride-x: 50.423387%; --islamic-bride-y: 46.978335%; --islamic-bride-width: 47.608138%; --islamic-bride-height: 10.604333; }/* @preview-order 1096 */
+
+:is(.live-product, .wedding-card-front)[data-design-code="CKI-805"][data-preview-artwork-slot="banner"]:not(.has-live-customer-photo) { --islamic-groom-x: 37.916667%; --islamic-groom-y: 46.074074%; --islamic-groom-width: 23.505892%; --islamic-groom-height: 18.444444; --islamic-bride-x: 60.157407%; --islamic-bride-y: 45.648148%; --islamic-bride-width: 28.977273%; --islamic-bride-height: 18.259259; }/* @preview-order 1097 */
+
+:is(.live-product, .wedding-card-front)[data-design-code="CKI-805"][data-preview-artwork-slot="bunting"]:not(.has-live-customer-photo) { --islamic-groom-x: 49.900000%; --islamic-groom-y: 40.275000%; --islamic-groom-width: 50.681818%; --islamic-groom-height: 9.950000; --islamic-bride-x: 50.100000%; --islamic-bride-y: 50.125000%; --islamic-bride-width: 62.500000%; --islamic-bride-height: 9.850000; }/* @preview-order 1098 */
+
+:is(.live-product, .wedding-card-front)[data-design-code="CKI-805"][data-preview-artwork-slot="card-front"]:not(.has-live-customer-photo) { --islamic-groom-x: 50.125000%; --islamic-groom-y: 43.305556%; --islamic-groom-width: 48.579545%; --islamic-groom-height: 12.722222; --islamic-bride-x: 50.333333%; --islamic-bride-y: 55.916667%; --islamic-bride-width: 60.037879%; --islamic-bride-height: 12.611111; }/* @preview-order 1099 */
+
+:is(.live-product, .wedding-card-front)[data-design-code="CKI-805"][data-preview-artwork-slot="sticker"]:not(.has-live-customer-photo) { --islamic-groom-x: 49.152542%; --islamic-groom-y: 43.361582%; --islamic-groom-width: 43.656908%; --islamic-groom-height: 17.231638; --islamic-bride-x: 49.293785%; --islamic-bride-y: 60.169492%; --islamic-bride-width: 53.608115%; --islamic-bride-height: 16.949153; }/* @preview-order 1243 */
+
+:is(.live-product, .wedding-card-front)[data-design-code="CKI-805"][data-preview-artwork-slot="arrow-right"]:not(.has-live-customer-photo) { --islamic-groom-x: 50.302419%; --islamic-groom-y: 35.591474%; --islamic-groom-width: 38.627199%; --islamic-groom-height: 7.776687; --islamic-bride-x: 50.302419%; --islamic-bride-y: 50.741163%; --islamic-bride-width: 47.608138%; --islamic-bride-height: 7.693957; }/* @preview-order 1244 */
+
+:is(.live-product, .wedding-card-front)[data-design-code="CKI-805"][data-preview-artwork-slot="arrow-left"]:not(.has-live-customer-photo) { --islamic-groom-x: 50.302419%; --islamic-groom-y: 35.591474%; --islamic-groom-width: 38.627199%; --islamic-groom-height: 7.776687; --islamic-bride-x: 50.302419%; --islamic-bride-y: 50.741163%; --islamic-bride-width: 47.608138%; --islamic-bride-height: 7.693957; }/* @preview-order 1245 */
+
+:is(.live-product, .wedding-card-front)[data-design-code="CKI-805"][data-preview-artwork-slot="banner"]:not(.has-live-customer-photo) { --islamic-groom-x: 35.490741%; --islamic-groom-y: 47.018519%; --islamic-groom-width: 23.505892%; --islamic-groom-height: 18.444444; --islamic-bride-x: 66.675926%; --islamic-bride-y: 47.018519%; --islamic-bride-width: 28.977273%; --islamic-bride-height: 18.259259; }/* @preview-order 1246 */
+
+:is(.live-product, .wedding-card-front)[data-design-code="CKI-805"][data-preview-artwork-slot="bunting"]:not(.has-live-customer-photo) { --islamic-groom-x: 49.950000%; --islamic-groom-y: 39.439213%; --islamic-groom-width: 50.681818%; --islamic-groom-height: 7.121574; --islamic-bride-x: 49.950000%; --islamic-bride-y: 53.575000%; --islamic-bride-width: 62.500000%; --islamic-bride-height: 7.050000; }/* @preview-order 1247 */
+
+:is(.live-product, .wedding-card-front)[data-design-code="CKI-805"][data-preview-artwork-slot="card-front"]:not(.has-live-customer-photo) { --islamic-groom-x: 50.166667%; --islamic-groom-y: 41.422442%; --islamic-groom-width: 48.579545%; --islamic-groom-height: 11.399559; --islamic-bride-x: 50.166667%; --islamic-bride-y: 61.416667%; --islamic-bride-width: 60.037879%; --islamic-bride-height: 11.300000; }/* @preview-order 1248 */
+
+:is(.live-product, .wedding-card-front)[data-design-code="CKI-805"][data-preview-artwork-slot="sticker"]:not(.has-live-customer-photo) { --islamic-groom-x: 49.293785%; --islamic-groom-y: 41.116403%; --islamic-groom-width: 43.656908%; --islamic-groom-height: 15.437250; --islamic-bride-x: 49.293785%; --islamic-bride-y: 67.514124%; --islamic-bride-width: 53.608115%; --islamic-bride-height: 15.184181; }/* @preview-order 1394 */
+
+:is(.wedding-card-front, .live-product)[data-design-code="CKI-805"][data-preview-artwork-slot="card-front"]:not(.has-live-customer-photo) { --islamic-groom-color: #855f25; --islamic-bride-color: #855f25; --islamic-title-color: #9c7730; --islamic-day-color: #9c7730; --islamic-date-color: #aa8946; --islamic-subtitle-color: #9c7730; --islamic-quote-color: #341b10; }/* @preview-order 1395 */
+
+:is(.wedding-card-front, .live-product)[data-design-code="CKI-805"][data-preview-artwork-slot="banner"]:not(.has-live-customer-photo) { --islamic-groom-color: #855f25; --islamic-bride-color: #855f25; --islamic-title-color: #9c7730; --islamic-day-color: #855f25; --islamic-date-color: #855f25; --islamic-subtitle-color: #9c7730; --islamic-quote-color: #4c3a21; }/* @preview-order 1396 */
+
+:is(.wedding-card-front, .live-product)[data-design-code="CKI-805"][data-preview-artwork-slot="bunting"]:not(.has-live-customer-photo) { --islamic-groom-color: #855f25; --islamic-bride-color: #855f25; --islamic-title-color: #9c7730; --islamic-day-color: #9c7730; --islamic-date-color: #aa8946; --islamic-subtitle-color: #9c7730; --islamic-quote-color: #341b10; }/* @preview-order 1397 */
+
+:is(.wedding-card-front, .live-product)[data-design-code="CKI-805"][data-preview-artwork-slot="sticker"]:not(.has-live-customer-photo) { --islamic-groom-color: #855f25; --islamic-bride-color: #855f25; --islamic-title-color: #9c7730; --islamic-day-color: #9c7730; --islamic-date-color: #aa8946; --islamic-subtitle-color: #9c7730; --islamic-quote-color: #341b10; }/* @preview-order 1398 */
+
+:is(.wedding-card-front, .live-product)[data-design-code="CKI-805"][data-preview-artwork-slot="arrow-left"]:not(.has-live-customer-photo) { --islamic-groom-color: #855f25; --islamic-bride-color: #855f25; --islamic-title-color: #9c7730; --islamic-day-color: #9c7730; --islamic-date-color: #aa8946; --islamic-subtitle-color: #9c7730; --islamic-quote-color: #341b10; }/* @preview-order 1399 */
+
+:is(.wedding-card-front, .live-product)[data-design-code="CKI-805"][data-preview-artwork-slot="arrow-right"]:not(.has-live-customer-photo) { --islamic-groom-color: #855f25; --islamic-bride-color: #855f25; --islamic-title-color: #9c7730; --islamic-day-color: #9c7730; --islamic-date-color: #aa8946; --islamic-subtitle-color: #9c7730; --islamic-quote-color: #341b10; }/* @preview-order 1400 */
+
+:is(.wedding-card-front, .live-product)[data-design-code="CKI-805"][data-preview-artwork-slot="wooden-hanger"]:not(.has-live-customer-photo) { --islamic-groom-color: #231f20; --islamic-bride-color: #231f20; --islamic-title-color: #231f20; --islamic-day-color: #231f20; --islamic-date-color: #231f20; --islamic-subtitle-color: #231f20; --islamic-quote-color: #231f20; }

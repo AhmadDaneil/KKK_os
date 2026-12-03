@@ -1,0 +1,98 @@
+/* @preview-order 170 */
+
+
+[data-preview-artwork-slot="arrow-right"][data-design-code="CKA-021"],
+[data-preview-artwork-slot="arrow-left"][data-design-code="CKA-021"] {
+    --preview-couple-x: 51.17%;
+    --preview-couple-y: 43.78%;
+    --preview-couple-width: 84%;
+    --preview-ampersand-width: 20.83%;
+    --preview-ampersand-visibility: hidden;
+    --preview-kicker-x: 50.25%;
+    --preview-kicker-y: 21.56%;
+    --preview-date-x: 49.52%;
+    --preview-date-y: 67.79%;
+    --preview-aspect-ratio: 620 / 877;
+}/* @preview-order 171 */
+
+
+[data-preview-artwork-slot="banner"][data-design-code="CKA-021"] {
+    --preview-couple-x: 51.5%;
+    --preview-couple-y: 44.7%;
+    --preview-couple-width: 65%;
+    --preview-ampersand-width: 13.85%;
+    --preview-ampersand-visibility: hidden;
+    --preview-kicker-display: none;
+    --preview-quote-display: none;
+    --preview-title-x: 50.6%;
+    --preview-title-y: 20.5%;
+    --preview-date-x: 50.66%;
+    --preview-date-y: 80.48%;
+    --preview-aspect-ratio: 2 / 1;
+}/* @preview-order 172 */
+
+
+[data-preview-artwork-slot="bunting"][data-design-code="CKA-021"] {
+    --preview-couple-x: 52.09%;
+    --preview-couple-y: 43.02%;
+    --preview-couple-width: 84%;
+    --preview-ampersand-width: 23.01%;
+    --preview-ampersand-visibility: hidden;
+    --preview-kicker-x: 50.41%;
+    --preview-kicker-y: 22.83%;
+    --preview-date-x: 50.62%;
+    --preview-date-y: 64.41%;
+    --preview-aspect-ratio: 1 / 2;
+}/* @preview-order 173 */
+
+
+[data-preview-artwork-slot="card-back"][data-design-code="CKA-021"] {
+    --preview-father-x: 49.91%;
+    --preview-father-y: 15.64%;
+    --preview-mother-x: 50.12%;
+    --preview-mother-y: 21.45%;
+    --preview-groom-x: 50.16%;
+    --preview-groom-y: 36.05%;
+    --preview-bride-x: 50.16%;
+    --preview-bride-y: 41.89%;
+    --preview-date-x: 20.46%;
+    --preview-date-y: 49.33%;
+    --preview-date-height: 13.73%;
+    --preview-venue-x: 64.33%;
+    --preview-venue-y: 76.67%;
+    --preview-venue-width: 38%;
+    --preview-qr-x: 28.59%;
+    --preview-qr-y: 66.11%;
+    --preview-qr-width: 26.83%;
+    --preview-aspect-ratio: 2 / 3;
+}/* @preview-order 174 */
+
+
+[data-preview-artwork-slot="card-front"][data-design-code="CKA-021"] {
+    --preview-couple-x: 51.41%;
+    --preview-couple-y: 44.3%;
+    --preview-couple-width: 72%;
+    --preview-ampersand-width: 23.85%;
+    --preview-ampersand-visibility: hidden;
+    --preview-title-x: 49.92%;
+    --preview-title-y: 20.45%;
+    --preview-date-x: 50.12%;
+    --preview-date-y: 69.67%;
+    --preview-aspect-ratio: 2 / 3;
+}/* @preview-order 175 */
+
+
+[data-preview-artwork-slot="sticker"][data-design-code="CKA-021"] {
+    --preview-couple-x: 52.83%;
+    --preview-couple-y: 56.36%;
+    --preview-couple-width: 72%;
+    --preview-ampersand-width: 20.4%;
+    --preview-ampersand-visibility: hidden;
+    --preview-kicker-display: none;
+    --preview-title-display: none;
+    --preview-date-x: 49.58%;
+    --preview-date-y: 89.84%;
+    --preview-aspect-ratio: 1 / 1;
+}/* @preview-order 576 */
+
+.live-product--banner[data-design-code="CKA-021"] { --banner-name-anchor-x: 51.500000%; --banner-name-anchor-y: 44.703704%; --banner-name-amp-width: 9.000000%; }

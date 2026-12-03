@@ -1,0 +1,1027 @@
+/* @preview-order 0 */
+/* Artwork dimensions and field positions are measured from the supplied Photoshop templates. *//* @preview-order 1 */
+
+
+/* Cartoon *//* @preview-order 2 */
+
+
+/* The CARTOON artwork already includes its heading, ampersand and date icon. Keep
+   those printed details intact and position the live customer text around them. *//* @preview-order 11 */
+
+
+/* The back template contains sample field labels and, on a few designs, a sample
+   date. Opaque white live fields replace those samples without altering the art. *//* @preview-order 22 */
+
+
+/* Garden *//* @preview-order 57 */
+
+
+/* Arch *//* @preview-order 191 */
+
+
+/* Portrait *//* @preview-order 192 */
+
+
+.live-product--sticker[data-design-artwork] .portrait-sticker-title {
+    display: none;
+}/* @preview-order 229 */
+
+
+/* Portrait variants whose Master placement differs from the adjacent code. *//* @preview-order 241 */
+
+
+/* Nostalgia *//* @preview-order 275 */
+
+
+/* Islamic *//* @preview-order 413 */
+
+
+
+/* Best-effort protection for customer-facing artwork previews. *//* @preview-order 414 */
+
+[data-live-preview],
+.live-preview-lightbox {
+    -webkit-touch-callout: none;
+    -webkit-user-select: none;
+    user-select: none;
+}/* @preview-order 415 */
+
+
+[data-live-preview] img,
+.live-preview-lightbox img {
+    -webkit-user-drag: none;
+}/* @preview-order 416 */
+
+
+.live-preview-watermark {
+    position: absolute;
+    z-index: 30;
+    inset: 0;
+    display: block;
+    overflow: hidden;
+    pointer-events: none;
+}/* @preview-order 417 */
+
+
+.live-preview-watermark-line {
+    position: absolute;
+    top: 32%;
+    left: 50%;
+    display: block;
+    width: max-content;
+    color: rgba(255, 255, 255, .78);
+    font-size: clamp(.42rem, 1vw, .68rem);
+    font-weight: 900;
+    letter-spacing: .12em;
+    line-height: 1.2;
+    text-align: center;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, .5);
+    -webkit-text-stroke: .35px rgba(26, 24, 21, .62);
+    white-space: nowrap;
+    transform: translate(-50%, -50%) rotate(-23deg);
+}/* @preview-order 418 */
+
+
+.live-preview-watermark-line:nth-child(even) {
+    top: 68%;
+}/* @preview-order 419 */
+
+
+.live-preview-zoom-trigger {
+    position: absolute;
+    z-index: 31;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    appearance: none;
+    border: 0;
+    border-radius: inherit;
+    background: transparent;
+    color: inherit;
+    cursor: zoom-in;
+    -webkit-tap-highlight-color: transparent;
+}/* @preview-order 420 */
+
+
+.live-preview-zoom-trigger::after {
+    position: absolute;
+    right: .45rem;
+    bottom: .45rem;
+    padding: .32rem .58rem;
+    border: 1px solid rgba(255, 255, 255, .65);
+    border-radius: 999px;
+    background: rgba(22, 31, 43, .82);
+    color: #fff;
+    content: attr(data-zoom-label);
+    font: 700 clamp(.5rem, 1.15vw, .72rem)/1.2 system-ui, sans-serif;
+    letter-spacing: .01em;
+    white-space: nowrap;
+}/* @preview-order 421 */
+
+
+.live-preview-zoom-trigger:hover::after,
+.live-preview-zoom-trigger:focus-visible::after {
+    background: rgba(13, 93, 146, .94);
+}/* @preview-order 422 */
+
+
+.live-preview-zoom-trigger:focus-visible {
+    outline: 3px solid #0789d0;
+    outline-offset: -4px;
+}/* @preview-order 423 */
+
+
+.live-preview-lightbox {
+    box-sizing: border-box;
+    width: min(94vw, 1100px);
+    max-width: none;
+    max-height: 94vh;
+    max-height: 94dvh;
+    margin: auto;
+    padding: 0;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, .25);
+    border-radius: 16px;
+    background: #101821;
+    color: #fff;
+    box-shadow: 0 24px 80px rgba(0, 0, 0, .45);
+}/* @preview-order 424 */
+
+
+.live-preview-lightbox[open] {
+    display: flex;
+    flex-direction: column;
+}/* @preview-order 425 */
+
+
+.live-preview-lightbox::backdrop {
+    background: rgba(7, 12, 18, .78);
+    backdrop-filter: blur(3px);
+}/* @preview-order 426 */
+
+
+.live-preview-lightbox-toolbar {
+    display: flex;
+    min-height: 52px;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: .5rem .75rem .5rem 1rem;
+    border-bottom: 1px solid rgba(255, 255, 255, .12);
+}/* @preview-order 427 */
+
+
+.live-preview-lightbox-title {
+    margin: 0;
+    color: #fff;
+    font: 700 1rem/1.3 system-ui, sans-serif;
+}/* @preview-order 428 */
+
+
+.live-preview-lightbox-close {
+    min-width: 44px;
+    min-height: 40px;
+    padding: .45rem .8rem;
+    border: 1px solid rgba(255, 255, 255, .25);
+    border-radius: 8px;
+    background: rgba(255, 255, 255, .08);
+    color: #fff;
+    cursor: pointer;
+    font: 600 .9rem/1 system-ui, sans-serif;
+}/* @preview-order 429 */
+
+
+.live-preview-lightbox-close:hover,
+.live-preview-lightbox-close:focus-visible {
+    background: rgba(255, 255, 255, .16);
+}/* @preview-order 430 */
+
+
+.live-preview-lightbox-stage {
+    display: flex;
+    min-height: 140px;
+    max-height: calc(94vh - 54px);
+    max-height: calc(94dvh - 54px);
+    align-items: center;
+    justify-content: center;
+    overflow: auto;
+    padding: .85rem;
+}/* @preview-order 431 */
+
+
+.live-preview-lightbox-frame {
+    position: relative;
+    display: flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+    overflow: visible;
+}/* @preview-order 432 */
+
+
+.live-preview-lightbox-item {
+    flex: 0 0 auto;
+    align-self: center;
+}/* @preview-order 433 */
+
+
+@media (max-width: 560px) {
+    .live-preview-zoom-trigger::after {
+        right: .3rem;
+        bottom: .3rem;
+        padding: .26rem .42rem;
+    }
+
+    .live-preview-lightbox {
+        width: 96vw;
+        border-radius: 12px;
+    }
+
+    .live-preview-lightbox-stage {
+        padding: .5rem;
+    }
+}/* @preview-order 434 */
+
+
+.vip-card-frame-bar {
+    position: absolute;
+    z-index: 12;
+    right: 0;
+    left: 0;
+    height: 3%;
+    background: #050505;
+    pointer-events: none;
+}/* @preview-order 435 */
+
+
+.vip-card-frame-bar--top {
+    top: 0;
+}/* @preview-order 436 */
+
+
+.vip-card-frame-bar--bottom {
+    bottom: 0;
+}/* @preview-order 450 */
+
+
+.vip-card-qr-placeholder {
+    position: absolute;
+    top: 71.1%;
+    left: 50%;
+    width: 17%;
+    aspect-ratio: 1;
+    border: 2px solid #111;
+    background:
+        linear-gradient(#111 0 0) left 8% top 8% / 26% 26% no-repeat,
+        linear-gradient(#111 0 0) right 8% top 8% / 26% 26% no-repeat,
+        linear-gradient(#111 0 0) left 8% bottom 8% / 26% 26% no-repeat,
+        repeating-conic-gradient(#111 0 25%, #fff 0 50%) 0 / 5px 5px;
+    transform: translateX(-50%);
+}/* @preview-order 451 */
+
+
+.vip-card-qr-placeholder span {
+    position: absolute;
+    inset: 20%;
+    border: 2px solid #111;
+    background: #fff;
+}/* @preview-order 463 */
+
+
+@media print {
+    [data-live-preview] {
+        display: none !important;
+    }
+}/* @preview-order 464 */
+
+
+/* Shared rear-card layout follows the supplied CKP-001 print reference for every theme. *//* @preview-order 465 */
+
+.wedding-card-back[data-back-reference-layout][data-preview-artwork-slot="card-back"] {
+    position: relative;
+    display: block;
+    padding: 0;
+    overflow: hidden;
+    aspect-ratio: 2 / 3;
+    container-type: inline-size;
+    --preview-father-x: 50%;
+    --preview-father-y: 15.56%;
+    --preview-father-width: 84%;
+    --preview-mother-x: 50%;
+    --preview-mother-y: 21.56%;
+    --preview-mother-width: 84%;
+    --preview-groom-x: 50%;
+    --preview-groom-y: 36.11%;
+    --preview-groom-width: 84%;
+    --preview-bride-x: 50%;
+    --preview-bride-y: 41.67%;
+    --preview-bride-width: 84%;
+    --preview-date-x: 21.3%;
+    --preview-date-y: 46.85%;
+    --preview-date-width: 26.4%;
+    --preview-date-height: 18%;
+    --preview-schedule-x: 48.75%;
+    --preview-schedule-y: 46.85%;
+    --preview-schedule-width: 28.6%;
+    --preview-schedule-height: 18%;
+    --preview-contacts-x: 77.5%;
+    --preview-contacts-y: 46.85%;
+    --preview-contacts-width: 29.1%;
+    --preview-contacts-height: 18%;
+    --preview-qr-x: 28.5%;
+    --preview-qr-y: 66.8%;
+    --preview-qr-width: 24.6%;
+    --preview-venue-x: 69.5%;
+    --preview-venue-y: 78.5%;
+    --preview-venue-width: 45%;
+}/* @preview-order 466 */
+
+
+.wedding-card-back[data-back-reference-layout][data-preview-artwork-slot="card-back"] .desa-card-back-live-names {
+    position: absolute;
+    inset: 0;
+    display: block;
+    box-sizing: border-box;
+    padding: 0;
+    overflow: visible;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+    font-family: Arial, sans-serif;
+    font-size: 1.8cqw;
+    line-height: 1.05;
+}/* @preview-order 467 */
+
+
+.wedding-card-back[data-back-reference-layout][data-preview-artwork-slot="card-back"] .desa-card-back-custom-copy {
+    position: absolute;
+    inset: 0;
+}/* @preview-order 468 */
+
+
+.wedding-card-back[data-back-reference-layout][data-preview-artwork-slot="card-back"] .desa-card-back-custom-copy > strong {
+    display: flex;
+    box-sizing: border-box;
+    height: 3.8%;
+    min-height: 0;
+    align-items: center;
+    justify-content: center;
+    padding: 0 1cqw;
+    background: #fff;
+    color: #111;
+    font-family: Arial, sans-serif;
+    font-size: 3cqw;
+    font-weight: 700;
+    letter-spacing: .04em;
+    line-height: 1.05;
+    overflow: hidden;
+    text-align: center;
+    text-transform: uppercase;
+    white-space: nowrap;
+}/* @preview-order 469 */
+
+
+.wedding-card-back[data-back-reference-layout][data-preview-artwork-slot="card-back"] .desa-back-custom-date {
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    justify-content: center;
+    gap: .1cqw;
+    box-sizing: border-box;
+    padding: .5cqw;
+    background: transparent;
+    color: #111;
+    font-family: Arial, sans-serif;
+}/* @preview-order 470 */
+
+
+.wedding-card-back[data-back-reference-layout][data-preview-artwork-slot="card-back"] .desa-back-custom-date::before {
+    position: absolute;
+    z-index: 0;
+    inset: 2.5% 2%;
+    background: #fff;
+    content: "";
+}/* @preview-order 471 */
+
+
+.wedding-card-back[data-back-reference-layout][data-preview-artwork-slot="card-back"] .desa-back-custom-date > * {
+    position: relative;
+    z-index: 1;
+}/* @preview-order 472 */
+
+
+.wedding-card-back[data-back-reference-layout][data-preview-artwork-slot="card-back"] .desa-back-custom-date span {
+    font-size: 3.8cqw;
+    font-weight: 700;
+    line-height: 1;
+}/* @preview-order 473 */
+
+
+.wedding-card-back[data-back-reference-layout][data-preview-artwork-slot="card-back"] .desa-back-custom-date strong {
+    font-size: 11.5cqw;
+    font-weight: 700;
+    line-height: .9;
+}/* @preview-order 474 */
+
+
+.wedding-card-back[data-back-reference-layout][data-preview-artwork-slot="card-back"] .desa-back-custom-date small {
+    font-size: 2.3cqw;
+    line-height: 1.05;
+}/* @preview-order 475 */
+
+
+.wedding-card-back[data-back-reference-layout][data-preview-artwork-slot="card-back"] .desa-back-custom-date em {
+    font-size: 1.25cqw;
+    line-height: 1;
+}/* @preview-order 476 */
+
+
+.wedding-card-back[data-back-reference-layout][data-preview-artwork-slot="card-back"] .desa-back-custom-date em:empty {
+    display: none;
+}/* @preview-order 477 */
+
+
+.wedding-card-back[data-back-reference-layout][data-preview-artwork-slot="card-back"] .desa-back-custom-schedule {
+    display: block;
+    padding: 0;
+    background: transparent;
+    color: #111;
+    font-family: Arial, sans-serif;
+}/* @preview-order 478 */
+
+
+.wedding-card-back[data-back-reference-layout][data-preview-artwork-slot="card-back"] .desa-back-custom-schedule::before {
+    top: 9%;
+    right: 2%;
+    left: 2%;
+    height: 38%;
+    background: #fff;
+    font-size: 4cqw;
+    line-height: .98;
+}/* @preview-order 479 */
+
+
+.wedding-card-back[data-back-reference-layout][data-preview-artwork-slot="card-back"] .desa-back-custom-schedule strong {
+    position: absolute;
+    left: 2%;
+    display: grid;
+    width: 96%;
+    height: 10%;
+    place-items: center;
+    background: #fff;
+    font-size: 2.2cqw;
+    font-weight: 400;
+    line-height: 1;
+    white-space: nowrap;
+}/* @preview-order 480 */
+
+
+.wedding-card-back[data-back-reference-layout][data-preview-artwork-slot="card-back"] .desa-back-custom-schedule strong:first-child {
+    top: 65%;
+}/* @preview-order 481 */
+
+
+.wedding-card-back[data-back-reference-layout][data-preview-artwork-slot="card-back"] .desa-back-custom-schedule strong:last-child {
+    top: 88%;
+}/* @preview-order 482 */
+
+
+.wedding-card-back[data-back-reference-layout][data-preview-artwork-slot="card-back"] .desa-back-custom-contacts {
+    display: block;
+    padding: 0;
+    background: transparent;
+    color: #111;
+    font-family: Arial, sans-serif;
+}/* @preview-order 483 */
+
+
+.wedding-card-back[data-back-reference-layout][data-preview-artwork-slot="card-back"] .desa-back-custom-contacts::before {
+    top: 10%;
+    right: 2%;
+    left: 2%;
+    height: 18%;
+    background: #fff;
+    font-size: 4cqw;
+}/* @preview-order 484 */
+
+
+.wedding-card-back[data-back-reference-layout][data-preview-artwork-slot="card-back"] .desa-back-custom-contacts > div {
+    position: absolute;
+    left: 2%;
+    display: grid;
+    width: 96%;
+    height: 21%;
+    align-content: center;
+    justify-items: center;
+    gap: 0;
+    background: #fff;
+    line-height: 1.05;
+    overflow: hidden;
+    white-space: nowrap;
+}/* @preview-order 485 */
+
+
+.wedding-card-back[data-back-reference-layout][data-preview-artwork-slot="card-back"] .desa-back-custom-contacts > div:first-child {
+    top: 31.5%;
+}/* @preview-order 486 */
+
+
+.wedding-card-back[data-back-reference-layout][data-preview-artwork-slot="card-back"] .desa-back-custom-contacts > div:nth-child(2) {
+    top: 55%;
+}/* @preview-order 487 */
+
+
+.wedding-card-back[data-back-reference-layout][data-preview-artwork-slot="card-back"] .desa-back-custom-contacts > div:nth-child(3) {
+    top: 77.5%;
+}/* @preview-order 488 */
+
+
+.wedding-card-back[data-back-reference-layout][data-preview-artwork-slot="card-back"] .desa-back-custom-contacts span {
+    display: none;
+}/* @preview-order 489 */
+
+
+.wedding-card-back[data-back-reference-layout][data-preview-artwork-slot="card-back"] .desa-back-custom-contacts strong {
+    font-size: 1.65cqw;
+    font-weight: 700;
+    line-height: 1.05;
+}/* @preview-order 490 */
+
+
+.wedding-card-back[data-back-reference-layout][data-preview-artwork-slot="card-back"] .desa-back-custom-contacts small {
+    font-size: 1.75cqw;
+    line-height: 1;
+}/* @preview-order 491 */
+
+
+.wedding-card-back[data-back-reference-layout][data-preview-artwork-slot="card-back"] .desa-back-custom-qr {
+    background: repeating-conic-gradient(#111 0 25%, #fff 0 50%) 0 / 9px 9px;
+}/* @preview-order 492 */
+
+
+.wedding-card-back[data-back-reference-layout][data-preview-artwork-slot="card-back"] .desa-back-custom-venue {
+    display: flex;
+    gap: .25cqw;
+    color: #111;
+    font-family: Arial, sans-serif;
+    font-size: 2cqw;
+    line-height: 1.08;
+    text-align: left;
+}/* @preview-order 493 */
+
+
+.wedding-card-back[data-back-reference-layout][data-preview-artwork-slot="card-back"] .desa-back-custom-venue strong,
+.wedding-card-back[data-back-reference-layout][data-preview-artwork-slot="card-back"] .desa-back-custom-venue p {
+    box-sizing: border-box;
+    display: block;
+    width: 100%;
+    padding: 0 .2cqw;
+    background: #fff;
+    font-size: inherit;
+    line-height: inherit;
+}/* @preview-order 494 */
+
+
+.wedding-card-back[data-back-reference-layout][data-preview-artwork-slot="card-back"] .desa-back-custom-venue [data-preview-field="full_address"] {
+    font-size: 2.2cqw !important;
+    overflow-wrap: break-word;
+}/* @preview-order 495 */
+
+
+
+.wedding-card-back[data-back-reference-layout][data-preview-artwork-slot="card-back"] .back-reference-template {
+    position: absolute;
+    z-index: 1;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}/* @preview-order 496 */
+
+
+.wedding-card-back[data-back-reference-layout][data-preview-artwork-slot="card-back"] .desa-card-back-live-names {
+    z-index: 2;
+}/* @preview-order 497 */
+
+
+.wedding-card-back[data-back-reference-layout][data-preview-artwork-slot="card-back"] .desa-card-back-custom-copy > strong,
+.wedding-card-back[data-back-reference-layout][data-preview-artwork-slot="card-back"] .desa-card-back-custom-copy > div {
+    position: absolute;
+    right: auto;
+    bottom: auto;
+}/* @preview-order 498 */
+
+
+.wedding-card-back[data-back-reference-layout][data-preview-artwork-slot="card-back"] .desa-card-back-custom-copy > strong {
+    transform: translate(-50%, -50%);
+}/* @preview-order 499 */
+
+
+.wedding-card-back[data-back-reference-layout][data-preview-artwork-slot="card-back"] .desa-back-custom-father {
+    top: var(--preview-father-y);
+    left: var(--preview-father-x);
+    width: var(--preview-father-width);
+}/* @preview-order 500 */
+
+
+.wedding-card-back[data-back-reference-layout][data-preview-artwork-slot="card-back"] .desa-back-custom-mother {
+    top: var(--preview-mother-y);
+    left: var(--preview-mother-x);
+    width: var(--preview-mother-width);
+}/* @preview-order 501 */
+
+
+.wedding-card-back[data-back-reference-layout][data-preview-artwork-slot="card-back"] .desa-back-custom-groom {
+    top: var(--preview-groom-y);
+    left: var(--preview-groom-x);
+    width: var(--preview-groom-width);
+}/* @preview-order 502 */
+
+
+.wedding-card-back[data-back-reference-layout][data-preview-artwork-slot="card-back"] .desa-back-custom-bride {
+    top: var(--preview-bride-y);
+    left: var(--preview-bride-x);
+    width: var(--preview-bride-width);
+}/* @preview-order 503 */
+
+
+.wedding-card-back[data-back-reference-layout][data-preview-artwork-slot="card-back"] .desa-back-custom-date,
+.wedding-card-back[data-back-reference-layout][data-preview-artwork-slot="card-back"] .desa-back-custom-schedule,
+.wedding-card-back[data-back-reference-layout][data-preview-artwork-slot="card-back"] .desa-back-custom-contacts,
+.wedding-card-back[data-back-reference-layout][data-preview-artwork-slot="card-back"] .desa-back-custom-qr,
+.wedding-card-back[data-back-reference-layout][data-preview-artwork-slot="card-back"] .desa-back-custom-venue {
+    transform: translateX(-50%);
+}/* @preview-order 504 */
+
+
+.wedding-card-back[data-back-reference-layout][data-preview-artwork-slot="card-back"] .desa-back-custom-date {
+    top: var(--preview-date-y);
+    left: var(--preview-date-x);
+    width: var(--preview-date-width);
+    height: var(--preview-date-height);
+}/* @preview-order 505 */
+
+
+.wedding-card-back[data-back-reference-layout][data-preview-artwork-slot="card-back"] .desa-back-custom-schedule {
+    top: var(--preview-schedule-y);
+    left: var(--preview-schedule-x);
+    width: var(--preview-schedule-width);
+    height: var(--preview-schedule-height);
+}/* @preview-order 506 */
+
+
+.wedding-card-back[data-back-reference-layout][data-preview-artwork-slot="card-back"] .desa-back-custom-contacts {
+    top: var(--preview-contacts-y);
+    left: var(--preview-contacts-x);
+    width: var(--preview-contacts-width);
+    height: var(--preview-contacts-height);
+}/* @preview-order 507 */
+
+
+.wedding-card-back[data-back-reference-layout][data-preview-artwork-slot="card-back"] .desa-back-custom-schedule::before,
+.wedding-card-back[data-back-reference-layout][data-preview-artwork-slot="card-back"] .desa-back-custom-contacts::before {
+    position: absolute;
+    display: grid;
+    place-items: center;
+    font-weight: 700;
+    text-align: center;
+    white-space: pre-line;
+}/* @preview-order 508 */
+
+
+.wedding-card-back[data-back-reference-layout][data-preview-artwork-slot="card-back"] .desa-back-custom-schedule::before {
+    content: "ATURCARA\A MAJLIS";
+}/* @preview-order 509 */
+
+
+.wedding-card-back[data-back-reference-layout][data-preview-artwork-slot="card-back"] .desa-back-custom-contacts::before {
+    content: "HUBUNGI";
+}/* @preview-order 510 */
+
+
+.wedding-card-back[data-back-reference-layout][data-preview-artwork-slot="card-back"] .desa-back-custom-qr {
+    top: var(--preview-qr-y);
+    left: var(--preview-qr-x);
+    width: var(--preview-qr-width);
+}/* @preview-order 511 */
+
+
+.wedding-card-back[data-back-reference-layout][data-preview-artwork-slot="card-back"] .desa-back-custom-venue {
+    top: var(--preview-venue-y);
+    left: var(--preview-venue-x);
+    width: var(--preview-venue-width);
+}/* @preview-order 512 */
+
+
+
+/* PSD Mask layers: banner 2763/5400 wide; bunting starts at 652/2400. *//* @preview-order 513 */
+
+.live-product--banner.has-live-customer-photo[data-theme]:not([data-theme="portrait"])[data-design-code] > .live-product-customer-photo:not([hidden]),
+.live-product--banting.has-live-customer-photo[data-theme]:not([data-theme="portrait"])[data-design-code] > .live-product-customer-photo:not([hidden]) {
+    clip-path: none;
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+    -webkit-mask-size: 100% 100%;
+    mask-size: 100% 100%;
+    mask-mode: alpha;
+    object-position: center;
+    object-fit: cover;
+}/* @preview-order 514 */
+
+.live-product--banner.has-live-customer-photo[data-theme]:not([data-theme="portrait"])[data-design-code] > .live-product-customer-photo:not([hidden]) {
+    inset: 0 auto auto 0;
+    width: 51.166667%;
+    height: 100%;
+    -webkit-mask-image: url("/images/designs/portrait/CKP-001/banner-photo-mask.webp?v=20261117");
+    mask-image: url("/images/designs/portrait/CKP-001/banner-photo-mask.webp?v=20261117");
+}/* @preview-order 515 */
+
+.live-product--banting.has-live-customer-photo[data-theme]:not([data-theme="portrait"])[data-design-code] > .live-product-customer-photo:not([hidden]) {
+    inset: 27.166667% auto auto 0;
+    width: 100%;
+    height: 72.833333%;
+    -webkit-mask-image: url("/images/designs/portrait/CKP-001/bunting-photo-mask.webp?v=20261117");
+    mask-image: url("/images/designs/portrait/CKP-001/bunting-photo-mask.webp?v=20261117");
+}/* @preview-order 516 */
+
+
+
+/* Keep the template signature above the uploaded photo layer. *//* @preview-order 517 */
+
+.live-product > .live-product-signature-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    width: 100%;
+    height: 100%;
+    object-fit: fill;
+    pointer-events: none;
+}/* @preview-order 518 */
+
+.live-product--banner > .live-product-signature-overlay {
+    clip-path: inset(91.8% 86.6% 3.15% 0 round 0 999px 999px 0);
+}/* @preview-order 519 */
+
+.live-product--banting > .live-product-signature-overlay {
+    clip-path: inset(95.8% 0 0 0);
+}/* @preview-order 520 */
+
+
+/* Photo variants use CKP-001 geometry while retaining the selected theme's fonts. *//* @preview-order 527 */
+
+
+
+/* Fit complete preview names after PSD fonts load instead of truncating them. *//* @preview-order 528 */
+
+.live-product.live-product--banner[data-design-artwork] .desa-product-copy-couple > span,
+.wedding-card-front .desa-card-custom-couple > span,
+.live-product.live-product--sticker .desa-product-copy-couple > span,
+.live-product.live-product--arrow .desa-product-copy-couple > span,
+.live-product.live-product--hanger .desa-product-copy-couple > span {
+    overflow: visible;
+    text-overflow: clip;
+    white-space: nowrap;
+    line-height: 1.1;
+}/* @preview-order 529 */
+
+
+/* CKD-006: preserve the visible ampersand layer from KAD DEPAN baru.psd,
+   including its #594819 fill, 77/255 opacity and original canvas position. *//* @preview-order 531 */
+
+
+
+/* Align CKD-006 front names around the PSD ampersand using the right-arrow spacing. *//* @preview-order 535 */
+
+
+
+/* CKD-007 front names follow the right-arrow spacing around their printed ampersand. *//* @preview-order 539 */
+
+
+
+/* CKD-008 front names follow the right-arrow spacing around their printed ampersand. *//* @preview-order 543 */
+
+
+
+/* CKG-001 and CKG-002 arrows use the CKD-008 name spacing with clearance below the heading. *//* @preview-order 547 */
+
+
+
+/* All theme-only buntings use the CKD-008 name arrangement around the source ampersand. *//* @preview-order 548 */
+
+.live-product.live-product--banting[data-design-artwork][data-design-code]:not(.has-live-customer-photo) .desa-product-copy-couple {
+    top: var(--preview-couple-y, var(--desa-couple-y, 18.5%));
+    right: auto;
+    left: var(--preview-couple-x, var(--desa-couple-x, 50%));
+    width: 92%;
+    margin: 0;
+    grid-template-columns: minmax(0, 1fr) calc(var(--preview-ampersand-width, var(--desa-couple-spacer, 7.92%)) + .6em) minmax(0, 1fr);
+    gap: 0;
+    transform: translate(-50%, -50%);
+}/* @preview-order 549 */
+
+.live-product.live-product--banting[data-design-artwork][data-design-code]:not(.has-live-customer-photo) .desa-product-copy-couple span:first-child {
+    padding-right: 0;
+    text-align: right;
+}/* @preview-order 550 */
+
+.live-product.live-product--banting[data-design-artwork][data-design-code]:not(.has-live-customer-photo) .desa-product-copy-couple span:last-child {
+    padding-left: 0;
+    text-align: left;
+}/* @preview-order 551 */
+
+
+
+/* Theme-only banners use the CKD-008 inward name alignment within their own text area. *//* @preview-order 552 */
+
+.live-product.live-product--banner[data-design-artwork][data-design-code]:not(.has-live-customer-photo) .desa-product-copy-couple {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) calc(var(--preview-ampersand-width, 7.92%) + .6em) minmax(0, 1fr);
+    gap: 0;
+    margin: 0;
+    align-items: center;
+}/* @preview-order 553 */
+
+.live-product.live-product--banner[data-design-artwork][data-design-code]:not(.has-live-customer-photo) .desa-product-copy-couple span:first-child {
+    padding-right: 0;
+    text-align: right;
+}/* @preview-order 554 */
+
+.live-product.live-product--banner[data-design-artwork][data-design-code]:not(.has-live-customer-photo) .desa-product-copy-couple span:last-child {
+    padding-left: 0;
+    text-align: left;
+}/* @preview-order 555 */
+
+
+/* PSD-measured anchors for theme-only banner couple names. *//* @preview-order 731 */
+
+
+.live-product.live-product--banner[data-design-artwork][data-design-code]:not(.has-live-customer-photo) .desa-product-copy-couple {
+    top: var(--banner-name-anchor-y, var(--preview-couple-y, 41%));
+    left: var(--banner-name-anchor-x, var(--preview-couple-x, 50%));
+    right: auto;
+    width: min(var(--preview-couple-width, 92%), calc((100% - var(--banner-name-anchor-x, var(--preview-couple-x, 50%))) * 2 - 4%));
+    grid-template-columns: minmax(0, 1fr) calc(var(--preview-ampersand-width, var(--banner-name-amp-width, 7.92%)) + .6em) minmax(0, 1fr);
+    transform: translate(-50%, -50%);
+}/* @preview-order 732 */
+
+
+/* CKD-006 keeps its title and date inside the right panel, while its PSD name
+   anchors are measured against the full banner canvas. *//* @preview-order 735 */
+
+
+
+/* ARCH script names need a larger display size on bunting and arrow previews. *//* @preview-order 737 */
+
+
+
+/* Match CKP-001 customer photos to the mask in the displayed PSD artwork. *//* @preview-order 741 */
+
+
+/* Cartoon product title and date positions measured from each Master PSD. *//* @preview-order 893 */
+
+
+/* Cartoon uses the stacked name positions in the supplied master references. *//* @preview-order 1069 */
+
+
+/* Islamic name positions and ink sizes follow each source master PSD. *//* @preview-order 1218 */
+
+
+/* Keep Islamic names equally clear of the original ampersand. *//* @preview-order 1361 */
+
+
+
+/* Slightly enlarge names on the Islamic front card shown in CKI-801. *//* @preview-order 1363 */
+
+
+
+/* CKI-001 (stored as CKI-801): slightly larger front names within the available ampersand/calendar gap. *//* @preview-order 1365 */
+
+
+
+/* Islamic text colors follow the exported master artwork for each design and product. *//* @preview-order 1541 */
+
+
+
+/* All Wooden Hanger lettering uses the same charcoal as the master artwork. *//* @preview-order 1542 */
+
+.live-product--hanger :is(.desa-product-custom-copy, .desa-product-generic-copy) :is([data-preview-field], .desa-product-copy-couple, .desa-product-copy-date, b),
+.live-product--hanger :is(.hanger-couple-names, .hanger-couple-names tspan, .hanger-event-date) {
+    color: #231f20 !important;
+    fill: #231f20 !important;
+    -webkit-text-stroke: 0;
+    text-shadow: none;
+}/* @preview-order 1543 */
+
+
+
+/* Enlarge CKC-006 front names to the CKD-006 reference size while retaining stacked placement. *//* @preview-order 1545 */
+
+
+
+/* Preserve complete Cartoon script letterforms instead of clipping their flourishes into dots. *//* @preview-order 1547 */
+
+
+
+/* Stack Arch names on every non-banner item except the already aligned hanger.
+   Garden and Nostalgia banners use the same top-and-bottom name arrangement. *//* @preview-order 1550 */
+
+
+/* Keep Portrait VIP couple names on separate centered rows, below parent names. *//* @preview-order 1553 */
+
+/* Keep Desa banner couple names aligned to the full banner canvas. Customer-uploaded
+   banners keep their existing photo-specific layout. *//* @preview-order 1556 */
+
+
+/* PSD name coordinates for every Desa item are measured against the complete
+   artwork. Override older per-theme name rows before applying those boxes. *//* @preview-order 1558 */
+
+
+/* New catalog themes use centered banner copy, while couple names keep their
+   per-design anchors above so the printed ampersand in each artwork stays put. *//* @preview-order 1560 */
+
+
+/* The Rusty master artwork already contains its fixed headings, ampersand,
+   calendar and footer copy. Keep those printed layers and overlay only the
+   customer-entered names and date. *//* @preview-order 1563 */
+
+
+.live-product--sticker .desa-product-copy-date .desa-sticker-day { display: none; }/* @preview-order 1567 */
+
+
+/* PSD-measured date anchors; date field typography remains in customer-psd-item-fonts.css. *//* @preview-order 1738 */
+
+
+/* Match customer-entered text to each theme's printed palette and remove the
+   generic white halo that made the live text look doubled on the artwork. *//* @preview-order 1743 */
+
+
+/* Minimalist anchors measured from the supplied PSD text layers. *//* @preview-order 1936 */
+
+
+/* CKM back fields align with the common card frame and its three-column information band. *//* @preview-order 1938 */
+
+
+/* Keep the source headings, footer and ampersand; replace only the variable fields. *//* @preview-order 1940 */
+
+
+/* The Minimalist master files already print the headings and taglines. *//* @preview-order 1945 */
+
+
+/* CKM-001 headings are measured from its master and shared by this template family. *//* @preview-order 1949 */
+
+
+/* The source prints couple names vertically except CKM-014. *//* @preview-order 1953 */
+
+
+/* Minimalist sticker masters include a weekday above the event date. *//* @preview-order 1956 */
+
+
+/* CKM-014 and both wooden hanger masters have no visible weekday. *//* @preview-order 1966 */
+
+
+
+/* CKM-014 places its bunting date closer to the names than the generic safety gap. *//* @preview-order 1968 */
+
+
+/* Variable text ink sampled from each Minimalist master PSD. *//* @preview-order 2137 */
+
+
+/* CKM-011 Master artwork already contains its heading and ampersand. *//* @preview-order 2139 */
+
+/* CKM-011's current raster Master uses HandBoys for the names. The PSD is an
+   older composition, so its Amalfi font and lower bunting date do not match. *//* @preview-order 2149 */
+
+/* CKM-014 arrow colors and one-line date follow the Master artwork. *//* @preview-order 2153 */
+
+
+/* CKM-012 names are white on the purple plaque; its dates below are dark. *//* @preview-order 2155 */
+
+/* CKM-013 bunting has cream names and day, but a darker date in the Master. *//* @preview-order 2157 */
+
+
+/* Songket: per-field positions and ink from the visible master PSD layers. *//* @preview-order 3262 */
+
+
+/* These repaired master artworks already print the fixed heading. *//* @preview-order 3264 */
+
+.songket-monogram-initial {
+    display: none;
+}/* @preview-order 3274 */
+
+
+/* Arch PSDs use dark lettering except the four light-lettered designs. *//* @preview-order 3278 */
+
+
+/* Garden Master text colors from PSD RGB and exported artwork. *//* @preview-order 3338 */
+
+
+/* Nostalgia Master text colors from PSD and exported artwork. *//* @preview-order 3402 */
+
+
+/* Desa Master lettering and date colors from the exported artwork. *//* @preview-order 3464 */
+
+
+/* Portrait Master text inks, converted with the embedded PSD color profile. */

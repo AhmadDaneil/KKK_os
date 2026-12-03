@@ -1,0 +1,61 @@
+/* @preview-order 43 */
+
+
+[data-preview-artwork-slot="banner"][data-design-code="CKG-005"] {
+    --preview-couple-x: 68.7%;
+    --preview-couple-y: 44.76%;
+    --preview-couple-width: 54.6%;
+    --preview-ampersand-width: 9.63%;
+    --preview-ampersand-visibility: hidden;
+    --preview-kicker-display: none;
+    --preview-quote-display: none;
+    --preview-title-x: 68.46%;
+    --preview-title-y: 17.78%;
+    --preview-date-x: 68.98%;
+    --preview-date-y: 77.33%;
+    --preview-aspect-ratio: 2 / 1;
+}/* @preview-order 44 */
+
+
+[data-preview-artwork-slot="bunting"][data-design-code="CKG-005"] {
+    --preview-couple-x: 51.05%;
+    --preview-couple-y: 18.62%;
+    --preview-couple-width: 84%;
+    --preview-ampersand-width: 12.5%;
+    --preview-ampersand-visibility: hidden;
+    --preview-kicker-x: 50.1%;
+    --preview-kicker-y: 9.65%;
+    --preview-date-x: 50%;
+    --preview-date-y: 29.83%;
+    --preview-aspect-ratio: 1 / 2;
+}/* @preview-order 45 */
+
+
+[data-preview-artwork-slot="sticker"][data-design-code="CKG-005"] {
+    --preview-couple-x: 49.12%;
+    --preview-couple-y: 82.22%;
+    --preview-couple-width: 72%;
+    --preview-ampersand-width: 9.39%;
+    --preview-ampersand-visibility: hidden;
+    --preview-kicker-display: none;
+    --preview-title-display: none;
+    --preview-date-x: 49.37%;
+    --preview-date-y: 94.06%;
+    --preview-aspect-ratio: 1 / 1;
+}/* @preview-order 616 */
+
+.live-product--banner[data-design-code="CKG-005"] { --banner-name-anchor-x: 68.703704%; --banner-name-anchor-y: 44.759259%; --banner-name-amp-width: 5.259259%; }/* @preview-order 3307 */
+
+:is(.wedding-card-front, .live-product)[data-design-artwork][data-design-code="CKG-005"][data-preview-artwork-slot="card-front"] { --garden-name-color: #956421; --garden-title-color: #956421; --garden-date-color: #957039; }/* @preview-order 3308 */
+
+:is(.wedding-card-front, .live-product)[data-design-artwork][data-design-code="CKG-005"][data-preview-artwork-slot="banner"] { --garden-name-color: #956527; --garden-title-color: #40301f; --garden-date-color: #957038; }/* @preview-order 3309 */
+
+:is(.wedding-card-front, .live-product)[data-design-artwork][data-design-code="CKG-005"][data-preview-artwork-slot="bunting"] { --garden-name-color: #956421; --garden-title-color: #956421; --garden-date-color: #957039; }/* @preview-order 3310 */
+
+:is(.wedding-card-front, .live-product)[data-design-artwork][data-design-code="CKG-005"][data-preview-artwork-slot="sticker"] { --garden-name-color: #956421; --garden-title-color: #956421; --garden-date-color: #957039; }/* @preview-order 3311 */
+
+:is(.wedding-card-front, .live-product)[data-design-artwork][data-design-code="CKG-005"][data-preview-artwork-slot="arrow-left"] { --garden-name-color: #956527; --garden-title-color: #956527; --garden-date-color: #957038; }/* @preview-order 3312 */
+
+:is(.wedding-card-front, .live-product)[data-design-artwork][data-design-code="CKG-005"][data-preview-artwork-slot="arrow-right"] { --garden-name-color: #956527; --garden-title-color: #956527; --garden-date-color: #957038; }/* @preview-order 3313 */
+
+:is(.wedding-card-front, .live-product)[data-design-artwork][data-design-code="CKG-005"][data-preview-artwork-slot="wooden-hanger"] { --garden-name-color: #141618; --garden-title-color: #141618; --garden-date-color: #141618; }

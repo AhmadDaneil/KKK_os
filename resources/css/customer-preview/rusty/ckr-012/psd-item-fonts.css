@@ -1,0 +1,199 @@
+/* @preview-order 7881 */
+
+.wedding-card-front[data-font-design-code="CKR-012"] [data-preview-field="groom_display"] { font-family: "PSD GreatVibes-Regular", serif; font-weight: 400; font-style: normal; --psd-font-size: 10.904729; font-size: 10.904729cqw; letter-spacing: 0em; }/* @preview-order 7882 */
+
+.wedding-card-front[data-font-design-code="CKR-012"] [data-preview-field="bride_display"] { font-family: "PSD GreatVibes-Regular", serif; font-weight: 400; font-style: normal; --psd-font-size: 10.904729; font-size: 10.904729cqw; letter-spacing: 0em; }/* @preview-order 7883 */
+
+.wedding-card-front[data-font-design-code="CKR-012"] [data-preview-field="day_name_malay"] { font-family: "PSD Montserrat-Regular", serif; font-weight: 500; font-style: normal; --psd-font-size: 3.3520099; font-size: 3.3520099cqw !important; letter-spacing: 0em; }/* @preview-order 7884 */
+
+.wedding-card-front[data-font-design-code="CKR-012"] [data-preview-field="event_date"] { font-family: "PSD Montserrat-Regular", serif; font-weight: 500; font-style: normal; --psd-font-size: 3.3520099; font-size: 3.3520099cqw !important; letter-spacing: 0em; }/* @preview-order 7885 */
+
+.wedding-card-front[data-font-design-code="CKR-012"] [data-preview-field="card_title_malay"] { font-family: "PSD Montserrat-Regular", serif; font-weight: 500; font-style: normal; --psd-font-size: 3.1249996; font-size: 3.1249996cqw !important; letter-spacing: 0em; }/* @preview-order 7886 */
+
+.wedding-card-front[data-font-design-code="CKR-012"].has-customer-photo .desa-card-custom-couple { display: grid !important; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important; grid-template-rows: auto !important; column-gap: 8% !important; align-items: center !important; }/* @preview-order 7887 */
+
+.wedding-card-front[data-font-design-code="CKR-012"].has-customer-photo .desa-card-custom-couple > span { position: static !important; width: auto !important; max-width: 100% !important; margin: 0 !important; padding: 0 !important; text-align: center !important; transform: none !important; translate: none !important; }/* @preview-order 7888 */
+
+.wedding-card-front[data-font-design-code="CKR-012"].has-customer-photo .desa-card-custom-couple > .desa-couple-ampersand-spacer { display: none !important; }/* @preview-order 7889 */
+
+.live-product[data-preview-artwork-slot="bunting"][data-font-design-code="CKR-012"].has-live-customer-photo .desa-product-copy-couple { display: grid !important; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important; grid-template-rows: auto !important; column-gap: 8% !important; align-items: center !important; }/* @preview-order 7890 */
+
+.live-product[data-preview-artwork-slot="bunting"][data-font-design-code="CKR-012"].has-live-customer-photo .desa-product-copy-couple > span { position: static !important; width: auto !important; max-width: 100% !important; margin: 0 !important; padding: 0 !important; text-align: center !important; transform: none !important; translate: none !important; }/* @preview-order 7891 */
+
+.live-product[data-preview-artwork-slot="bunting"][data-font-design-code="CKR-012"].has-live-customer-photo .desa-product-copy-couple > .desa-couple-ampersand-spacer { display: none !important; }/* @preview-order 7892 */
+
+.live-product[data-preview-artwork-slot="sticker"][data-font-design-code="CKR-012"] [data-preview-field="groom_display"] { font-family: "PSD GreatVibes-Regular", serif; font-weight: 400; font-style: normal; --psd-font-size: 11.479481; font-size: 11.479481cqw; letter-spacing: 0em; }/* @preview-order 7893 */
+
+.live-product[data-preview-artwork-slot="sticker"][data-font-design-code="CKR-012"] [data-preview-field="bride_display"] { font-family: "PSD GreatVibes-Regular", serif; font-weight: 400; font-style: normal; --psd-font-size: 11.479481; font-size: 11.479481cqw; letter-spacing: 0em; }/* @preview-order 7894 */
+
+.live-product[data-preview-artwork-slot="sticker"][data-font-design-code="CKR-012"] [data-preview-field="day_name_malay"] { font-family: "PSD Montserrat-Regular", serif; font-weight: 500; font-style: normal; --psd-font-size: 3.5286832; font-size: 3.5286832cqw !important; letter-spacing: 0em; }/* @preview-order 7895 */
+
+.live-product[data-preview-artwork-slot="sticker"][data-font-design-code="CKR-012"] [data-preview-field="event_date"] { font-family: "PSD Montserrat-Regular", serif; font-weight: 500; font-style: normal; --psd-font-size: 3.5286832; font-size: 3.5286832cqw !important; letter-spacing: 0em; }/* @preview-order 7896 */
+
+.live-product[data-preview-artwork-slot="sticker"][data-font-design-code="CKR-012"].has-live-customer-photo .desa-product-copy-couple { display: grid !important; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important; grid-template-rows: auto !important; column-gap: 8% !important; align-items: center !important; }/* @preview-order 7897 */
+
+.live-product[data-preview-artwork-slot="sticker"][data-font-design-code="CKR-012"].has-live-customer-photo .desa-product-copy-couple > span { position: static !important; width: auto !important; max-width: 100% !important; margin: 0 !important; padding: 0 !important; text-align: center !important; transform: none !important; translate: none !important; }/* @preview-order 7898 */
+
+.live-product[data-preview-artwork-slot="sticker"][data-font-design-code="CKR-012"].has-live-customer-photo .desa-product-copy-couple > .desa-couple-ampersand-spacer { display: none !important; }/* @preview-order 7899 */
+
+.live-product[data-preview-artwork-slot="arrow-left"][data-font-design-code="CKR-012"] [data-preview-field="groom_display"] { font-family: "PSD GreatVibes-Regular", serif; font-weight: 400; font-style: normal; --psd-font-size: 11.304608; font-size: 11.304608cqw; letter-spacing: 0em; }/* @preview-order 7900 */
+
+.live-product[data-preview-artwork-slot="arrow-left"][data-font-design-code="CKR-012"] [data-preview-field="bride_display"] { font-family: "PSD GreatVibes-Regular", serif; font-weight: 400; font-style: normal; --psd-font-size: 11.304608; font-size: 11.304608cqw; letter-spacing: 0em; }/* @preview-order 7901 */
+
+.live-product[data-preview-artwork-slot="arrow-left"][data-font-design-code="CKR-012"] [data-preview-field="day_name_malay"] { font-family: "PSD Montserrat-Regular", serif; font-weight: 500; font-style: normal; --psd-font-size: 3.4749288; font-size: 3.4749288cqw !important; letter-spacing: 0em; }/* @preview-order 7902 */
+
+.live-product[data-preview-artwork-slot="arrow-left"][data-font-design-code="CKR-012"] [data-preview-field="event_date"] { font-family: "PSD Montserrat-Regular", serif; font-weight: 500; font-style: normal; --psd-font-size: 3.4749288; font-size: 3.4749288cqw !important; letter-spacing: 0em; }/* @preview-order 7903 */
+
+.live-product[data-preview-artwork-slot="arrow-left"][data-font-design-code="CKR-012"] [data-preview-field="card_title_malay"] { font-family: "PSD Montserrat-Regular", serif; font-weight: 500; font-style: normal; --psd-font-size: 3.239594; font-size: 3.239594cqw !important; letter-spacing: 0em; }/* @preview-order 7904 */
+
+.live-product[data-preview-artwork-slot="arrow-left"][data-font-design-code="CKR-012"].has-live-customer-photo .desa-product-copy-couple { display: grid !important; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important; grid-template-rows: auto !important; column-gap: 8% !important; align-items: center !important; }/* @preview-order 7905 */
+
+.live-product[data-preview-artwork-slot="arrow-left"][data-font-design-code="CKR-012"].has-live-customer-photo .desa-product-copy-couple > span { position: static !important; width: auto !important; max-width: 100% !important; margin: 0 !important; padding: 0 !important; text-align: center !important; transform: none !important; translate: none !important; }/* @preview-order 7906 */
+
+.live-product[data-preview-artwork-slot="arrow-left"][data-font-design-code="CKR-012"].has-live-customer-photo .desa-product-copy-couple > .desa-couple-ampersand-spacer { display: none !important; }/* @preview-order 7907 */
+
+.live-product[data-preview-artwork-slot="arrow-right"][data-font-design-code="CKR-012"] [data-preview-field="groom_display"] { font-family: "PSD GreatVibes-Regular", serif; font-weight: 400; font-style: normal; --psd-font-size: 11.304608; font-size: 11.304608cqw; letter-spacing: 0em; }/* @preview-order 7908 */
+
+.live-product[data-preview-artwork-slot="arrow-right"][data-font-design-code="CKR-012"] [data-preview-field="bride_display"] { font-family: "PSD GreatVibes-Regular", serif; font-weight: 400; font-style: normal; --psd-font-size: 11.304608; font-size: 11.304608cqw; letter-spacing: 0em; }/* @preview-order 7909 */
+
+.live-product[data-preview-artwork-slot="arrow-right"][data-font-design-code="CKR-012"] [data-preview-field="day_name_malay"] { font-family: "PSD Montserrat-Regular", serif; font-weight: 500; font-style: normal; --psd-font-size: 3.4749288; font-size: 3.4749288cqw !important; letter-spacing: 0em; }/* @preview-order 7910 */
+
+.live-product[data-preview-artwork-slot="arrow-right"][data-font-design-code="CKR-012"] [data-preview-field="event_date"] { font-family: "PSD Montserrat-Regular", serif; font-weight: 500; font-style: normal; --psd-font-size: 3.4749288; font-size: 3.4749288cqw !important; letter-spacing: 0em; }/* @preview-order 7911 */
+
+.live-product[data-preview-artwork-slot="arrow-right"][data-font-design-code="CKR-012"] [data-preview-field="card_title_malay"] { font-family: "PSD Montserrat-Regular", serif; font-weight: 500; font-style: normal; --psd-font-size: 3.239594; font-size: 3.239594cqw !important; letter-spacing: 0em; }/* @preview-order 7912 */
+
+.live-product[data-preview-artwork-slot="arrow-right"][data-font-design-code="CKR-012"].has-live-customer-photo .desa-product-copy-couple { display: grid !important; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important; grid-template-rows: auto !important; column-gap: 8% !important; align-items: center !important; }/* @preview-order 7913 */
+
+.live-product[data-preview-artwork-slot="arrow-right"][data-font-design-code="CKR-012"].has-live-customer-photo .desa-product-copy-couple > span { position: static !important; width: auto !important; max-width: 100% !important; margin: 0 !important; padding: 0 !important; text-align: center !important; transform: none !important; translate: none !important; }/* @preview-order 7914 */
+
+.live-product[data-preview-artwork-slot="arrow-right"][data-font-design-code="CKR-012"].has-live-customer-photo .desa-product-copy-couple > .desa-couple-ampersand-spacer { display: none !important; }/* @preview-order 7915 */
+
+.live-product[data-preview-artwork-slot="wooden-hanger"][data-font-design-code="CKR-012"] [data-preview-field="groom_display"] { font-family: "PSD WeddingNightRegular", serif; font-weight: 400; font-style: normal; --psd-font-size: 10.221041; font-size: 10.221041cqw; letter-spacing: 0em; }/* @preview-order 7916 */
+
+.live-product[data-preview-artwork-slot="wooden-hanger"][data-font-design-code="CKR-012"] [data-preview-field="bride_display"] { font-family: "PSD WeddingNightRegular", serif; font-weight: 400; font-style: normal; --psd-font-size: 10.221041; font-size: 10.221041cqw; letter-spacing: 0em; }/* @preview-order 7917 */
+
+.live-product[data-preview-artwork-slot="wooden-hanger"][data-font-design-code="CKR-012"] [data-preview-field="event_date"] { font-family: "PSD Montserrat-Regular", serif; font-weight: 700; font-style: normal; --psd-font-size: 4.0290188; font-size: 4.0290188cqw !important; letter-spacing: 0.05em; }/* @preview-order 7918 */
+
+.wedding-card-back[data-design-code="CKR-012"] [data-preview-field="groom_name"] { font-size: 3.3152182cqw !important; }/* @preview-order 7919 */
+
+.wedding-card-back[data-design-code="CKR-012"] [data-preview-field="bride_name"] { font-size: 3.3152182cqw !important; }/* @preview-order 7920 */
+
+.wedding-card-back[data-design-code="CKR-012"] [data-preview-field="father_name"] { font-size: 3.1250002cqw !important; }/* @preview-order 7921 */
+
+.wedding-card-back[data-design-code="CKR-012"] [data-preview-field="mother_name"] { font-size: 3.1250002cqw !important; }/* @preview-order 7922 */
+
+.wedding-card-back[data-design-code="CKR-012"] [data-preview-field="day_name_malay"] { font-size: 4.7867948cqw !important; }/* @preview-order 7923 */
+
+.wedding-card-back[data-design-code="CKR-012"] [data-preview-field="event_date_day"] { font-size: 14.73644cqw !important; }/* @preview-order 7924 */
+
+.wedding-card-back[data-design-code="CKR-012"] [data-preview-field="event_date_month_year"] { font-size: 2.5757714cqw !important; }/* @preview-order 7925 */
+
+.wedding-card-back[data-design-code="CKR-012"] [data-preview-field="hijri_date"] { font-size: 1.2244957cqw !important; }/* @preview-order 7926 */
+
+.wedding-card-back[data-design-code="CKR-012"] [data-preview-field="meal_time"] { font-size: 2.0431311cqw !important; }/* @preview-order 7927 */
+
+.wedding-card-back[data-design-code="CKR-012"] [data-preview-field="bersanding_time"] { font-size: 2.0431311cqw !important; }/* @preview-order 7928 */
+
+.wedding-card-back[data-design-code="CKR-012"] [data-preview-field="venue_name"] { font-size: 2.7777775cqw !important; }/* @preview-order 7929 */
+
+.wedding-card-back[data-design-code="CKR-012"] [data-preview-field="full_address"] { font-size: 2.7777775cqw !important; }/* @preview-order 7930 */
+
+.wedding-card-back[data-design-code="CKR-012"] [data-preview-field="contact_1_name"] { font-size: 2.3892091cqw !important; }/* @preview-order 7931 */
+
+.wedding-card-back[data-design-code="CKR-012"] [data-preview-field="contact_1_phone"] { font-size: 2.3892091cqw !important; }/* @preview-order 7932 */
+
+.wedding-card-back[data-design-code="CKR-012"] [data-preview-field="contact_2_name"] { font-size: 2.3892091cqw !important; }/* @preview-order 7933 */
+
+.wedding-card-back[data-design-code="CKR-012"] [data-preview-field="contact_2_phone"] { font-size: 2.3892091cqw !important; }/* @preview-order 7934 */
+
+.wedding-card-back[data-design-code="CKR-012"] [data-preview-field="contact_3_name"] { font-size: 2.3892091cqw !important; }/* @preview-order 7935 */
+
+.wedding-card-back[data-design-code="CKR-012"] [data-preview-field="contact_3_phone"] { font-size: 2.3892091cqw !important; }/* @preview-order 12405 */
+
+.wedding-card-front[data-font-design-code="CKR-012"][data-design-artwork]:not(.has-customer-photo) .desa-card-custom-couple { position: absolute !important; inset: 0 !important; width: 100% !important; height: 100% !important; margin: 0 !important; display: block !important; transform: none !important; }/* @preview-order 12406 */
+
+.wedding-card-front[data-font-design-code="CKR-012"][data-design-artwork]:not(.has-customer-photo) .desa-card-custom-couple > span:first-child { position: absolute !important; display: block !important; left: 49.083333% !important; top: 40.416667% !important; width: 45.359848% !important; --psd-name-height: 11.944444; --psd-name-align: center; --psd-name-vertical-align: bottom; margin: 0 !important; padding: 0 !important; text-align: center !important; line-height: 1 !important; transform: translate(-50%, -100%) !important; }/* @preview-order 12407 */
+
+.wedding-card-front[data-font-design-code="CKR-012"][data-design-artwork]:not(.has-customer-photo) .desa-card-custom-couple > span:last-child { position: absolute !important; display: block !important; left: 49.083333% !important; top: 56.25% !important; width: 45.359848% !important; --psd-name-height: 10.722222; --psd-name-align: center; --psd-name-vertical-align: top; margin: 0 !important; padding: 0 !important; text-align: center !important; line-height: 1 !important; transform: translate(-50%, 0) !important; }/* @preview-order 12408 */
+
+.live-product[data-preview-artwork-slot="banner"][data-font-design-code="CKR-012"][data-design-artwork]:not(.has-live-customer-photo) .desa-product-copy-couple { position: absolute !important; inset: 0 !important; width: 100% !important; height: 100% !important; margin: 0 !important; display: block !important; transform: none !important; }/* @preview-order 12409 */
+
+.live-product[data-preview-artwork-slot="banner"][data-font-design-code="CKR-012"][data-design-artwork]:not(.has-live-customer-photo) .desa-product-copy-couple > span:first-child { position: absolute !important; display: block !important; left: 41.518519% !important; top: 43.777778% !important; width: 34.481481% !important; --psd-name-height: 19.925926; --psd-name-align: right; margin: 0 !important; padding: 0 !important; text-align: right !important; line-height: 1 !important; transform: translate(-100%, -50%) !important; }/* @preview-order 12410 */
+
+.live-product[data-preview-artwork-slot="banner"][data-font-design-code="CKR-012"][data-design-artwork]:not(.has-live-customer-photo) .desa-product-copy-couple > span:last-child { position: absolute !important; display: block !important; left: 60.518519% !important; top: 43.777778% !important; width: 34.481481% !important; --psd-name-height: 17.962963; --psd-name-align: left; margin: 0 !important; padding: 0 !important; text-align: left !important; line-height: 1 !important; transform: translate(0, -50%) !important; }/* @preview-order 12411 */
+
+.live-product[data-preview-artwork-slot="bunting"][data-font-design-code="CKR-012"][data-design-artwork]:not(.has-live-customer-photo) .desa-product-copy-couple { position: absolute !important; inset: 0 !important; width: 100% !important; height: 100% !important; margin: 0 !important; display: block !important; transform: none !important; }/* @preview-order 12412 */
+
+.live-product[data-preview-artwork-slot="bunting"][data-font-design-code="CKR-012"][data-design-artwork]:not(.has-live-customer-photo) .desa-product-copy-couple > span:first-child { position: absolute !important; display: block !important; left: 48.875% !important; top: 39.875% !important; width: 57.386364% !important; --psd-name-height: 11.291667; --psd-name-align: center; --psd-name-vertical-align: bottom; margin: 0 !important; padding: 0 !important; text-align: center !important; line-height: 1 !important; transform: translate(-50%, -100%) !important; }/* @preview-order 12413 */
+
+.live-product[data-preview-artwork-slot="bunting"][data-font-design-code="CKR-012"][data-design-artwork]:not(.has-live-customer-photo) .desa-product-copy-couple > span:last-child { position: absolute !important; display: block !important; left: 48.875% !important; top: 55% !important; width: 57.386364% !important; --psd-name-height: 10.208333; --psd-name-align: center; --psd-name-vertical-align: top; margin: 0 !important; padding: 0 !important; text-align: center !important; line-height: 1 !important; transform: translate(-50%, 0) !important; }/* @preview-order 12414 */
+
+.live-product[data-preview-artwork-slot="sticker"][data-font-design-code="CKR-012"][data-design-artwork]:not(.has-live-customer-photo) .desa-product-copy-couple { position: absolute !important; inset: 0 !important; width: 100% !important; height: 100% !important; margin: 0 !important; display: block !important; transform: none !important; }/* @preview-order 12415 */
+
+.live-product[data-preview-artwork-slot="sticker"][data-font-design-code="CKR-012"][data-design-artwork]:not(.has-live-customer-photo) .desa-product-copy-couple > span:first-child { position: absolute !important; display: block !important; left: 48.587571% !important; top: 38.515537% !important; width: 48.151002% !important; --psd-name-height: 18.644068; --psd-name-align: center; --psd-name-vertical-align: bottom; margin: 0 !important; padding: 0 !important; text-align: center !important; line-height: 1 !important; transform: translate(-50%, -100%) !important; }/* @preview-order 12416 */
+
+.live-product[data-preview-artwork-slot="sticker"][data-font-design-code="CKR-012"][data-design-artwork]:not(.has-live-customer-photo) .desa-product-copy-couple > span:last-child { position: absolute !important; display: block !important; left: 48.587571% !important; top: 62.896893% !important; width: 48.151002% !important; --psd-name-height: 15.134181; --psd-name-align: center; --psd-name-vertical-align: top; margin: 0 !important; padding: 0 !important; text-align: center !important; line-height: 1 !important; transform: translate(-50%, 0) !important; }/* @preview-order 12417 */
+
+.live-product[data-preview-artwork-slot="arrow-left"][data-font-design-code="CKR-012"][data-design-artwork]:not(.has-live-customer-photo) .desa-product-copy-couple { position: absolute !important; inset: 0 !important; width: 100% !important; height: 100% !important; margin: 0 !important; display: block !important; transform: none !important; }/* @preview-order 12418 */
+
+.live-product[data-preview-artwork-slot="arrow-left"][data-font-design-code="CKR-012"][data-design-artwork]:not(.has-live-customer-photo) .desa-product-copy-couple > span:first-child { position: absolute !important; display: block !important; left: 49.354839% !important; top: 29.124572% !important; width: 46.920821% !important; --psd-name-height: 13.084379; --psd-name-align: center; --psd-name-vertical-align: bottom; margin: 0 !important; padding: 0 !important; text-align: center !important; line-height: 1 !important; transform: translate(-50%, -100%) !important; }/* @preview-order 12419 */
+
+.live-product[data-preview-artwork-slot="arrow-left"][data-font-design-code="CKR-012"][data-design-artwork]:not(.has-live-customer-photo) .desa-product-copy-couple > span:last-child { position: absolute !important; display: block !important; left: 49.354839% !important; top: 46.331528% !important; width: 46.920821% !important; --psd-name-height: 10.779647; --psd-name-align: center; --psd-name-vertical-align: top; margin: 0 !important; padding: 0 !important; text-align: center !important; line-height: 1 !important; transform: translate(-50%, 0) !important; }/* @preview-order 12420 */
+
+.live-product[data-preview-artwork-slot="arrow-right"][data-font-design-code="CKR-012"][data-design-artwork]:not(.has-live-customer-photo) .desa-product-copy-couple { position: absolute !important; inset: 0 !important; width: 100% !important; height: 100% !important; margin: 0 !important; display: block !important; transform: none !important; }/* @preview-order 12421 */
+
+.live-product[data-preview-artwork-slot="arrow-right"][data-font-design-code="CKR-012"][data-design-artwork]:not(.has-live-customer-photo) .desa-product-copy-couple > span:first-child { position: absolute !important; display: block !important; left: 49.354839% !important; top: 29.124572% !important; width: 46.920821% !important; --psd-name-height: 13.084379; --psd-name-align: center; --psd-name-vertical-align: bottom; margin: 0 !important; padding: 0 !important; text-align: center !important; line-height: 1 !important; transform: translate(-50%, -100%) !important; }/* @preview-order 12422 */
+
+.live-product[data-preview-artwork-slot="arrow-right"][data-font-design-code="CKR-012"][data-design-artwork]:not(.has-live-customer-photo) .desa-product-copy-couple > span:last-child { position: absolute !important; display: block !important; left: 49.354839% !important; top: 46.331528% !important; width: 46.920821% !important; --psd-name-height: 10.779647; --psd-name-align: center; --psd-name-vertical-align: top; margin: 0 !important; padding: 0 !important; text-align: center !important; line-height: 1 !important; transform: translate(-50%, 0) !important; }/* @preview-order 12423 */
+
+.live-product[data-preview-artwork-slot="wooden-hanger"][data-font-design-code="CKR-012"][data-design-artwork]:not(.has-live-customer-photo) .desa-product-copy-couple { position: absolute !important; inset: 0 !important; width: 100% !important; height: 100% !important; margin: 0 !important; display: block !important; transform: none !important; }/* @preview-order 12424 */
+
+.live-product[data-preview-artwork-slot="wooden-hanger"][data-font-design-code="CKR-012"][data-design-artwork]:not(.has-live-customer-photo) .desa-product-copy-couple > span:first-child { position: absolute !important; display: block !important; left: 29.066667% !important; top: 50.359848% !important; width: 35.151515% !important; --psd-name-height: 26.136364; margin: 0 !important; padding: 0 !important; text-align: center !important; line-height: 1 !important; transform: translate(-50%, -50%) !important; }/* @preview-order 12425 */
+
+.live-product[data-preview-artwork-slot="wooden-hanger"][data-font-design-code="CKR-012"][data-design-artwork]:not(.has-live-customer-photo) .desa-product-copy-couple > span:last-child { position: absolute !important; display: block !important; left: 69.822222% !important; top: 50.359848% !important; width: 35.050505% !important; --psd-name-height: 25.757576; margin: 0 !important; padding: 0 !important; text-align: center !important; line-height: 1 !important; transform: translate(-50%, -50%) !important; }/* @preview-order 16358 */
+
+.wedding-card-front[data-font-design-code="CKR-012"] [data-preview-field="groom_display"] { font-family: "PSD GreatVibes-Regular", cursive; font-weight: 400; font-style: normal; }/* @preview-order 16359 */
+
+.wedding-card-front[data-font-design-code="CKR-012"] [data-preview-field="bride_display"] { font-family: "PSD GreatVibes-Regular", cursive; font-weight: 400; font-style: normal; }/* @preview-order 16360 */
+
+.wedding-card-front[data-font-design-code="CKR-012"] [data-preview-field="day_name_malay"] { font-family: "PSD Montserrat-Regular", cursive; font-weight: 500; font-style: normal; }/* @preview-order 16361 */
+
+.wedding-card-front[data-font-design-code="CKR-012"] [data-preview-field="event_date"] { font-family: "PSD Montserrat-Regular", cursive; font-weight: 500; font-style: normal; }/* @preview-order 16362 */
+
+.wedding-card-front[data-font-design-code="CKR-012"] [data-preview-field="card_title_malay"] { font-family: "PSD Montserrat-Regular", cursive; font-weight: 500; font-style: normal; }/* @preview-order 16363 */
+
+.live-product[data-preview-artwork-slot="sticker"][data-font-design-code="CKR-012"] [data-preview-field="groom_display"] { font-family: "PSD GreatVibes-Regular", cursive; font-weight: 400; font-style: normal; }/* @preview-order 16364 */
+
+.live-product[data-preview-artwork-slot="sticker"][data-font-design-code="CKR-012"] [data-preview-field="bride_display"] { font-family: "PSD GreatVibes-Regular", cursive; font-weight: 400; font-style: normal; }/* @preview-order 16365 */
+
+.live-product[data-preview-artwork-slot="sticker"][data-font-design-code="CKR-012"] [data-preview-field="day_name_malay"] { font-family: "PSD Montserrat-Regular", cursive; font-weight: 500; font-style: normal; }/* @preview-order 16366 */
+
+.live-product[data-preview-artwork-slot="sticker"][data-font-design-code="CKR-012"] [data-preview-field="event_date"] { font-family: "PSD Montserrat-Regular", cursive; font-weight: 500; font-style: normal; }/* @preview-order 16367 */
+
+.live-product[data-preview-artwork-slot="arrow-right"][data-font-design-code="CKR-012"] [data-preview-field="groom_display"] { font-family: "PSD GreatVibes-Regular", cursive; font-weight: 400; font-style: normal; }/* @preview-order 16368 */
+
+.live-product[data-preview-artwork-slot="arrow-right"][data-font-design-code="CKR-012"] [data-preview-field="bride_display"] { font-family: "PSD GreatVibes-Regular", cursive; font-weight: 400; font-style: normal; }/* @preview-order 16369 */
+
+.live-product[data-preview-artwork-slot="arrow-right"][data-font-design-code="CKR-012"] [data-preview-field="day_name_malay"] { font-family: "PSD Montserrat-Regular", cursive; font-weight: 500; font-style: normal; }/* @preview-order 16370 */
+
+.live-product[data-preview-artwork-slot="arrow-right"][data-font-design-code="CKR-012"] [data-preview-field="event_date"] { font-family: "PSD Montserrat-Regular", cursive; font-weight: 500; font-style: normal; }/* @preview-order 16371 */
+
+.live-product[data-preview-artwork-slot="arrow-right"][data-font-design-code="CKR-012"] [data-preview-field="card_title_malay"] { font-family: "PSD Montserrat-Regular", cursive; font-weight: 500; font-style: normal; }/* @preview-order 16372 */
+
+.live-product[data-preview-artwork-slot="arrow-left"][data-font-design-code="CKR-012"] [data-preview-field="groom_display"] { font-family: "PSD GreatVibes-Regular", cursive; font-weight: 400; font-style: normal; }/* @preview-order 16373 */
+
+.live-product[data-preview-artwork-slot="arrow-left"][data-font-design-code="CKR-012"] [data-preview-field="bride_display"] { font-family: "PSD GreatVibes-Regular", cursive; font-weight: 400; font-style: normal; }/* @preview-order 16374 */
+
+.live-product[data-preview-artwork-slot="arrow-left"][data-font-design-code="CKR-012"] [data-preview-field="day_name_malay"] { font-family: "PSD Montserrat-Regular", cursive; font-weight: 500; font-style: normal; }/* @preview-order 16375 */
+
+.live-product[data-preview-artwork-slot="arrow-left"][data-font-design-code="CKR-012"] [data-preview-field="event_date"] { font-family: "PSD Montserrat-Regular", cursive; font-weight: 500; font-style: normal; }/* @preview-order 16376 */
+
+.live-product[data-preview-artwork-slot="arrow-left"][data-font-design-code="CKR-012"] [data-preview-field="card_title_malay"] { font-family: "PSD Montserrat-Regular", cursive; font-weight: 500; font-style: normal; }/* @preview-order 16377 */
+
+.live-product[data-preview-artwork-slot="wooden-hanger"][data-font-design-code="CKR-012"] [data-preview-field="groom_display"] { font-family: "PSD WeddingNightRegular", cursive; font-weight: 400; font-style: normal; }/* @preview-order 16378 */
+
+.live-product[data-preview-artwork-slot="wooden-hanger"][data-font-design-code="CKR-012"] [data-preview-field="bride_display"] { font-family: "PSD WeddingNightRegular", cursive; font-weight: 400; font-style: normal; }/* @preview-order 16379 */
+
+.live-product[data-preview-artwork-slot="wooden-hanger"][data-font-design-code="CKR-012"] [data-preview-field="day_name_malay"] { font-family: "PSD Montserrat-Regular", cursive; font-weight: 700; font-style: normal; }/* @preview-order 16380 */
+
+.live-product[data-preview-artwork-slot="wooden-hanger"][data-font-design-code="CKR-012"] [data-preview-field="event_date"] { font-family: "PSD Montserrat-Regular", cursive; font-weight: 700; font-style: normal; }

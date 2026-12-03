@@ -1,0 +1,17 @@
+/* @preview-order 604 */
+
+.live-product--banner[data-design-code="CKD-001"] { --banner-name-anchor-x: 46.867612%; --banner-name-anchor-y: 49.555556%; --banner-name-amp-width: 9.889677%; }/* @preview-order 3403 */
+
+:is(.wedding-card-front, .live-product)[data-design-artwork][data-design-code="CKD-001"][data-preview-artwork-slot="card-front"] { --desa-master-name-color: #ffffff; --desa-master-outline-color: #59481a; --desa-master-title-color: #ffffff; --desa-master-date-color: #886819; }/* @preview-order 3404 */
+
+:is(.wedding-card-front, .live-product)[data-design-artwork][data-design-code="CKD-001"][data-preview-artwork-slot="banner"] { --desa-master-name-color: #59481c; --desa-master-outline-color: transparent; --desa-master-title-color: #453e00; --desa-master-date-color: #453d00; }/* @preview-order 3405 */
+
+:is(.wedding-card-front, .live-product)[data-design-artwork][data-design-code="CKD-001"][data-preview-artwork-slot="bunting"] { --desa-master-name-color: #ffffff; --desa-master-outline-color: #59481a; --desa-master-title-color: #ffffff; --desa-master-date-color: #886819; }/* @preview-order 3406 */
+
+:is(.wedding-card-front, .live-product)[data-design-artwork][data-design-code="CKD-001"][data-preview-artwork-slot="sticker"] { --desa-master-name-color: #ffffff; --desa-master-outline-color: #906d3a; --desa-master-title-color: #ffffff; --desa-master-date-color: #886819; }/* @preview-order 3407 */
+
+:is(.wedding-card-front, .live-product)[data-design-artwork][data-design-code="CKD-001"][data-preview-artwork-slot="arrow-left"] { --desa-master-name-color: #ffffff; --desa-master-outline-color: #59481a; --desa-master-title-color: #ffffff; --desa-master-date-color: #886819; }/* @preview-order 3408 */
+
+:is(.wedding-card-front, .live-product)[data-design-artwork][data-design-code="CKD-001"][data-preview-artwork-slot="arrow-right"] { --desa-master-name-color: #ffffff; --desa-master-outline-color: #59481a; --desa-master-title-color: #ffffff; --desa-master-date-color: #886819; }/* @preview-order 3409 */
+
+:is(.wedding-card-front, .live-product)[data-design-artwork][data-design-code="CKD-001"][data-preview-artwork-slot="wooden-hanger"] { --desa-master-name-color: #141618; --desa-master-outline-color: transparent; --desa-master-title-color: #141618; --desa-master-date-color: #141618; }

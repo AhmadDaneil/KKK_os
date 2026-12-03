@@ -1,0 +1,138 @@
+/* @preview-order 715 */
+
+.live-product--banner[data-design-code="CKS-209"] { --banner-name-anchor-x: 50.861111%; --banner-name-anchor-y: 54.500000%; --banner-name-amp-width: 7.648148%; }/* @preview-order 2526 */
+
+.wedding-card-front[data-design-code="CKS-209"][data-preview-artwork-slot="card-front"][data-design-artwork]:not(.has-customer-photo):not(.has-live-customer-photo) .desa-card-custom-copy { position: static !important; }/* @preview-order 2527 */
+
+.wedding-card-front[data-design-code="CKS-209"][data-preview-artwork-slot="card-front"][data-design-artwork]:not(.has-customer-photo):not(.has-live-customer-photo) .desa-card-custom-date { position: static !important; display: contents !important; }/* @preview-order 2528 */
+
+.wedding-card-front[data-design-code="CKS-209"][data-preview-artwork-slot="card-front"][data-design-artwork]:not(.has-customer-photo):not(.has-live-customer-photo) [data-preview-field="groom_display"] { color: #b8852c !important; text-shadow: none !important; }/* @preview-order 2529 */
+
+.wedding-card-front[data-design-code="CKS-209"][data-preview-artwork-slot="card-front"][data-design-artwork]:not(.has-customer-photo):not(.has-live-customer-photo) [data-preview-field="bride_display"] { color: #b8852c !important; text-shadow: none !important; }/* @preview-order 2530 */
+
+.wedding-card-front[data-design-code="CKS-209"][data-preview-artwork-slot="card-front"][data-design-artwork]:not(.has-customer-photo):not(.has-live-customer-photo) [data-preview-field="day_name_malay"] { color: #b8852c !important; text-shadow: none !important; position: absolute !important; display: block !important; left: 48.791667% !important; top: 86.416667% !important; right: auto !important; width: 15.250000% !important; margin: 0 !important; transform: translate(-50%, -50%) !important; text-align: center !important; line-height: 1 !important; }/* @preview-order 2531 */
+
+.wedding-card-front[data-design-code="CKS-209"][data-preview-artwork-slot="card-front"][data-design-artwork]:not(.has-customer-photo):not(.has-live-customer-photo) [data-preview-field="event_date"] { color: #b8852c !important; text-shadow: none !important; position: absolute !important; display: block !important; left: 49.291667% !important; top: 88.472222% !important; right: auto !important; width: 34.583333% !important; margin: 0 !important; transform: translate(-50%, -50%) !important; text-align: center !important; line-height: 1 !important; }/* @preview-order 2532 */
+
+.wedding-card-front[data-design-code="CKS-209"][data-preview-artwork-slot="card-front"][data-design-artwork]:not(.has-customer-photo):not(.has-live-customer-photo) .desa-card-custom-title { color: #b8852c !important; text-shadow: none !important; text-transform: none !important; position: absolute !important; display: block !important; left: 49.750000% !important; top: 10.055556% !important; right: auto !important; width: 42.833333% !important; margin: 0 !important; transform: translate(-50%, -50%) !important; text-align: center !important; line-height: 1 !important; }/* @preview-order 2533 */
+
+.live-product[data-design-code="CKS-209"][data-preview-artwork-slot="banner"][data-design-artwork]:not(.has-customer-photo):not(.has-live-customer-photo) .desa-product-custom-copy { position: static !important; }/* @preview-order 2534 */
+
+.live-product[data-design-code="CKS-209"][data-preview-artwork-slot="banner"][data-design-artwork]:not(.has-customer-photo):not(.has-live-customer-photo) .desa-product-copy-date { position: static !important; display: contents !important; }/* @preview-order 2535 */
+
+.live-product[data-design-code="CKS-209"][data-preview-artwork-slot="banner"][data-design-artwork]:not(.has-customer-photo):not(.has-live-customer-photo) [data-preview-field="groom_display"] { color: #b8852c !important; text-shadow: none !important; }/* @preview-order 2536 */
+
+.live-product[data-design-code="CKS-209"][data-preview-artwork-slot="banner"][data-design-artwork]:not(.has-customer-photo):not(.has-live-customer-photo) [data-preview-field="bride_display"] { color: #b8852c !important; text-shadow: none !important; }/* @preview-order 2537 */
+
+.live-product[data-design-code="CKS-209"][data-preview-artwork-slot="banner"][data-design-artwork]:not(.has-customer-photo):not(.has-live-customer-photo) [data-preview-field="day_name_malay"] { color: #b8852c !important; text-shadow: none !important; position: absolute !important; display: block !important; left: 50.148148% !important; top: 81.333333% !important; right: auto !important; width: 11.666667% !important; margin: 0 !important; transform: translate(-50%, -50%) !important; text-align: center !important; line-height: 1 !important; }/* @preview-order 2538 */
+
+.live-product[data-design-code="CKS-209"][data-preview-artwork-slot="banner"][data-design-artwork]:not(.has-customer-photo):not(.has-live-customer-photo) [data-preview-field="event_date"] { color: #b8852c !important; text-shadow: none !important; position: absolute !important; display: block !important; left: 50.148148% !important; top: 84.666667% !important; right: auto !important; width: 23.444444% !important; margin: 0 !important; transform: translate(-50%, -50%) !important; text-align: center !important; line-height: 1 !important; }/* @preview-order 2539 */
+
+.live-product[data-design-code="CKS-209"][data-preview-artwork-slot="banner"][data-design-artwork]:not(.has-customer-photo):not(.has-live-customer-photo) .desa-product-copy-subtitle { color: #b8852c !important; text-shadow: none !important; text-transform: none !important; position: absolute !important; display: block !important; left: 50.574074% !important; top: 24.574074% !important; right: auto !important; width: 43.444444% !important; margin: 0 !important; transform: translate(-50%, -50%) !important; text-align: center !important; line-height: 1 !important; }/* @preview-order 2540 */
+
+.live-product[data-design-code="CKS-209"][data-preview-artwork-slot="bunting"][data-design-artwork]:not(.has-customer-photo):not(.has-live-customer-photo) .desa-product-custom-copy { position: static !important; }/* @preview-order 2541 */
+
+.live-product[data-design-code="CKS-209"][data-preview-artwork-slot="bunting"][data-design-artwork]:not(.has-customer-photo):not(.has-live-customer-photo) .desa-product-copy-date { position: static !important; display: contents !important; }/* @preview-order 2542 */
+
+.live-product[data-design-code="CKS-209"][data-preview-artwork-slot="bunting"][data-design-artwork]:not(.has-customer-photo):not(.has-live-customer-photo) [data-preview-field="groom_display"] { color: #b8852c !important; text-shadow: none !important; }/* @preview-order 2543 */
+
+.live-product[data-design-code="CKS-209"][data-preview-artwork-slot="bunting"][data-design-artwork]:not(.has-customer-photo):not(.has-live-customer-photo) [data-preview-field="bride_display"] { color: #b8852c !important; text-shadow: none !important; }/* @preview-order 2544 */
+
+.live-product[data-design-code="CKS-209"][data-preview-artwork-slot="bunting"][data-design-artwork]:not(.has-customer-photo):not(.has-live-customer-photo) [data-preview-field="day_name_malay"] { color: #b8852c !important; text-shadow: none !important; position: absolute !important; display: block !important; left: 49.958333% !important; top: 85.479167% !important; right: auto !important; width: 19.916667% !important; margin: 0 !important; transform: translate(-50%, -50%) !important; text-align: center !important; line-height: 1 !important; }/* @preview-order 2545 */
+
+.live-product[data-design-code="CKS-209"][data-preview-artwork-slot="bunting"][data-design-artwork]:not(.has-customer-photo):not(.has-live-customer-photo) [data-preview-field="event_date"] { color: #b8852c !important; text-shadow: none !important; position: absolute !important; display: block !important; left: 50.041667% !important; top: 87.437500% !important; right: auto !important; width: 48.916667% !important; margin: 0 !important; transform: translate(-50%, -50%) !important; text-align: center !important; line-height: 1 !important; }/* @preview-order 2546 */
+
+.live-product[data-design-code="CKS-209"][data-preview-artwork-slot="bunting"][data-design-artwork]:not(.has-customer-photo):not(.has-live-customer-photo) .desa-product-copy-kicker { color: #b8852c !important; text-shadow: none !important; text-transform: none !important; position: absolute !important; display: block !important; left: 50.458333% !important; top: 10.583333% !important; right: auto !important; width: 67.083333% !important; margin: 0 !important; transform: translate(-50%, -50%) !important; text-align: center !important; line-height: 1 !important; }/* @preview-order 2547 */
+
+.live-product[data-design-code="CKS-209"][data-preview-artwork-slot="sticker"][data-design-artwork]:not(.has-customer-photo):not(.has-live-customer-photo) .desa-product-custom-copy { position: static !important; }/* @preview-order 2548 */
+
+.live-product[data-design-code="CKS-209"][data-preview-artwork-slot="sticker"][data-design-artwork]:not(.has-customer-photo):not(.has-live-customer-photo) .desa-product-copy-date { position: static !important; display: contents !important; }/* @preview-order 2549 */
+
+.live-product[data-design-code="CKS-209"][data-preview-artwork-slot="sticker"][data-design-artwork]:not(.has-customer-photo):not(.has-live-customer-photo) [data-preview-field="groom_display"] { color: #b8852c !important; text-shadow: none !important; }/* @preview-order 2550 */
+
+.live-product[data-design-code="CKS-209"][data-preview-artwork-slot="sticker"][data-design-artwork]:not(.has-customer-photo):not(.has-live-customer-photo) [data-preview-field="bride_display"] { color: #b8852c !important; text-shadow: none !important; }/* @preview-order 2551 */
+
+.live-product[data-design-code="CKS-209"][data-preview-artwork-slot="sticker"][data-design-artwork]:not(.has-customer-photo):not(.has-live-customer-photo) [data-preview-field="day_name_malay"] { color: #b8852c !important; text-shadow: none !important; position: absolute !important; display: block !important; left: 49.340297% !important; top: 88.867510% !important; right: auto !important; width: 16.720176% !important; margin: 0 !important; transform: translate(-50%, -50%) !important; text-align: center !important; line-height: 1 !important; }/* @preview-order 2552 */
+
+.live-product[data-design-code="CKS-209"][data-preview-artwork-slot="sticker"][data-design-artwork]:not(.has-customer-photo):not(.has-live-customer-photo) [data-preview-field="event_date"] { color: #b8852c !important; text-shadow: none !important; position: absolute !important; display: block !important; left: 49.560198% !important; top: 92.083562% !important; right: auto !important; width: 48.385926% !important; margin: 0 !important; transform: translate(-50%, -50%) !important; text-align: center !important; line-height: 1 !important; }/* @preview-order 2553 */
+
+.live-product[data-design-code="CKS-209"][data-preview-artwork-slot="arrow-left"][data-design-artwork]:not(.has-customer-photo):not(.has-live-customer-photo) .desa-product-custom-copy { position: static !important; }/* @preview-order 2554 */
+
+.live-product[data-design-code="CKS-209"][data-preview-artwork-slot="arrow-left"][data-design-artwork]:not(.has-customer-photo):not(.has-live-customer-photo) .desa-product-copy-date { position: static !important; display: contents !important; }/* @preview-order 2555 */
+
+.live-product[data-design-code="CKS-209"][data-preview-artwork-slot="arrow-left"][data-design-artwork]:not(.has-customer-photo):not(.has-live-customer-photo) [data-preview-field="groom_display"] { color: #b8852c !important; text-shadow: none !important; }/* @preview-order 2556 */
+
+.live-product[data-design-code="CKS-209"][data-preview-artwork-slot="arrow-left"][data-design-artwork]:not(.has-customer-photo):not(.has-live-customer-photo) [data-preview-field="bride_display"] { color: #b8852c !important; text-shadow: none !important; }/* @preview-order 2557 */
+
+.live-product[data-design-code="CKS-209"][data-preview-artwork-slot="arrow-left"][data-design-artwork]:not(.has-customer-photo):not(.has-live-customer-photo) [data-preview-field="day_name_malay"] { color: #b8852c !important; text-shadow: none !important; position: absolute !important; display: block !important; left: 50.100806% !important; top: 61.046180% !important; right: auto !important; width: 18.862903% !important; margin: 0 !important; transform: translate(-50%, -50%) !important; text-align: center !important; line-height: 1 !important; }/* @preview-order 2558 */
+
+.live-product[data-design-code="CKS-209"][data-preview-artwork-slot="arrow-left"][data-design-artwork]:not(.has-customer-photo):not(.has-live-customer-photo) [data-preview-field="event_date"] { color: #b8852c !important; text-shadow: none !important; position: absolute !important; display: block !important; left: 50.060484% !important; top: 64.908780% !important; right: auto !important; width: 54.346774% !important; margin: 0 !important; transform: translate(-50%, -50%) !important; text-align: center !important; line-height: 1 !important; }/* @preview-order 2559 */
+
+.live-product[data-design-code="CKS-209"][data-preview-artwork-slot="arrow-left"][data-design-artwork]:not(.has-customer-photo):not(.has-live-customer-photo) .desa-product-copy-kicker { color: #b8852c !important; text-shadow: none !important; text-transform: none !important; position: absolute !important; display: block !important; left: 49.838710% !important; top: 12.642531% !important; right: auto !important; width: 63.258065% !important; margin: 0 !important; transform: translate(-50%, -50%) !important; text-align: center !important; line-height: 1 !important; }/* @preview-order 2560 */
+
+.live-product[data-design-code="CKS-209"][data-preview-artwork-slot="arrow-right"][data-design-artwork]:not(.has-customer-photo):not(.has-live-customer-photo) .desa-product-custom-copy { position: static !important; }/* @preview-order 2561 */
+
+.live-product[data-design-code="CKS-209"][data-preview-artwork-slot="arrow-right"][data-design-artwork]:not(.has-customer-photo):not(.has-live-customer-photo) .desa-product-copy-date { position: static !important; display: contents !important; }/* @preview-order 2562 */
+
+.live-product[data-design-code="CKS-209"][data-preview-artwork-slot="arrow-right"][data-design-artwork]:not(.has-customer-photo):not(.has-live-customer-photo) [data-preview-field="groom_display"] { color: #b8852c !important; text-shadow: none !important; }/* @preview-order 2563 */
+
+.live-product[data-design-code="CKS-209"][data-preview-artwork-slot="arrow-right"][data-design-artwork]:not(.has-customer-photo):not(.has-live-customer-photo) [data-preview-field="bride_display"] { color: #b8852c !important; text-shadow: none !important; }/* @preview-order 2564 */
+
+.live-product[data-design-code="CKS-209"][data-preview-artwork-slot="arrow-right"][data-design-artwork]:not(.has-customer-photo):not(.has-live-customer-photo) [data-preview-field="day_name_malay"] { color: #b8852c !important; text-shadow: none !important; position: absolute !important; display: block !important; left: 50.100806% !important; top: 61.046180% !important; right: auto !important; width: 18.862903% !important; margin: 0 !important; transform: translate(-50%, -50%) !important; text-align: center !important; line-height: 1 !important; }/* @preview-order 2565 */
+
+.live-product[data-design-code="CKS-209"][data-preview-artwork-slot="arrow-right"][data-design-artwork]:not(.has-customer-photo):not(.has-live-customer-photo) [data-preview-field="event_date"] { color: #b8852c !important; text-shadow: none !important; position: absolute !important; display: block !important; left: 50.060484% !important; top: 64.908780% !important; right: auto !important; width: 54.346774% !important; margin: 0 !important; transform: translate(-50%, -50%) !important; text-align: center !important; line-height: 1 !important; }/* @preview-order 2566 */
+
+.live-product[data-design-code="CKS-209"][data-preview-artwork-slot="arrow-right"][data-design-artwork]:not(.has-customer-photo):not(.has-live-customer-photo) .desa-product-copy-kicker { color: #b8852c !important; text-shadow: none !important; text-transform: none !important; position: absolute !important; display: block !important; left: 49.838710% !important; top: 12.642531% !important; right: auto !important; width: 63.258065% !important; margin: 0 !important; transform: translate(-50%, -50%) !important; text-align: center !important; line-height: 1 !important; }/* @preview-order 2567 */
+
+.live-product[data-design-code="CKS-209"][data-preview-artwork-slot="wooden-hanger"][data-design-artwork]:not(.has-customer-photo):not(.has-live-customer-photo) .desa-product-custom-copy { position: static !important; }/* @preview-order 2568 */
+
+.live-product[data-design-code="CKS-209"][data-preview-artwork-slot="wooden-hanger"][data-design-artwork]:not(.has-customer-photo):not(.has-live-customer-photo) .desa-product-copy-date { position: static !important; display: contents !important; }/* @preview-order 2569 */
+
+.live-product[data-design-code="CKS-209"][data-preview-artwork-slot="wooden-hanger"][data-design-artwork]:not(.has-customer-photo):not(.has-live-customer-photo) [data-preview-field="groom_display"] { color: #221e1f !important; text-shadow: none !important; }/* @preview-order 2570 */
+
+.live-product[data-design-code="CKS-209"][data-preview-artwork-slot="wooden-hanger"][data-design-artwork]:not(.has-customer-photo):not(.has-live-customer-photo) [data-preview-field="bride_display"] { color: #221e1f !important; text-shadow: none !important; }/* @preview-order 2571 */
+
+.live-product[data-design-code="CKS-209"][data-preview-artwork-slot="wooden-hanger"][data-design-artwork]:not(.has-customer-photo):not(.has-live-customer-photo) [data-preview-field="event_date"] { color: #221e1f !important; text-shadow: none !important; position: absolute !important; display: block !important; left: 50.177778% !important; top: 70.946970% !important; right: auto !important; width: 48.222222% !important; margin: 0 !important; transform: translate(-50%, -50%) !important; text-align: center !important; line-height: 1 !important; }/* @preview-order 3265 */
+
+
+[data-design-code="CKS-209"][data-preview-artwork-slot="card-front"] .songket-monogram-initial,
+[data-design-code="CKS-209"][data-preview-artwork-slot="bunting"] .songket-monogram-initial,
+[data-design-code="CKS-209"][data-preview-artwork-slot="sticker"] .songket-monogram-initial {
+    position: absolute;
+    z-index: 2;
+    display: block;
+    width: 22%;
+    color: #b8852c;
+    font-family: "PSD GreatVibes-Regular", "Brush Script MT", cursive;
+    font-weight: 400;
+    line-height: 1;
+    text-align: center;
+    text-shadow: none;
+    white-space: nowrap;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+}/* @preview-order 3266 */
+
+
+[data-design-code="CKS-209"][data-preview-artwork-slot="card-front"] .songket-monogram-initial,
+[data-design-code="CKS-209"][data-preview-artwork-slot="bunting"] .songket-monogram-initial {
+    font-size: 17.45cqw;
+}/* @preview-order 3267 */
+
+
+[data-design-code="CKS-209"][data-preview-artwork-slot="sticker"] .songket-monogram-initial {
+    font-size: 7cqw;
+}/* @preview-order 3268 */
+
+
+[data-design-code="CKS-209"][data-preview-artwork-slot="card-front"] .songket-monogram-initial--groom { left: 41.71%; top: 33%; }/* @preview-order 3269 */
+
+[data-design-code="CKS-209"][data-preview-artwork-slot="card-front"] .songket-monogram-initial--bride { left: 58.71%; top: 37.31%; }/* @preview-order 3270 */
+
+[data-design-code="CKS-209"][data-preview-artwork-slot="bunting"] .songket-monogram-initial--groom { left: 42.38%; top: 32.21%; }/* @preview-order 3271 */
+
+[data-design-code="CKS-209"][data-preview-artwork-slot="bunting"] .songket-monogram-initial--bride { left: 58.38%; top: 35.44%; }/* @preview-order 3272 */
+
+[data-design-code="CKS-209"][data-preview-artwork-slot="sticker"] .songket-monogram-initial--groom { left: 46.67%; top: 35.29%; }/* @preview-order 3273 */
+
+[data-design-code="CKS-209"][data-preview-artwork-slot="sticker"] .songket-monogram-initial--bride { left: 53.11%; top: 37.85%; }

@@ -1,0 +1,21 @@
+/* @preview-order 736 */
+
+.live-product:is(.live-product--banting, .live-product--arrow)[data-font-design-code^="CKA-"] .desa-product-copy-couple > span {
+    font-size: clamp(1rem, 3.6vw, 1.9rem);
+}/* @preview-order 1565 */
+
+.live-product--sticker[data-design-code^="CKA-"] .desa-product-copy-date .desa-sticker-day { display: block !important; }/* @preview-order 1566 */
+
+.live-product--sticker[data-design-code^="CKA-"] .desa-product-copy-date { flex-direction: column; align-items: center; gap: .02em; }/* @preview-order 3275 */
+
+:is(.wedding-card-front, .live-product)[data-design-artwork][data-design-code^="CKA-"][data-preview-artwork-slot]:not([data-preview-artwork-slot="wooden-hanger"]) {
+    --arch-copy-ink: #191613;
+}/* @preview-order 3277 */
+
+
+:is(.wedding-card-front, .live-product)[data-design-artwork][data-design-code^="CKA-"][data-preview-artwork-slot]:not([data-preview-artwork-slot="wooden-hanger"]) :is(.desa-card-custom-copy, .desa-product-custom-copy),
+:is(.wedding-card-front, .live-product)[data-design-artwork][data-design-code^="CKA-"][data-preview-artwork-slot]:not([data-preview-artwork-slot="wooden-hanger"]) :is(.desa-card-custom-copy, .desa-product-custom-copy) :is([data-preview-field], .desa-card-custom-title, .desa-product-copy-kicker) {
+    color: var(--arch-copy-ink) !important;
+    -webkit-text-stroke: 0 !important;
+    text-shadow: none !important;
+}

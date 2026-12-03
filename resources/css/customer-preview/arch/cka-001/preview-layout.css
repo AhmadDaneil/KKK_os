@@ -1,0 +1,89 @@
+/* @preview-order 58 */
+
+
+[data-preview-artwork-slot="arrow-left"][data-design-code="CKA-001"] {
+    --preview-couple-x: 51.53%;
+    --preview-couple-y: 46.97%;
+    --preview-couple-width: 84%;
+    --preview-ampersand-width: 20.83%;
+    --preview-ampersand-visibility: hidden;
+    --preview-kicker-x: 50.61%;
+    --preview-kicker-y: 24.76%;
+    --preview-date-x: 49.88%;
+    --preview-date-y: 70.98%;
+    --preview-aspect-ratio: 620 / 877;
+}/* @preview-order 59 */
+
+
+[data-preview-artwork-slot="arrow-right"][data-design-code="CKA-001"] {
+    --preview-couple-x: 51.53%;
+    --preview-couple-y: 46.97%;
+    --preview-couple-width: 84%;
+    --preview-ampersand-width: 20.83%;
+    --preview-ampersand-visibility: hidden;
+    --preview-kicker-x: 50.61%;
+    --preview-kicker-y: 24.76%;
+    --preview-date-x: 49.9%;
+    --preview-date-y: 70.97%;
+    --preview-aspect-ratio: 620 / 877;
+}/* @preview-order 60 */
+
+
+[data-preview-artwork-slot="banner"][data-design-code="CKA-001"] {
+    --preview-couple-x: 51.02%;
+    --preview-couple-y: 41.74%;
+    --preview-couple-width: 65%;
+    --preview-ampersand-width: 13.85%;
+    --preview-ampersand-visibility: hidden;
+    --preview-kicker-display: none;
+    --preview-quote-display: none;
+    --preview-title-x: 49.48%;
+    --preview-title-y: 18.8%;
+    --preview-date-x: 50.03%;
+    --preview-date-y: 70.76%;
+    --preview-aspect-ratio: 2 / 1;
+}/* @preview-order 61 */
+
+
+[data-preview-artwork-slot="bunting"][data-design-code="CKA-001"] {
+    --preview-couple-x: 52.09%;
+    --preview-couple-y: 49.73%;
+    --preview-couple-width: 84%;
+    --preview-ampersand-width: 25.8%;
+    --preview-ampersand-visibility: hidden;
+    --preview-kicker-x: 50.33%;
+    --preview-kicker-y: 26.6%;
+    --preview-date-x: 50.91%;
+    --preview-date-y: 74.25%;
+    --preview-aspect-ratio: 1 / 2;
+}/* @preview-order 63 */
+
+
+[data-preview-artwork-slot="card-front"][data-design-code="CKA-001"] {
+    --preview-couple-x: 51.08%;
+    --preview-couple-y: 49.86%;
+    --preview-couple-width: 72%;
+    --preview-ampersand-width: 20.83%;
+    --preview-ampersand-visibility: hidden;
+    --preview-title-x: 49.8%;
+    --preview-title-y: 29%;
+    --preview-date-x: 50.3%;
+    --preview-date-y: 75.5%;
+    --preview-aspect-ratio: 2 / 3;
+}/* @preview-order 64 */
+
+
+[data-preview-artwork-slot="sticker"][data-design-code="CKA-001"] {
+    --preview-couple-x: 52.55%;
+    --preview-couple-y: 50.98%;
+    --preview-couple-width: 72%;
+    --preview-ampersand-width: 20.4%;
+    --preview-ampersand-visibility: hidden;
+    --preview-kicker-display: none;
+    --preview-title-display: none;
+    --preview-date-x: 49.86%;
+    --preview-date-y: 88.99%;
+    --preview-aspect-ratio: 1 / 1;
+}/* @preview-order 556 */
+
+.live-product--banner[data-design-code="CKA-001"] { --banner-name-anchor-x: 51.018519%; --banner-name-anchor-y: 41.740741%; --banner-name-amp-width: 9.000000%; }

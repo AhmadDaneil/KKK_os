@@ -1,0 +1,23 @@
+/* @preview-order 1214 */
+
+:is(.live-product, .wedding-card-front)[data-design-artwork][data-design-code^="CKI-"][data-preview-artwork-slot]:not(.has-live-customer-photo):not(.live-product--hanger) :is(.desa-product-copy-couple, .desa-card-custom-couple) { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; display: block; transform: none; }/* @preview-order 1215 */
+
+:is(.live-product, .wedding-card-front)[data-design-artwork][data-design-code^="CKI-"][data-preview-artwork-slot]:not(.has-live-customer-photo):not(.live-product--hanger) :is(.desa-product-copy-couple, .desa-card-custom-couple) > span { position: absolute; display: block; margin: 0; padding: 0; text-align: center; white-space: nowrap; line-height: 1.1; -webkit-text-stroke: 0; text-shadow: none; transform: translate(-50%, -50%); }/* @preview-order 1216 */
+
+:is(.live-product, .wedding-card-front)[data-design-artwork][data-design-code^="CKI-"][data-preview-artwork-slot]:not(.has-live-customer-photo):not(.live-product--hanger) :is(.desa-product-copy-couple, .desa-card-custom-couple) > span:first-child { left: var(--islamic-groom-x); top: var(--islamic-groom-y); width: var(--islamic-groom-width); --cartoon-name-height: var(--islamic-groom-height); }/* @preview-order 1217 */
+
+:is(.live-product, .wedding-card-front)[data-design-artwork][data-design-code^="CKI-"][data-preview-artwork-slot]:not(.has-live-customer-photo):not(.live-product--hanger) :is(.desa-product-copy-couple, .desa-card-custom-couple) > span:last-child { left: var(--islamic-bride-x); top: var(--islamic-bride-y); width: var(--islamic-bride-width); --cartoon-name-height: var(--islamic-bride-height); }/* @preview-order 1534 */
+
+:is(.wedding-card-front, .live-product)[data-design-artwork][data-design-code^="CKI-"][data-preview-artwork-slot]:not(.has-live-customer-photo) :is(.desa-card-custom-copy, .desa-product-custom-copy) [data-preview-field="groom_display"] { color: var(--islamic-groom-color); -webkit-text-stroke: 0; text-shadow: none; }/* @preview-order 1535 */
+
+:is(.wedding-card-front, .live-product)[data-design-artwork][data-design-code^="CKI-"][data-preview-artwork-slot]:not(.has-live-customer-photo) :is(.desa-card-custom-copy, .desa-product-custom-copy) [data-preview-field="bride_display"] { color: var(--islamic-bride-color); -webkit-text-stroke: 0; text-shadow: none; }/* @preview-order 1536 */
+
+:is(.wedding-card-front, .live-product)[data-design-artwork][data-design-code^="CKI-"][data-preview-artwork-slot]:not(.has-live-customer-photo) :is(.desa-card-custom-copy, .desa-product-custom-copy) :is([data-preview-field="card_title_malay"], .desa-card-custom-title, .desa-product-copy-kicker) { color: var(--islamic-title-color); -webkit-text-stroke: 0; text-shadow: none; }/* @preview-order 1537 */
+
+:is(.wedding-card-front, .live-product)[data-design-artwork][data-design-code^="CKI-"][data-preview-artwork-slot]:not(.has-live-customer-photo) :is(.desa-card-custom-copy, .desa-product-custom-copy) [data-preview-field="day_name_malay"] { color: var(--islamic-day-color); -webkit-text-stroke: 0; text-shadow: none; }/* @preview-order 1538 */
+
+:is(.wedding-card-front, .live-product)[data-design-artwork][data-design-code^="CKI-"][data-preview-artwork-slot]:not(.has-live-customer-photo) :is(.desa-card-custom-copy, .desa-product-custom-copy) :is([data-preview-field="event_date"], .desa-card-custom-date, .desa-product-copy-date) { color: var(--islamic-date-color); -webkit-text-stroke: 0; text-shadow: none; }/* @preview-order 1539 */
+
+:is(.wedding-card-front, .live-product)[data-design-artwork][data-design-code^="CKI-"][data-preview-artwork-slot]:not(.has-live-customer-photo) :is(.desa-card-custom-copy, .desa-product-custom-copy) .desa-product-copy-subtitle { color: var(--islamic-subtitle-color); -webkit-text-stroke: 0; text-shadow: none; }/* @preview-order 1540 */
+
+:is(.wedding-card-front, .live-product)[data-design-artwork][data-design-code^="CKI-"][data-preview-artwork-slot]:not(.has-live-customer-photo) :is(.desa-card-custom-copy, .desa-product-custom-copy) .desa-product-copy-quote { color: var(--islamic-quote-color); -webkit-text-stroke: 0; text-shadow: none; }

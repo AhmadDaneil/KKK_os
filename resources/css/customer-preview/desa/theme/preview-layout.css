@@ -1,0 +1,35 @@
+/* @preview-order 1554 */
+
+.live-product--banner[data-design-artwork][data-design-code^="CKD-"]:not(.has-live-customer-photo) .desa-product-name-overlay {
+    inset: 0;
+    padding: 0;
+    overflow: visible;
+}/* @preview-order 1555 */
+
+
+.live-product--banner[data-design-artwork][data-design-code^="CKD-"]:not(.has-live-customer-photo) .desa-product-custom-copy {
+    inset: 0;
+    overflow: visible;
+}/* @preview-order 1557 */
+
+:is(.wedding-card-front, .live-product)[data-design-artwork][data-design-code^="CKD-"][data-font-design-code][data-preview-artwork-slot]:not(.has-customer-photo):not(.has-live-customer-photo) :is(.desa-card-custom-couple, .desa-product-copy-couple) {
+    position: absolute !important;
+    inset: 0 !important;
+    width: 100% !important;
+    max-width: none !important;
+    height: 100% !important;
+    display: block !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    transform: none !important;
+}/* @preview-order 3459 */
+
+:is(.wedding-card-front, .live-product)[data-design-artwork][data-design-code^="CKD-"][data-preview-artwork-slot] :is(.desa-card-custom-copy, .desa-product-custom-copy) :is(.desa-card-custom-couple, .desa-product-copy-couple) > span { color: var(--desa-master-name-color) !important; -webkit-text-stroke: 0; text-shadow: -.014em 0 var(--desa-master-outline-color), .014em 0 var(--desa-master-outline-color), 0 -.014em var(--desa-master-outline-color), 0 .014em var(--desa-master-outline-color); }/* @preview-order 3460 */
+
+:is(.wedding-card-front, .live-product)[data-design-artwork][data-design-code^="CKD-"][data-preview-artwork-slot] :is(.desa-card-custom-copy, .desa-product-custom-copy) :is(.desa-card-custom-title, .desa-product-copy-kicker, .desa-product-copy-subtitle) { color: var(--desa-master-title-color) !important; -webkit-text-stroke: 0; text-shadow: none; }/* @preview-order 3461 */
+
+:is(.wedding-card-front, .live-product)[data-design-artwork][data-design-code^="CKD-"][data-preview-artwork-slot] :is(.desa-card-custom-copy, .desa-product-custom-copy) :is([data-preview-field="day_name_malay"], [data-preview-field="event_date"]) { color: var(--desa-master-date-color) !important; -webkit-text-stroke: 0; text-shadow: none; }/* @preview-order 3462 */
+
+.live-product--sticker[data-design-code^="CKD-"] .desa-product-copy-date .desa-sticker-day { display: block !important; }/* @preview-order 3463 */
+
+.live-product--sticker[data-design-code^="CKD-"] .desa-product-copy-date { flex-direction: column; align-items: center; gap: .02em; }

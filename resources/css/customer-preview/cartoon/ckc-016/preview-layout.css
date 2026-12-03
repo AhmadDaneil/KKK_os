@@ -1,0 +1,29 @@
+/* @preview-order 595 */
+
+.live-product--banner[data-design-code="CKC-016"] { --banner-name-anchor-x: 69.120370%; --banner-name-anchor-y: 48.185185%; --banner-name-amp-width: 2.833333%; }/* @preview-order 832 */
+
+.live-product[data-design-code="CKC-016"][data-preview-artwork-slot="arrow-right"]:not(.has-live-customer-photo) { --cartoon-name-x: 49.979839%; --cartoon-name-y: 25.527366%; --cartoon-name-gap: 5.741585%; --cartoon-date-x: 50.050403%; --cartoon-date-y: 38.697263%; }/* @preview-order 833 */
+
+.live-product[data-design-code="CKC-016"][data-preview-artwork-slot="arrow-left"]:not(.has-live-customer-photo) { --cartoon-name-x: 49.979839%; --cartoon-name-y: 25.527366%; --cartoon-name-gap: 5.741585%; --cartoon-date-x: 50.050403%; --cartoon-date-y: 38.697263%; }/* @preview-order 834 */
+
+.live-product[data-design-code="CKC-016"][data-preview-artwork-slot="banner"]:not(.has-live-customer-photo) { --cartoon-name-x: 69.120370%; --cartoon-name-y: 48.185185%; --cartoon-name-gap: 3.079710%; --cartoon-date-x: 68.935185%; --cartoon-date-y: 77.296296%; }/* @preview-order 835 */
+
+.live-product[data-design-code="CKC-016"][data-preview-artwork-slot="bunting"]:not(.has-live-customer-photo) { --cartoon-name-x: 52.375000%; --cartoon-name-y: 19.354167%; --cartoon-name-gap: 7.880435%; --cartoon-date-x: 52.479167%; --cartoon-date-y: 33.041667%; }/* @preview-order 836 */
+
+.live-product[data-design-code="CKC-016"][data-preview-artwork-slot="sticker"]:not(.has-live-customer-photo) { --cartoon-name-x: 49.576271%; --cartoon-name-y: 33.757062%; --cartoon-name-gap: 4.605748%; --cartoon-date-x: 49.435028%; --cartoon-date-y: 50.282486%; }/* @preview-order 837 */
+
+.live-product[data-design-code="CKC-016"][data-preview-artwork-slot="wooden-hanger"]:not(.has-live-customer-photo) { --cartoon-name-x: 50.222222%; --cartoon-name-y: 47.727273%; --cartoon-name-gap: 8.309179%; --cartoon-date-x: 50.177778%; --cartoon-date-y: 70.946970%; }/* @preview-order 984 */
+
+:is(.live-product, .wedding-card-front)[data-design-code="CKC-016"][data-preview-artwork-slot="arrow-right"]:not(.has-live-customer-photo) { --cartoon-stacked-names: 1; --cartoon-groom-x: 49.596774%; --cartoon-groom-y: 20.795325%; --cartoon-groom-width: 39.589443%; --cartoon-groom-height: 12.229190; --cartoon-bride-x: 49.556452%; --cartoon-bride-y: 30.558723%; --cartoon-bride-width: 57.276393%; --cartoon-bride-height: 11.402509; --cartoon-title-x: 49.717742%; --cartoon-title-y: 7.753706%; --cartoon-title-font: 3.048387cqw; --cartoon-title-display: block; }/* @preview-order 985 */
+
+:is(.live-product, .wedding-card-front)[data-design-code="CKC-016"][data-preview-artwork-slot="arrow-left"]:not(.has-live-customer-photo) { --cartoon-stacked-names: 1; --cartoon-groom-x: 49.596774%; --cartoon-groom-y: 20.795325%; --cartoon-groom-width: 39.589443%; --cartoon-groom-height: 12.229190; --cartoon-bride-x: 49.556452%; --cartoon-bride-y: 30.558723%; --cartoon-bride-width: 57.276393%; --cartoon-bride-height: 11.402509; --cartoon-title-x: 49.717742%; --cartoon-title-y: 7.753706%; --cartoon-title-font: 3.048387cqw; --cartoon-title-display: block; }/* @preview-order 986 */
+
+:is(.live-product, .wedding-card-front)[data-design-code="CKC-016"][data-preview-artwork-slot="banner"]:not(.has-live-customer-photo) { --cartoon-stacked-names: 1; --cartoon-groom-x: 68.953704%; --cartoon-groom-y: 39.537037%; --cartoon-groom-width: 21.948653%; --cartoon-groom-height: 19.222222; --cartoon-bride-x: 68.861111%; --cartoon-bride-y: 54.722222%; --cartoon-bride-width: 31.755051%; --cartoon-bride-height: 17.888889; --cartoon-title-x: 68.787037%; --cartoon-title-y: 21.277778%; --cartoon-title-font: 1.944444cqw; --cartoon-title-display: block; }/* @preview-order 987 */
+
+:is(.live-product, .wedding-card-front)[data-design-code="CKC-016"][data-preview-artwork-slot="bunting"]:not(.has-live-customer-photo) { --cartoon-stacked-names: 1; --cartoon-groom-x: 52.666667%; --cartoon-groom-y: 15.041667%; --cartoon-groom-width: 47.727273%; --cartoon-groom-height: 10.416667; --cartoon-bride-x: 52.416667%; --cartoon-bride-y: 23.354167%; --cartoon-bride-width: 60.416667%; --cartoon-bride-height: 9.708333; --cartoon-title-x: 52.791667%; --cartoon-title-y: 8.458333%; --cartoon-title-font: 3.266667cqw; --cartoon-title-display: block; }/* @preview-order 988 */
+
+:is(.live-product, .wedding-card-front)[data-design-code="CKC-016"][data-preview-artwork-slot="sticker"]:not(.has-live-customer-photo) { --cartoon-stacked-names: 1; --cartoon-groom-x: 49.293785%; --cartoon-groom-y: 28.813559%; --cartoon-groom-width: 29.211608%; --cartoon-groom-height: 12.994350; --cartoon-bride-x: 50.000000%; --cartoon-bride-y: 40.254237%; --cartoon-bride-width: 42.372881%; --cartoon-bride-height: 12.146893; --cartoon-title-display: none; }/* @preview-order 989 */
+
+:is(.live-product, .wedding-card-front)[data-design-code="CKC-016"][data-preview-artwork-slot="card-front"]:not(.has-live-customer-photo) { --cartoon-stacked-names: 1; --cartoon-groom-x: 51.375000%; --cartoon-groom-y: 18.888889%; --cartoon-groom-width: 30.776515%; --cartoon-groom-height: 9.000000; --cartoon-bride-x: 51.125000%; --cartoon-bride-y: 27.000000%; --cartoon-bride-width: 44.412879%; --cartoon-bride-height: 8.333333; --cartoon-title-x: 51.458333%; --cartoon-title-y: 9.722222%; --cartoon-title-font: 3.266667cqw; --cartoon-title-display: block; }/* @preview-order 1059 */
+
+.wedding-card-front[data-design-code="CKC-016"] { --cartoon-date-x: 51.562500%; --cartoon-date-y: 37.027778%; }

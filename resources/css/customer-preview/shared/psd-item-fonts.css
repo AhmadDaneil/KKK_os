@@ -1,0 +1,27 @@
+/* @preview-order 0 */
+/* Item font mappings from the source PSD layers. *//* @preview-order 5535 */
+
+/* CKM-011 text anchors measured from the current Master artwork. *//* @preview-order 13182 */
+
+
+/* Font fitting measures full glyph bounds, so the letterforms must remain visible. *//* @preview-order 13183 */
+
+.wedding-card-front[data-design-artwork][data-font-design-code] .desa-card-custom-couple > span,
+.live-product[data-design-artwork][data-font-design-code] .desa-product-copy-couple > span {
+    overflow: visible;
+    text-overflow: clip;
+}/* @preview-order 13184 */
+
+
+/* Nostalgia CKN-001 rasterized bunting text mapped from its Master counterpart. *//* @preview-order 13188 */
+
+/* PSD fonts for card fronts, stickers, arrows and wooden hangers. *//* @preview-order 13189 */
+
+@font-face { font-family: "PSD WeddingNightRegular"; src: url("../fonts/psd-preview/wedding-night.woff") format("woff"); font-style: normal; font-weight: 400; font-display: swap; }/* @preview-order 17209 */
+
+
+/* Brittany initial letters for Songket CKS-209. *//* @preview-order 17210 */
+
+@font-face { font-family: "PSD BrittanySignatureRegular"; src: url("../fonts/psd-preview/brittany-signature.ttf") format("truetype"); font-style: normal; font-weight: 400; font-display: swap; }/* @preview-order 17211 */
+
+.songket-card-initials { display: none; }

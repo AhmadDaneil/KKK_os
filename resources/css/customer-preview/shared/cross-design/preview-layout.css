@@ -1,0 +1,923 @@
+/* @preview-order 23 */
+
+
+[data-preview-artwork-slot="arrow-right"][data-design-code="CKG-001"],
+[data-preview-artwork-slot="arrow-left"][data-design-code="CKG-001"],
+[data-preview-artwork-slot="arrow-right"][data-design-code="CKG-002"],
+[data-preview-artwork-slot="arrow-left"][data-design-code="CKG-002"] {
+    --preview-couple-x: 49.82%;
+    --preview-couple-y: 81.17%;
+    --preview-couple-width: 84%;
+    --preview-ampersand-width: 7.93%;
+    --preview-ampersand-visibility: hidden;
+    --preview-kicker-x: 50.12%;
+    --preview-kicker-y: 76.78%;
+    --preview-date-x: 49.8%;
+    --preview-date-y: 91.58%;
+    --preview-aspect-ratio: 620 / 877;
+}/* @preview-order 26 */
+
+
+[data-preview-artwork-slot="card-back"][data-design-code="CKG-001"],
+[data-preview-artwork-slot="card-back"][data-design-code="CKG-002"],
+[data-preview-artwork-slot="card-back"][data-design-code="CKG-003"],
+[data-preview-artwork-slot="card-back"][data-design-code="CKG-004"],
+[data-preview-artwork-slot="card-back"][data-design-code="CKG-005"],
+[data-preview-artwork-slot="card-back"][data-design-code="CKG-006"],
+[data-preview-artwork-slot="card-back"][data-design-code="CKG-007"],
+[data-preview-artwork-slot="card-back"][data-design-code="CKG-008"] {
+    --preview-father-x: 49.91%;
+    --preview-father-y: 15.64%;
+    --preview-mother-x: 50.12%;
+    --preview-mother-y: 21.45%;
+    --preview-groom-x: 50.09%;
+    --preview-groom-y: 36.05%;
+    --preview-bride-x: 50.16%;
+    --preview-bride-y: 42%;
+    --preview-date-x: 20.17%;
+    --preview-date-y: 49.33%;
+    --preview-date-height: 13.73%;
+    --preview-venue-x: 64.33%;
+    --preview-venue-y: 76.67%;
+    --preview-venue-width: 38%;
+    --preview-qr-x: 28.59%;
+    --preview-qr-y: 66.11%;
+    --preview-qr-width: 26.83%;
+    --preview-aspect-ratio: 2 / 3;
+}/* @preview-order 28 */
+
+
+[data-preview-artwork-slot="sticker"][data-design-code="CKG-001"],
+[data-preview-artwork-slot="sticker"][data-design-code="CKG-002"] {
+    --preview-couple-x: 49.67%;
+    --preview-couple-y: 28.34%;
+    --preview-couple-width: 72%;
+    --preview-ampersand-width: 9.39%;
+    --preview-ampersand-visibility: hidden;
+    --preview-kicker-display: none;
+    --preview-title-display: none;
+    --preview-date-x: 49.89%;
+    --preview-date-y: 94.22%;
+    --preview-aspect-ratio: 1 / 1;
+}/* @preview-order 29 */
+
+
+[data-preview-artwork-slot="wooden-hanger"][data-design-code="CKG-001"],
+[data-preview-artwork-slot="wooden-hanger"][data-design-code="CKG-002"],
+[data-preview-artwork-slot="wooden-hanger"][data-design-code="CKG-003"],
+[data-preview-artwork-slot="wooden-hanger"][data-design-code="CKG-004"],
+[data-preview-artwork-slot="wooden-hanger"][data-design-code="CKG-005"],
+[data-preview-artwork-slot="wooden-hanger"][data-design-code="CKG-006"],
+[data-preview-artwork-slot="wooden-hanger"][data-design-code="CKG-007"],
+[data-preview-artwork-slot="wooden-hanger"][data-design-code="CKG-008"] {
+    --preview-couple-x: 50.22%;
+    --preview-couple-y: 47.72%;
+    --preview-couple-width: 76%;
+    --preview-ampersand-width: 10.05%;
+    --preview-ampersand-visibility: hidden;
+    --preview-date-x: 50.18%;
+    --preview-date-y: 70.94%;
+    --preview-aspect-ratio: 75 / 44;
+}/* @preview-order 35 */
+
+
+[data-preview-artwork-slot="bunting"][data-design-code="CKG-003"],
+[data-preview-artwork-slot="bunting"][data-design-code="CKG-008"] {
+    --preview-couple-x: 49.65%;
+    --preview-couple-y: 27.08%;
+    --preview-couple-width: 84%;
+    --preview-ampersand-width: 12.5%;
+    --preview-ampersand-visibility: hidden;
+    --preview-kicker-x: 50.4%;
+    --preview-kicker-y: 15.1%;
+    --preview-date-x: 49.8%;
+    --preview-date-y: 38.38%;
+    --preview-aspect-ratio: 1 / 2;
+}/* @preview-order 36 */
+
+
+[data-preview-artwork-slot="card-front"][data-design-code="CKG-003"],
+[data-preview-artwork-slot="card-front"][data-design-code="CKG-004"],
+[data-preview-artwork-slot="card-front"][data-design-code="CKG-005"] {
+    --preview-couple-x: 50.12%;
+    --preview-couple-y: 84.59%;
+    --preview-couple-width: 72%;
+    --preview-ampersand-width: 10.54%;
+    --preview-ampersand-visibility: hidden;
+    --preview-title-x: 50.21%;
+    --preview-title-y: 78.5%;
+    --preview-date-x: 50.25%;
+    --preview-date-y: 92.81%;
+    --preview-aspect-ratio: 2 / 3;
+}/* @preview-order 42 */
+
+
+[data-preview-artwork-slot="arrow-right"][data-design-code="CKG-005"],
+[data-preview-artwork-slot="arrow-left"][data-design-code="CKG-005"],
+[data-preview-artwork-slot="arrow-right"][data-design-code="CKG-006"],
+[data-preview-artwork-slot="arrow-left"][data-design-code="CKG-006"],
+[data-preview-artwork-slot="arrow-right"][data-design-code="CKG-007"],
+[data-preview-artwork-slot="arrow-left"][data-design-code="CKG-007"] {
+    --preview-couple-x: 48.88%;
+    --preview-couple-y: 78.36%;
+    --preview-couple-width: 84%;
+    --preview-ampersand-width: 8.82%;
+    --preview-ampersand-visibility: hidden;
+    --preview-kicker-x: 50.25%;
+    --preview-kicker-y: 72.94%;
+    --preview-date-x: 49.91%;
+    --preview-date-y: 84.47%;
+    --preview-aspect-ratio: 2 / 3;
+}/* @preview-order 52 */
+
+
+[data-preview-artwork-slot="card-front"][data-design-code="CKG-007"],
+[data-preview-artwork-slot="card-front"][data-design-code="CKG-008"] {
+    --preview-couple-x: 49.96%;
+    --preview-couple-y: 84.86%;
+    --preview-couple-width: 72%;
+    --preview-ampersand-width: 10.53%;
+    --preview-ampersand-visibility: hidden;
+    --preview-title-x: 50.04%;
+    --preview-title-y: 80.06%;
+    --preview-date-x: 50.09%;
+    --preview-date-y: 93.09%;
+    --preview-aspect-ratio: 2 / 3;
+}/* @preview-order 62 */
+
+
+[data-preview-artwork-slot="card-back"][data-design-code="CKA-001"],
+[data-preview-artwork-slot="card-back"][data-design-code="CKA-005"] {
+    --preview-father-x: 49.91%;
+    --preview-father-y: 15.64%;
+    --preview-mother-x: 50.12%;
+    --preview-mother-y: 21.45%;
+    --preview-groom-x: 50.09%;
+    --preview-groom-y: 36%;
+    --preview-bride-x: 50.16%;
+    --preview-bride-y: 41.73%;
+    --preview-date-x: 20.46%;
+    --preview-date-y: 49.33%;
+    --preview-date-height: 13.73%;
+    --preview-venue-x: 64.33%;
+    --preview-venue-y: 76.67%;
+    --preview-venue-width: 38%;
+    --preview-qr-x: 28.59%;
+    --preview-qr-y: 66.11%;
+    --preview-qr-width: 26.83%;
+    --preview-aspect-ratio: 2 / 3;
+}/* @preview-order 65 */
+
+
+[data-preview-artwork-slot="wooden-hanger"][data-design-code="CKA-001"],
+[data-preview-artwork-slot="wooden-hanger"][data-design-code="CKA-002"],
+[data-preview-artwork-slot="wooden-hanger"][data-design-code="CKA-003"],
+[data-preview-artwork-slot="wooden-hanger"][data-design-code="CKA-004"],
+[data-preview-artwork-slot="wooden-hanger"][data-design-code="CKA-005"],
+[data-preview-artwork-slot="wooden-hanger"][data-design-code="CKA-006"],
+[data-preview-artwork-slot="wooden-hanger"][data-design-code="CKA-007"],
+[data-preview-artwork-slot="wooden-hanger"][data-design-code="CKA-008"],
+[data-preview-artwork-slot="wooden-hanger"][data-design-code="CKA-009"],
+[data-preview-artwork-slot="wooden-hanger"][data-design-code="CKA-010"],
+[data-preview-artwork-slot="wooden-hanger"][data-design-code="CKA-011"],
+[data-preview-artwork-slot="wooden-hanger"][data-design-code="CKA-012"],
+[data-preview-artwork-slot="wooden-hanger"][data-design-code="CKA-013"],
+[data-preview-artwork-slot="wooden-hanger"][data-design-code="CKA-014"],
+[data-preview-artwork-slot="wooden-hanger"][data-design-code="CKA-015"],
+[data-preview-artwork-slot="wooden-hanger"][data-design-code="CKA-016"],
+[data-preview-artwork-slot="wooden-hanger"][data-design-code="CKA-017"],
+[data-preview-artwork-slot="wooden-hanger"][data-design-code="CKA-018"],
+[data-preview-artwork-slot="wooden-hanger"][data-design-code="CKA-019"],
+[data-preview-artwork-slot="wooden-hanger"][data-design-code="CKA-020"],
+[data-preview-artwork-slot="wooden-hanger"][data-design-code="CKA-021"],
+[data-preview-artwork-slot="wooden-hanger"][data-design-code="CKA-022"],
+[data-preview-artwork-slot="wooden-hanger"][data-design-code="CKA-023"],
+[data-preview-artwork-slot="wooden-hanger"][data-design-code="CKA-024"] {
+    --preview-couple-x: 50.22%;
+    --preview-couple-y: 47.72%;
+    --preview-couple-width: 76%;
+    --preview-ampersand-width: 10.05%;
+    --preview-ampersand-visibility: hidden;
+    --preview-date-x: 50.18%;
+    --preview-date-y: 70.94%;
+    --preview-aspect-ratio: 75 / 44;
+}/* @preview-order 69 */
+
+
+[data-preview-artwork-slot="card-back"][data-design-code="CKA-002"],
+[data-preview-artwork-slot="card-back"][data-design-code="CKA-007"] {
+    --preview-father-x: 49.91%;
+    --preview-father-y: 15.64%;
+    --preview-mother-x: 50.12%;
+    --preview-mother-y: 21.45%;
+    --preview-groom-x: 50.09%;
+    --preview-groom-y: 36%;
+    --preview-bride-x: 50.16%;
+    --preview-bride-y: 41.89%;
+    --preview-date-x: 20.46%;
+    --preview-date-y: 49.33%;
+    --preview-date-height: 13.73%;
+    --preview-venue-x: 64.33%;
+    --preview-venue-y: 76.67%;
+    --preview-venue-width: 38%;
+    --preview-qr-x: 28.59%;
+    --preview-qr-y: 66.11%;
+    --preview-qr-width: 26.83%;
+    --preview-aspect-ratio: 2 / 3;
+}/* @preview-order 103 */
+
+
+[data-preview-artwork-slot="card-back"][data-design-code="CKA-008"],
+[data-preview-artwork-slot="card-back"][data-design-code="CKA-024"] {
+    --preview-father-x: 49.91%;
+    --preview-father-y: 15.64%;
+    --preview-mother-x: 50.12%;
+    --preview-mother-y: 21.45%;
+    --preview-groom-x: 50.09%;
+    --preview-groom-y: 36.05%;
+    --preview-bride-x: 50.16%;
+    --preview-bride-y: 41.89%;
+    --preview-date-x: 20.46%;
+    --preview-date-y: 49.33%;
+    --preview-date-height: 13.73%;
+    --preview-venue-x: 64.33%;
+    --preview-venue-y: 76.67%;
+    --preview-venue-width: 38%;
+    --preview-qr-x: 28.59%;
+    --preview-qr-y: 66.11%;
+    --preview-qr-width: 26.83%;
+    --preview-aspect-ratio: 2 / 3;
+}/* @preview-order 115 */
+
+
+[data-preview-artwork-slot="card-back"][data-design-code="CKA-010"],
+[data-preview-artwork-slot="card-back"][data-design-code="CKA-011"],
+[data-preview-artwork-slot="card-back"][data-design-code="CKA-015"],
+[data-preview-artwork-slot="card-back"][data-design-code="CKA-018"],
+[data-preview-artwork-slot="card-back"][data-design-code="CKA-019"],
+[data-preview-artwork-slot="card-back"][data-design-code="CKA-020"] {
+    --preview-father-x: 49.91%;
+    --preview-father-y: 15.64%;
+    --preview-mother-x: 50.12%;
+    --preview-mother-y: 21.45%;
+    --preview-groom-x: 50.09%;
+    --preview-groom-y: 36.05%;
+    --preview-bride-x: 50.16%;
+    --preview-bride-y: 41.84%;
+    --preview-date-x: 20.46%;
+    --preview-date-y: 49.33%;
+    --preview-date-height: 13.73%;
+    --preview-venue-x: 64.33%;
+    --preview-venue-y: 76.67%;
+    --preview-venue-width: 38%;
+    --preview-qr-x: 28.59%;
+    --preview-qr-y: 66.11%;
+    --preview-qr-width: 26.83%;
+    --preview-aspect-ratio: 2 / 3;
+}/* @preview-order 119 */
+
+
+[data-preview-artwork-slot="banner"][data-design-code="CKA-011"],
+[data-preview-artwork-slot="banner"][data-design-code="CKA-020"] {
+    --preview-couple-x: 50.76%;
+    --preview-couple-y: 43.67%;
+    --preview-couple-width: 65%;
+    --preview-ampersand-width: 13.85%;
+    --preview-ampersand-visibility: hidden;
+    --preview-kicker-display: none;
+    --preview-quote-display: none;
+    --preview-title-x: 49.87%;
+    --preview-title-y: 19.46%;
+    --preview-date-x: 49.92%;
+    --preview-date-y: 79.44%;
+    --preview-aspect-ratio: 2 / 1;
+}/* @preview-order 130 */
+
+
+[data-preview-artwork-slot="banner"][data-design-code="CKA-013"],
+[data-preview-artwork-slot="banner"][data-design-code="CKA-014"] {
+    --preview-couple-x: 52.2%;
+    --preview-couple-y: 45.7%;
+    --preview-couple-width: 65%;
+    --preview-ampersand-width: 13.85%;
+    --preview-ampersand-visibility: hidden;
+    --preview-kicker-display: none;
+    --preview-quote-display: none;
+    --preview-title-x: 49.73%;
+    --preview-title-y: 21.5%;
+    --preview-date-x: 49.79%;
+    --preview-date-y: 81.48%;
+    --preview-aspect-ratio: 2 / 1;
+}/* @preview-order 137 */
+
+
+[data-preview-artwork-slot="card-back"][data-design-code="CKA-014"],
+[data-preview-artwork-slot="card-back"][data-design-code="CKA-016"],
+[data-preview-artwork-slot="card-back"][data-design-code="CKA-022"] {
+    --preview-father-x: 49.91%;
+    --preview-father-y: 15.64%;
+    --preview-mother-x: 50.12%;
+    --preview-mother-y: 21.45%;
+    --preview-groom-x: 50.09%;
+    --preview-groom-y: 36%;
+    --preview-bride-x: 50.16%;
+    --preview-bride-y: 41.84%;
+    --preview-date-x: 20.46%;
+    --preview-date-y: 49.33%;
+    --preview-date-height: 13.73%;
+    --preview-venue-x: 64.33%;
+    --preview-venue-y: 76.67%;
+    --preview-venue-width: 38%;
+    --preview-qr-x: 28.59%;
+    --preview-qr-y: 66.11%;
+    --preview-qr-width: 26.83%;
+    --preview-aspect-ratio: 2 / 3;
+}/* @preview-order 153 */
+
+
+[data-preview-artwork-slot="card-back"][data-design-code="CKA-017"],
+[data-preview-artwork-slot="card-back"][data-design-code="CKA-023"] {
+    --preview-father-x: 49.91%;
+    --preview-father-y: 15.64%;
+    --preview-mother-x: 50.12%;
+    --preview-mother-y: 21.45%;
+    --preview-groom-x: 50.09%;
+    --preview-groom-y: 36%;
+    --preview-bride-x: 50.16%;
+    --preview-bride-y: 41.95%;
+    --preview-date-x: 20.46%;
+    --preview-date-y: 49.33%;
+    --preview-date-height: 13.73%;
+    --preview-venue-x: 64.33%;
+    --preview-venue-y: 76.67%;
+    --preview-venue-width: 38%;
+    --preview-qr-x: 28.59%;
+    --preview-qr-y: 66.11%;
+    --preview-qr-width: 26.83%;
+    --preview-aspect-ratio: 2 / 3;
+}/* @preview-order 196 */
+
+
+[data-preview-artwork-slot="bunting"][data-design-code="CKP-001"],
+[data-preview-artwork-slot="bunting"][data-design-code="CKP-003"] {
+    --preview-couple-x: 51.45%;
+    --preview-couple-y: 17.91%;
+    --preview-couple-width: 84%;
+    --preview-ampersand-width: 24.11%;
+    --preview-ampersand-visibility: hidden;
+    --preview-kicker-x: 51.67%;
+    --preview-kicker-y: 11.44%;
+    --preview-date-x: 51.41%;
+    --preview-date-y: 26.69%;
+    --preview-photo-x: 0%;
+    --preview-photo-y: 23.71%;
+    --preview-photo-width: 100%;
+    --preview-photo-height: 76.29%;
+    --preview-aspect-ratio: 1 / 2;
+}/* @preview-order 197 */
+
+
+[data-preview-artwork-slot="card-back"][data-design-code="CKP-001"],
+[data-preview-artwork-slot="card-back"][data-design-code="CKP-002"],
+[data-preview-artwork-slot="card-back"][data-design-code="CKP-003"],
+[data-preview-artwork-slot="card-back"][data-design-code="CKP-004"],
+[data-preview-artwork-slot="card-back"][data-design-code="CKP-005"],
+[data-preview-artwork-slot="card-back"][data-design-code="CKP-007"],
+[data-preview-artwork-slot="card-back"][data-design-code="CKP-008"] {
+    --preview-father-x: 49.91%;
+    --preview-father-y: 15.64%;
+    --preview-mother-x: 50.12%;
+    --preview-mother-y: 21.45%;
+    --preview-groom-x: 50.09%;
+    --preview-groom-y: 36%;
+    --preview-bride-x: 50.16%;
+    --preview-bride-y: 41.73%;
+    --preview-date-x: 21.46%;
+    --preview-date-y: 49.33%;
+    --preview-date-height: 13.5%;
+    --preview-venue-x: 64.33%;
+    --preview-venue-y: 76.67%;
+    --preview-venue-width: 38%;
+    --preview-qr-x: 28.59%;
+    --preview-qr-y: 66.11%;
+    --preview-qr-width: 26.83%;
+    --preview-aspect-ratio: 2 / 3;
+}/* @preview-order 200 */
+
+
+[data-preview-artwork-slot="vip-card"][data-design-code="CKP-001"],
+[data-preview-artwork-slot="vip-card"][data-design-code="CKP-002"],
+[data-preview-artwork-slot="vip-card"][data-design-code="CKP-003"],
+[data-preview-artwork-slot="vip-card"][data-design-code="CKP-004"],
+[data-preview-artwork-slot="vip-card"][data-design-code="CKP-005"],
+[data-preview-artwork-slot="vip-card"][data-design-code="CKP-006"],
+[data-preview-artwork-slot="vip-card"][data-design-code="CKP-007"],
+[data-preview-artwork-slot="vip-card"][data-design-code="CKP-008"] {
+    --preview-couple-x: 50%;
+    --preview-couple-y: 62.93%;
+    --preview-couple-width: 72%;
+    --preview-kicker-display: none;
+    --preview-date-x: 27.62%;
+    --preview-date-y: 77.32%;
+    --preview-photo-x: 0%;
+    --preview-photo-y: 3.78%;
+    --preview-photo-width: 100%;
+    --preview-photo-height: 39.93%;
+    --preview-aspect-ratio: 310 / 437;
+}/* @preview-order 207 */
+
+
+[data-preview-artwork-slot="wooden-hanger"][data-design-code="CKP-002"],
+[data-preview-artwork-slot="wooden-hanger"][data-design-code="CKP-003"],
+[data-preview-artwork-slot="wooden-hanger"][data-design-code="CKP-004"],
+[data-preview-artwork-slot="wooden-hanger"][data-design-code="CKP-005"],
+[data-preview-artwork-slot="wooden-hanger"][data-design-code="CKP-006"],
+[data-preview-artwork-slot="wooden-hanger"][data-design-code="CKP-007"],
+[data-preview-artwork-slot="wooden-hanger"][data-design-code="CKP-008"] {
+    --preview-couple-x: 50.22%;
+    --preview-couple-y: 47.72%;
+    --preview-couple-width: 76%;
+    --preview-ampersand-width: 10.05%;
+    --preview-ampersand-visibility: hidden;
+    --preview-date-x: 50.18%;
+    --preview-date-y: 70.94%;
+    --preview-aspect-ratio: 75 / 44;
+}/* @preview-order 222 */
+
+
+[data-preview-artwork-slot="arrow-right"][data-design-code="CKP-006"],
+[data-preview-artwork-slot="arrow-left"][data-design-code="CKP-006"],
+[data-preview-artwork-slot="arrow-left"][data-design-code="CKP-007"] {
+    --preview-couple-x: 52.28%;
+    --preview-couple-y: 16.76%;
+    --preview-couple-width: 84%;
+    --preview-ampersand-width: 21.74%;
+    --preview-ampersand-visibility: hidden;
+    --preview-kicker-x: 46.78%;
+    --preview-kicker-y: 11.68%;
+    --preview-date-x: 49.14%;
+    --preview-date-y: 25.38%;
+    --preview-photo-x: 0%;
+    --preview-photo-y: 21.32%;
+    --preview-photo-width: 100%;
+    --preview-photo-height: 78.68%;
+    --preview-aspect-ratio: 620 / 877;
+}/* @preview-order 223 */
+
+
+[data-preview-artwork-slot="banner"][data-design-code="CKP-006"],
+[data-preview-artwork-slot="banner"][data-design-code="CKP-007"] {
+    --preview-couple-x: 75.34%;
+    --preview-couple-y: 49.91%;
+    --preview-couple-width: 41.33%;
+    --preview-ampersand-width: 38%;
+    --preview-ampersand-visibility: hidden;
+    --preview-kicker-display: none;
+    --preview-quote-display: none;
+    --preview-title-x: 73.27%;
+    --preview-title-y: 22.39%;
+    --preview-date-x: 72.5%;
+    --preview-date-y: 72.09%;
+    --preview-photo-x: 0%;
+    --preview-photo-y: 0%;
+    --preview-photo-width: 49.39%;
+    --preview-photo-height: 100%;
+    --preview-aspect-ratio: 2 / 1;
+}/* @preview-order 224 */
+
+
+[data-preview-artwork-slot="bunting"][data-design-code="CKP-006"],
+[data-preview-artwork-slot="bunting"][data-design-code="CKP-007"] {
+    --preview-couple-x: 52.92%;
+    --preview-couple-y: 15.44%;
+    --preview-couple-width: 84%;
+    --preview-ampersand-width: 27.98%;
+    --preview-ampersand-visibility: hidden;
+    --preview-kicker-x: 45.84%;
+    --preview-kicker-y: 10.82%;
+    --preview-date-x: 48.88%;
+    --preview-date-y: 23.25%;
+    --preview-photo-x: 0%;
+    --preview-photo-y: 23.71%;
+    --preview-photo-width: 100%;
+    --preview-photo-height: 76.29%;
+    --preview-aspect-ratio: 1 / 2;
+}/* @preview-order 226 */
+
+
+[data-preview-artwork-slot="card-front"][data-design-code="CKP-006"],
+[data-preview-artwork-slot="card-front"][data-design-code="CKP-007"] {
+    --preview-couple-x: 54.04%;
+    --preview-couple-y: 82.84%;
+    --preview-couple-width: 72%;
+    --preview-ampersand-width: 32.53%;
+    --preview-ampersand-visibility: hidden;
+    --preview-title-x: 47%;
+    --preview-title-y: 76.64%;
+    --preview-date-x: 50.04%;
+    --preview-date-y: 93.22%;
+    --preview-photo-x: 0%;
+    --preview-photo-y: 0%;
+    --preview-photo-width: 100%;
+    --preview-photo-height: 87.78%;
+    --preview-aspect-ratio: 2 / 3;
+}/* @preview-order 227 */
+
+
+[data-preview-artwork-slot="sticker"][data-design-code="CKP-006"],
+[data-preview-artwork-slot="sticker"][data-design-code="CKP-007"] {
+    --preview-couple-x: 52.41%;
+    --preview-couple-y: 29.23%;
+    --preview-couple-width: 72%;
+    --preview-ampersand-width: 27.07%;
+    --preview-ampersand-visibility: hidden;
+    --preview-kicker-display: none;
+    --preview-title-display: none;
+    --preview-date-x: 49.16%;
+    --preview-date-y: 42.09%;
+    --preview-photo-x: 0%;
+    --preview-photo-y: 32.2%;
+    --preview-photo-width: 100%;
+    --preview-photo-height: 67.8%;
+    --preview-aspect-ratio: 1 / 1;
+}/* @preview-order 245 */
+
+
+[data-preview-artwork-slot="card-back"][data-design-code="CKN-001"],
+[data-preview-artwork-slot="card-back"][data-design-code="CKN-002"],
+[data-preview-artwork-slot="card-back"][data-design-code="CKN-003"],
+[data-preview-artwork-slot="card-back"][data-design-code="CKN-004"],
+[data-preview-artwork-slot="card-back"][data-design-code="CKN-005"],
+[data-preview-artwork-slot="card-back"][data-design-code="CKN-006"],
+[data-preview-artwork-slot="card-back"][data-design-code="CKN-007"],
+[data-preview-artwork-slot="card-back"][data-design-code="CKN-008"] {
+    --preview-father-x: 49.91%;
+    --preview-father-y: 15.64%;
+    --preview-mother-x: 50.12%;
+    --preview-mother-y: 21.45%;
+    --preview-groom-x: 50.09%;
+    --preview-groom-y: 36.05%;
+    --preview-bride-x: 50.16%;
+    --preview-bride-y: 42%;
+    --preview-date-x: 20.17%;
+    --preview-date-y: 49.33%;
+    --preview-date-height: 13.73%;
+    --preview-venue-x: 64.33%;
+    --preview-venue-y: 76.67%;
+    --preview-venue-width: 38%;
+    --preview-qr-x: 28.59%;
+    --preview-qr-y: 66.11%;
+    --preview-qr-width: 26.83%;
+    --preview-aspect-ratio: 2 / 3;
+}/* @preview-order 248 */
+
+
+[data-preview-artwork-slot="wooden-hanger"][data-design-code="CKN-001"],
+[data-preview-artwork-slot="wooden-hanger"][data-design-code="CKN-002"],
+[data-preview-artwork-slot="wooden-hanger"][data-design-code="CKN-003"],
+[data-preview-artwork-slot="wooden-hanger"][data-design-code="CKN-004"],
+[data-preview-artwork-slot="wooden-hanger"][data-design-code="CKN-005"],
+[data-preview-artwork-slot="wooden-hanger"][data-design-code="CKN-006"],
+[data-preview-artwork-slot="wooden-hanger"][data-design-code="CKN-007"],
+[data-preview-artwork-slot="wooden-hanger"][data-design-code="CKN-008"] {
+    --preview-couple-x: 50.22%;
+    --preview-couple-y: 47.72%;
+    --preview-couple-width: 76%;
+    --preview-ampersand-width: 10.05%;
+    --preview-ampersand-visibility: hidden;
+    --preview-date-x: 50.18%;
+    --preview-date-y: 70.94%;
+    --preview-aspect-ratio: 75 / 44;
+}/* @preview-order 269 */
+
+
+[data-preview-artwork-slot="arrow-right"][data-design-code="CKN-006"],
+[data-preview-artwork-slot="arrow-left"][data-design-code="CKN-006"],
+[data-preview-artwork-slot="arrow-right"][data-design-code="CKN-007"],
+[data-preview-artwork-slot="arrow-left"][data-design-code="CKN-007"] {
+    --preview-couple-x: 50.16%;
+    --preview-couple-y: 15.11%;
+    --preview-couple-width: 84%;
+    --preview-ampersand-width: 11.05%;
+    --preview-ampersand-visibility: hidden;
+    --preview-kicker-x: 50.3%;
+    --preview-kicker-y: 7.5%;
+    --preview-date-x: 50.34%;
+    --preview-date-y: 24.04%;
+    --preview-aspect-ratio: 620 / 877;
+}/* @preview-order 270 */
+
+
+[data-preview-artwork-slot="banner"][data-design-code="CKN-006"],
+[data-preview-artwork-slot="banner"][data-design-code="CKN-007"],
+[data-preview-artwork-slot="banner"][data-design-code="CKN-008"] {
+    --preview-couple-x: 69.53%;
+    --preview-couple-y: 44.36%;
+    --preview-couple-width: 52.95%;
+    --preview-ampersand-width: 11.01%;
+    --preview-ampersand-visibility: hidden;
+    --preview-kicker-display: none;
+    --preview-quote-display: none;
+    --preview-title-x: 69.5%;
+    --preview-title-y: 21.28%;
+    --preview-date-x: 69.41%;
+    --preview-date-y: 76.8%;
+    --preview-photo-x: 0%;
+    --preview-photo-y: 0%;
+    --preview-photo-width: 50.19%;
+    --preview-photo-height: 100%;
+    --preview-aspect-ratio: 2 / 1;
+}/* @preview-order 271 */
+
+
+[data-preview-artwork-slot="bunting"][data-design-code="CKN-006"],
+[data-preview-artwork-slot="bunting"][data-design-code="CKN-007"],
+[data-preview-artwork-slot="bunting"][data-design-code="CKN-008"] {
+    --preview-couple-x: 49.91%;
+    --preview-couple-y: 25.81%;
+    --preview-couple-width: 84%;
+    --preview-ampersand-width: 17.65%;
+    --preview-ampersand-visibility: hidden;
+    --preview-kicker-x: 49.8%;
+    --preview-kicker-y: 15.75%;
+    --preview-date-x: 50.5%;
+    --preview-date-y: 35.11%;
+    --preview-aspect-ratio: 1 / 2;
+}/* @preview-order 272 */
+
+
+[data-preview-artwork-slot="card-front"][data-design-code="CKN-006"],
+[data-preview-artwork-slot="card-front"][data-design-code="CKN-007"],
+[data-preview-artwork-slot="card-front"][data-design-code="CKN-008"] {
+    --preview-couple-x: 49.62%;
+    --preview-couple-y: 18.66%;
+    --preview-couple-width: 72%;
+    --preview-ampersand-width: 14.93%;
+    --preview-ampersand-visibility: hidden;
+    --preview-title-x: 50%;
+    --preview-title-y: 9.33%;
+    --preview-date-x: 50.54%;
+    --preview-date-y: 28.2%;
+    --preview-aspect-ratio: 1200 / 1801;
+}/* @preview-order 273 */
+
+
+[data-preview-artwork-slot="sticker"][data-design-code="CKN-006"],
+[data-preview-artwork-slot="sticker"][data-design-code="CKN-007"],
+[data-preview-artwork-slot="sticker"][data-design-code="CKN-008"] {
+    --preview-couple-x: 49.26%;
+    --preview-couple-y: 21.91%;
+    --preview-couple-width: 72%;
+    --preview-ampersand-width: 11.76%;
+    --preview-ampersand-visibility: hidden;
+    --preview-kicker-display: none;
+    --preview-title-display: none;
+    --preview-date-x: 49.67%;
+    --preview-date-y: 32.74%;
+    --preview-aspect-ratio: 1 / 1;
+}/* @preview-order 282 */
+
+
+[data-preview-artwork-slot="wooden-hanger"][data-design-code="CKI-801"],
+[data-preview-artwork-slot="wooden-hanger"][data-design-code="CKI-802"],
+[data-preview-artwork-slot="wooden-hanger"][data-design-code="CKI-803"],
+[data-preview-artwork-slot="wooden-hanger"][data-design-code="CKI-804"],
+[data-preview-artwork-slot="wooden-hanger"][data-design-code="CKI-805"],
+[data-preview-artwork-slot="wooden-hanger"][data-design-code="CKI-806"],
+[data-preview-artwork-slot="wooden-hanger"][data-design-code="CKI-807"],
+[data-preview-artwork-slot="wooden-hanger"][data-design-code="CKI-808"],
+[data-preview-artwork-slot="wooden-hanger"][data-design-code="CKI-809"],
+[data-preview-artwork-slot="wooden-hanger"][data-design-code="CKI-810"],
+[data-preview-artwork-slot="wooden-hanger"][data-design-code="CKI-811"],
+[data-preview-artwork-slot="wooden-hanger"][data-design-code="CKI-813"],
+[data-preview-artwork-slot="wooden-hanger"][data-design-code="CKI-814"],
+[data-preview-artwork-slot="wooden-hanger"][data-design-code="CKI-815"],
+[data-preview-artwork-slot="wooden-hanger"][data-design-code="CKI-816"],
+[data-preview-artwork-slot="wooden-hanger"][data-design-code="CKI-817"],
+[data-preview-artwork-slot="wooden-hanger"][data-design-code="CKI-818"],
+[data-preview-artwork-slot="wooden-hanger"][data-design-code="CKI-819"],
+[data-preview-artwork-slot="wooden-hanger"][data-design-code="CKI-820"],
+[data-preview-artwork-slot="wooden-hanger"][data-design-code="CKI-821"],
+[data-preview-artwork-slot="wooden-hanger"][data-design-code="CKI-822"],
+[data-preview-artwork-slot="wooden-hanger"][data-design-code="CKI-823"],
+[data-preview-artwork-slot="wooden-hanger"][data-design-code="CKI-824"] {
+    --preview-couple-x: 50.22%;
+    --preview-couple-y: 47.72%;
+    --preview-couple-width: 76%;
+    --preview-ampersand-width: 10.05%;
+    --preview-ampersand-visibility: hidden;
+    --preview-date-x: 50.18%;
+    --preview-date-y: 70.94%;
+    --preview-aspect-ratio: 75 / 44;
+}/* @preview-order 286 */
+
+
+[data-preview-artwork-slot="card-back"][data-design-code="CKI-802"],
+[data-preview-artwork-slot="card-back"][data-design-code="CKI-803"],
+[data-preview-artwork-slot="card-back"][data-design-code="CKI-804"],
+[data-preview-artwork-slot="card-back"][data-design-code="CKI-805"],
+[data-preview-artwork-slot="card-back"][data-design-code="CKI-806"],
+[data-preview-artwork-slot="card-back"][data-design-code="CKI-807"],
+[data-preview-artwork-slot="card-back"][data-design-code="CKI-808"],
+[data-preview-artwork-slot="card-back"][data-design-code="CKI-809"] {
+    --preview-father-x: 49.91%;
+    --preview-father-y: 15.64%;
+    --preview-mother-x: 50.12%;
+    --preview-mother-y: 21.45%;
+    --preview-groom-x: 50.09%;
+    --preview-groom-y: 36.05%;
+    --preview-bride-x: 50.16%;
+    --preview-bride-y: 42%;
+    --preview-date-x: 20.46%;
+    --preview-date-y: 49.33%;
+    --preview-date-height: 13.73%;
+    --preview-venue-x: 64.33%;
+    --preview-venue-y: 76.67%;
+    --preview-venue-width: 38%;
+    --preview-qr-x: 28.59%;
+    --preview-qr-y: 66.11%;
+    --preview-qr-width: 26.83%;
+    --preview-aspect-ratio: 2 / 3;
+}/* @preview-order 331 */
+
+
+[data-preview-artwork-slot="banner"][data-design-code="CKI-811"],
+[data-preview-artwork-slot="banner"][data-design-code="CKI-813"] {
+    --preview-couple-x: 50.56%;
+    --preview-couple-y: 45.83%;
+    --preview-couple-width: 65%;
+    --preview-ampersand-width: 7.83%;
+    --preview-ampersand-visibility: hidden;
+    --preview-kicker-display: none;
+    --preview-quote-display: none;
+    --preview-title-display: none;
+    --preview-date-x: 50.55%;
+    --preview-date-y: 76.44%;
+    --preview-aspect-ratio: 2 / 1;
+}/* @preview-order 346 */
+
+
+[data-preview-artwork-slot="card-back"][data-design-code="CKI-813"],
+[data-preview-artwork-slot="card-back"][data-design-code="CKI-815"] {
+    --preview-father-x: 49.91%;
+    --preview-father-y: 15.64%;
+    --preview-mother-x: 50.12%;
+    --preview-mother-y: 21.45%;
+    --preview-groom-x: 50.09%;
+    --preview-groom-y: 36.05%;
+    --preview-bride-x: 50.16%;
+    --preview-bride-y: 42%;
+    --preview-date-x: 21.46%;
+    --preview-date-y: 49.33%;
+    --preview-date-height: 13.73%;
+    --preview-venue-x: 64.33%;
+    --preview-venue-y: 76.67%;
+    --preview-venue-width: 38%;
+    --preview-qr-x: 28.59%;
+    --preview-qr-y: 66.11%;
+    --preview-qr-width: 26.83%;
+    --preview-aspect-ratio: 2 / 3;
+}/* @preview-order 352 */
+
+
+[data-preview-artwork-slot="card-back"][data-design-code="CKI-814"],
+[data-preview-artwork-slot="card-back"][data-design-code="CKI-818"] {
+    --preview-father-x: 49.91%;
+    --preview-father-y: 15.64%;
+    --preview-mother-x: 50.12%;
+    --preview-mother-y: 21.45%;
+    --preview-groom-x: 50.09%;
+    --preview-groom-y: 36.05%;
+    --preview-bride-x: 50.16%;
+    --preview-bride-y: 42%;
+    --preview-date-x: 21.54%;
+    --preview-date-y: 49.33%;
+    --preview-date-height: 13.45%;
+    --preview-venue-x: 64.33%;
+    --preview-venue-y: 76.67%;
+    --preview-venue-width: 38%;
+    --preview-qr-x: 28.59%;
+    --preview-qr-y: 66.11%;
+    --preview-qr-width: 26.83%;
+    --preview-aspect-ratio: 2 / 3;
+}/* @preview-order 378 */
+
+
+[data-preview-artwork-slot="banner"][data-design-code="CKI-819"],
+[data-preview-artwork-slot="banner"][data-design-code="CKI-821"] {
+    --preview-couple-x: 50.56%;
+    --preview-couple-y: 43.72%;
+    --preview-couple-width: 65%;
+    --preview-ampersand-width: 7.83%;
+    --preview-ampersand-visibility: hidden;
+    --preview-kicker-display: none;
+    --preview-quote-display: none;
+    --preview-title-display: none;
+    --preview-date-x: 50.55%;
+    --preview-date-y: 74.34%;
+    --preview-aspect-ratio: 2 / 1;
+}/* @preview-order 544 */
+
+.live-product.live-product--arrow:is([data-design-code="CKG-001"], [data-design-code="CKG-002"]) .desa-product-copy-couple {
+    top: 82.25%;
+    right: auto;
+    left: 49.82%;
+    width: 92%;
+    margin: 0;
+    grid-template-columns: minmax(0, 1fr) calc(7.92% + .6em) minmax(0, 1fr);
+    gap: 0;
+    transform: translate(-50%, -50%);
+}/* @preview-order 545 */
+
+.live-product.live-product--arrow:is([data-design-code="CKG-001"], [data-design-code="CKG-002"]) .desa-product-copy-couple span:first-child {
+    padding-right: 0;
+}/* @preview-order 546 */
+
+.live-product.live-product--arrow:is([data-design-code="CKG-001"], [data-design-code="CKG-002"]) .desa-product-copy-couple span:last-child {
+    padding-left: 0;
+}/* @preview-order 1362 */
+
+.wedding-card-front:is([data-design-code="CKI-801"], [data-design-code="CKI-001"])[data-preview-artwork-slot="card-front"]:not(.has-live-customer-photo) {
+    --islamic-groom-height: 8.928670;
+    --islamic-bride-height: 8.824444;
+}/* @preview-order 1548 */
+
+:is(.wedding-card-front, .live-product)[data-design-code^="CKA-"][data-preview-artwork-slot]:not([data-preview-artwork-slot="banner"]):not([data-preview-artwork-slot="wooden-hanger"]):not(.has-live-customer-photo) :is(.desa-card-custom-couple, .desa-product-copy-couple),
+.live-product.live-product--banner[data-design-artwork][data-design-code^="CKG-"]:not(.has-live-customer-photo) .desa-product-copy-couple,
+.live-product.live-product--banner[data-design-artwork][data-design-code^="CKN-"]:not(.has-live-customer-photo) .desa-product-copy-couple {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto auto;
+}/* @preview-order 1549 */
+
+
+:is(.wedding-card-front, .live-product)[data-design-code^="CKA-"][data-preview-artwork-slot]:not([data-preview-artwork-slot="banner"]):not([data-preview-artwork-slot="wooden-hanger"]):not(.has-live-customer-photo) :is(.desa-card-custom-couple, .desa-product-copy-couple) > span:first-child,
+:is(.wedding-card-front, .live-product)[data-design-code^="CKA-"][data-preview-artwork-slot]:not([data-preview-artwork-slot="banner"]):not([data-preview-artwork-slot="wooden-hanger"]):not(.has-live-customer-photo) :is(.desa-card-custom-couple, .desa-product-copy-couple) > span:last-child,
+.live-product.live-product--banner[data-design-artwork][data-design-code^="CKG-"]:not(.has-live-customer-photo) .desa-product-copy-couple > span:first-child,
+.live-product.live-product--banner[data-design-artwork][data-design-code^="CKG-"]:not(.has-live-customer-photo) .desa-product-copy-couple > span:last-child,
+.live-product.live-product--banner[data-design-artwork][data-design-code^="CKN-"]:not(.has-live-customer-photo) .desa-product-copy-couple > span:first-child,
+.live-product.live-product--banner[data-design-artwork][data-design-code^="CKN-"]:not(.has-live-customer-photo) .desa-product-copy-couple > span:last-child {
+    text-align: center;
+}/* @preview-order 1559 */
+
+.live-product--banner[data-preview-artwork-slot="banner"][data-design-artwork][data-design-code^="CKS-"],
+.live-product--banner[data-preview-artwork-slot="banner"][data-design-artwork][data-design-code^="CKM-"] {
+    --preview-title-x: 50%;
+    --preview-title-width: 84%;
+    --preview-date-x: 50%;
+    --preview-date-width: 84%;
+    --preview-ampersand-visibility: hidden;
+}/* @preview-order 1742 */
+
+
+:is(.wedding-card-front, .live-product)[data-design-artwork]:is([data-design-code^="CKR-"], [data-design-code^="CKS-"], [data-design-code^="CKM-"]) :is(.desa-card-custom-copy, .desa-product-custom-copy) [data-preview-field] {
+    color: inherit !important;
+    text-shadow: none !important;
+}/* @preview-order 1950 */
+
+.wedding-card-front[data-design-code^="CKM-"]:not([data-design-code="CKM-014"]) .desa-card-custom-couple,
+.live-product[data-design-code^="CKM-"]:not([data-design-code="CKM-014"])[data-preview-artwork-slot="bunting"] .desa-product-copy-couple,
+.live-product[data-design-code^="CKM-"]:not([data-design-code="CKM-014"])[data-preview-artwork-slot^="arrow-"] .desa-product-copy-couple,
+.live-product[data-design-code^="CKM-"]:not([data-design-code="CKM-014"])[data-preview-artwork-slot="sticker"] .desa-product-copy-couple {
+    grid-template-columns: minmax(0, 1fr) !important;
+    grid-template-rows: repeat(3, auto);
+    gap: 0;
+}/* @preview-order 1951 */
+
+.wedding-card-front[data-design-code^="CKM-"]:not([data-design-code="CKM-014"]) .desa-card-custom-couple span,
+.live-product[data-design-code^="CKM-"]:not([data-design-code="CKM-014"])[data-preview-artwork-slot="bunting"] .desa-product-copy-couple span,
+.live-product[data-design-code^="CKM-"]:not([data-design-code="CKM-014"])[data-preview-artwork-slot^="arrow-"] .desa-product-copy-couple span,
+.live-product[data-design-code^="CKM-"]:not([data-design-code="CKM-014"])[data-preview-artwork-slot="sticker"] .desa-product-copy-couple span {
+    grid-column: 1; width: 100%; padding: 0 !important; text-align: center !important;
+}/* @preview-order 1952 */
+
+.wedding-card-front[data-design-code^="CKM-"]:not([data-design-code="CKM-014"]) .desa-card-custom-couple .desa-couple-ampersand-spacer,
+.live-product[data-design-code^="CKM-"]:not([data-design-code="CKM-014"])[data-preview-artwork-slot="bunting"] .desa-product-copy-couple .desa-couple-ampersand-spacer,
+.live-product[data-design-code^="CKM-"]:not([data-design-code="CKM-014"])[data-preview-artwork-slot^="arrow-"] .desa-product-copy-couple .desa-couple-ampersand-spacer,
+.live-product[data-design-code^="CKM-"]:not([data-design-code="CKM-014"])[data-preview-artwork-slot="sticker"] .desa-product-copy-couple .desa-couple-ampersand-spacer {
+    grid-column: 1; justify-self: center;
+}/* @preview-order 1957 */
+
+:is(.wedding-card-front, .live-product)[data-design-code="CKM-014"] [data-preview-field="day_name_malay"],
+.live-product:is([data-design-code^="CKM-"], [data-design-code^="CKS-"])[data-preview-artwork-slot="wooden-hanger"] [data-preview-field="day_name_malay"] { display: none !important; }/* @preview-order 3263 */
+
+.live-product[data-design-code="CKS-204"][data-preview-artwork-slot="banner"][data-design-artwork]:not(.has-customer-photo):not(.has-live-customer-photo) .desa-product-copy-subtitle,
+.live-product[data-design-code="CKS-220"][data-preview-artwork-slot="banner"][data-design-artwork]:not(.has-customer-photo):not(.has-live-customer-photo) .desa-product-copy-subtitle,
+.live-product[data-design-code="CKS-222"][data-preview-artwork-slot="banner"][data-design-artwork]:not(.has-customer-photo):not(.has-live-customer-photo) .desa-product-copy-subtitle,
+.live-product[data-design-code="CKS-224"][data-preview-artwork-slot="banner"][data-design-artwork]:not(.has-customer-photo):not(.has-live-customer-photo) .desa-product-copy-subtitle,
+.live-product[data-design-code="CKS-204"][data-preview-artwork-slot="bunting"][data-design-artwork]:not(.has-customer-photo):not(.has-live-customer-photo) .desa-product-copy-kicker,
+.live-product[data-design-code="CKS-220"][data-preview-artwork-slot="bunting"][data-design-artwork]:not(.has-customer-photo):not(.has-live-customer-photo) .desa-product-copy-kicker,
+.live-product[data-design-code="CKS-224"][data-preview-artwork-slot="bunting"][data-design-artwork]:not(.has-customer-photo):not(.has-live-customer-photo) .desa-product-copy-kicker,
+.live-product[data-design-code="CKS-218"][data-preview-artwork-slot="arrow-left"][data-design-artwork]:not(.has-customer-photo):not(.has-live-customer-photo) .desa-product-copy-kicker,
+.live-product[data-design-code="CKS-218"][data-preview-artwork-slot="arrow-right"][data-design-artwork]:not(.has-customer-photo):not(.has-live-customer-photo) .desa-product-copy-kicker,
+.live-product[data-design-code="CKS-220"][data-preview-artwork-slot="arrow-left"][data-design-artwork]:not(.has-customer-photo):not(.has-live-customer-photo) .desa-product-copy-kicker,
+.live-product[data-design-code="CKS-220"][data-preview-artwork-slot="arrow-right"][data-design-artwork]:not(.has-customer-photo):not(.has-live-customer-photo) .desa-product-copy-kicker,
+.live-product[data-design-code="CKS-223"][data-preview-artwork-slot="arrow-left"][data-design-artwork]:not(.has-customer-photo):not(.has-live-customer-photo) .desa-product-copy-kicker,
+.live-product[data-design-code="CKS-223"][data-preview-artwork-slot="arrow-right"][data-design-artwork]:not(.has-customer-photo):not(.has-live-customer-photo) .desa-product-copy-kicker,
+.wedding-card-front[data-design-code="CKS-209"][data-preview-artwork-slot="card-front"][data-design-artwork]:not(.has-customer-photo):not(.has-live-customer-photo) .desa-card-custom-title {
+    display: none !important;
+}/* @preview-order 3276 */
+
+
+:is(.wedding-card-front, .live-product)[data-design-artwork]:is([data-design-code="CKA-008"], [data-design-code="CKA-017"], [data-design-code="CKA-018"], [data-design-code="CKA-023"])[data-preview-artwork-slot]:not([data-preview-artwork-slot="wooden-hanger"]) {
+    --arch-copy-ink: #f7f3ee;
+}

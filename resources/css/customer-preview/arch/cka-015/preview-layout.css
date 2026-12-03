@@ -1,0 +1,76 @@
+/* @preview-order 140 */
+
+
+[data-preview-artwork-slot="arrow-right"][data-design-code="CKA-015"],
+[data-preview-artwork-slot="arrow-left"][data-design-code="CKA-015"] {
+    --preview-couple-x: 52.18%;
+    --preview-couple-y: 44.86%;
+    --preview-couple-width: 84%;
+    --preview-ampersand-width: 20.83%;
+    --preview-ampersand-visibility: hidden;
+    --preview-kicker-x: 51.25%;
+    --preview-kicker-y: 22.65%;
+    --preview-date-x: 50.52%;
+    --preview-date-y: 68.87%;
+    --preview-aspect-ratio: 620 / 877;
+}/* @preview-order 141 */
+
+
+[data-preview-artwork-slot="banner"][data-design-code="CKA-015"] {
+    --preview-couple-x: 50.91%;
+    --preview-couple-y: 44.89%;
+    --preview-couple-width: 65%;
+    --preview-ampersand-width: 13.85%;
+    --preview-ampersand-visibility: hidden;
+    --preview-kicker-display: none;
+    --preview-quote-display: none;
+    --preview-title-x: 50.01%;
+    --preview-title-y: 20.69%;
+    --preview-date-x: 50.06%;
+    --preview-date-y: 80.66%;
+    --preview-aspect-ratio: 2 / 1;
+}/* @preview-order 142 */
+
+
+[data-preview-artwork-slot="bunting"][data-design-code="CKA-015"] {
+    --preview-couple-x: 52%;
+    --preview-couple-y: 49.19%;
+    --preview-couple-width: 84%;
+    --preview-ampersand-width: 24.4%;
+    --preview-ampersand-visibility: hidden;
+    --preview-kicker-x: 50.42%;
+    --preview-kicker-y: 26.44%;
+    --preview-date-x: 50.09%;
+    --preview-date-y: 72.56%;
+    --preview-aspect-ratio: 1 / 2;
+}/* @preview-order 143 */
+
+
+[data-preview-artwork-slot="card-front"][data-design-code="CKA-015"] {
+    --preview-couple-x: 51.16%;
+    --preview-couple-y: 55.8%;
+    --preview-couple-width: 72%;
+    --preview-ampersand-width: 23.37%;
+    --preview-ampersand-visibility: hidden;
+    --preview-title-x: 49.7%;
+    --preview-title-y: 32.36%;
+    --preview-date-x: 50.25%;
+    --preview-date-y: 84.69%;
+    --preview-aspect-ratio: 2 / 3;
+}/* @preview-order 144 */
+
+
+[data-preview-artwork-slot="sticker"][data-design-code="CKA-015"] {
+    --preview-couple-x: 52.55%;
+    --preview-couple-y: 53.53%;
+    --preview-couple-width: 72%;
+    --preview-ampersand-width: 20.4%;
+    --preview-ampersand-visibility: hidden;
+    --preview-kicker-display: none;
+    --preview-title-display: none;
+    --preview-date-x: 49.86%;
+    --preview-date-y: 91.53%;
+    --preview-aspect-ratio: 1 / 1;
+}/* @preview-order 570 */
+
+.live-product--banner[data-design-code="CKA-015"] { --banner-name-anchor-x: 50.907407%; --banner-name-anchor-y: 44.888889%; --banner-name-amp-width: 9.000000%; }

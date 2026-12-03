@@ -1,0 +1,37 @@
+/* @preview-order 1741 */
+
+
+:is(.wedding-card-front, .live-product)[data-design-artwork][data-design-code^="CKM-"] :is(.desa-card-custom-copy, .desa-product-custom-copy) {
+    color: var(--preview-copy-ink, #e7c4b1);
+}/* @preview-order 1937 */
+
+[data-design-code^="CKM-"][data-preview-artwork-slot="card-back"] {
+    --preview-date-x: 21.250000%; --preview-date-y: 46.722222%; --preview-date-width: 26.666667%; --preview-date-height: 17.777778%;
+    --preview-qr-x: 28.583333%; --preview-qr-y: 66.111111%; --preview-qr-width: 26.833333%;
+    --preview-venue-x: 64.333333%; --preview-venue-y: 76.666667%; --preview-venue-width: 38%;
+    --preview-aspect-ratio: 2 / 3;
+}/* @preview-order 1939 */
+
+.live-product--banner[data-preview-artwork-slot="banner"][data-design-code^="CKM-"] { --preview-title-display: none; --preview-quote-display: none; }/* @preview-order 1941 */
+
+[data-design-code^="CKM-"][data-preview-artwork-slot="card-front"] { --preview-title-display: none; --preview-kicker-display: none; --preview-quote-display: none; }/* @preview-order 1942 */
+
+[data-design-code^="CKM-"][data-preview-artwork-slot="banner"] { --preview-kicker-display: none; }/* @preview-order 1943 */
+
+[data-design-code^="CKM-"][data-preview-artwork-slot="bunting"],
+[data-design-code^="CKM-"][data-preview-artwork-slot^="arrow-"] { --preview-kicker-display: none; --preview-title-display: none; --preview-quote-display: none; }/* @preview-order 1944 */
+
+
+:is(.wedding-card-front, .live-product)[data-design-artwork][data-design-code^="CKM-"]:not(.has-customer-photo):not(.has-live-customer-photo) :is(.desa-card-custom-copy, .desa-product-custom-copy) :is(.desa-card-custom-couple, .desa-card-custom-date, .desa-product-copy-couple, .desa-product-copy-date) {
+    color: var(--preview-copy-ink, #e7c4b1) !important;
+}/* @preview-order 1946 */
+
+[data-design-code^="CKM-"][data-preview-artwork-slot="card-front"] { --preview-title-x: 49.458333%; --preview-title-y: 14.527778%; --preview-title-width: 40%; }/* @preview-order 1947 */
+
+[data-design-code^="CKM-"][data-preview-artwork-slot="bunting"] { --preview-kicker-x: 50.791667%; --preview-kicker-y: 13.020833%; --preview-kicker-width: 40%; }/* @preview-order 1948 */
+
+[data-design-code^="CKM-"][data-preview-artwork-slot^="arrow-"] { --preview-kicker-x: 49.536290%; --preview-kicker-y: 10.273374%; --preview-kicker-width: 44%; }/* @preview-order 1954 */
+
+.live-product--sticker[data-design-code^="CKM-"] .desa-product-copy-date { flex-direction: column; align-items: center; gap: .05em; }/* @preview-order 1955 */
+
+.live-product--sticker[data-design-code^="CKM-"] .desa-product-copy-date .desa-sticker-day { display: block !important; }

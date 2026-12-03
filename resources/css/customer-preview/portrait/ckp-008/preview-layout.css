@@ -1,0 +1,110 @@
+/* @preview-order 236 */
+
+
+[data-preview-artwork-slot="arrow-right"][data-design-code="CKP-008"],
+[data-preview-artwork-slot="arrow-left"][data-design-code="CKP-008"] {
+    --preview-couple-x: 52.44%;
+    --preview-couple-y: 16.73%;
+    --preview-couple-width: 84%;
+    --preview-ampersand-width: 21.74%;
+    --preview-ampersand-visibility: hidden;
+    --preview-kicker-x: 46.91%;
+    --preview-kicker-y: 11.66%;
+    --preview-date-x: 49.3%;
+    --preview-date-y: 25.34%;
+    --preview-photo-x: 0%;
+    --preview-photo-y: 21.32%;
+    --preview-photo-width: 100%;
+    --preview-photo-height: 78.68%;
+    --preview-aspect-ratio: 620 / 877;
+}/* @preview-order 237 */
+
+
+[data-preview-artwork-slot="banner"][data-design-code="CKP-008"] {
+    --preview-couple-x: 75.96%;
+    --preview-couple-y: 49.47%;
+    --preview-couple-width: 40.08%;
+    --preview-ampersand-width: 38%;
+    --preview-ampersand-visibility: hidden;
+    --preview-kicker-display: none;
+    --preview-quote-display: none;
+    --preview-title-x: 73.27%;
+    --preview-title-y: 22.39%;
+    --preview-date-x: 72.87%;
+    --preview-date-y: 73.48%;
+    --preview-photo-x: 0%;
+    --preview-photo-y: 0%;
+    --preview-photo-width: 49.39%;
+    --preview-photo-height: 100%;
+    --preview-aspect-ratio: 2 / 1;
+}/* @preview-order 238 */
+
+
+[data-preview-artwork-slot="bunting"][data-design-code="CKP-008"] {
+    --preview-couple-x: 53%;
+    --preview-couple-y: 16.75%;
+    --preview-couple-width: 84%;
+    --preview-ampersand-width: 30.95%;
+    --preview-ampersand-visibility: hidden;
+    --preview-kicker-x: 45.12%;
+    --preview-kicker-y: 11.64%;
+    --preview-date-x: 48.54%;
+    --preview-date-y: 25.43%;
+    --preview-photo-x: 0%;
+    --preview-photo-y: 23.71%;
+    --preview-photo-width: 100%;
+    --preview-photo-height: 76.29%;
+    --preview-aspect-ratio: 1 / 2;
+}/* @preview-order 239 */
+
+
+[data-preview-artwork-slot="card-front"][data-design-code="CKP-008"] {
+    --preview-couple-x: 54.58%;
+    --preview-couple-y: 82.16%;
+    --preview-couple-width: 72%;
+    --preview-ampersand-width: 32.64%;
+    --preview-ampersand-visibility: hidden;
+    --preview-title-x: 47.5%;
+    --preview-title-y: 76.03%;
+    --preview-date-x: 50.5%;
+    --preview-date-y: 92.61%;
+    --preview-photo-x: 0%;
+    --preview-photo-y: 0%;
+    --preview-photo-width: 100%;
+    --preview-photo-height: 72.44%;
+    --preview-aspect-ratio: 2 / 3;
+}/* @preview-order 240 */
+
+
+[data-preview-artwork-slot="sticker"][data-design-code="CKP-008"] {
+    --preview-couple-x: 51.7%;
+    --preview-couple-y: 28.68%;
+    --preview-couple-width: 72%;
+    --preview-ampersand-width: 31.38%;
+    --preview-ampersand-visibility: hidden;
+    --preview-kicker-display: none;
+    --preview-title-display: none;
+    --preview-date-x: 48.02%;
+    --preview-date-y: 43.5%;
+    --preview-photo-x: 0%;
+    --preview-photo-y: 32.2%;
+    --preview-photo-width: 100%;
+    --preview-photo-height: 67.8%;
+    --preview-aspect-ratio: 1 / 1;
+}/* @preview-order 682 */
+
+.live-product--banner[data-design-code="CKP-008"] { --banner-name-anchor-x: 75.962963%; --banner-name-anchor-y: 49.462963%; --banner-name-amp-width: 18.000000%; }/* @preview-order 3514 */
+
+:is(.wedding-card-front, .live-product)[data-design-artwork][data-design-code="CKP-008"][data-preview-artwork-slot="card-front"] { --portrait-groom-color: #967139; --portrait-bride-color: #967139; --portrait-title-color: #9b772e; --portrait-day-color: #967139; --portrait-date-color: #967139; }/* @preview-order 3515 */
+
+:is(.wedding-card-front, .live-product)[data-design-artwork][data-design-code="CKP-008"][data-preview-artwork-slot="banner"] { --portrait-groom-color: #967139; --portrait-bride-color: #967139; --portrait-title-color: #4c3a21; --portrait-day-color: #967139; --portrait-date-color: #967139; }/* @preview-order 3516 */
+
+:is(.wedding-card-front, .live-product)[data-design-artwork][data-design-code="CKP-008"][data-preview-artwork-slot="bunting"] { --portrait-groom-color: #967139; --portrait-bride-color: #967139; --portrait-title-color: #9b772e; --portrait-day-color: #967139; --portrait-date-color: #967139; }/* @preview-order 3517 */
+
+:is(.wedding-card-front, .live-product)[data-design-artwork][data-design-code="CKP-008"][data-preview-artwork-slot="sticker"] { --portrait-groom-color: #967139; --portrait-bride-color: #967139; --portrait-day-color: #967139; --portrait-date-color: #967139; }/* @preview-order 3518 */
+
+:is(.wedding-card-front, .live-product)[data-design-artwork][data-design-code="CKP-008"][data-preview-artwork-slot="arrow-left"] { --portrait-groom-color: #967139; --portrait-bride-color: #967139; --portrait-title-color: #9b772e; --portrait-day-color: #967139; --portrait-date-color: #967139; }/* @preview-order 3519 */
+
+:is(.wedding-card-front, .live-product)[data-design-artwork][data-design-code="CKP-008"][data-preview-artwork-slot="arrow-right"] { --portrait-groom-color: #967139; --portrait-bride-color: #967139; --portrait-title-color: #9b772e; --portrait-day-color: #967139; --portrait-date-color: #967139; }/* @preview-order 3520 */
+
+:is(.wedding-card-front, .live-product)[data-design-artwork][data-design-code="CKP-008"][data-preview-artwork-slot="wooden-hanger"] { --portrait-groom-color: #221e1f; --portrait-bride-color: #221e1f; --portrait-date-color: #221e1f; }
