@@ -1,0 +1,54 @@
+/* Keep the customer's event title visible only where the selected artwork has one. */
+[data-live-event-title][data-preview-artwork-slot="card-front"] .desa-card-custom-title,
+[data-live-event-title][data-preview-artwork-slot="banner"] .desa-product-copy-subtitle,
+[data-live-event-title][data-preview-artwork-slot="bunting"] .desa-product-copy-kicker,
+[data-live-event-title][data-preview-artwork-slot^="arrow-"] .desa-product-copy-kicker {
+    display: block !important;
+}
+
+.customer-printed-title-mask,
+.customer-printed-title-copy,
+.customer-back-title-word {
+    position: absolute;
+    pointer-events: none;
+}
+
+.customer-printed-title-mask {
+    z-index: 2;
+    overflow: hidden;
+    -webkit-mask-image: radial-gradient(ellipse at center, #000 78%, transparent 100%);
+    mask-image: radial-gradient(ellipse at center, #000 78%, transparent 100%);
+}
+
+.customer-printed-title-mask img {
+    position: absolute;
+    max-width: none;
+    height: auto;
+    display: block;
+}
+
+.customer-printed-title-copy {
+    z-index: 3;
+    display: block;
+    margin: 0;
+    padding: 0;
+    white-space: nowrap;
+    line-height: 1.15;
+    text-align: center;
+    transform: translate(-50%, -50%);
+    -webkit-text-stroke: 0;
+    text-shadow: none;
+}
+
+.customer-back-title-word {
+    z-index: 4;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: visible;
+    white-space: nowrap;
+    background: #fff;
+    color: #111;
+    font-family: Arial, sans-serif;
+    line-height: 1;
+}
