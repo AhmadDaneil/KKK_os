@@ -2733,8 +2733,7 @@ document.addEventListener('DOMContentLoaded', function () {
                 return;
             }
             document.querySelectorAll('.live-product--banner, .wedding-card-front, .live-product--sticker, .live-product--arrow, .live-product--hanger, .live-product--banting').forEach(function (banner) {
-            document.querySelectorAll('.live-product--banner, .wedding-card-front, .live-product--sticker, .live-product--arrow, .live-product--hanger').forEach(function (banner) {
-                if (banner.matches('.wedding-card-front')) {
+                if (banner.matches('.wedding-card-front') && banner.dataset.theme === 'songket' && banner.dataset.fontDesignCode === 'CKS-209') {
                     const groomName = banner.querySelector('[data-preview-field="groom_display"]')?.textContent.trim() || '';
                     const brideName = banner.querySelector('[data-preview-field="bride_display"]')?.textContent.trim() || '';
                     const initials = [groomName, brideName].map(function (name) {
