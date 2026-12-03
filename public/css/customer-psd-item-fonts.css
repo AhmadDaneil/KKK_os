@@ -17217,15 +17217,3 @@
 /* Brittany initial letters for Songket CKS-209. */
 @font-face { font-family: "PSD BrittanySignatureRegular"; src: url("../fonts/psd-preview/brittany-signature.ttf") format("truetype"); font-style: normal; font-weight: 400; font-display: swap; }
 .songket-card-initials { display: none; }
-.wedding-card-front[data-theme="songket"][data-font-design-code="CKS-209"] .songket-card-initials {
-    display: block;
-    margin: 0 auto 1.5rem;
-    color: inherit;
-    font-family: "PSD BrittanySignatureRegular", cursive;
-    font-size: 5rem;
-    font-weight: 400;
-    font-style: normal;
-    line-height: 1.25;
-    letter-spacing: 0;
-    text-align: center;
-}
