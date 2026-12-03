@@ -2390,7 +2390,7 @@ document.addEventListener('DOMContentLoaded', function () {
             const itemLabel = previewItemLabels[surface.dataset.previewArtworkSlot] || 'Preview item';
             const enlargedItem = surface.cloneNode(true);
             enlargedItem.classList.add('live-preview-lightbox-item');
-            if (surface.dataset.designCode === 'CKP-001') {
+            if (['CKP-001', 'CKP-002'].includes(surface.dataset.designCode)) {
                 const sourceElements = [surface, ...surface.querySelectorAll('*')];
                 const clonedElements = [enlargedItem, ...enlargedItem.querySelectorAll('*')];
                 sourceElements.forEach(function (element, index) {
@@ -2743,7 +2743,7 @@ document.addEventListener('DOMContentLoaded', function () {
                 return;
             }
             document.querySelectorAll('.live-product--banner, .wedding-card-front, .live-product--sticker, .live-product--arrow, .live-product--hanger, .live-product--banting').forEach(function (banner) {
-                if (banner.dataset.designCode === 'CKP-001' && banner.classList.contains('live-preview-lightbox-item')) {
+                if (['CKP-001', 'CKP-002'].includes(banner.dataset.designCode) && banner.classList.contains('live-preview-lightbox-item')) {
                     return;
                 }
                 if (banner.getBoundingClientRect().width === 0) {
@@ -2756,10 +2756,10 @@ document.addEventListener('DOMContentLoaded', function () {
                     name.style.removeProperty('translate');
                     const style = getComputedStyle(name);
                     const isPortraitMaster = banner.dataset.fontDesignCode?.startsWith('CKP-');
-                    const isPortrait001 = banner.dataset.designCode === 'CKP-001';
+                    const hasFixedPortraitLayout = ['CKP-001', 'CKP-002'].includes(banner.dataset.designCode);
                     const availableWidth = (name.clientWidth
                         - parseFloat(style.paddingLeft || 0)
-                        - parseFloat(style.paddingRight || 0)) * (isPortraitMaster && !isPortrait001 ? 1.3 : 1);
+                        - parseFloat(style.paddingRight || 0)) * (isPortraitMaster && !hasFixedPortraitLayout ? 1.3 : 1);
                     if (availableWidth <= 0 || !name.textContent.trim()) {
                         return;
                     }
@@ -2828,7 +2828,7 @@ document.addEventListener('DOMContentLoaded', function () {
                     const metrics = context.measureText(name.textContent.trim());
                     const alignment = style.getPropertyValue('--psd-name-align').trim();
                     const verticalAlignment = style.getPropertyValue('--psd-name-vertical-align').trim();
-                    const horizontalOffset = banner.dataset.designCode === 'CKP-001'
+                    const horizontalOffset = ['CKP-001', 'CKP-002'].includes(banner.dataset.designCode)
                         ? (metrics.width + metrics.actualBoundingBoxLeft - metrics.actualBoundingBoxRight) / 2
                         : alignment === 'right'
                         ? metrics.width - metrics.actualBoundingBoxRight
@@ -2854,7 +2854,7 @@ document.addEventListener('DOMContentLoaded', function () {
                 return;
             }
             document.querySelectorAll('[data-design-code]').forEach(function (preview) {
-                if (preview.dataset.designCode === 'CKP-001' && preview.classList.contains('live-preview-lightbox-item')) {
+                if (['CKP-001', 'CKP-002'].includes(preview.dataset.designCode) && preview.classList.contains('live-preview-lightbox-item')) {
                     return;
                 }
                 const title = preview.querySelector('.desa-card-custom-title, .desa-product-copy-subtitle, .desa-product-copy-kicker');
