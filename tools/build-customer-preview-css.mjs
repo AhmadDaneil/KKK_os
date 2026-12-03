@@ -25,7 +25,7 @@ for (const [target, bundle] of Object.entries(manifest)) {
     }
     result += bundle.after;
     if (checkOnly) {
-        if (fs.readFileSync(target, 'utf8') !== result) throw new Error(`Outdated bundle: ${target}`);
+        if (fs.readFileSync(target, 'utf8').replace(/\r\n/g, '\n') !== result.replace(/\r\n/g, '\n')) throw new Error(`Outdated bundle: ${target}`);
     } else {
         fs.writeFileSync(target, result);
     }
