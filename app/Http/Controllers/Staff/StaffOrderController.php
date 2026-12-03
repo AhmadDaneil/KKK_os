@@ -57,7 +57,7 @@ class StaffOrderController extends Controller
                 ->select(['id', 'order_id', 'status', 'assigned_at', 'started_at'])]);
         }
 
-        $perPage = 10;
+        $perPage = $workstream === 'design' ? 30 : 10;
 
         $orders = $query
             ->latest('id')
@@ -111,7 +111,7 @@ class StaffOrderController extends Controller
         $page = max(1, (int) ($validated['page'] ?? 1));
         $orders = $query
             ->latest('id')
-            ->paginate(10, ['*'], 'page', $page)
+            ->paginate(30, ['*'], 'page', $page)
             ->getCollection();
 
         if ($orders->isEmpty()) {

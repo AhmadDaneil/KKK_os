@@ -18,8 +18,8 @@ class GeneratePhotoshopCsvForOrdersService
      */
     public function generate(Collection $orders, string $absolutePath): string
     {
-        if ($orders->isEmpty() || $orders->count() > 10) {
-            throw new RuntimeException('The Photoshop batch must contain between 1 and 10 orders.');
+        if ($orders->isEmpty() || $orders->count() > 30) {
+            throw new RuntimeException('The Photoshop batch must contain between 1 and 30 orders.');
         }
 
         $headers = PhotoshopCekHantaranContractV2::HEADERS;

@@ -1028,6 +1028,30 @@ class StaffOrderVisibilityTest extends TestCase
             ->assertNotFound();
     }
 
+    #[TestWith([31, 1, 30])]
+    #[TestWith([31, 2, 1])]
+    #[TestWith([9, 1, 9])]
+    public function test_design_batch_starts_only_exported_orders(int $count, int $page, int $expected): void
+    {
+        $designer = $this->staff(User::ROLE_DESIGNER);
+        $admin = $this->staff(User::ROLE_ADMIN);
+        $orders = [];
+        for ($index = 0; $index < $count; $index++) {
+            $order = $this->confirmedOrder(1, 'LELAKI', 'Batch Customer '.$index);
+            $job = $this->initializeDesignJobs($order)->firstOrFail();
+            app(AssignDesignJobService::class)->assign($job, $designer, $admin);
+            $orders[] = $order;
+        }
+        $response = $this->actingAs($designer, 'staff')->post(route('staff.orders.photoshop.batch-csv'), ['workstream' => 'design', 'page' => $page]);
+        $response->assertDownload(sprintf('DESIGN_QUEUE_PAGE_%d_%d_CUSTOMERS_READY_TO_MERGE.csv', $page, $expected));
+        $selected = array_slice(array_reverse($orders), ($page - 1) * 30, 30);
+        $ids = array_map(fn ($order) => $order->id, $selected);
+        foreach ($orders as $order) {
+            $this->assertSame(in_array($order->id, $ids) ? 'DESIGN_IN_PROGRESS' : 'DETAILS_CONFIRMED', $order->fresh()->status);
+        }
+        unlink($response->baseResponse->getFile()->getPathname());
+    }
+
     private function staff(string $role): User
     {
         return User::factory()->create([

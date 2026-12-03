@@ -163,7 +163,7 @@
                                 <input type="hidden" name="{{ $parameter }}" value="{{ request($parameter) }}">
                             @endforeach
                             <button class="staff-button staff-button-primary" type="submit">
-                                Download CSV For 10 Customer
+                                Download CSV For 30 Customer
                             </button>
                         </form>
                     @endif
