@@ -6218,7 +6218,7 @@
     font-size: 11.5cqw;
 }
 
-.live-product--vip-card[data-catalog-artwork][data-design-code^="CKP-"] .vip-card-event-day-number {
+.live-product--vip-card[data-catalog-artwork][data-design-code="CKP-001"] .vip-card-event-day-number {
     top: 75.5%;
     font-size: 4cqw;
     line-height: 1;
