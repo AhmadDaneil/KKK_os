@@ -10275,3 +10275,16 @@
 :is(.wedding-card-front, .live-product)[data-design-artwork][data-design-code^="CKP-"][data-preview-artwork-slot] :is([data-preview-field="card_title_malay"], .desa-product-copy-subtitle, .desa-product-copy-kicker) { color: var(--portrait-title-color) !important; }
 :is(.wedding-card-front, .live-product)[data-design-artwork][data-design-code^="CKP-"][data-preview-artwork-slot] :is([data-preview-field="day_name_malay"], .desa-product-copy-date > span:first-child) { color: var(--portrait-day-color) !important; }
 :is(.wedding-card-front, .live-product)[data-design-artwork][data-design-code^="CKP-"][data-preview-artwork-slot] :is([data-preview-field="event_date"], .desa-product-copy-date > span:last-child) { color: var(--portrait-date-color) !important; }
+
+/* CKP-002 keeps live lettering clear above the photo brush edge. */
+.wedding-card-front[data-design-code="CKP-002"][data-design-artwork] {
+    --preview-date-y: 19%;
+}
+:is(.wedding-card-front, .live-product)[data-design-code="CKP-002"][data-design-artwork] :is(.desa-card-custom-copy, .desa-product-custom-copy) {
+    z-index: 3;
+}
+:is(.wedding-card-front, .live-product)[data-design-code="CKP-002"][data-design-artwork] :is([data-preview-field="groom_display"], [data-preview-field="bride_display"], [data-preview-field="day_name_malay"], [data-preview-field="event_date"]) {
+    text-shadow: none !important;
+    -webkit-text-stroke: 0;
+    overflow: visible;
+}
