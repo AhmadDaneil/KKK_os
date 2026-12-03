@@ -2733,6 +2733,26 @@ document.addEventListener('DOMContentLoaded', function () {
                 return;
             }
             document.querySelectorAll('.live-product--banner, .wedding-card-front, .live-product--sticker, .live-product--arrow, .live-product--hanger, .live-product--banting').forEach(function (banner) {
+            document.querySelectorAll('.live-product--banner, .wedding-card-front, .live-product--sticker, .live-product--arrow, .live-product--hanger').forEach(function (banner) {
+                if (banner.matches('.wedding-card-front')) {
+                    const groomName = banner.querySelector('[data-preview-field="groom_display"]')?.textContent.trim() || '';
+                    const brideName = banner.querySelector('[data-preview-field="bride_display"]')?.textContent.trim() || '';
+                    const initials = [groomName, brideName].map(function (name) {
+                        return Array.from(name)[0]?.toLocaleUpperCase('ms') || '';
+                    }).join(' ');
+                    banner.querySelectorAll('.card-couple-names, .desa-card-custom-couple').forEach(function (couple) {
+                        let initialLetters = couple.previousElementSibling;
+                        if (!initialLetters?.classList.contains('songket-card-initials')) {
+                            initialLetters = document.createElement('div');
+                            initialLetters.className = 'songket-card-initials';
+                            initialLetters.setAttribute('aria-hidden', 'true');
+                            couple.before(initialLetters);
+                        }
+                        if (initialLetters.textContent !== initials) {
+                            initialLetters.textContent = initials;
+                        }
+                    });
+                }
                 if (banner.getBoundingClientRect().width === 0) {
                     return;
                 }
