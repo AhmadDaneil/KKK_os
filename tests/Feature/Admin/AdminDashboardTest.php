@@ -33,6 +33,18 @@ class AdminDashboardTest extends TestCase
             ->assertSee('Switch to dark mode');
     }
 
+    public function test_admin_operations_navigation_includes_motion_and_alive_card_sections(): void
+    {
+        $admin = $this->staff(User::ROLE_ADMIN);
+
+        $this->actingAs($admin, 'admin')
+            ->get(route('admin.dashboard'))
+            ->assertSee('Motion Card')
+            ->assertSee(route('admin.orders.index', ['workstream' => 'motion-card']), false)
+            ->assertSee('Alive Card')
+            ->assertSee(route('admin.orders.index', ['workstream' => 'alive-card']), false);
+    }
+
     public function test_only_active_admin_can_open_admin_dashboard(): void
     {
         $admin = $this->staff(User::ROLE_ADMIN);

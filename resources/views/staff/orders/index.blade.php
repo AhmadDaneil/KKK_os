@@ -9,12 +9,16 @@
         'printing' => 'Orders awaiting or undergoing production.',
         'packing' => 'Printed orders that still need packing by Operations Management.',
         'fulfilment' => 'Packed orders awaiting delivery or pickup.',
+        'motion-card' => 'Orders with Motion Card included in the package.',
+        'alive-card' => 'Orders with Alive Card included in the package.',
     ];
     $workstreamLabels = [
         'design' => 'Design',
         'printing' => 'Production',
         'packing' => 'Packing',
         'fulfilment' => 'Order Fulfilment',
+        'motion-card' => 'Motion Card',
+        'alive-card' => 'Alive Card',
     ];
     $workstreamLabel = $workstreamLabels[$workstream] ?? null;
     $isDesignerStaff = auth()->user()->hasStaffRole(\App\Models\User::ROLE_DESIGNER);

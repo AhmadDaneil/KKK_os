@@ -39,6 +39,8 @@
                 <a href="{{ route('admin.orders.index', ['workstream' => 'design']) }}" @class(['staff-nav-link', 'is-active' => $activeWorkstream === 'design'])><span class="staff-nav-icon" aria-hidden="true">RB</span>{{ __('ui.design_queue') }}</a>
                 <a href="{{ route('admin.orders.index', ['workstream' => 'printing']) }}" @class(['staff-nav-link', 'is-active' => $activeWorkstream === 'printing'])><span class="staff-nav-icon" aria-hidden="true">CT</span>{{ __('ui.production_queue') }}</a>
                 <a href="{{ route('admin.orders.index', ['workstream' => 'packing']) }}" @class(['staff-nav-link', 'is-active' => $activeWorkstream === 'packing'])><span class="staff-nav-icon" aria-hidden="true">PK</span>{{ __('ui.packing_queue') }}</a>
+                <a href="{{ route('admin.orders.index', ['workstream' => 'motion-card']) }}" @class(['staff-nav-link', 'is-active' => $activeWorkstream === 'motion-card'])><span class="staff-nav-icon" aria-hidden="true">MC</span>Motion Card</a>
+                <a href="{{ route('admin.orders.index', ['workstream' => 'alive-card']) }}" @class(['staff-nav-link', 'is-active' => $activeWorkstream === 'alive-card'])><span class="staff-nav-icon" aria-hidden="true">AC</span>Alive Card</a>
             </section>
         @else
             <section class="staff-nav-section">

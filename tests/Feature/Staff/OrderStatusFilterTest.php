@@ -5,6 +5,7 @@ namespace Tests\Feature\Staff;
 use App\Models\FulfilmentJob;
 use App\Models\Order;
 use App\Models\OrderFulfilment;
+use App\Models\OrderPackageSide;
 use App\Models\PackingJob;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -71,6 +72,48 @@ class OrderStatusFilterTest extends TestCase
             ->assertOk()
             ->assertSee($activeOrder->order_id)
             ->assertDontSee($completedOrder->order_id);
+    }
+
+    public function test_admin_motion_and_alive_card_queues_show_only_active_eligible_orders(): void
+    {
+        $admin = User::factory()->create([
+            'role' => User::ROLE_ADMIN,
+            'is_active' => true,
+        ]);
+
+        $eligibleOrder = $this->order('KKK-CARD-ELIGIBLE', 'DETAILS_CONFIRMED', 'Eligible Customer');
+        $eligibleOrder->update(['package_type' => 'PUTERI_MANIS']);
+        OrderPackageSide::query()->create([
+            'order_id' => $eligibleOrder->id,
+            'side' => 'LELAKI',
+            'card_quantity' => 30,
+        ]);
+
+        $otherPackageOrder = $this->order('KKK-CARD-OTHER-PACKAGE', 'DETAILS_CONFIRMED', 'Other Package Customer');
+        $otherPackageOrder->update(['package_type' => 'JELATA']);
+        OrderPackageSide::query()->create([
+            'order_id' => $otherPackageOrder->id,
+            'side' => 'LELAKI',
+            'card_quantity' => 30,
+        ]);
+
+        $orderWithoutCards = $this->order('KKK-CARD-NO-CARDS', 'DETAILS_CONFIRMED', 'No Cards Customer');
+        $orderWithoutCards->update(['package_type' => 'PUTERI_MANIS']);
+
+        foreach ([
+            'motion-card' => 'Motion Card Queue',
+            'alive-card' => 'Alive Card Queue',
+        ] as $section => $heading) {
+            $this->actingAs($admin, 'admin')
+                ->get(route('admin.orders.index', ['workstream' => $section]))
+                ->assertOk()
+                ->assertSee($heading)
+                ->assertSee(route('admin.orders.index', ['workstream' => 'motion-card']), false)
+                ->assertSee(route('admin.orders.index', ['workstream' => 'alive-card']), false)
+                ->assertSee($eligibleOrder->order_id)
+                ->assertDontSee($otherPackageOrder->order_id)
+                ->assertDontSee($orderWithoutCards->order_id);
+        }
     }
 
     public function test_incomplete_customer_drafts_are_available_to_admin_and_operation_management(): void

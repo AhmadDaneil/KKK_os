@@ -31,7 +31,11 @@ class StaffOrderController extends Controller
         /** @var User $user */
         $user = $request->user();
 
-        $workstream = $this->allowedWorkstream($user, $request->string('workstream')->toString());
+        $workstream = $this->allowedWorkstream(
+            $user,
+            $request->string('workstream')->toString(),
+            $request->routeIs('admin.orders.index'),
+        );
 
         $query = $this->visibleOrdersFor($user);
         if ($user->isProductionLeader()) {
@@ -460,7 +464,7 @@ class StaffOrderController extends Controller
         };
     }
 
-    private function allowedWorkstream(User $user, string $requested): ?string
+    private function allowedWorkstream(User $user, string $requested, bool $isAdminPortal): ?string
     {
         $allowed = $user->canMonitorAllDepartments()
             ? ['design', 'printing', 'packing', 'fulfilment']
@@ -469,6 +473,10 @@ class StaffOrderController extends Controller
                 User::ROLE_PRODUCTION => ['printing'],
                 default => [],
             };
+
+        if ($isAdminPortal && $user->isAdmin()) {
+            $allowed = [...$allowed, 'motion-card', 'alive-card'];
+        }
 
         return in_array($requested, $allowed, true) ? $requested : null;
     }
@@ -515,6 +523,9 @@ class StaffOrderController extends Controller
                 fn (Builder $jobQuery) => $jobQuery
                     ->whereNotIn('status', ['COMPLETED', 'COLLECTED'])
             ),
+            'motion-card', 'alive-card' => $query
+                ->where('package_type', 'PUTERI_MANIS')
+                ->whereHas('packageSides', fn (Builder $sideQuery) => $sideQuery->where('card_quantity', '>', 0)),
             default => null,
         };
     }
