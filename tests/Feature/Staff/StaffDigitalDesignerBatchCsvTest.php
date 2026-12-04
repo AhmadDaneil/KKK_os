@@ -89,6 +89,41 @@ class StaffDigitalDesignerBatchCsvTest extends TestCase
             ->assertSee(route('staff.digital-designer.orders.page-csv', ['page' => 2]), false);
     }
 
+    public function test_admin_can_open_and_download_from_the_combined_motion_and_alive_card_queue(): void
+    {
+        $admin = User::factory()->create([
+            'role' => User::ROLE_ADMIN,
+            'is_active' => true,
+        ]);
+        Storage::fake('local');
+        [$order] = $this->createPaidOrders(1);
+
+        $this->actingAs($admin, 'admin')
+            ->get(route('admin.digital-designer.orders.index'))
+            ->assertOk()
+            ->assertSee('Motion Video & Alive Card Premium')
+            ->assertSee($order->order_id)
+            ->assertSee(route('admin.digital-designer.orders.page-csv', ['page' => 1]), false)
+            ->assertSee(route('admin.digital-designer.orders.csv', $order), false)
+            ->assertSee(route('admin.orders.show', $order->order_id), false);
+
+        $this->actingAs($admin, 'admin')
+            ->get(route('admin.digital-designer.orders.page-csv', ['page' => 1]))
+            ->assertDownload('ALIVE_CARD_MOTION_CUSTOMERS_PAGE_1.csv');
+    }
+
+    public function test_staff_cannot_open_the_admin_motion_and_alive_card_queue(): void
+    {
+        $digitalDesigner = User::factory()->create([
+            'role' => User::ROLE_DIGITAL_DESIGNER,
+            'is_active' => true,
+        ]);
+
+        $this->actingAs($digitalDesigner, 'staff')
+            ->get(route('admin.digital-designer.orders.index'))
+            ->assertRedirect(route('admin.login'));
+    }
+
     public function test_other_staff_roles_cannot_download_digital_designer_page_csv(): void
     {
         $designer = User::factory()->create([

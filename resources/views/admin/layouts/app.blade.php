@@ -28,8 +28,8 @@
             <a href="{{ route('admin.orders.index', ['workstream' => 'design']) }}"><span>DE</span>{{ __('ui.design_queue') }}</a>
             <a href="{{ route('admin.orders.index', ['workstream' => 'printing']) }}"><span>PR</span>{{ __('ui.production_queue') }}</a>
             <a href="{{ route('admin.orders.index', ['workstream' => 'packing']) }}"><span>PA</span>{{ __('ui.packing_queue') }}</a>
-            <a href="{{ route('admin.orders.index', ['workstream' => 'motion-card']) }}"><span>MC</span>Motion Card</a>
-            <a href="{{ route('admin.orders.index', ['workstream' => 'alive-card']) }}"><span>AC</span>Alive Card</a>
+            <p>Work Queue</p>
+            <a href="{{ route('admin.digital-designer.orders.index') }}"><span>DA</span>Motion Video &amp; Alive Card Premium</a>
         </nav>
 
         <div class="admin-profile">

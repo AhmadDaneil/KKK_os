@@ -1,3 +1,10 @@
+@php
+    $isAdminPortal = request()->routeIs('admin.digital-designer.orders.*');
+    $pageCsvRoute = $isAdminPortal ? 'admin.digital-designer.orders.page-csv' : 'staff.digital-designer.orders.page-csv';
+    $orderCsvRoute = $isAdminPortal ? 'admin.digital-designer.orders.csv' : 'staff.digital-designer.orders.csv';
+    $orderShowRoute = $isAdminPortal ? 'admin.orders.show' : 'staff.orders.show';
+    $logoutRoute = $isAdminPortal ? 'admin.logout' : 'staff.logout';
+@endphp
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -20,15 +27,15 @@
         @media (max-width:700px) { .digital-designer-order { grid-template-columns:1fr; } .digital-designer-order-actions { justify-content:flex-start; } .digital-designer-queue-heading { align-items:flex-start; flex-direction:column; } }
     </style>
 </head>
-<body>
+<body @class(['admin-operations-mode' => $isAdminPortal])>
     <div class="staff-app-shell">
         @include('staff.partials.sidebar')
         <div class="staff-workspace">
             <header class="staff-topbar">
-                <div><p class="staff-kicker">Digital Designer</p><h1>Motion Video & Alive Card Premium</h1></div>
+                <div><p class="staff-kicker">{{ $isAdminPortal ? 'Admin Operations' : 'Digital Designer' }}</p><h1>Motion Video &amp; Alive Card Premium</h1></div>
                 <div class="staff-topbar-actions">
                     @include('staff.partials.theme-toggle')
-                    <form class="js-logout-form staff-logout-profile" method="POST" action="{{ route('staff.logout') }}">@csrf<button type="submit"><span class="staff-topbar-avatar" aria-hidden="true"></span><span>{{ __('ui.logout') }}</span></button></form>
+                    <form class="js-logout-form staff-logout-profile" method="POST" action="{{ route($logoutRoute) }}">@csrf<button type="submit"><span class="staff-topbar-avatar" aria-hidden="true"></span><span>{{ __('ui.logout') }}</span></button></form>
                 </div>
             </header>
 
@@ -37,7 +44,7 @@
                     <div class="staff-section-title digital-designer-queue-heading">
                         <h2>Paid booking queue</h2>
                         @if ($orders->isNotEmpty())
-                            <a href="{{ route('staff.digital-designer.orders.page-csv', ['page' => $orders->currentPage()]) }}" class="staff-button staff-button-primary">Download CSV For 10 Customer</a>
+                            <a href="{{ route($pageCsvRoute, ['page' => $orders->currentPage()]) }}" class="staff-button staff-button-primary">Download CSV For 10 Customer</a>
                         @endif
                     </div>
                     <p class="digital-designer-note">Orders appear here after the booking deposit is paid. The separate Digital Designer CSV follows the Alive Card V1 format and reflects the information saved by the customer; fields not filled yet remain blank.</p>
@@ -52,8 +59,8 @@
                                     <p>Order date: {{ $order->created_at?->timezone(config('app.display_timezone'))->format('d/m/Y, g:i A') ?: '-' }}</p>
                                 </div>
                                 <div class="digital-designer-order-actions">
-                                    <a href="{{ route('staff.orders.show', $order->order_id) }}" class="staff-button">View Order</a>
-                                    <a href="{{ route('staff.digital-designer.orders.csv', $order) }}" class="staff-button staff-button-primary">Download Digital Designer CSV</a>
+                                    <a href="{{ route($orderShowRoute, $order->order_id) }}" class="staff-button">View Order</a>
+                                    <a href="{{ route($orderCsvRoute, $order) }}" class="staff-button staff-button-primary">Download Digital Designer CSV</a>
                                 </div>
                             </article>
                         @empty
