@@ -1100,6 +1100,12 @@
                                     @elseif ($job->status === 'PRINTED')
                                         <p class="staff-work-message">Printing for this package is complete.</p>
                                     @endif
+                                @elseif (auth()->user()->hasStaffRole(\App\Models\User::ROLE_PRODUCTION) && $job->assigned_user_id === null)
+                                    @if ($job->status === 'WAITING_FOR_PAYMENT')
+                                        <p class="staff-work-message">Design is complete. This order is awaiting full payment and production assignment.</p>
+                                    @else
+                                        <p class="staff-work-message">New production work is ready. Awaiting assignment by an admin before printing can begin.</p>
+                                    @endif
                                 @endif
                             </article>
                         @empty

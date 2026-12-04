@@ -14,6 +14,8 @@ use App\Services\Orders\CreateOrderService;
 use App\Services\Orders\SaveOrderDraftService;
 use App\Services\Packing\InitializePackingJobForOrderService;
 use App\Services\Printing\InitializePrintJobsForOrderService;
+use App\Services\Printing\SyncOrderPrintStatusService;
+use App\Services\Workflow\ResolveAutomaticAssigneeService;
 use Database\Seeders\KkkPackagePriceCatalogSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
@@ -148,7 +150,7 @@ class OrderProductionAssignmentTest extends TestCase
         $this->assertSame(0, $designJobs->first()->events()->where('event_type', 'DESIGNER_AUTO_ASSIGNED')->count());
     }
 
-    public function test_printing_order_is_auto_assigned_only_when_one_active_production_account_exists(): void
+    public function test_printing_order_is_auto_assigned_when_one_active_production_account_exists(): void
     {
         $order = $this->approvedOrder();
         $productionStaff = User::query()
@@ -166,12 +168,31 @@ class OrderProductionAssignmentTest extends TestCase
         ]);
     }
 
-    public function test_printing_order_remains_unassigned_when_multiple_active_production_accounts_exist(): void
+    public function test_printing_order_is_auto_assigned_when_multiple_active_production_accounts_exist(): void
     {
         $order = $this->approvedOrder();
         $this->staff(User::ROLE_PRODUCTION);
+        $productionStaff = app(ResolveAutomaticAssigneeService::class)->firstActiveStaff(User::ROLE_PRODUCTION);
 
         $printJobs = app(InitializePrintJobsForOrderService::class)->initialize($order);
+
+        $this->assertNotNull($productionStaff);
+        $this->assertSame($productionStaff->id, $order->fresh()->printing_assigned_user_id);
+        $this->assertTrue($printJobs->every(fn ($job) => $job->assigned_user_id === $productionStaff->id));
+        $this->assertDatabaseHas('order_status_events', [
+            'order_id' => $order->id,
+            'event_type' => 'PRINTING_STAFF_AUTO_ASSIGNED',
+        ]);
+    }
+
+    public function test_printing_jobs_can_be_created_when_no_active_production_account_exists(): void
+    {
+        $order = $this->approvedOrder();
+        User::query()
+            ->where('role', User::ROLE_PRODUCTION)
+            ->update(['is_active' => false]);
+
+        $printJobs = app(InitializePrintJobsForOrderService::class)->initialize($order->fresh());
 
         $this->assertNull($order->fresh()->printing_assigned_user_id);
         $this->assertTrue($printJobs->every(fn ($job) => $job->assigned_user_id === null));
@@ -179,6 +200,78 @@ class OrderProductionAssignmentTest extends TestCase
             'order_id' => $order->id,
             'event_type' => 'PRINTING_STAFF_AUTO_ASSIGNED',
         ]);
+    }
+
+    public function test_auto_assigned_completed_design_waiting_for_payment_alerts_its_production_staff(): void
+    {
+        $order = $this->approvedOrder();
+        $otherProductionStaff = $this->staff(User::ROLE_PRODUCTION);
+        $productionStaff = app(ResolveAutomaticAssigneeService::class)->firstActiveStaff(User::ROLE_PRODUCTION);
+
+        $printJobs = app(InitializePrintJobsForOrderService::class)->initialize($order->fresh());
+
+        $this->assertNotNull($productionStaff);
+        $this->assertTrue($printJobs->every(fn ($job) => $job->status === 'WAITING_FOR_PAYMENT' && $job->assigned_user_id === $productionStaff->id));
+
+        $this->actingAs($productionStaff)
+            ->get(route('staff.orders.index', ['workstream' => 'printing']))
+            ->assertOk()
+            ->assertSee($order->order_id);
+
+        $this->actingAs($productionStaff)
+            ->get(route('staff.orders.show', $order->order_id))
+            ->assertOk()
+            ->assertSee($productionStaff->name)
+            ->assertSee('Awaiting full payment confirmation before printing can begin.');
+
+        $this->actingAs($productionStaff)
+            ->get(route('staff.dashboard'))
+            ->assertOk()
+            ->assertSee('Design Complete')
+            ->assertSee('is-pulsing', false)
+            ->assertSee('1', false);
+
+        $this->actingAs($otherProductionStaff)
+            ->get(route('staff.orders.index', ['workstream' => 'printing']))
+            ->assertOk()
+            ->assertDontSee($order->order_id);
+    }
+
+    public function test_auto_assigned_ready_print_jobs_can_be_started_by_production_staff(): void
+    {
+        $order = $this->approvedOrder();
+        $this->staff(User::ROLE_PRODUCTION);
+        $order->update(['status' => 'PAID']);
+        $productionStaff = app(ResolveAutomaticAssigneeService::class)->firstActiveStaff(User::ROLE_PRODUCTION);
+
+        $printJobs = app(InitializePrintJobsForOrderService::class)->initialize($order->fresh());
+        app(SyncOrderPrintStatusService::class)->sync($order->fresh());
+
+        $this->assertNotNull($productionStaff);
+        $this->assertTrue($printJobs->every(fn ($job) => $job->status === 'READY_FOR_PRINT' && $job->assigned_user_id === $productionStaff->id));
+
+        $this->actingAs($productionStaff)
+            ->get(route('staff.orders.index', ['workstream' => 'printing', 'status' => 'READY_FOR_PRINT']))
+            ->assertOk()
+            ->assertSee($order->order_id);
+
+        $this->actingAs($productionStaff)
+            ->get(route('staff.dashboard'))
+            ->assertOk()
+            ->assertSee('Printing Not Started')
+            ->assertSee('is-pulsing', false);
+
+        $this->actingAs($productionStaff)
+            ->get(route('staff.orders.show', $order->order_id))
+            ->assertOk()
+            ->assertSee('Start Printing');
+
+        $this->actingAs($productionStaff)
+            ->post(route('staff.print-jobs.start', $printJobs->first()))
+            ->assertRedirect()
+            ->assertSessionHasNoErrors();
+
+        $this->assertSame('PRINTING', $printJobs->first()->fresh()->status);
     }
 
     public function test_packing_order_is_auto_assigned_only_when_one_active_om_account_exists(): void

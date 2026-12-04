@@ -41,7 +41,7 @@ class InitializePrintJobsForOrderService
             $productionStaff = null;
 
             if ($order->printing_assigned_user_id === null) {
-                $productionStaff = $this->assignees->soleActiveStaff(User::ROLE_PRODUCTION);
+                $productionStaff = $this->assignees->firstActiveStaff(User::ROLE_PRODUCTION);
 
                 if ($productionStaff) {
                     $order->update(['printing_assigned_user_id' => $productionStaff->id]);
@@ -52,7 +52,7 @@ class InitializePrintJobsForOrderService
                         'occurred_at' => now(),
                         'metadata' => [
                             'assigned_user_id' => $productionStaff->id,
-                            'assignment_mode' => 'AUTOMATIC_SINGLE_ACTIVE_PRODUCTION',
+                            'assignment_mode' => 'AUTOMATIC_PRODUCTION_HANDOFF',
                         ],
                     ]);
                     $order->refresh();
@@ -100,6 +100,18 @@ class InitializePrintJobsForOrderService
                             'artwork_version_number' => $latestArtwork?->version_number,
                         ],
                     ]);
+
+                    if ($productionStaff) {
+                        $printJob->events()->create([
+                            'event_type' => 'PRINT_JOB_AUTO_ASSIGNED',
+                            'to_status' => $printJob->status,
+                            'occurred_at' => now(),
+                            'metadata' => [
+                                'assigned_user_id' => $productionStaff->id,
+                                'assignment_mode' => 'AUTOMATIC_PRODUCTION_HANDOFF',
+                            ],
+                        ]);
+                    }
                 } elseif ($productionStaff && $printJob->assigned_user_id === null) {
                     $printJob->update([
                         'assigned_user_id' => $productionStaff->id,
@@ -111,7 +123,7 @@ class InitializePrintJobsForOrderService
                         'occurred_at' => now(),
                         'metadata' => [
                             'assigned_user_id' => $productionStaff->id,
-                            'assignment_mode' => 'AUTOMATIC_SINGLE_ACTIVE_PRODUCTION',
+                            'assignment_mode' => 'AUTOMATIC_PRODUCTION_HANDOFF',
                         ],
                     ]);
                 } elseif ($order->status === 'PAID' && $printJob->status === 'WAITING_FOR_PAYMENT') {

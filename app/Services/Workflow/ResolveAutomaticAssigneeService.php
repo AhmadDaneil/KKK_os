@@ -28,10 +28,15 @@ class ResolveAutomaticAssigneeService
 
     public function productionStaff(): User
     {
-        return $this->activeStaff(User::ROLE_PRODUCTION)
-            ->orderBy('id')
-            ->first()
+        return $this->firstActiveStaff(User::ROLE_PRODUCTION)
             ?? throw new RuntimeException('Please activate a production staff member to receive automatically assigned print jobs.');
+    }
+
+    public function firstActiveStaff(string|array $roles): ?User
+    {
+        return $this->activeStaff($roles)
+            ->orderBy('id')
+            ->first();
     }
 
     public function soleActiveStaff(string|array $roles): ?User

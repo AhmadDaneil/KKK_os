@@ -62,12 +62,19 @@ class StaffDashboardController extends Controller
         }
 
         if ($user->hasStaffRole(User::ROLE_PRODUCTION)) {
-            $productionJobs = PrintJob::where('assigned_user_id', $user->id)
-                ->whereIn('status', ['READY_FOR_PRINT', 'PRINTING'])
+            $productionJobs = PrintJob::query()
+                ->where(fn ($query) => $query
+                    ->where('assigned_user_id', $user->id)
+                    ->orWhere(fn ($unassignedQuery) => $unassignedQuery
+                        ->whereNull('assigned_user_id')
+                        ->whereHas('order', fn ($orderQuery) => $orderQuery
+                            ->whereNull('printing_assigned_user_id'))))
+                ->whereIn('status', ['WAITING_FOR_PAYMENT', 'READY_FOR_PRINT', 'PRINTING'])
                 ->whereHas('order', fn ($query) => $query->whereNotIn('status', Order::TERMINAL_OPERATIONAL_STATUSES))
                 ->select('status')
                 ->get();
             $productionAttention = [
+                'awaiting_payment' => $productionJobs->where('status', 'WAITING_FOR_PAYMENT')->count(),
                 'ready' => $productionJobs->where('status', 'READY_FOR_PRINT')->count(),
                 'printing' => $productionJobs->where('status', 'PRINTING')->count(),
             ];

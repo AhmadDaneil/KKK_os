@@ -39,7 +39,12 @@ class StaffOrderController extends Controller
             if ($workstream === 'printing') {
                 $query->where(fn (Builder $assignedQuery) => $assignedQuery
                     ->where('printing_assigned_user_id', $user->id)
-                    ->orWhereHas('printJobs', fn (Builder $jobQuery) => $jobQuery->where('assigned_user_id', $user->id)));
+                    ->orWhereHas('printJobs', fn (Builder $jobQuery) => $jobQuery->where('assigned_user_id', $user->id))
+                    ->orWhere(fn (Builder $unassignedQuery) => $unassignedQuery
+                        ->whereNull('printing_assigned_user_id')
+                        ->whereHas('printJobs', fn (Builder $jobQuery) => $jobQuery
+                            ->whereNull('assigned_user_id')
+                            ->whereIn('status', ['WAITING_FOR_PAYMENT', 'READY_FOR_PRINT', 'PRINTING']))));
             }
         }
         $this->applyWorkstream($query, $workstream);
@@ -52,9 +57,13 @@ class StaffOrderController extends Controller
                 ->select(['id', 'order_id', 'status', 'assigned_at', 'started_at'])]);
         } elseif ($user->hasStaffRole(User::ROLE_PRODUCTION)) {
             $query->with(['printJobs' => fn (HasMany $jobQuery) => $jobQuery
-                ->where('assigned_user_id', $user->id)
-                ->whereIn('status', ['READY_FOR_PRINT', 'PRINTING'])
-                ->select(['id', 'order_id', 'status', 'assigned_at', 'started_at'])]);
+                ->where(fn ($assignedQuery) => $assignedQuery
+                    ->where('assigned_user_id', $user->id)
+                    ->orWhere(fn ($unassignedQuery) => $unassignedQuery
+                        ->whereNull('assigned_user_id')
+                        ->whereIn('status', ['WAITING_FOR_PAYMENT', 'READY_FOR_PRINT', 'PRINTING'])))
+                ->whereIn('status', ['WAITING_FOR_PAYMENT', 'READY_FOR_PRINT', 'PRINTING'])
+                ->select(['id', 'order_id', 'status', 'assigned_user_id', 'assigned_at', 'started_at'])]);
         }
 
         $perPage = $workstream === 'design' ? 30 : 10;
@@ -241,7 +250,12 @@ class StaffOrderController extends Controller
         } elseif ($user->hasStaffRole(User::ROLE_PRODUCTION)) {
             $order->load([
                 'printJobs' => fn ($query) => $query
-                    ->where('assigned_user_id', $user->id)
+                    ->where(fn ($assignedQuery) => $assignedQuery
+                        ->where('assigned_user_id', $user->id)
+                        ->orWhere(fn ($unassignedQuery) => $unassignedQuery
+                            ->whereNull('assigned_user_id')
+                            ->whereIn('status', ['WAITING_FOR_PAYMENT', 'READY_FOR_PRINT', 'PRINTING'])))
+                    ->whereIn('status', ['WAITING_FOR_PAYMENT', 'READY_FOR_PRINT', 'PRINTING'])
                     ->with('assignedUser'),
             ]);
         }
@@ -444,6 +458,14 @@ class StaffOrderController extends Controller
                         fn (Builder $jobQuery) => $jobQuery
                             ->where('assigned_user_id', $user->id)
                     )
+                    ->orWhere(fn (Builder $unassignedQuery) => $unassignedQuery
+                        ->whereNull('printing_assigned_user_id')
+                        ->whereHas(
+                            'printJobs',
+                            fn (Builder $jobQuery) => $jobQuery
+                                ->whereNull('assigned_user_id')
+                                ->whereIn('status', ['WAITING_FOR_PAYMENT', 'READY_FOR_PRINT', 'PRINTING'])
+                        ))
             ),
 
             User::ROLE_OM => $query->where(
