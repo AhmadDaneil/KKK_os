@@ -366,10 +366,10 @@ Route::middleware(['auth:staff', 'active.staff'])
             ->name('design-jobs.assign');
 
         Route::get('/invoices/{invoice}/print', [StaffInvoiceController::class, 'print'])
-            ->middleware('staff.role:ADMIN,'.User::ROLE_OM.','.User::ROLE_PRODUCTION)
+            ->middleware('staff.role:ADMIN,'.User::ROLE_CUSTOMER_SERVICE.','.User::ROLE_PRODUCTION)
             ->name('invoices.print');
         Route::get('/invoices/{invoice}/download', [StaffInvoiceController::class, 'download'])
-            ->middleware('staff.role:ADMIN,'.User::ROLE_OM.','.User::ROLE_PRODUCTION)
+            ->middleware('staff.role:ADMIN,'.User::ROLE_CUSTOMER_SERVICE.','.User::ROLE_PRODUCTION)
             ->name('invoices.download');
         Route::post('/orders/{order}/assign-printing', [StaffOrderProductionAssignmentController::class, 'assignPrinting'])
             ->middleware('staff.role:ADMIN,'.User::ROLE_OM.','.User::ROLE_PRODUCTION)

@@ -57,14 +57,14 @@ class StaffInvoicePrintTest extends TestCase
         $this->assertSame('150.00', $refreshedInvoice->balance_due);
     }
 
-    public function test_om_can_print_one_package_invoice_and_other_roles_are_forbidden(): void
+    public function test_customer_service_can_print_one_package_invoice_and_other_roles_are_forbidden(): void
     {
         $order = $this->pricedOrder(1, 'PAID');
         $invoice = app(SynchronizeOrderFinancialsService::class)->synchronize($order);
-        $om = $this->staff(User::ROLE_OM);
+        $customerService = $this->staff(User::ROLE_CUSTOMER_SERVICE);
         $designer = $this->staff(User::ROLE_DESIGNER);
 
-        $this->actingAs($om)
+        $this->actingAs($customerService)
             ->get(route('staff.invoices.print', $invoice))
             ->assertOk()
             ->assertSee('Invoice front page')
@@ -84,13 +84,23 @@ class StaffInvoicePrintTest extends TestCase
             ->assertForbidden();
     }
 
+    public function test_om_cannot_print_invoice(): void
+    {
+        $order = $this->pricedOrder(1, 'PAID');
+        $invoice = app(SynchronizeOrderFinancialsService::class)->synchronize($order);
+
+        $this->actingAs($this->staff(User::ROLE_OM))
+            ->get(route('staff.invoices.print', $invoice))
+            ->assertForbidden();
+    }
+
     public function test_two_package_invoice_contains_the_package_count(): void
     {
         $order = $this->pricedOrder(2, 'PAID');
         $invoice = app(SynchronizeOrderFinancialsService::class)->synchronize($order);
-        $om = $this->staff(User::ROLE_OM);
+        $customerService = $this->staff(User::ROLE_CUSTOMER_SERVICE);
 
-        $this->actingAs($om)
+        $this->actingAs($customerService)
             ->get(route('staff.invoices.print', $invoice))
             ->assertOk()
             ->assertSee('Wedding card order (2 packages)');
@@ -107,7 +117,7 @@ class StaffInvoicePrintTest extends TestCase
         $order->forceFill(['card_quantity' => 250])->save();
         $invoice = app(SynchronizeOrderFinancialsService::class)->synchronize($order->fresh());
 
-        $this->actingAs($this->staff(User::ROLE_OM))
+        $this->actingAs($this->staff(User::ROLE_CUSTOMER_SERVICE))
             ->get(route('staff.invoices.print', $invoice))
             ->assertOk()
             ->assertSee('Pakej Puteri Manis')
@@ -138,7 +148,7 @@ class StaffInvoicePrintTest extends TestCase
             $order = $this->pricedOrder(1, 'PAID', $example['deposit']);
             $invoice = app(SynchronizeOrderFinancialsService::class)->synchronize($order);
 
-            $this->actingAs($this->staff(User::ROLE_OM))
+            $this->actingAs($this->staff(User::ROLE_CUSTOMER_SERVICE))
                 ->get(route('staff.invoices.print', $invoice))
                 ->assertOk()
                 ->assertSee('Deposit')
@@ -160,7 +170,7 @@ class StaffInvoicePrintTest extends TestCase
         ]);
         $invoice = app(SynchronizeOrderFinancialsService::class)->synchronize($order->fresh());
 
-        $this->actingAs($this->staff(User::ROLE_OM))
+        $this->actingAs($this->staff(User::ROLE_CUSTOMER_SERVICE))
             ->get(route('staff.invoices.print', $invoice))
             ->assertOk()
             ->assertSee('Deposit')
@@ -176,7 +186,7 @@ class StaffInvoicePrintTest extends TestCase
         $order->update(['package_type' => 'JELATA']);
         $invoice = app(SynchronizeOrderFinancialsService::class)->synchronize($order->fresh());
 
-        $this->actingAs($this->staff(User::ROLE_OM))
+        $this->actingAs($this->staff(User::ROLE_CUSTOMER_SERVICE))
             ->get(route('staff.invoices.print', $invoice))
             ->assertOk()
             ->assertSee('Kad Kahwin 4x6 200 pcs')
@@ -269,17 +279,27 @@ class StaffInvoicePrintTest extends TestCase
         ]);
     }
 
-    public function test_om_can_download_invoice_as_a_real_pdf(): void
+    public function test_customer_service_can_download_invoice_as_a_real_pdf(): void
     {
         $order = $this->pricedOrder(2, 'PAID');
         $invoice = app(SynchronizeOrderFinancialsService::class)->synchronize($order);
 
-        $response = $this->actingAs($this->staff(User::ROLE_OM))
+        $response = $this->actingAs($this->staff(User::ROLE_CUSTOMER_SERVICE))
             ->get(route('staff.invoices.download', $invoice));
 
         $response->assertOk();
         $response->assertHeader('content-type', 'application/pdf');
         $this->assertStringStartsWith('%PDF-', $response->getContent());
+    }
+
+    public function test_om_cannot_download_invoice_pdf(): void
+    {
+        $order = $this->pricedOrder(1, 'PAID');
+        $invoice = app(SynchronizeOrderFinancialsService::class)->synchronize($order);
+
+        $this->actingAs($this->staff(User::ROLE_OM))
+            ->get(route('staff.invoices.download', $invoice))
+            ->assertForbidden();
     }
 
     public function test_designer_cannot_download_invoice_pdf(): void
@@ -292,22 +312,37 @@ class StaffInvoicePrintTest extends TestCase
             ->assertForbidden();
     }
 
-    public function test_order_header_shows_download_button_when_invoice_exists(): void
+    public function test_order_header_shows_invoice_buttons_when_invoice_exists(): void
     {
         $order = $this->pricedOrder(1, 'PAID');
         app(SynchronizeOrderFinancialsService::class)->synchronize($order);
 
+        $this->actingAs($this->staff(User::ROLE_CUSTOMER_SERVICE))
+            ->get(route('staff.orders.show', $order->order_id))
+            ->assertOk()
+            ->assertSee(route('staff.invoices.print', $order->invoice))
+            ->assertSee(route('staff.invoices.download', $order->invoice));
+    }
+
+    public function test_om_does_not_see_invoice_buttons(): void
+    {
+        $order = $this->pricedOrder(1, 'PAID');
+        $invoice = app(SynchronizeOrderFinancialsService::class)->synchronize($order);
+
         $this->actingAs($this->staff(User::ROLE_OM))
             ->get(route('staff.orders.show', $order->order_id))
             ->assertOk()
-            ->assertSee(route('staff.invoices.download', $order->invoice));
+            ->assertDontSee(route('staff.invoices.print', $invoice))
+            ->assertDontSee(route('staff.invoices.download', $invoice))
+            ->assertDontSee('View Invoice')
+            ->assertDontSee('Download Invoice');
     }
 
     public function test_order_header_hides_download_button_until_invoice_exists(): void
     {
         $order = $this->pricedOrder(1, 'PAID');
 
-        $this->actingAs($this->staff(User::ROLE_OM))
+        $this->actingAs($this->staff(User::ROLE_CUSTOMER_SERVICE))
             ->get(route('staff.orders.show', $order->order_id))
             ->assertOk()
             ->assertDontSee('Download Invoice');
@@ -333,7 +368,7 @@ class StaffInvoicePrintTest extends TestCase
         $invoice = app(SynchronizeOrderFinancialsService::class)->synchronize($order);
         $order->update(['booking_payment_status' => 'PENDING']);
 
-        $this->actingAs($this->staff(User::ROLE_OM))
+        $this->actingAs($this->staff(User::ROLE_CUSTOMER_SERVICE))
             ->get(route('staff.invoices.print', $invoice))
             ->assertNotFound();
     }

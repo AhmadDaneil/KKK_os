@@ -143,7 +143,7 @@
                         {{ $order->package_count }}
                         {{ $order->package_count === 1 ? 'package' : 'packages' }}
                     </div>
-                    @if ($order->invoice?->issued_at && $order->booking_payment_status === 'PAID' && (auth()->user()->isAdmin() || auth()->user()->hasStaffRole(\App\Models\User::ROLE_OM) || auth()->user()->hasStaffRole(\App\Models\User::ROLE_PRODUCTION)))
+                    @if ($order->invoice?->issued_at && $order->booking_payment_status === 'PAID' && (auth()->user()->isAdmin() || auth()->user()->isCustomerService() || auth()->user()->hasStaffRole(\App\Models\User::ROLE_PRODUCTION)))
                         <a class="staff-button" href="{{ route(request()->routeIs('admin.orders.*') ? 'admin.invoices.print' : 'staff.invoices.print', $order->invoice) }}" target="_blank" rel="noopener">View Invoice</a>
                         <a class="staff-button staff-button-primary" href="{{ route(request()->routeIs('admin.orders.*') ? 'admin.invoices.download' : 'staff.invoices.download', $order->invoice) }}">
                             Download Invoice
