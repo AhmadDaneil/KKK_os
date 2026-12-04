@@ -13,6 +13,7 @@
     <link rel="stylesheet" href="{{ asset('css/customer-psd-fonts.css') }}?v={{ filemtime(public_path('css/customer-psd-fonts.css')) }}">
     <link rel="stylesheet" href="{{ asset('css/customer-psd-item-fonts.css') }}?v={{ filemtime(public_path('css/customer-psd-item-fonts.css')) }}">
     <link rel="stylesheet" href="{{ asset('css/customer-rusty-layout.css') }}?v={{ filemtime(public_path('css/customer-rusty-layout.css')) }}">
+    <link rel="stylesheet" href="{{ asset('css/customer-event-titles.css') }}?v={{ filemtime(public_path('css/customer-event-titles.css')) }}">
 </head>
 <body class="brand-order-dashboard">
 <main>
@@ -1406,6 +1407,8 @@ document.addEventListener('DOMContentLoaded', function () {
 </script>
 <script src="{{ asset('js/qrcode-generator-core.js') }}?v={{ filemtime(public_path('js/qrcode-generator-core.js')) }}"></script>
 <script src="{{ asset('js/qrcode-generator-utf8.js') }}?v={{ filemtime(public_path('js/qrcode-generator-utf8.js')) }}"></script>
+<script src="{{ asset('js/customer-event-title-locations.js') }}?v={{ filemtime(public_path('js/customer-event-title-locations.js')) }}"></script>
+<script src="{{ asset('js/customer-event-title-artwork.js') }}?v={{ filemtime(public_path('js/customer-event-title-artwork.js')) }}"></script>
 <script>
     document.addEventListener('DOMContentLoaded', function () {
         const form = document.getElementById('customer-order-form');
@@ -1757,6 +1760,7 @@ document.addEventListener('DOMContentLoaded', function () {
                 item.setAttribute('data-theme', theme);
             });
             syncDesignArtwork(scope, theme, designCode);
+            syncCustomerEventTitleArtwork(scope, designCardTitle(cardTitle));
 
             // CKS-209 has a two-letter monogram inside its wreath in the master.
             // Keep those letters tied to the customer's abbreviations.

@@ -45,6 +45,46 @@ body.brand-landing .hero h1 em {
     color: var(--brand-green);
 }
 
+body.brand-start-order .booking-benefits {
+    margin: 26px 0;
+}
+
+body.brand-start-order .booking-benefits h2 {
+    margin: 0 0 14px;
+    color: var(--brand-ink);
+    font-family: 'Playfair Display', serif;
+    font-size: 1.35rem;
+    line-height: 1.25;
+}
+
+body.brand-start-order .booking-benefits ul {
+    display: grid;
+    margin: 0;
+    padding: 0;
+    gap: 12px;
+    list-style: none;
+}
+
+body.brand-start-order .booking-benefits li {
+    position: relative;
+    padding-left: 27px;
+    color: var(--brand-muted);
+    font-size: .93rem;
+    line-height: 1.45;
+}
+
+body.brand-start-order .booking-benefits li::before {
+    position: absolute;
+    top: .35em;
+    left: 0;
+    width: 13px;
+    height: 13px;
+    border: 2px solid var(--brand-green);
+    border-radius: 50%;
+    background: var(--brand-soft);
+    content: '';
+}
+
 body.brand-landing .landing-resume-order {
     max-width: 610px;
     margin: 0 0 24px;
