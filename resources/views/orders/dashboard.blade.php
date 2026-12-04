@@ -2136,7 +2136,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
         let designCodeOptions = {};
         let designCodeThumbnails = {};
-        const portraitSamplePhoto = @json(asset('images/designs/portrait/sample-couple.png'));
+        const portraitSamplePhoto = @json(asset('images/designs/portrait/sample-couple.png').'?v='.filemtime(public_path('images/designs/portrait/sample-couple.png')));
 
         try {
             designCodeOptions = JSON.parse(form.dataset.designCodeOptions || '{}');
@@ -2331,7 +2331,7 @@ document.addEventListener('DOMContentLoaded', function () {
         }
 
         const watermarkLabel = (preview.dataset.previewWatermark || 'CUSTOMER PREVIEW').trim();
-        const portraitSamplePhoto = @json(asset('images/designs/portrait/sample-couple.png'));
+        const portraitSamplePhoto = @json(asset('images/designs/portrait/sample-couple.png').'?v='.filemtime(public_path('images/designs/portrait/sample-couple.png')));
 
         function protectPreviewSurfaces() {
             preview.querySelectorAll('.wedding-card, .live-product[data-preview-artwork-slot]').forEach(function (surface) {
