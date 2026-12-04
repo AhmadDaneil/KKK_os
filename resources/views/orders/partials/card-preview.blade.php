@@ -310,39 +310,6 @@
                     </div>
                 </article>
 
-                <article class="live-product live-product--vip-card" data-live-product-theme data-desa-product="vip-card" data-preview-artwork-slot="vip-card" hidden>
-                    <span class="vip-card-frame-bar vip-card-frame-bar--top" aria-hidden="true"></span>
-                    <img class="desa-product-artwork" data-desa-product-artwork alt="" hidden>
-                    <img class="catalog-preview-photo" data-live-photo-preview="artwork" alt="Uploaded customer photo preview" hidden>
-                    <div class="desa-product-name-overlay" data-desa-product-name-overlay hidden>
-                        <div class="desa-product-generic-copy" data-desa-generic-copy hidden></div>
-                        <div class="desa-product-custom-copy" data-desa-product-custom-copy hidden>
-                            <div class="vip-card-parent-names">
-                                <span class="vip-card-parent-name vip-card-parent-name--father" data-preview-field="father_name">FATHER'S NAME</span>
-                                <span class="vip-card-parent-name vip-card-parent-name--mother" data-preview-field="mother_name">MOTHER'S NAME</span>
-                            </div>
-                            <div class="vip-card-couple-names">
-                                <span class="vip-card-person-name vip-card-person-name--groom" data-preview-field="groom_name">GROOM NAME</span>
-                                <span class="vip-card-person-name vip-card-person-name--bride" data-preview-field="bride_name">BRIDE NAME</span>
-                            </div>
-                            <div class="vip-card-qr-placeholder" aria-hidden="true"><span></span></div>
-                            <div class="vip-card-event-date" aria-label="Event date">
-                                <span class="vip-card-event-day" data-preview-field="day_name_malay">HARI</span>
-                                <span class="vip-card-event-day-number" data-preview-field="event_date_day">DD</span>
-                                <span class="vip-card-event-month-year" data-preview-field="event_date_month_year">BULAN TAHUN</span>
-                            </div>
-                            <span class="vip-card-event-time vip-card-event-time--meal" data-preview-field="meal_time">MASA</span>
-                            <span class="vip-card-event-time vip-card-event-time--bersanding" data-preview-field="bersanding_time">MASA</span>
-                            <div class="vip-card-event-location" aria-label="Event location">
-                                <span class="vip-card-event-venue" data-preview-field="venue_name">LOKASI MAJLIS</span>
-                                <span class="vip-card-event-address" data-preview-field="full_address">ALAMAT MAJLIS</span>
-                            </div>
-                        </div>
-                    </div>
-                    <span class="vip-card-frame-bar vip-card-frame-bar--bottom" aria-hidden="true"></span>
-                    <div data-desa-product-placeholder hidden></div>
-                </article>
-
                 @if ($hasIncludedWoodenHanger)
                     <article class="live-product live-product--hanger" data-live-product-theme data-desa-product="wooden-hanger" data-preview-artwork-slot="wooden-hanger">
                         <img class="desa-product-artwork" data-desa-product-artwork alt="" hidden>

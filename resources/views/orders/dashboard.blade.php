@@ -1670,10 +1670,7 @@ document.addEventListener('DOMContentLoaded', function () {
                 const placeholder = product.querySelector('[data-desa-product-placeholder]');
                 const unavailableMessage = product.querySelector('[data-artwork-unavailable-message]');
                 const isUnavailable = hasArtwork && (unavailableArtwork[normalizedCode] || []).includes(type);
-                const isVipCard = type === 'vip-card';
-                const shouldShowArtwork = hasArtwork
-                    && (!isVipCard || theme === 'portrait')
-                    && !isUnavailable;
+                const shouldShowArtwork = hasArtwork && !isUnavailable;
                 product.dataset.designCode = shouldShowArtwork ? normalizedCode : '';
                 product.dataset.fontDesignCode = normalizedCode;
                 product.toggleAttribute('data-design-artwork', shouldShowArtwork);
@@ -1683,7 +1680,7 @@ document.addEventListener('DOMContentLoaded', function () {
                     unavailableMessage.hidden = !isUnavailable;
                 }
 
-                product.hidden = (type === 'card-back' || isVipCard) && !shouldShowArtwork;
+                product.hidden = type === 'card-back' && !shouldShowArtwork;
                 nameOverlay.hidden = !shouldShowArtwork;
                 genericNameCopy.hidden = shouldShowArtwork;
                 productCustomNameCopy.hidden = !shouldShowArtwork;
@@ -2355,7 +2352,6 @@ document.addEventListener('DOMContentLoaded', function () {
             'arrow-left': 'Left arrow poster',
             'arrow-right': 'Right arrow poster',
             sticker: 'Sticker',
-            'vip-card': 'VIP card',
             'wooden-hanger': 'Wooden hanger',
         };
         const previewLightbox = document.createElement('dialog');
