@@ -514,7 +514,7 @@
 
     <p class="field-help" data-card-image-guidance>
         @if (strtoupper((string) $selectedTheme) === 'PORTRAIT')
-            A clear customer photo is required to continue with the PORTRAIT theme. It will be placed into the Portrait design items.
+            A sample couple photo appears in the Portrait preview until you upload your own. A clear customer photo is required to continue with this theme.
         @else
             Photo upload is optional for this theme. If uploaded, it will be used only for Banner and Bunting. Leave it blank to use the supplied templates.
         @endif
@@ -550,7 +550,7 @@
                 </div>
                 <section class="additional-products" aria-labelledby="included-design-items-{{ strtolower($side) }}">
                     <h3 id="included-design-items-{{ strtolower($side) }}">Included in the Card Package</h3>
-                    <p class="field-help">An uploaded photo will be used on your banner and bunting. If no photo is uploaded, the standard design will be used.</p>
+                    <p class="field-help">Portrait previews show a sample couple photo until you upload your own. For other themes, an uploaded photo appears on the banner and bunting.</p>
                 </section>
                 <h3>{{ $hasSelectableSinglePackageSide ? 'Parents' : ($side === 'LELAKI' ? "Groom's Parents" : "Bride's Parents") }}</h3>
                 <p class="field-help">Enter the names of the parents hosting this event.</p>
@@ -1952,7 +1952,7 @@ document.addEventListener('DOMContentLoaded', function () {
                     guidance.textContent = hasPhoto
                         ? 'A customer photo is attached for the PORTRAIT design. ' +
                             'JPG, JPEG, PNG or WEBP format. Maximum 10 MB.'
-                        : 'Upload a clear customer photo to continue with the PORTRAIT theme. ' +
+                        : 'A sample couple photo appears in the Portrait preview. Upload your own photo to continue with this theme. ' +
                             'JPG, JPEG, PNG or WEBP format. Maximum 10 MB.';
                 } else {
                     guidance.textContent = hasPhoto
@@ -2136,12 +2136,40 @@ document.addEventListener('DOMContentLoaded', function () {
 
         let designCodeOptions = {};
         let designCodeThumbnails = {};
+        const portraitSamplePhoto = @json(asset('images/designs/portrait/sample-couple.png'));
 
         try {
             designCodeOptions = JSON.parse(form.dataset.designCodeOptions || '{}');
             designCodeThumbnails = JSON.parse(form.dataset.designCodeThumbnails || '{}');
         } catch (error) {
             return;
+        }
+
+        function makeDesignCodeThumbnail(theme, source) {
+            const artwork = document.createElement('img');
+            artwork.src = source;
+            artwork.alt = '';
+            artwork.loading = 'lazy';
+            artwork.decoding = 'async';
+            artwork.setAttribute('aria-hidden', 'true');
+
+            if (theme !== 'PORTRAIT') {
+                return artwork;
+            }
+
+            const thumbnail = document.createElement('div');
+            thumbnail.className = 'design-code-picker-thumbnail';
+            const samplePhoto = document.createElement('img');
+            samplePhoto.className = 'design-code-picker-thumbnail-photo';
+            samplePhoto.src = portraitSamplePhoto;
+            samplePhoto.alt = '';
+            samplePhoto.loading = 'lazy';
+            samplePhoto.decoding = 'async';
+            samplePhoto.setAttribute('aria-hidden', 'true');
+            samplePhoto.style.maskImage = 'url("' + source.split('?')[0].replace(/card-front\.webp$/, 'card-front-photo-mask.webp') + '")';
+            thumbnail.append(artwork, samplePhoto);
+
+            return thumbnail;
         }
 
         form.querySelectorAll('select[name$="[design][theme]"]').forEach(function (themeSelect) {
@@ -2167,13 +2195,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
                 selectedContent.replaceChildren();
                 if (selectedCode && thumbnails[selectedCode]) {
-                    const image = document.createElement('img');
-                    image.src = thumbnails[selectedCode];
-                    image.alt = '';
-                    image.loading = 'lazy';
-                    image.decoding = 'async';
-                    image.setAttribute('aria-hidden', 'true');
-                    selectedContent.append(image);
+                    selectedContent.append(makeDesignCodeThumbnail(theme, thumbnails[selectedCode]));
                 }
 
                 const codeLabel = document.createElement('span');
@@ -2203,15 +2225,9 @@ document.addEventListener('DOMContentLoaded', function () {
                     option.dataset.designCodeOption = code;
                     option.setAttribute('aria-pressed', designCodeSelect.value === code ? 'true' : 'false');
 
-                    const image = document.createElement('img');
-                    image.src = thumbnails[code];
-                    image.alt = '';
-                    image.loading = 'lazy';
-                    image.decoding = 'async';
-
                     const codeLabel = document.createElement('span');
                     codeLabel.textContent = code;
-                    option.append(image, codeLabel);
+                    option.append(makeDesignCodeThumbnail(theme, thumbnails[code]), codeLabel);
                     option.addEventListener('click', function () {
                         designCodeSelect.value = code;
                         designCodeSelect.dispatchEvent(new Event('change', { bubbles: true }));
@@ -2315,6 +2331,7 @@ document.addEventListener('DOMContentLoaded', function () {
         }
 
         const watermarkLabel = (preview.dataset.previewWatermark || 'CUSTOMER PREVIEW').trim();
+        const portraitSamplePhoto = @json(asset('images/designs/portrait/sample-couple.png'));
 
         function protectPreviewSurfaces() {
             preview.querySelectorAll('.wedding-card, .live-product[data-preview-artwork-slot]').forEach(function (surface) {
@@ -2585,14 +2602,15 @@ document.addEventListener('DOMContentLoaded', function () {
             const cardPreview = preview.querySelector('[data-card-preview="' + side + '"]');
             const portraitImage = cardPreview?.querySelector('[data-live-photo-preview="portrait"]');
             const frontCard = portraitImage?.closest('.wedding-card-front');
-            const showPortraitPhoto = Boolean(photoUrl) && theme === 'PORTRAIT';
+            const portraitPhotoUrl = theme === 'PORTRAIT' ? (photoUrl || portraitSamplePhoto) : '';
+            const showPortraitPhoto = Boolean(portraitPhotoUrl);
 
             if (portraitImage) {
-                setImageSource(portraitImage, photoUrl, showPortraitPhoto);
+                setImageSource(portraitImage, portraitPhotoUrl, showPortraitPhoto);
             }
 
             cardPreview?.querySelectorAll('[data-live-photo-preview="artwork"]').forEach(function (image) {
-                setImageSource(image, photoUrl, showPortraitPhoto);
+                setImageSource(image, portraitPhotoUrl, showPortraitPhoto);
             });
 
             frontCard?.classList.toggle('has-customer-photo', showPortraitPhoto);
@@ -2603,10 +2621,11 @@ document.addEventListener('DOMContentLoaded', function () {
                 const product = image.closest('.live-product');
                 const isBannerOrBunting = product?.classList.contains('live-product--banner')
                     || product?.classList.contains('live-product--banting');
-                const showProductPhoto = Boolean(photoUrl) && (theme === 'PORTRAIT' || isBannerOrBunting)
+                const productPhotoUrl = theme === 'PORTRAIT' ? portraitPhotoUrl : photoUrl;
+                const showProductPhoto = Boolean(productPhotoUrl) && (theme === 'PORTRAIT' || isBannerOrBunting)
                     && (isBannerOrBunting || !product?.hasAttribute('data-artwork-unavailable'));
 
-                setImageSource(image, photoUrl, showProductPhoto);
+                setImageSource(image, productPhotoUrl, showProductPhoto);
 
                 if (product) {
                     product.classList.toggle('has-live-customer-photo', showProductPhoto);
@@ -2674,7 +2693,7 @@ document.addEventListener('DOMContentLoaded', function () {
             });
 
             productPreview?.querySelectorAll('[data-live-photo-preview="artwork"]').forEach(function (image) {
-                setImageSource(image, photoUrl, showPortraitPhoto);
+                setImageSource(image, portraitPhotoUrl, showPortraitPhoto);
             });
         }
 
