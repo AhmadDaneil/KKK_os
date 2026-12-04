@@ -34,6 +34,19 @@ class ResolveAutomaticAssigneeService
             ?? throw new RuntimeException('Please activate a production staff member to receive automatically assigned print jobs.');
     }
 
+    public function soleActiveStaff(string|array $roles): ?User
+    {
+        $activeStaff = $this->activeStaff($roles)
+            ->limit(2)
+            ->get();
+
+        if ($activeStaff->count() !== 1) {
+            return null;
+        }
+
+        return $activeStaff->first();
+    }
+
     private function activeStaff(string|array $roles): Builder
     {
         return User::query()

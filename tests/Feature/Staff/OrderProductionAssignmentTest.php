@@ -123,6 +123,95 @@ class OrderProductionAssignmentTest extends TestCase
         $this->assertSame($packingOperationManagement->id, $packingOperationManagementJob->assigned_user_id);
     }
 
+    public function test_design_jobs_are_auto_assigned_only_when_one_active_designer_account_exists(): void
+    {
+        $order = $this->confirmedOrder();
+        $designer = $this->staff(User::ROLE_DIGITAL_DESIGNER);
+
+        app(GenerateMergeJobsForOrderService::class)->generate($order);
+        $designJobs = app(InitializeDesignJobsForOrderService::class)->initialize($order->fresh());
+
+        $this->assertTrue($designJobs->every(fn ($job) => $job->assigned_user_id === $designer->id));
+        $this->assertSame(1, $designJobs->first()->events()->where('event_type', 'DESIGNER_AUTO_ASSIGNED')->count());
+    }
+
+    public function test_design_jobs_remain_unassigned_when_multiple_active_designer_accounts_exist(): void
+    {
+        $order = $this->confirmedOrder();
+        $this->staff(User::ROLE_DESIGNER);
+        $this->staff(User::ROLE_DIGITAL_DESIGNER);
+
+        app(GenerateMergeJobsForOrderService::class)->generate($order);
+        $designJobs = app(InitializeDesignJobsForOrderService::class)->initialize($order->fresh());
+
+        $this->assertTrue($designJobs->every(fn ($job) => $job->assigned_user_id === null));
+        $this->assertSame(0, $designJobs->first()->events()->where('event_type', 'DESIGNER_AUTO_ASSIGNED')->count());
+    }
+
+    public function test_printing_order_is_auto_assigned_only_when_one_active_production_account_exists(): void
+    {
+        $order = $this->approvedOrder();
+        $productionStaff = User::query()
+            ->where('role', User::ROLE_PRODUCTION)
+            ->where('is_active', true)
+            ->firstOrFail();
+
+        $printJobs = app(InitializePrintJobsForOrderService::class)->initialize($order);
+
+        $this->assertSame($productionStaff->id, $order->fresh()->printing_assigned_user_id);
+        $this->assertTrue($printJobs->every(fn ($job) => $job->assigned_user_id === $productionStaff->id));
+        $this->assertDatabaseHas('order_status_events', [
+            'order_id' => $order->id,
+            'event_type' => 'PRINTING_STAFF_AUTO_ASSIGNED',
+        ]);
+    }
+
+    public function test_printing_order_remains_unassigned_when_multiple_active_production_accounts_exist(): void
+    {
+        $order = $this->approvedOrder();
+        $this->staff(User::ROLE_PRODUCTION);
+
+        $printJobs = app(InitializePrintJobsForOrderService::class)->initialize($order);
+
+        $this->assertNull($order->fresh()->printing_assigned_user_id);
+        $this->assertTrue($printJobs->every(fn ($job) => $job->assigned_user_id === null));
+        $this->assertDatabaseMissing('order_status_events', [
+            'order_id' => $order->id,
+            'event_type' => 'PRINTING_STAFF_AUTO_ASSIGNED',
+        ]);
+    }
+
+    public function test_packing_order_is_auto_assigned_only_when_one_active_om_account_exists(): void
+    {
+        $order = $this->printedOrder();
+        $operationManagement = $this->staff(User::ROLE_OM);
+
+        $packingJob = app(InitializePackingJobForOrderService::class)->initialize($order);
+
+        $this->assertSame($operationManagement->id, $order->fresh()->packing_assigned_user_id);
+        $this->assertSame($operationManagement->id, $packingJob->assigned_user_id);
+        $this->assertDatabaseHas('order_status_events', [
+            'order_id' => $order->id,
+            'event_type' => 'PACKING_FULFILMENT_STAFF_AUTO_ASSIGNED',
+        ]);
+    }
+
+    public function test_packing_order_remains_unassigned_when_multiple_active_om_accounts_exist(): void
+    {
+        $order = $this->printedOrder();
+        $this->staff(User::ROLE_OM);
+        $this->staff(User::ROLE_OM);
+
+        $packingJob = app(InitializePackingJobForOrderService::class)->initialize($order);
+
+        $this->assertNull($order->fresh()->packing_assigned_user_id);
+        $this->assertNull($packingJob->assigned_user_id);
+        $this->assertDatabaseMissing('order_status_events', [
+            'order_id' => $order->id,
+            'event_type' => 'PACKING_FULFILMENT_STAFF_AUTO_ASSIGNED',
+        ]);
+    }
+
     public function test_production_assignment_rejects_wrong_staff_role_and_unapproved_design(): void
     {
         $operationManagement = $this->staff(User::ROLE_ADMIN);
@@ -218,6 +307,18 @@ class OrderProductionAssignmentTest extends TestCase
         }
 
         $order->update(['status' => 'DESIGN_APPROVED']);
+
+        return $order->fresh();
+    }
+
+    private function printedOrder()
+    {
+        $order = $this->approvedOrder();
+        $order->update(['status' => 'PAID']);
+
+        $printJobs = app(InitializePrintJobsForOrderService::class)->initialize($order->fresh());
+        $printJobs->each(fn ($job) => $job->update(['status' => 'PRINTED']));
+        $order->update(['status' => 'PRINTED']);
 
         return $order->fresh();
     }
