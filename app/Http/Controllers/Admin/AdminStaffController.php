@@ -48,13 +48,10 @@ class AdminStaffController extends Controller
             'email' => ['required', 'email', 'max:255', 'unique:users,email'],
             'role' => ['required', Rule::in(User::STAFF_ROLES)],
             'password' => ['required', 'confirmed', Password::min(8)],
-            'is_design_lead' => ['nullable', 'boolean'],
-            'is_primary_production' => ['nullable', 'boolean'],
         ]);
 
-        $data = $this->normaliseWorkflowRoles($request, $data, true);
+        $data = $this->withoutLeaderRoles($data);
         $staff = User::create($data + ['is_active' => true]);
-        $this->ensureExclusiveWorkflowRoles($staff);
         $auditLog->record($request, 'STAFF_ACCOUNT_CREATED', $request->user(), $staff, [
             'role' => $staff->role,
         ]);
@@ -71,8 +68,6 @@ class AdminStaffController extends Controller
             'email' => ['required', 'email', 'max:255', Rule::unique('users', 'email')->ignore($user->id)],
             'role' => ['required', Rule::in(User::STAFF_ROLES)],
             'is_active' => ['required', 'boolean'],
-            'is_design_lead' => ['nullable', 'boolean'],
-            'is_primary_production' => ['nullable', 'boolean'],
         ]);
 
         if ($request->user()->is($user) && ($data['role'] !== User::ROLE_ADMIN || ! $data['is_active'])) {
@@ -91,10 +86,9 @@ class AdminStaffController extends Controller
             }
         }
 
-        $data = $this->normaliseWorkflowRoles($request, $data, (bool) $data['is_active']);
+        $data = $this->withoutLeaderRoles($data);
         $before = $user->only(['name', 'email', 'role', 'is_active', 'is_design_lead', 'is_primary_production']);
         $user->update($data);
-        $this->ensureExclusiveWorkflowRoles($user);
         $auditLog->record($request, 'STAFF_ACCOUNT_UPDATED', $request->user(), $user, [
             'before' => $before,
             'after' => $user->only(['name', 'email', 'role', 'is_active', 'is_design_lead', 'is_primary_production']),
@@ -155,32 +149,11 @@ class AdminStaffController extends Controller
     }
 
     /** @param array<string, mixed> $data */
-    private function normaliseWorkflowRoles(Request $request, array $data, bool $isActive): array
+    private function withoutLeaderRoles(array $data): array
     {
-        $data['is_design_lead'] = $isActive
-            && in_array($data['role'], User::DESIGNER_ROLES, true)
-            && $request->boolean('is_design_lead');
-        $data['is_primary_production'] = $isActive
-            && $data['role'] === User::ROLE_PRODUCTION
-            && $request->boolean('is_primary_production');
+        $data['is_design_lead'] = false;
+        $data['is_primary_production'] = false;
 
         return $data;
-    }
-
-    private function ensureExclusiveWorkflowRoles(User $staff): void
-    {
-        if ($staff->is_design_lead) {
-            User::query()
-                ->whereIn('role', User::DESIGNER_ROLES)
-                ->where('id', '!=', $staff->id)
-                ->update(['is_design_lead' => false]);
-        }
-
-        if ($staff->is_primary_production) {
-            User::query()
-                ->where('role', User::ROLE_PRODUCTION)
-                ->where('id', '!=', $staff->id)
-                ->update(['is_primary_production' => false]);
-        }
     }
 }

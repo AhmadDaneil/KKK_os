@@ -96,16 +96,12 @@ class User extends Authenticatable
 
     public function isDesignLeader(): bool
     {
-        return $this->isActiveStaff()
-            && $this->role === self::ROLE_DESIGNER
-            && $this->is_design_lead;
+        return false;
     }
 
     public function isProductionLeader(): bool
     {
-        return $this->isActiveStaff()
-            && $this->role === self::ROLE_PRODUCTION
-            && $this->is_primary_production;
+        return false;
     }
 
     public function isCustomerService(): bool

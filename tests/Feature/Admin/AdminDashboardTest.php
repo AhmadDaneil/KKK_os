@@ -7,6 +7,7 @@ use App\Models\Order;
 use App\Models\OrderItem;
 use App\Models\PaymentTransaction;
 use App\Models\User;
+use App\Services\Workflow\ResolveAutomaticAssigneeService;
 use Carbon\CarbonImmutable;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Hash;
@@ -400,7 +401,47 @@ class AdminDashboardTest extends TestCase
 
         $designer = User::where('email', 'digital-designer@kkk.local')->firstOrFail();
         $this->assertSame(User::ROLE_DIGITAL_DESIGNER, $designer->role);
-        $this->assertTrue($designer->is_design_lead);
+        $this->assertFalse($designer->is_design_lead);
+    }
+
+    public function test_leader_options_are_removed_and_legacy_leader_flags_have_no_effect(): void
+    {
+        $admin = $this->staff(User::ROLE_ADMIN);
+        $this->actingAs($admin)->get(route('admin.staff.index'))
+            ->assertOk()->assertDontSee('Lead Designer')->assertDontSee('Lead Production Staff');
+
+        foreach ([User::ROLE_DESIGNER, User::ROLE_DIGITAL_DESIGNER, User::ROLE_PRODUCTION] as $role) {
+            $staff = User::factory()->create([
+                'role' => $role,
+                'is_active' => true,
+                'is_design_lead' => true,
+                'is_primary_production' => true,
+            ]);
+            $this->assertFalse($staff->isDesignLeader());
+            $this->assertFalse($staff->isProductionLeader());
+            $this->actingAs($admin)->put(route('admin.staff.update', $staff), [
+                'name' => $staff->name,
+                'email' => $staff->email,
+                'role' => $role,
+                'is_active' => '1',
+                'is_design_lead' => '1',
+                'is_primary_production' => '1',
+            ])->assertRedirect()->assertSessionHas('admin_success');
+            $this->assertFalse($staff->fresh()->is_design_lead);
+            $this->assertFalse($staff->fresh()->is_primary_production);
+        }
+    }
+
+    public function test_automatic_assignment_does_not_prioritise_legacy_leaders(): void
+    {
+        $designer = $this->staff(User::ROLE_DESIGNER);
+        User::factory()->create(['role' => User::ROLE_DESIGNER, 'is_active' => true, 'is_design_lead' => true]);
+        $production = $this->staff(User::ROLE_PRODUCTION);
+        User::factory()->create(['role' => User::ROLE_PRODUCTION, 'is_active' => true, 'is_primary_production' => true]);
+        $assignees = app(ResolveAutomaticAssigneeService::class);
+
+        $this->assertSame($designer->id, $assignees->designLead()->id);
+        $this->assertSame($production->id, $assignees->productionStaff()->id);
     }
 
     public function test_admin_cannot_deactivate_own_account(): void
