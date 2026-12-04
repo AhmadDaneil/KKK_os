@@ -1565,6 +1565,12 @@ html[data-customer-theme="dark"] body.brand-order-dashboard .preview-note {
     color: #d9c9a7 !important;
 }
 
+html[data-customer-theme="dark"] body.brand-order-dashboard .preview-layout-notice {
+    border-color: #8c7546;
+    color: #f4eddb;
+    background: #3b301d;
+}
+
 html[data-customer-theme="dark"] body.brand-order-dashboard .field-error {
     color: #ffaaa4 !important;
 }
