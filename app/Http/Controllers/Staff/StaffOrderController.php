@@ -314,7 +314,7 @@ class StaffOrderController extends Controller
             'packingStaff' => collect(),
         ];
 
-        if ($user->isOperationManagement() && ! $request->attributes->get('staff_overview_mode', false)) {
+        if ($user->isAdmin() && ! $request->attributes->get('staff_overview_mode', false)) {
             $assignmentOptions = [
                 'designStaff' => User::query()
                     ->where('role', User::ROLE_DESIGNER)

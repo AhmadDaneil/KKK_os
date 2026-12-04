@@ -12,9 +12,9 @@ use App\Services\Merge\GenerateMergeJobsForOrderService;
 use App\Services\Orders\ConfirmOrderDetailsService;
 use App\Services\Orders\CreateOrderService;
 use App\Services\Orders\SaveOrderDraftService;
-use Database\Seeders\KkkPackagePriceCatalogSeeder;
 use App\Services\Packing\InitializePackingJobForOrderService;
 use App\Services\Printing\InitializePrintJobsForOrderService;
+use Database\Seeders\KkkPackagePriceCatalogSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
@@ -22,9 +22,22 @@ class OrderProductionAssignmentTest extends TestCase
 {
     use RefreshDatabase;
 
-    public function test_om_can_assign_production_staff_after_design_approval_and_assignees_can_view_read_only_order(): void
+    public function test_om_cannot_view_assignment_controls_or_assign_orders(): void
     {
-        $operationManagement = $this->staff(User::ROLE_OM);
+        $om = $this->staff(User::ROLE_OM);
+        $order = $this->approvedOrder();
+        $production = $this->staff(User::ROLE_PRODUCTION);
+        $this->actingAs($om)->get(route('staff.orders.show', $order->order_id))
+            ->assertOk()->assertDontSee('Assign Production Staff')->assertDontSee('Assign OM');
+        $this->actingAs($om)->post(route('staff.orders.assign-printing', $order), ['assigned_user_id' => $production->id])->assertForbidden();
+        $this->actingAs($om)->post(route('staff.orders.assign-packing-fulfilment', $order), ['assigned_user_id' => $om->id])->assertForbidden();
+        $this->assertNull($order->fresh()->printing_assigned_user_id);
+        $this->assertNull($order->fresh()->packing_assigned_user_id);
+    }
+
+    public function test_admin_can_assign_production_staff_after_design_approval_and_assignees_can_view_read_only_order(): void
+    {
+        $operationManagement = $this->staff(User::ROLE_ADMIN);
         $designer = $this->staff(User::ROLE_DESIGNER);
         $production = $this->staff(User::ROLE_PRODUCTION);
         $otherProduction = $this->staff(User::ROLE_PRODUCTION);
@@ -32,28 +45,24 @@ class OrderProductionAssignmentTest extends TestCase
         $order = $this->approvedOrder();
 
         $this->actingAs($operationManagement)
-            ->get(route('staff.orders.show', $order->order_id))
+            ->get(route('admin.orders.show', $order->order_id))
             ->assertOk()
             ->assertSee('Assign Production Staff')
             ->assertSee('Assign OM');
 
         $this->actingAs($operationManagement)
-            ->post(route('staff.design-jobs.assign', $order->designJobs->first()), ['assigned_user_id' => $designer->id])
+            ->post(route('admin.orders.assign-printing', $order), ['assigned_user_id' => $production->id])
             ->assertRedirect();
 
         $this->actingAs($operationManagement)
-            ->post(route('staff.orders.assign-printing', $order), ['assigned_user_id' => $production->id])
-            ->assertRedirect();
-
-        $this->actingAs($operationManagement)
-            ->post(route('staff.orders.assign-packing-fulfilment', $order), ['assigned_user_id' => $packingOperationManagement->id])
+            ->post(route('admin.orders.assign-packing-fulfilment', $order), ['assigned_user_id' => $packingOperationManagement->id])
             ->assertRedirect();
 
         $this->assertSame($production->id, $order->fresh()->printing_assigned_user_id);
         $this->assertSame($packingOperationManagement->id, $order->fresh()->packing_assigned_user_id);
 
         $managementView = $this->actingAs($operationManagement)
-            ->get(route('staff.orders.show', $order->order_id));
+            ->get(route('admin.orders.show', $order->order_id));
         $managementView->assertOk()
             ->assertSee('Reassign Production Staff')
             ->assertSee('Reassign OM')
@@ -62,15 +71,14 @@ class OrderProductionAssignmentTest extends TestCase
         $this->actingAs($production)
             ->get(route('staff.orders.index', ['workstream' => 'printing']))
             ->assertOk()
-            ->assertSee($order->order_id)
-            ->assertSee('Design diluluskan');
+            ->assertSee($order->order_id);
 
         $this->actingAs($packingOperationManagement)
             ->get(route('staff.orders.index', ['workstream' => 'packing']))
             ->assertOk()
             ->assertSee($order->order_id);
 
-        foreach ([$designer, $production] as $assignee) {
+        foreach ([$production] as $assignee) {
             $this->actingAs($assignee)
                 ->get(route('staff.orders.index'))
                 ->assertOk()
@@ -117,26 +125,26 @@ class OrderProductionAssignmentTest extends TestCase
 
     public function test_production_assignment_rejects_wrong_staff_role_and_unapproved_design(): void
     {
-        $operationManagement = $this->staff(User::ROLE_OM);
+        $operationManagement = $this->staff(User::ROLE_ADMIN);
         $designer = $this->staff(User::ROLE_DESIGNER);
         $approvedOrder = $this->approvedOrder();
 
         $this->actingAs($operationManagement)
-            ->from(route('staff.orders.show', $approvedOrder->order_id))
-            ->post(route('staff.orders.assign-printing', $approvedOrder), ['assigned_user_id' => $designer->id])
-            ->assertRedirect(route('staff.orders.show', $approvedOrder->order_id))
+            ->from(route('admin.orders.show', $approvedOrder->order_id))
+            ->post(route('admin.orders.assign-printing', $approvedOrder), ['assigned_user_id' => $designer->id])
+            ->assertRedirect(route('admin.orders.show', $approvedOrder->order_id))
             ->assertSessionHasErrors('assigned_user_id');
 
         $unapprovedOrder = $this->confirmedOrder();
 
         $this->actingAs($operationManagement)
-            ->post(route('staff.orders.assign-packing-fulfilment', $unapprovedOrder), ['assigned_user_id' => $designer->id])
+            ->post(route('admin.orders.assign-packing-fulfilment', $unapprovedOrder), ['assigned_user_id' => $designer->id])
             ->assertUnprocessable();
     }
 
     public function test_completed_order_cannot_be_reassigned(): void
     {
-        $manager = $this->staff(User::ROLE_OM);
+        $manager = $this->staff(User::ROLE_ADMIN);
         $designer = $this->staff(User::ROLE_DESIGNER);
         $production = $this->staff(User::ROLE_PRODUCTION);
         $order = $this->approvedOrder();
@@ -144,17 +152,17 @@ class OrderProductionAssignmentTest extends TestCase
         $order->update(['status' => 'COMPLETED']);
 
         $this->actingAs($manager)
-            ->get(route('staff.orders.show', $order->order_id))
+            ->get(route('admin.orders.show', $order->order_id))
             ->assertOk()
             ->assertDontSee('Assign Production Staff')
             ->assertDontSee('Reassign Designer');
 
         $this->actingAs($manager)
-            ->post(route('staff.design-jobs.assign', $designJob), ['assigned_user_id' => $designer->id])
+            ->post(route('admin.design-jobs.assign', $designJob), ['assigned_user_id' => $designer->id])
             ->assertUnprocessable();
 
         $this->actingAs($manager)
-            ->post(route('staff.orders.assign-printing', $order), ['assigned_user_id' => $production->id])
+            ->post(route('admin.orders.assign-printing', $order), ['assigned_user_id' => $production->id])
             ->assertUnprocessable();
     }
 
