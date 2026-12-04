@@ -25,6 +25,7 @@
             <p class="eyebrow">Booking preview</p>
             <h1>Create a test booking</h1>
             <p>Choose your package and enter your details to try the booking process.</p>
+            @include('public.partials.booking-benefits')
             <div class="landing-resume-order" role="note">
                 <strong>Test payment environment</strong>
                 <p>Payments on this page are processed through Billplz Sandbox.</p>

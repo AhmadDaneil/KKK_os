@@ -28,6 +28,7 @@
             <p class="eyebrow">{{ $brandName }}</p>
             <h1>{{ $quantityStep ? 'Choose card quantity' : 'Place your order' }}</h1>
             <p>Choose your package and enter your details to begin your order.</p>
+            @include('public.partials.booking-benefits')
             @if ($isSandbox)
             <div class="landing-resume-order" role="note">
                 <strong>Test payment environment</strong>
