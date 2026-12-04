@@ -64,7 +64,7 @@
         <div class="card-preview-wrap @if (! $loop->first) is-hidden @endif" data-card-preview="{{ $packageSide->side }}">
             <article class="wedding-card wedding-card-front" data-card-face="front" data-preview-artwork-slot="card-front" data-theme="{{ $previewTheme }}">
                 <img class="desa-card-artwork" data-desa-card-artwork alt="" hidden>
-                <img class="catalog-preview-photo" data-live-photo-preview="artwork" alt="Uploaded customer photo preview" hidden>
+                <img class="catalog-preview-photo" data-live-photo-preview="artwork" alt="Couple photo preview" hidden>
                 <div class="desa-card-name-overlay" data-desa-card-name-overlay hidden>
                     <div class="desa-card-generic-copy" data-desa-generic-copy>
                         <span data-preview-field="groom_display">Groom</span>
@@ -88,7 +88,7 @@
                 <div class="card-ornament ornament-top" aria-hidden="true"></div>
                 <div class="card-front-copy">
                     <p class="card-title" data-preview-field="card_title">{{ $designCardTitle }}</p>
-                    <img class="card-customer-photo-preview" data-live-photo-preview="portrait" alt="Uploaded customer photo preview" hidden>
+                    <img class="card-customer-photo-preview" data-live-photo-preview="portrait" alt="Couple photo preview" hidden>
                     <div class="card-couple-names">
                         @php
                             $hostIsGroom = $packageSide->side === 'LELAKI';
@@ -210,7 +210,7 @@
                         <span class="desa-product-copy-date"><span data-preview-field="day_name_malay">HARI</span><span data-preview-field="event_date">TARIKH MAJLIS</span></span>
                     </div>
                     </div>
-                    <img class="live-product-customer-photo" data-live-photo-preview="item" alt="Uploaded customer photo preview" hidden>
+                    <img class="live-product-customer-photo" data-live-photo-preview="item" alt="Couple photo preview" hidden>
                     <div data-desa-product-placeholder>
                         <span class="live-product-label">Banner</span>
                         <p data-preview-field="card_title">{{ $designCardTitle }}</p>
@@ -231,7 +231,7 @@
                         <span class="desa-product-copy-date"><span data-preview-field="day_name_malay">HARI</span><span data-preview-field="event_date">TARIKH MAJLIS</span></span>
                     </div>
                     </div>
-                    <img class="live-product-customer-photo" data-live-photo-preview="item" alt="Uploaded customer photo preview" hidden>
+                    <img class="live-product-customer-photo" data-live-photo-preview="item" alt="Couple photo preview" hidden>
                     <div data-desa-product-placeholder>
                         <span class="live-product-label">Bunting</span>
                         <p data-preview-field="card_title">{{ $designCardTitle }}</p>
@@ -242,7 +242,7 @@
 
                 <article class="live-product live-product--arrow live-product--arrow-left" data-live-product-theme data-desa-product="arrow-left" data-preview-artwork-slot="arrow-left">
                     <img class="desa-product-artwork" data-desa-product-artwork alt="" hidden>
-                    <img class="catalog-preview-photo" data-live-photo-preview="artwork" alt="Uploaded customer photo preview" hidden>
+                    <img class="catalog-preview-photo" data-live-photo-preview="artwork" alt="Couple photo preview" hidden>
                                                             <div class="desa-product-name-overlay" data-desa-product-name-overlay hidden>
                         <div class="desa-product-generic-copy" data-desa-generic-copy>
                             <span data-preview-field="groom_display">Groom</span><b>&amp;</b><span data-preview-field="bride_display">Bride</span>
@@ -255,7 +255,7 @@
                     </div>
                     <div data-desa-product-placeholder>
                         <span class="live-product-label">Left Arrow Poster</span>
-                        <img class="live-product-customer-photo" data-live-photo-preview="item" alt="Uploaded customer photo preview" hidden>
+                        <img class="live-product-customer-photo" data-live-photo-preview="item" alt="Couple photo preview" hidden>
                         <p>Wedding Invitation</p>
                         <strong><span data-preview-field="groom_display">Groom</span> <i>&amp;</i> <span data-preview-field="bride_display">Bride</span></strong>
                         <svg class="arrow-shape" viewBox="0 0 600 250" aria-hidden="true" focusable="false">
@@ -266,7 +266,7 @@
 
                 <article class="live-product live-product--arrow live-product--arrow-right" data-live-product-theme data-desa-product="arrow-right" data-preview-artwork-slot="arrow-right">
                     <img class="desa-product-artwork" data-desa-product-artwork alt="" hidden>
-                    <img class="catalog-preview-photo" data-live-photo-preview="artwork" alt="Uploaded customer photo preview" hidden>
+                    <img class="catalog-preview-photo" data-live-photo-preview="artwork" alt="Couple photo preview" hidden>
                                                             <div class="desa-product-name-overlay" data-desa-product-name-overlay hidden>
                         <div class="desa-product-generic-copy" data-desa-generic-copy>
                             <span data-preview-field="groom_display">Groom</span><b>&amp;</b><span data-preview-field="bride_display">Bride</span>
@@ -279,7 +279,7 @@
                     </div>
                     <div data-desa-product-placeholder>
                         <span class="live-product-label">Right Arrow Poster</span>
-                        <img class="live-product-customer-photo" data-live-photo-preview="item" alt="Uploaded customer photo preview" hidden>
+                        <img class="live-product-customer-photo" data-live-photo-preview="item" alt="Couple photo preview" hidden>
                         <p>Wedding Invitation</p>
                         <strong><span data-preview-field="groom_display">Groom</span> <i>&amp;</i> <span data-preview-field="bride_display">Bride</span></strong>
                         <svg class="arrow-shape" viewBox="0 0 600 250" aria-hidden="true" focusable="false">
@@ -290,7 +290,7 @@
 
                 <article class="live-product live-product--sticker" data-live-product-theme data-desa-product="sticker" data-preview-artwork-slot="sticker">
                     <img class="desa-product-artwork" data-desa-product-artwork alt="" hidden>
-                    <img class="catalog-preview-photo" data-live-photo-preview="artwork" alt="Uploaded customer photo preview" hidden>
+                    <img class="catalog-preview-photo" data-live-photo-preview="artwork" alt="Couple photo preview" hidden>
                                                             <div class="desa-product-name-overlay" data-desa-product-name-overlay hidden>
                         <div class="desa-product-generic-copy" data-desa-generic-copy>
                             <span data-preview-field="groom_display">Groom</span><b>&amp;</b><span data-preview-field="bride_display">Bride</span>
@@ -303,7 +303,7 @@
                     </div>
                     <div data-desa-product-placeholder>
                         <span class="live-product-label">Sticker</span>
-                        <img class="live-product-customer-photo" data-live-photo-preview="item" alt="Uploaded customer photo preview" hidden>
+                        <img class="live-product-customer-photo" data-live-photo-preview="item" alt="Couple photo preview" hidden>
                         <p>Thank You</p>
                         <strong><span data-preview-field="groom_display">Groom</span> <i>&amp;</i> <span data-preview-field="bride_display">Bride</span></strong>
                         <small data-preview-field="event_date">Event Date</small>
