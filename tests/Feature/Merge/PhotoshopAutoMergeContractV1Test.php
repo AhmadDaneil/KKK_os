@@ -113,8 +113,11 @@ class PhotoshopAutoMergeContractV1Test extends TestCase
         $this->assertSame('DIS 2026', $row['bulan']);
         $this->assertSame('0139408109', $row['notel1']);
         $this->assertSame('12:00 PM - 4:00 PM', $row['masajamuanmakan']);
-        $this->assertSame('', $row['gambar']);
-        $this->assertSame('', $row['flaggambar']);
+        $this->assertSame(
+            storage_path('app/private').DIRECTORY_SEPARATOR.'orders/KKK-260910-0001/LELAKI/card-image-test.jpg',
+            $row['gambar']
+        );
+        $this->assertSame('ADA GAMBAR', $row['flaggambar']);
     }
 
     public function test_row_builder_only_exports_customer_photo_for_portrait_theme(): void
