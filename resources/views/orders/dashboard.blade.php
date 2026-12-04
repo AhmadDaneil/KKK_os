@@ -1743,6 +1743,7 @@ document.addEventListener('DOMContentLoaded', function () {
             setText(scope, 'card_title', designCardTitle(cardTitle));
             setText(scope, 'card_title_jawi', designCardTitle(cardTitle));
             setText(scope, 'card_title_malay', designCardTitle(cardTitle));
+            setText(scope, 'card_title_malay_sentence', designCardTitle(cardTitle).toLowerCase());
             setText(scope, 'father_name', value(prefix + '[parents][father_name]', "FATHER'S NAME"));
             setText(scope, 'mother_name', value(prefix + '[parents][mother_name]', "MOTHER'S NAME"));
             const eventDay = value(prefix + '[event][day_name]', '');

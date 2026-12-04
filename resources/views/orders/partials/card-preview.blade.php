@@ -157,7 +157,7 @@
                         <text x="600" y="452" font-size="30">dengan segala hormatnya ingin menjemput</text>
                         <text x="600" y="481" font-size="30">Dato’/Datin/Tuan/Puan/Encik/Cik</text>
                         <rect x="263" y="504" width="674" height="43" rx="9" fill="#fff" stroke="#888" stroke-width="1" />
-                        <text x="600" y="592" font-size="30">sekeluarga ke <tspan data-preview-field="card_title_malay">{{ $designCardTitle }}</tspan> anakanda kami</text>
+                        <text x="600" y="592" font-size="30">sekeluarga ke <tspan data-preview-field="card_title_malay_sentence">{{ strtolower($designCardTitle) }}</tspan> anakanda kami</text>
                         <text x="600" y="709" font-size="30">dengan pasangannya</text>
                         <text x="600" y="813" font-size="30">seperti ketetapan berikut :-</text>
                         <text x="585" y="1035" font-size="30" text-decoration="underline">JAMUAN MAKAN</text>
