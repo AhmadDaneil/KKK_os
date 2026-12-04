@@ -2508,3 +2508,44 @@ body.brand-order-progress .order-lifecycle-heading .stage-day-counter {
 html[data-customer-theme="dark"] body.brand-order-progress .order-lifecycle-heading .stage-day-counter {
     color: #e2bd60;
 }
+
+body.brand-order-progress .tracking-number-row {
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+body.brand-order-progress .tracking-number-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 10px;
+    min-width: 0;
+}
+
+body.brand-order-progress .tracking-number {
+    overflow-wrap: anywhere;
+    min-width: 0;
+}
+
+body.brand-order-progress .tracking-copy-button {
+    padding: 8px 12px;
+    border: 1px solid var(--brand-line);
+    border-radius: 8px;
+    color: inherit;
+    background: transparent;
+    font: inherit;
+    font-size: .8rem;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+body.brand-order-progress .tracking-copy-button:is(:hover, :focus-visible) {
+    outline: 2px solid var(--brand-gold);
+    outline-offset: 2px;
+}
+
+body.brand-order-progress .tracking-copy-button:disabled {
+    opacity: .6;
+    cursor: wait;
+}

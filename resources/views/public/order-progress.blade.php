@@ -135,7 +135,14 @@
                     <div class="tracking-card">
                         <small>DELIVERY INFORMATION</small>
                         <div><span>Courier</span><strong>{{ $shipment['courier_provider'] ?: '-' }}</strong></div>
-                        <div><span>Tracking Number</span><strong class="tracking-number">{{ $shipment['tracking_number'] }}</strong></div>
+                        <div class="tracking-number-row">
+                            <span>Tracking Number</span>
+                            <div class="tracking-number-actions">
+                                <strong class="tracking-number" id="shipment-tracking-number">{{ $shipment['tracking_number'] }}</strong>
+                                <button type="button" class="tracking-copy-button" data-copy-tracking aria-label="Copy tracking number" aria-describedby="tracking-copy-status">Copy</button>
+                            </div>
+                        </div>
+                        <p id="tracking-copy-status" role="status" aria-live="polite" hidden></p>
                         @if ($shipment['shipped_at'])<p>Shipped on {{ $shipment['shipped_at']->timezone(config('app.display_timezone'))->format('d/m/Y, h:i A') }}</p>@endif
                     </div>
                 @endif
@@ -145,5 +152,6 @@
     @include('public.partials.customer-service')
     @include('public.partials.theme-toggle')
     @include('partials.malay-validation')
+    <script src="{{ asset('js/copy-tracking-number.js') }}?v={{ filemtime(public_path('js/copy-tracking-number.js')) }}" defer></script>
 </body>
 </html>
