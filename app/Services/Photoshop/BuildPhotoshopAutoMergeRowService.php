@@ -113,7 +113,8 @@ class BuildPhotoshopAutoMergeRowService
 
             // Current JSX writes these values exactly; no Photoshop-side formatting.
             'masabersanding' => $this->formatTime($event['bersanding_time'] ?? ''),
-            'masajamuanmakan' => $this->formatTime($event['meal_time'] ?? ''),
+            'masajamuanmakan' => $this->formatTime($event['meal_time'] ?? '')
+                .(! empty($event['meal_end_time']) ? ' - '.$this->formatTime($event['meal_end_time']) : ''),
 
             'alamat' => $this->text($event['full_address'] ?? ''),
             'qrlink' => trim((string) ($event['google_maps_url'] ?? '')),
@@ -237,7 +238,11 @@ class BuildPhotoshopAutoMergeRowService
             return '';
         }
 
-        return CarbonImmutable::parse($value)->format('g:i A');
+        if (str_contains($value, ' - ')) {
+            return implode(' - ', array_map($this->formatTime(...), explode(' - ', $value)));
+        }
+
+        return CarbonImmutable::parse(str_replace('.', ':', $value))->format('g:i A');
     }
 
     private function phone(mixed $value): string

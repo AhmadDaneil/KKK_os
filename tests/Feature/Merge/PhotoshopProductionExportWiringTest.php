@@ -59,6 +59,9 @@ class PhotoshopProductionExportWiringTest extends TestCase
         $this->assertCount(33, $rows[0]);
         $this->assertSame('200', $rows[1][1]);
         $this->assertSame('PEREMPUAN', $rows[1][5]);
+        $mealTimeColumn = array_search('masajamuanmakan', $rows[0], true);
+        $this->assertNotFalse($mealTimeColumn);
+        $this->assertSame('12:00 PM - 4:00 PM', $rows[1][$mealTimeColumn]);
     }
 
     public function test_two_package_exports_two_independent_rows_without_overwrite(): void
@@ -253,6 +256,7 @@ class PhotoshopProductionExportWiringTest extends TestCase
                     'event_date' => '2026-12-26',
                     'hijri_date' => '16 REJAB 1448H',
                     'meal_time' => '12:00',
+                    'meal_end_time' => '16:00',
                     'bersanding_time' => '12.00 PM',
                     'venue_name' => 'Dewan Test',
                     'full_address' => $isLelaki ? 'Alamat Lelaki' : 'Alamat Perempuan',

@@ -112,6 +112,7 @@ class PhotoshopAutoMergeContractV1Test extends TestCase
         $this->assertSame('26', $row['tarikhhari']);
         $this->assertSame('DIS 2026', $row['bulan']);
         $this->assertSame('0139408109', $row['notel1']);
+        $this->assertSame('12:00 PM - 4:00 PM', $row['masajamuanmakan']);
         $this->assertSame('', $row['gambar']);
         $this->assertSame('', $row['flaggambar']);
     }

@@ -561,6 +561,7 @@ class StaffJobAssignmentTest extends TestCase
             'event' => [
                 'event_date' => '2026-12-20',
                 'meal_time' => '12:00',
+                'meal_end_time' => '16:00',
                 'venue_name' => $venue,
                 'full_address' => 'Alamat Test',
                 'contacts' => [

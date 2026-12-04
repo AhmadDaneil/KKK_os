@@ -595,8 +595,25 @@
                         <input name="sides[{{ $side }}][event][hijri_date]" placeholder="Example: 4 Zulhijjah 1446H" value="{{ old("sides.$side.event.hijri_date", $event?->hijri_date) }}" data-hijri-date>
                         <p class="date-picker-help" data-hijri-date-help>Select a day first to filter matching Hijri dates.</p>
                     </div>
-                    <div><label>Meal Time <span class="required-marker" aria-hidden="true">*</span></label><input type="time" name="sides[{{ $side }}][event][meal_time]" value="{{ old("sides.$side.event.meal_time", $event?->meal_time ? substr($event->meal_time, 0, 5) : '') }}"></div>
-                    <div><label>Wedding Reception Time</label><input type="time" name="sides[{{ $side }}][event][bersanding_time]" value="{{ old("sides.$side.event.bersanding_time", $event?->bersanding_time ? substr($event->bersanding_time, 0, 5) : '') }}"></div>
+                    <div>
+                        <span class="field-label">Meal Time <span class="required-marker" aria-hidden="true">*</span></span>
+                        <div class="meal-time-range">
+                            <div>
+                                <label for="meal-start-{{ strtolower($side) }}">Start time</label>
+                                <input id="meal-start-{{ strtolower($side) }}" type="time" name="sides[{{ $side }}][event][meal_time]" value="{{ old("sides.$side.event.meal_time", $event?->meal_time ? substr($event->meal_time, 0, 5) : '') }}">
+                            </div>
+                            <div>
+                                <label for="meal-end-{{ strtolower($side) }}">End time</label>
+                                <input id="meal-end-{{ strtolower($side) }}" type="time" name="sides[{{ $side }}][event][meal_end_time]" value="{{ old("sides.$side.event.meal_end_time", $event?->meal_end_time ? substr($event->meal_end_time, 0, 5) : '') }}">
+                            </div>
+                        </div>
+                        <p class="field-help">Suggested: 11:00 AM - 4:00 PM</p>
+                    </div>
+                    <div>
+                        <label for="reception-time-{{ strtolower($side) }}">Wedding Reception Time</label>
+                        <input id="reception-time-{{ strtolower($side) }}" type="time" name="sides[{{ $side }}][event][bersanding_time]" value="{{ old("sides.$side.event.bersanding_time", $event?->bersanding_time ? substr($event->bersanding_time, 0, 5) : '') }}">
+                        <p class="field-help">Suggested: 12:30 PM</p>
+                    </div>
                     <div><label>Venue Name <span class="required-marker" aria-hidden="true">*</span></label><input name="sides[{{ $side }}][event][venue_name]" placeholder="Example: Seri Impian Hall" value="{{ old("sides.$side.event.venue_name", $event?->venue_name) }}"></div>
                 </div>
                 <label>Full Address <span class="required-marker" aria-hidden="true">*</span></label>
@@ -1009,6 +1026,7 @@ document.addEventListener('DOMContentLoaded', function () {
                     ['parents][mother_name]', "mother's name"],
                     ['event][event_date]', 'event date'],
                     ['event][meal_time]', 'event / meal time'],
+                    ['event][meal_end_time]', 'meal end time'],
                     ['event][venue_name]', 'venue name'],
                     ['event][full_address]', 'full address'],
 
@@ -1739,7 +1757,11 @@ document.addEventListener('DOMContentLoaded', function () {
                 ? new Intl.DateTimeFormat('en-MY', { month: 'long', year: 'numeric' }).format(parsedEventDate).toUpperCase()
                 : 'BULAN TAHUN');
             setText(scope, 'hijri_date', value(prefix + '[event][hijri_date]', ''));
-            setText(scope, 'meal_time', formatTime12Hour(value(prefix + '[event][meal_time]', '')));
+            const rawMealStart = value(prefix + '[event][meal_time]', '');
+            const rawMealEnd = value(prefix + '[event][meal_end_time]', '');
+            const mealStart = rawMealStart ? formatTime12Hour(rawMealStart) : '';
+            const mealEnd = rawMealEnd ? formatTime12Hour(rawMealEnd) : '';
+            setText(scope, 'meal_time', mealStart && mealEnd ? mealStart + ' - ' + mealEnd : (mealStart || '-'));
             setText(scope, 'bersanding_time', formatTime12Hour(value(prefix + '[event][bersanding_time]', '')));
             setText(scope, 'venue_name', value(prefix + '[event][venue_name]', 'VENUE NAME'));
             setText(scope, 'full_address', value(prefix + '[event][full_address]', 'Full event address'));
