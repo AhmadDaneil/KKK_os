@@ -15,6 +15,8 @@
             <span>Updates as you type</span>
         </div>
 
+        <p class="preview-layout-notice"><strong>Layout notice:</strong> This live preview shows an approximate arrangement. Some text and images may look slightly uneven; our design team will refine their placement during the design process.</p>
+
     <div class="preview-page-tabs" role="tablist" aria-label="Choose folded card page" data-folded-preview-tabs @if (! $isFoldedCard) hidden @endif>
             @php
                 $firstPackageSide = $previewPackageSides->first();
