@@ -145,17 +145,17 @@ class FinalReviewAndConfirmationTest extends TestCase
         $missingText = implode(' | ', $validation['missing']);
 
         $this->assertStringContainsString(
-            'Kurier: Nama penerima',
+            'Courier: Recipient name',
             $missingText
         );
 
         $this->assertStringContainsString(
-            'Kurier: Telefon penerima',
+            'Courier: Recipient phone',
             $missingText
         );
 
         $this->assertStringContainsString(
-            'Kurier: Alamat penghantaran',
+            'Courier: Shipping address',
             $missingText
         );
     }
@@ -578,7 +578,7 @@ class FinalReviewAndConfirmationTest extends TestCase
 
         $this->assertFalse($validation['complete']);
         $this->assertContains(
-            'Kuantiti kad',
+            'Card quantity',
             $validation['missing']
         );
 
