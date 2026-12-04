@@ -236,6 +236,7 @@ class AssignmentAuditSemanticsTest extends TestCase
                         'meal_end_time' => '16:00',
                         'venue_name' => 'Dewan Lelaki',
                         'full_address' => 'Alamat Lelaki',
+                        'google_maps_url' => 'https://maps.app.goo.gl/example',
                         'contacts' => [
                             1 => [
                                 'contact_name' => 'Contact 1',

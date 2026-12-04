@@ -1117,6 +1117,7 @@ class StaffOrderVisibilityTest extends TestCase
                     'meal_end_time' => '16:00',
                     'venue_name' => 'Dewan '.$side->side,
                     'full_address' => 'Alamat '.$side->side,
+                    'google_maps_url' => 'https://maps.app.goo.gl/example',
                     'contacts' => [
                         1 => [
                             'contact_name' => 'Contact 1',

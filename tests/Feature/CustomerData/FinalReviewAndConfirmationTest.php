@@ -61,6 +61,7 @@ class FinalReviewAndConfirmationTest extends TestCase
                         'meal_end_time' => '16:00',
                         'venue_name' => 'Dewan KKK',
                         'full_address' => 'Kuala Lumpur',
+                        'google_maps_url' => 'https://maps.app.goo.gl/example',
                         'contacts' => [
                             1 => [
                                 'contact_name' => 'Ahmad',
@@ -90,6 +91,13 @@ class FinalReviewAndConfirmationTest extends TestCase
             app(ValidateOrderCompletionService::class)->validate($order->fresh())['missing']
         );
         $mealEvent->update(['meal_end_time' => '16:00']);
+
+        $mealEvent->update(['google_maps_url' => null]);
+        $this->assertContains(
+            "Groom's package: Google Maps link",
+            app(ValidateOrderCompletionService::class)->validate($order->fresh())['missing']
+        );
+        $mealEvent->update(['google_maps_url' => 'https://maps.app.goo.gl/example']);
 
         $validation = app(ValidateOrderCompletionService::class)
             ->validate($order->fresh());
@@ -192,6 +200,7 @@ class FinalReviewAndConfirmationTest extends TestCase
                         'meal_end_time' => '16:00',
                         'venue_name' => 'Dewan KKK',
                         'full_address' => 'Kuala Lumpur',
+                        'google_maps_url' => 'https://maps.app.goo.gl/example',
                         'contacts' => [
                             1 => [
                                 'contact_name' => 'Ahmad',
@@ -551,6 +560,7 @@ class FinalReviewAndConfirmationTest extends TestCase
                         'meal_end_time' => '16:00',
                         'venue_name' => 'Dewan Seri Kuching',
                         'full_address' => 'Kuching, Sarawak',
+                        'google_maps_url' => 'https://maps.app.goo.gl/example',
                         'contacts' => [
                             1 => [
                                 'contact_name' => 'Contact 1',
