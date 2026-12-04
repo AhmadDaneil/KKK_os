@@ -22,7 +22,7 @@ class OrderEvent extends Model
     ];
 
     protected $fillable = [
-        'order_package_side_id', 'day_name', 'event_date', 'hijri_date', 'meal_time', 'bersanding_time',
+        'order_package_side_id', 'day_name', 'event_date', 'hijri_date', 'meal_time', 'meal_end_time', 'bersanding_time',
         'venue_name', 'full_address', 'google_maps_url',
     ];
 

@@ -205,6 +205,7 @@ class OrderToPhotoshopEndToEndTest extends TestCase
                     'event_date' => $definition['event_date'] ?? '2026-12-26',
                     'hijri_date' => '16 REJAB 1448H',
                     'meal_time' => '12:00',
+                    'meal_end_time' => '16:00',
                     'bersanding_time' => '12:00',
                     'venue_name' => $definition['venue_name'],
                     'full_address' => $definition['address'],

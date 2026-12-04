@@ -45,6 +45,7 @@ class CardQuantityOptionATest extends TestCase
                     'event_date' => '2026-12-26',
                     'hijri_date' => '16 REJAB 1448H',
                     'meal_time' => '12:00',
+                    'meal_end_time' => '16:00',
                     'bersanding_time' => '12:00',
                     'venue_name' => $isLelaki ? 'Dewan Lelaki' : 'Dewan Perempuan',
                     'full_address' => $isLelaki ? 'Alamat Lelaki' : 'Alamat Perempuan',

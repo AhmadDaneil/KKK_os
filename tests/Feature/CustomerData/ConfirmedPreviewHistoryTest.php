@@ -32,6 +32,7 @@ class ConfirmedPreviewHistoryTest extends TestCase
                 'parents' => ['father_name' => 'Bapa Adam', 'mother_name' => 'Ibu Adam'],
                 'event' => [
                     'event_date' => '2026-12-20', 'meal_time' => '12:00',
+                    'meal_end_time' => '16:00',
                     'venue_name' => 'Dewan KKK', 'full_address' => 'Kuala Lumpur',
                     'contacts' => [
                         1 => ['contact_name' => 'A', 'contact_phone' => '0111111111'],

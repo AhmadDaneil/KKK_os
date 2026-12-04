@@ -72,6 +72,10 @@ class ValidateOrderCompletionService
                 $missing[] = "{$label}: Event / meal time";
             }
 
+            if (! $event?->meal_end_time) {
+                $missing[] = "{$label}: Meal end time";
+            }
+
             if (! $event?->venue_name) {
                 $missing[] = "{$label}: Venue name";
             }

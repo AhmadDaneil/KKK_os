@@ -495,7 +495,7 @@
 
                                         <div>
                                             <dt>Meal Time</dt>
-                                            <dd>{{ $packageSide->event?->meal_time ? \Carbon\CarbonImmutable::parse($packageSide->event->meal_time)->format('g:i A') : '-' }}</dd>
+                                            <dd>{{ $packageSide->event?->meal_time ? \Carbon\CarbonImmutable::parse($packageSide->event->meal_time)->format('g:i A').($packageSide->event->meal_end_time ? ' - '.\Carbon\CarbonImmutable::parse($packageSide->event->meal_end_time)->format('g:i A') : '') : '-' }}</dd>
                                         </div>
 
                                         <div>

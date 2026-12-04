@@ -58,6 +58,7 @@ class FinalReviewAndConfirmationTest extends TestCase
                     'event' => [
                         'event_date' => '2026-12-20',
                         'meal_time' => '12:00',
+                        'meal_end_time' => '16:00',
                         'venue_name' => 'Dewan KKK',
                         'full_address' => 'Kuala Lumpur',
                         'contacts' => [
@@ -81,6 +82,14 @@ class FinalReviewAndConfirmationTest extends TestCase
                 'method' => 'PICKUP',
             ],
         ]);
+
+        $mealEvent = $order->fresh()->packageSides()->first()->event;
+        $mealEvent->update(['meal_end_time' => null]);
+        $this->assertContains(
+            "Groom's package: Meal end time",
+            app(ValidateOrderCompletionService::class)->validate($order->fresh())['missing']
+        );
+        $mealEvent->update(['meal_end_time' => '16:00']);
 
         $validation = app(ValidateOrderCompletionService::class)
             ->validate($order->fresh());
@@ -180,6 +189,7 @@ class FinalReviewAndConfirmationTest extends TestCase
                     'event' => [
                         'event_date' => '2026-12-20',
                         'meal_time' => '12:00',
+                        'meal_end_time' => '16:00',
                         'venue_name' => 'Dewan KKK',
                         'full_address' => 'Kuala Lumpur',
                         'contacts' => [
@@ -288,6 +298,7 @@ class FinalReviewAndConfirmationTest extends TestCase
                         'event_date' => '2026-12-20',
                         'hijri_date' => '10 Rejab 1448H',
                         'meal_time' => '12:00',
+                        'meal_end_time' => '16:00',
                         'bersanding_time' => '13:30',
                         'venue_name' => 'Dewan Lelaki',
                         'full_address' => 'Kuala Lumpur',
@@ -325,6 +336,7 @@ class FinalReviewAndConfirmationTest extends TestCase
                         'event_date' => '2026-12-26',
                         'hijri_date' => '16 Rejab 1448H',
                         'meal_time' => '11:30',
+                        'meal_end_time' => '16:00',
                         'bersanding_time' => '13:00',
                         'venue_name' => 'Dewan Perempuan',
                         'full_address' => 'Melaka',
@@ -454,6 +466,12 @@ class FinalReviewAndConfirmationTest extends TestCase
             $lelaki['event']['hijri_date']
         );
 
+        $this->assertSame('12:00', $lelaki['event']['meal_time']);
+        $this->assertSame('16:00', $lelaki['event']['meal_end_time']);
+
+        $this->assertSame('11:30', $perempuan['event']['meal_time']);
+        $this->assertSame('16:00', $perempuan['event']['meal_end_time']);
+
         $this->assertSame(
             '13:30',
             $lelaki['event']['bersanding_time']
@@ -530,6 +548,7 @@ class FinalReviewAndConfirmationTest extends TestCase
                     'event' => [
                         'event_date' => '2026-10-04',
                         'meal_time' => '12:00',
+                        'meal_end_time' => '16:00',
                         'venue_name' => 'Dewan Seri Kuching',
                         'full_address' => 'Kuching, Sarawak',
                         'contacts' => [

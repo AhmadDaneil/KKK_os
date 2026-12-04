@@ -83,6 +83,7 @@ class BuildFinalReviewService
                             'event_date' => $side->event?->event_date?->format('Y-m-d'),
                             'hijri_date' => $side->event?->hijri_date,
                             'meal_time' => $side->event?->meal_time,
+                            'meal_end_time' => $side->event?->meal_end_time,
                             'bersanding_time' => $side->event?->bersanding_time,
                             'venue_name' => $side->event?->venue_name,
                             'full_address' => $side->event?->full_address,

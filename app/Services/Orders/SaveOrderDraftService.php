@@ -236,6 +236,9 @@ class SaveOrderDraftService
                             'meal_time' => $this->emptyToNull(
                                 Arr::get($sideData, 'event.meal_time')
                             ),
+                            'meal_end_time' => $this->emptyToNull(
+                                Arr::get($sideData, 'event.meal_end_time')
+                            ),
                             'bersanding_time' => $this->emptyToNull(
                                 Arr::get($sideData, 'event.bersanding_time')
                             ),

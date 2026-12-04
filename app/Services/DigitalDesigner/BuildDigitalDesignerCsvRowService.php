@@ -109,7 +109,8 @@ class BuildDigitalDesignerCsvRowService
                 : '',
             'bulanislam' => $this->uppercaseText($event?->hijri_date),
             'masabersanding' => $this->formatTime($event?->bersanding_time),
-            'masajamuanmakan' => $this->formatTime($event?->meal_time),
+            'masajamuanmakan' => $this->formatTime($event?->meal_time)
+                .($event?->meal_end_time ? ' - '.$this->formatTime($event->meal_end_time) : ''),
             'alamat' => $this->uppercaseText($event?->full_address),
             'qrlink' => trim((string) ($event?->google_maps_url ?? '')),
             'flaggambar' => $imagePath !== '' ? 'ADA GAMBAR' : 'TIADA GAMBAR',

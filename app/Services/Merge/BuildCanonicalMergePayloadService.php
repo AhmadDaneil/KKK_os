@@ -88,6 +88,7 @@ class BuildCanonicalMergePayloadService
                 'event_date' => $event->event_date?->format('Y-m-d'),
                 'hijri_date' => $event->hijri_date,
                 'meal_time' => $event->meal_time,
+                'meal_end_time' => $event->meal_end_time,
                 'bersanding_time' => $event->bersanding_time,
                 'venue_name' => $event->venue_name,
                 'full_address' => $event->full_address,
