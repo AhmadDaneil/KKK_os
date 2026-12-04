@@ -266,6 +266,7 @@ class CustomerThankYouPageTest extends TestCase
                         'meal_end_time' => '16:00',
                         'venue_name' => 'Dewan KKK',
                         'full_address' => 'Kuala Lumpur',
+                        'google_maps_url' => 'https://maps.app.goo.gl/example',
                         'contacts' => [
                             1 => ['contact_name' => 'Ahmad', 'contact_phone' => '0123456789'],
                             2 => ['contact_name' => 'Ali', 'contact_phone' => '0133456789'],

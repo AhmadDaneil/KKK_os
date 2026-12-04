@@ -619,7 +619,7 @@
                 <label>Full Address <span class="required-marker" aria-hidden="true">*</span></label>
                 <textarea rows="4" name="sides[{{ $side }}][event][full_address]" placeholder="Example: No. 87, Laluan Taman Meru 8, Taman Meru 2B, 30020 Ipoh, Perak">{{ old("sides.$side.event.full_address", $event?->full_address) }}</textarea>
                 <div class="google-maps-link-label">
-                    <label for="google-maps-link-{{ strtolower($side) }}">Google Maps Link</label>
+                    <label for="google-maps-link-{{ strtolower($side) }}">Google Maps Link <span class="required-marker" aria-hidden="true">*</span></label>
                     <span class="google-maps-link-help">
                         <button
                             class="google-maps-link-help__trigger"
@@ -636,7 +636,7 @@
                     </span>
                 </div>
                 <input id="google-maps-link-{{ strtolower($side) }}" type="url" name="sides[{{ $side }}][event][google_maps_url]" placeholder="Example: https://maps.app.goo.gl/..." value="{{ old("sides.$side.event.google_maps_url", $event?->google_maps_url) }}">
-                <p class="field-help">The QR code on the back preview updates when you add a valid Google Maps link.</p>
+                <p class="field-help">Add a valid Google Maps link to include the location QR code on your card.</p>
                 <h3>Contact Persons</h3>
 
 @for ($contactNumber = 1; $contactNumber <= 3; $contactNumber++)
@@ -1029,6 +1029,7 @@ document.addEventListener('DOMContentLoaded', function () {
                     ['event][meal_end_time]', 'meal end time'],
                     ['event][venue_name]', 'venue name'],
                     ['event][full_address]', 'full address'],
+                    ['event][google_maps_url]', 'Google Maps link'],
 
                     ['event][contacts][1][contact_name]', 'contact 1 name'],
                     ['event][contacts][1][contact_phone]', 'contact 1 phone'],

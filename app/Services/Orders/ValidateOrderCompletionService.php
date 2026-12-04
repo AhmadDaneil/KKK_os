@@ -84,6 +84,10 @@ class ValidateOrderCompletionService
                 $missing[] = "{$label}: Full address";
             }
 
+            if (! $event?->google_maps_url) {
+                $missing[] = "{$label}: Google Maps link";
+            }
+
             $contacts = $event?->contacts ?? collect();
 
             foreach ([1, 2, 3] as $contactNumber) {

@@ -701,6 +701,7 @@ class OrderProgressVisibilityTest extends TestCase
                     'meal_end_time' => '16:00',
                     'venue_name' => 'Dewan Ujian',
                     'full_address' => 'Alamat Ujian',
+                    'google_maps_url' => 'https://maps.app.goo.gl/example',
                     'contacts' => [
                         1 => ['contact_name' => 'Satu', 'contact_phone' => '0111111111'],
                         2 => ['contact_name' => 'Dua', 'contact_phone' => '0122222222'],
