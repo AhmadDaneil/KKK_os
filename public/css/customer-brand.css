@@ -2393,6 +2393,39 @@ body.brand-order-dashboard .design-code-picker-option span {
     font-weight: 700;
 }
 
+body.brand-order-dashboard .design-code-picker-thumbnail {
+    position: relative;
+    width: 38px;
+    height: 54px;
+    flex: 0 0 auto;
+    overflow: hidden;
+    border: 1px solid #ded5c1;
+    border-radius: 4px;
+    background: #fff;
+}
+
+body.brand-order-dashboard .design-code-picker-summary .design-code-picker-thumbnail {
+    width: 30px;
+    height: 40px;
+}
+
+body.brand-order-dashboard .design-code-picker-option .design-code-picker-thumbnail img,
+body.brand-order-dashboard .design-code-picker-summary .design-code-picker-thumbnail img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    border-radius: 0;
+    object-fit: fill;
+}
+
+body.brand-order-dashboard .design-code-picker-thumbnail .design-code-picker-thumbnail-photo {
+    object-fit: cover !important;
+    mask-size: 100% 100%;
+    mask-repeat: no-repeat;
+}
+
 html[data-customer-theme="dark"] body.brand-order-dashboard .design-code-picker-summary {
     border-color: #8c7546;
     color: #f4eddb;
@@ -2421,7 +2454,8 @@ html[data-customer-theme="dark"] body.brand-order-dashboard .design-code-picker-
 }
 
 html[data-customer-theme="dark"] body.brand-order-dashboard .design-code-picker-option img,
-html[data-customer-theme="dark"] body.brand-order-dashboard .design-code-picker-summary img {
+html[data-customer-theme="dark"] body.brand-order-dashboard .design-code-picker-summary img,
+html[data-customer-theme="dark"] body.brand-order-dashboard .design-code-picker-thumbnail {
     border-color: #8c7546;
 }
 
