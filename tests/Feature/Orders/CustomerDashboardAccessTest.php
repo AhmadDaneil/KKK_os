@@ -82,7 +82,7 @@ class CustomerDashboardAccessTest extends TestCase
             ->assertSee('data-preview-field="groom_display"', false)
             ->assertSee('data-preview-field="bride_display"', false)
             ->assertSee('data-preview-artwork-slot="card-back"', false)
-            ->assertSee('data-preview-artwork-slot="vip-card"', false)
+            ->assertDontSee('data-preview-artwork-slot="vip-card"', false)
             ->assertSee('CKD-008')
             ->assertSee('CKI-824')
             ->assertSee("const artworkThemes = new Set(['arch', 'cartoon', 'desa'", false)
@@ -95,12 +95,10 @@ class CustomerDashboardAccessTest extends TestCase
         foreach ($codeCounts as $theme => $count) {
             $codes = config("kingkadkahwin.design_codes.{$theme}");
             $this->assertCount($count, $codes);
-            $artworkSlots = $theme === 'PORTRAIT' ? [...$slots, 'vip-card'] : $slots;
-
             foreach ($codes as $code) {
                 $directory = public_path('images/designs/'.strtolower($theme).'/'.$code);
 
-                foreach ($artworkSlots as $slot) {
+                foreach ($slots as $slot) {
                     if (($missingArtwork[$code] ?? null) === $slot) {
                         continue;
                     }
