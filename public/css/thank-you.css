@@ -19,7 +19,14 @@ body {
     padding: 56px 0 72px;
 }
 
-.success-card { text-align: center; margin-bottom: 28px; }
+.success-card {
+    padding: clamp(28px, 6vw, 58px);
+    border: 1px solid #e4e0d6;
+    border-radius: 24px;
+    background: #fff;
+    box-shadow: 0 18px 55px rgba(52, 61, 56, .09);
+    text-align: center;
+}
 
 .success-icon {
     display: grid;
@@ -47,65 +54,34 @@ body {
 h1 { margin: 0; font-size: clamp(40px, 7vw, 64px); line-height: 1.05; }
 .success-message { max-width: 610px; margin: 16px auto 0; color: #66706b; line-height: 1.65; }
 
-.order-card {
-    padding: clamp(24px, 5vw, 42px);
-    border: 1px solid #e4e0d6;
-    border-radius: 24px;
-    background: #fff;
-    box-shadow: 0 18px 55px rgba(52, 61, 56, .09);
+.thank-you-actions {
+    display: flex;
+    justify-content: center;
+    gap: 14px;
+    margin-top: 32px;
 }
 
-.section-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 20px; }
-.section-heading h2 { margin: 0; font-size: clamp(24px, 4vw, 34px); }
-
-.confirmed-badge {
-    padding: 8px 12px;
-    border-radius: 999px;
-    color: #17633b;
-    background: #e5f5ea;
-    font-size: 13px;
-    font-weight: 800;
-    white-space: nowrap;
-}
-
-.summary-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 22px 30px;
-    margin: 32px 0;
-    padding: 28px 0;
-    border-top: 1px solid #ece8df;
-    border-bottom: 1px solid #ece8df;
-}
-
-dl, dd { margin: 0; }
-dt { margin-bottom: 6px; color: #7a827e; font-size: 13px; }
-dd { font-weight: 700; overflow-wrap: anywhere; }
-
-.package-list { display: grid; gap: 14px; }
-.package-summary { padding: 20px; border-radius: 16px; background: #f7f8f6; }
-.package-summary h3 { margin: 0 0 16px; }
-.package-summary dl { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
-
+.invoice-button,
 .progress-button {
-    display: block;
-    width: 100%;
-    margin-top: 30px;
-    padding: 16px 22px;
+    display: inline-block;
+    min-width: 190px;
+    padding: 15px 22px;
     border-radius: 12px;
-    color: #fff;
-    background: #237a4b;
     font-weight: 800;
     text-align: center;
     text-decoration: none;
     transition: background .2s ease, transform .2s ease;
 }
 
+.invoice-button { border: 1px solid #237a4b; color: #237a4b; background: #fff; }
+.progress-button { border: 1px solid #237a4b; color: #fff; background: #237a4b; }
+.invoice-button:hover { background: #eaf5ed; transform: translateY(-1px); }
 .progress-button:hover { background: #19643c; transform: translateY(-1px); }
+.invoice-button:focus-visible,
 .progress-button:focus-visible { outline: 3px solid #9bd5b4; outline-offset: 3px; }
 
 @media (max-width: 640px) {
     .thank-you-page { padding-top: 36px; }
-    .section-heading { align-items: flex-start; flex-direction: column; }
-    .summary-grid, .package-summary dl { grid-template-columns: 1fr; }
+    .thank-you-actions { flex-direction: column; }
+    .invoice-button, .progress-button { width: 100%; }
 }

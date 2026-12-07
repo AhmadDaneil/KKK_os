@@ -15,6 +15,7 @@ use App\Http\Controllers\CustomerCourierProofController;
 use App\Http\Controllers\CustomerDashboardAccessController;
 use App\Http\Controllers\CustomerDashboardController;
 use App\Http\Controllers\CustomerDepositReceiptController;
+use App\Http\Controllers\CustomerInvoiceDownloadController;
 use App\Http\Controllers\CustomerOrderConfirmController;
 use App\Http\Controllers\CustomerOrderDraftController;
 use App\Http\Controllers\CustomerOrderReviewController;
@@ -309,6 +310,9 @@ Route::get(
     '/order/{orderId}/thank-you',
     [CustomerOrderThankYouController::class, 'show']
 )->name('orders.thank-you.show');
+
+Route::get('/order/{orderId}/invoice/download', [CustomerInvoiceDownloadController::class, 'download'])
+    ->name('orders.invoice.download');
 
 /*
 |--------------------------------------------------------------------------
