@@ -4,11 +4,14 @@ namespace Tests\Unit\Orders;
 
 use App\Models\Order;
 use App\Services\Orders\BuildCustomerProgressService;
+use Illuminate\Foundation\Testing\RefreshDatabase;
 use PHPUnit\Framework\Attributes\DataProvider;
-use PHPUnit\Framework\TestCase;
+use Tests\TestCase;
 
 class BuildCustomerProgressServiceTest extends TestCase
 {
+    use RefreshDatabase;
+
     #[DataProvider('progressStatuses')]
     public function test_status_maps_to_expected_percentage_and_colour(
         string $status,
