@@ -112,68 +112,57 @@ class BuildCustomerProgressService
         $currentStage = match ($status) {
             'BOOKING_PENDING' => 0,
             'BOOKED', 'DEPOSIT_PAID', 'DETAILS_INCOMPLETE', 'DETAILS_CONFIRMED' => 1,
-            'READY_FOR_DESIGN', 'DESIGN_IN_PROGRESS', 'DESIGN_READY', 'CORRECTION_REQUESTED' => 2,
-            'DESIGN_APPROVED', 'BALANCE_PENDING' => 3,
-            'PAID', 'READY_FOR_PRINT', 'PRINTING' => 4,
-            'PRINTED', 'READY_FOR_PACKING', 'PACKING', 'PACKED', 'READY_FOR_FULFILMENT' => 5,
-            'READY_FOR_PICKUP', 'SHIPPED' => 6,
-            'COMPLETED', 'ARCHIVED' => 7,
+            'READY_FOR_DESIGN', 'DESIGN_IN_PROGRESS', 'DESIGN_READY', 'CORRECTION_REQUESTED' => 1,
+            'DESIGN_APPROVED', 'BALANCE_PENDING' => 2,
+            'PAID', 'READY_FOR_PRINT', 'PRINTING' => 3,
+            'PRINTED', 'READY_FOR_PACKING', 'PACKING', 'PACKED', 'READY_FOR_FULFILMENT' => 4,
+            'READY_FOR_PICKUP', 'SHIPPED' => 5,
+            'COMPLETED', 'ARCHIVED' => 6,
             default => null,
         };
 
         $stageLabels = app()->bound('translator')
             ? __('ui.stages')
-            : ['Order', 'Details', 'Design', 'Balance Payment', 'Printing', 'Packing', 'Delivery / Pickup', 'Complete'];
+            : ['Order', 'Details', 'Balance Payment', 'Printing', 'Packing', 'Delivery / Pickup', 'Complete'];
 
-        $designDays = $currentStage === 2 ? $this->elapsedStageDays($this->designStartedAt($order)) : null;
-        $productionDays = $currentStage === 4 ? $this->elapsedStageDays($this->productionStartedAt($order)) : null;
+        $productionDays = $currentStage === 3 ? $this->elapsedWorkingDays($this->productionStartedAt($order)) : null;
 
         return collect([
             ['label' => 'Order', 'description' => 'Order received'],
             ['label' => 'Details', 'description' => 'Details confirmed'],
-            ['label' => 'Design', 'description' => 'Design being prepared'],
             ['label' => 'Balance Payment', 'description' => 'Full payment'],
             ['label' => 'Printing', 'description' => 'Cards printed'],
             ['label' => 'Packing', 'description' => 'Cards packed'],
             ['label' => 'Delivery / Pickup', 'description' => 'Shipped or collected'],
             ['label' => 'Complete', 'description' => 'Order complete'],
-        ])->map(function (array $stage, int $index) use ($currentStage, $stageLabels, $designDays, $productionDays) {
+        ])->map(function (array $stage, int $index) use ($currentStage, $stageLabels, $productionDays) {
             $stage['label'] = $stageLabels[$index];
             $stage['number'] = $index + 1;
             $stage['state'] = match (true) {
                 $currentStage === null => 'pending',
-                $currentStage === 7 && $index === 7 => 'complete',
+                $currentStage === 6 && $index === 6 => 'complete',
                 $index < $currentStage => 'complete',
                 $index === $currentStage => 'current',
                 default => 'pending',
             };
 
-            $elapsedDays = match ($index) {
-                2 => $designDays,
-                4 => $productionDays,
-                default => null,
-            };
-
-            if ($stage['state'] === 'current' && $elapsedDays !== null) {
+            if ($stage['state'] === 'current' && $index === 3) {
+                $elapsedDays = $productionDays ?? 0;
                 $stage['day_counter'] = [
                     'day' => $elapsedDays,
-                    'min' => $index === 2 ? 1 : 7,
-                    'max' => $index === 2 ? 7 : 14,
+                    'min' => 7,
+                    'max' => 14,
+                    'percentage' => (int) round(min($elapsedDays, 14) / 14 * 100),
+                    'tone' => match (true) {
+                        $elapsedDays <= 4 => 'red',
+                        $elapsedDays <= 10 => 'yellow',
+                        default => 'green',
+                    },
                 ];
             }
 
             return $stage;
         })->all();
-    }
-
-    private function designStartedAt(Order $order): ?string
-    {
-        $startedAt = $order->statusEvents()
-            ->where('to_status', 'READY_FOR_DESIGN')
-            ->orderBy('occurred_at')
-            ->value('occurred_at');
-
-        return $startedAt ?? $order->designJobs()->min('created_at');
     }
 
     private function productionStartedAt(Order $order): ?string
@@ -199,14 +188,25 @@ class BuildCustomerProgressService
         return $startedAt ?? $order->printJobs()->min('created_at');
     }
 
-    private function elapsedStageDays(?string $startedAt): ?int
+    private function elapsedWorkingDays(?string $startedAt): ?int
     {
         if ($startedAt === null || trim($startedAt) === '') {
             return null;
         }
 
-        $startDate = Carbon::parse($startedAt)->startOfDay();
+        $timezone = config('app.display_timezone', 'Asia/Kuala_Lumpur');
+        $startDate = Carbon::parse($startedAt, config('app.timezone', 'UTC'))
+            ->timezone($timezone)
+            ->startOfDay();
+        $today = now()->timezone($timezone)->startOfDay();
+        $workingDays = 0;
 
-        return max(1, (int) $startDate->diffInDays(now()->startOfDay()) + 1);
+        for ($date = $startDate->copy(); $date->lessThanOrEqualTo($today); $date->addDay()) {
+            if ($date->isWeekday()) {
+                $workingDays++;
+            }
+        }
+
+        return $workingDays;
     }
 }
