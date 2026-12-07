@@ -15,6 +15,7 @@
     <link rel="stylesheet" href="{{ asset('css/customer-rusty-layout.css') }}?v={{ filemtime(public_path('css/customer-rusty-layout.css')) }}">
     <link rel="stylesheet" href="{{ asset('css/customer-event-titles.css') }}?v={{ filemtime(public_path('css/customer-event-titles.css')) }}">
     <link rel="stylesheet" href="{{ asset('css/printing-day-progress.css') }}?v={{ filemtime(public_path('css/printing-day-progress.css')) }}">
+    <link rel="stylesheet" href="{{ asset('css/customer-preview-outline.css') }}?v={{ filemtime(public_path('css/customer-preview-outline.css')) }}">
 </head>
 <body class="brand-order-dashboard">
 <main>
