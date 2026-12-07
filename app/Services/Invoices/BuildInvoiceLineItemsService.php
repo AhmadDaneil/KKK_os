@@ -13,10 +13,31 @@ class BuildInvoiceLineItemsService
     /** @return list<array{description: string, quantity: int, unit_price: float, line_total: float, side: string|null}> */
     public function build(Order $order, Invoice $invoice): array
     {
+        return $this->buildRows(
+            $order,
+            (float) $invoice->subtotal,
+            (float) $invoice->postage_amount,
+            (float) $invoice->discount_amount,
+        );
+    }
+
+    /**
+     * @param  array{package_amount: string, postage_amount: string}  $quote
+     * @return list<array{description: string, quantity: int, unit_price: float, line_total: float, side: string|null}>
+     */
+    public function buildFromQuote(Order $order, array $quote): array
+    {
+        return $this->buildRows($order, (float) $quote['package_amount'], (float) $quote['postage_amount'], 0, true);
+    }
+
+    /** @return list<array{description: string, quantity: int, unit_price: float, line_total: float, side: string|null}> */
+    private function buildRows(Order $order, float $packageFallback, float $postageAmount, float $discountAmount, bool $useQuotedPackageAmount = false): array
+    {
+        $order->loadMissing(['items', 'packageSides']);
         $rows = [];
         $packageItems = $order->items->where('item_type', 'PACKAGE');
-        $packageTotal = $packageItems->isEmpty()
-            ? (float) $invoice->subtotal
+        $packageTotal = $useQuotedPackageAmount || $packageItems->isEmpty()
+            ? $packageFallback
             : (float) $packageItems->sum('line_total');
         $packageUnits = max(1, (int) $order->package_count);
         $packageDescription = $this->packageName($order);
@@ -69,20 +90,19 @@ class BuildInvoiceLineItemsService
             );
         }
 
-        if ((float) $invoice->postage_amount > 0) {
+        if ($postageAmount > 0) {
             $deliveryItem = $order->items->firstWhere('item_type', 'DELIVERY');
             $postageQuote = $this->postage->quote($order);
             $rows[] = $this->row(
                 (string) ($deliveryItem?->description ?: $postageQuote['description']),
                 1,
-                (float) $invoice->postage_amount,
-                (float) $invoice->postage_amount,
+                $postageAmount,
+                $postageAmount,
             );
         }
 
-        if ((float) $invoice->discount_amount > 0) {
+        if ($discountAmount > 0) {
             $discountItem = $order->items->firstWhere('item_type', 'DISCOUNT');
-            $discountAmount = (float) $invoice->discount_amount;
             $rows[] = $this->row(
                 (string) ($discountItem?->description ?: 'Discount'),
                 1,

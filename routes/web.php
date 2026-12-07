@@ -281,6 +281,11 @@ Route::get('/order/{orderId}/order-id', function (string $orderId) {
 
 Route::get(
     '/order/{orderId}/review',
+    fn (string $orderId) => redirect()->route('orders.review.show', ['orderId' => $orderId])
+)->name('orders.review.legacy');
+
+Route::get(
+    '/order/{orderId}/summary',
     [CustomerOrderReviewController::class, 'show']
 )->name('orders.review.show');
 

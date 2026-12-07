@@ -38,6 +38,8 @@ class BuildFinalReviewService
             'pricing' => [
                 'currency' => $pricing['currency'],
                 'package_amount' => $pricing['package_amount'],
+                'add_on_amount' => $pricing['add_on_amount'],
+                'subtotal_amount' => $pricing['subtotal_amount'],
                 'postage_amount' => $pricing['postage_amount'],
                 'delivery_label' => $pricing['delivery']['region_label'],
                 'total_amount' => $pricing['total_amount'],

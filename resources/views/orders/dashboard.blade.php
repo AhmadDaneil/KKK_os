@@ -818,7 +818,7 @@
                 id="review-order-link"
                 href="{{ route('orders.review.show', ['orderId' => $order->order_id]) }}"
             >
-                Review Details & Continue
+                View Order Summary & Continue
             </a>
         @endunless
     </div>
@@ -1503,7 +1503,7 @@ document.addEventListener('DOMContentLoaded', function () {
                     .catch(function () {
                         reviewLink.removeAttribute('aria-disabled');
                         reviewLink.classList.remove('is-loading');
-                        reviewLink.textContent = 'Review Details & Continue';
+                        reviewLink.textContent = 'View Order Summary & Continue';
                     });
             });
         }

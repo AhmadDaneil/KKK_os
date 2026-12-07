@@ -1,0 +1,142 @@
+:root {
+    font-family: Arial, Helvetica, sans-serif;
+    color: #24343a;
+}
+
+* { box-sizing: border-box; }
+
+body.brand-customer-flow {
+    margin: 0;
+    background: #f4f0e8;
+    color: #24343a;
+    line-height: 1.45;
+}
+
+.order-summary-page {
+    width: min(960px, calc(100% - 32px));
+    margin: 32px auto 64px;
+}
+
+.summary-eyebrow {
+    margin: 0 0 12px;
+    color: #806536;
+    font-size: .78rem;
+    font-weight: 800;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+}
+
+.summary-document,
+.summary-action-panel {
+    background: #fff;
+    border: 1px solid #dfd8ca;
+    border-radius: 12px;
+    box-shadow: 0 7px 24px #27382c0d;
+}
+
+.summary-document { padding: 34px 38px 24px; }
+
+.summary-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 24px;
+    border-bottom: 2px solid #a9823f;
+    padding-bottom: 16px;
+}
+
+.summary-brand {
+    color: #213c35;
+    font-size: 1.45rem;
+    font-weight: 800;
+    letter-spacing: .04em;
+}
+
+.summary-company-details {
+    max-width: 350px;
+    margin-top: 6px;
+    color: #65716e;
+    font-size: .83rem;
+}
+
+.summary-heading { text-align: right; font-size: .85rem; }
+.summary-heading h1 { margin: 0 0 8px; color: #213c35; font-size: clamp(1.5rem, 3vw, 2.1rem); letter-spacing: .02em; }
+.summary-heading strong { margin-left: 8px; }
+.summary-status { margin: 16px 0 22px; color: #42544f; font-size: .9rem; }
+.summary-status span { margin: 0 9px; color: #b4aca0; }
+
+.summary-columns,
+.summary-bottom {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 28px;
+}
+
+.summary-columns { margin-bottom: 22px; }
+.summary-section-label { margin: 0 0 9px; color: #96703d; font-size: .79rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+.summary-facts { display: grid; grid-template-columns: 100px minmax(0, 1fr); gap: 4px 10px; margin: 0; font-size: .86rem; }
+.summary-facts dt { color: #6b7473; }
+.summary-facts dd { margin: 0; overflow-wrap: anywhere; }
+
+.summary-table-scroll { overflow-x: auto; }
+.summary-lines { width: 100%; min-width: 580px; border-collapse: collapse; table-layout: fixed; font-size: .83rem; }
+.summary-lines th { padding: 7px 8px; background: #29434b; color: #fff; text-align: left; }
+.summary-lines td { padding: 6px 8px; border-bottom: 1px solid #dce2df; vertical-align: top; overflow-wrap: anywhere; }
+.summary-lines th:first-child { width: 7%; }
+.summary-lines th:nth-child(2) { width: 43%; }
+.summary-lines th:nth-child(3) { width: 12%; }
+.summary-lines th:nth-child(4) { width: 18%; }
+.summary-lines th:nth-child(5) { width: 20%; }
+.summary-lines th:nth-child(n+3), .summary-lines td:nth-child(n+3) { text-align: right; }
+.summary-muted { color: #65716e; }
+
+.summary-bottom { align-items: start; margin-top: 22px; }
+.summary-payment-details { padding: 16px; background: #f3f5f3; border-radius: 6px; }
+.summary-payment-details .summary-facts { grid-template-columns: 112px minmax(0, 1fr); }
+.summary-payment-details p { margin: 10px 0 0; color: #65716e; font-size: .8rem; }
+.summary-totals { width: 100%; border-collapse: collapse; font-size: .86rem; }
+.summary-totals th, .summary-totals td { padding: 7px 9px; }
+.summary-totals th { text-align: left; font-weight: 400; }
+.summary-totals td { text-align: right; white-space: nowrap; }
+.summary-total { background: #29434b; color: #fff; font-size: 1rem; font-weight: 800; }
+.summary-total th { font-weight: 800; }
+.summary-balance { border-top: 1px solid #a9823f; color: #806536; font-size: 1rem; font-weight: 800; }
+.summary-balance th { font-weight: 800; }
+
+.summary-extra-details { margin-top: 26px; padding: 13px 16px; border: 1px solid #dce2df; border-radius: 6px; }
+.summary-extra-details summary { cursor: pointer; color: #29434b; font-weight: 700; }
+.summary-extra-details section { margin-top: 20px; }
+.summary-extra-details h3 { margin: 0 0 10px; font-size: 1rem; }
+.summary-extra-details .summary-facts { grid-template-columns: 160px minmax(0, 1fr); }
+.summary-footer { margin-top: 24px; padding-top: 12px; border-top: 1px solid #dce2df; color: #78817f; font-size: .78rem; }
+
+.summary-action-panel { margin-top: 18px; padding: 24px 28px; }
+.summary-action-panel h2 { margin: 0 0 8px; font-size: 1.2rem; }
+.summary-action-panel p { margin: 0 0 17px; }
+.summary-payment-actions, .summary-actions, .summary-dialog-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.summary-payment-actions form { margin: 0; }
+.summary-actions { justify-content: space-between; }
+.summary-actions a { color: #735926; font-weight: 700; }
+.summary-primary-button { padding: 11px 17px; border: 0; border-radius: 7px; background: #29434b; color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
+.summary-primary-button:hover:not(:disabled) { background: #1b3037; }
+.summary-primary-button:disabled { cursor: not-allowed; opacity: .5; }
+.summary-payment-confirmed { margin: 18px 0; padding: 13px 18px; border: 1px solid #a3c6ad; border-radius: 8px; background: #eaf5ed; color: #245537; font-weight: 700; }
+.summary-alert { padding: 12px 15px; border: 1px solid #e6b0a3; border-radius: 7px; background: #fff2ef; color: #853b2d; }
+.summary-alert ul { margin: 7px 0 0; }
+.summary-confirmation-dialog { width: min(460px, calc(100% - 28px)); padding: 25px; border: 1px solid #dfd8ca; border-radius: 10px; box-shadow: 0 18px 60px #17212b40; }
+.summary-confirmation-dialog::backdrop { background: #17212b88; }
+.summary-confirmation-dialog h2 { margin: 0 0 8px; font-size: 1.25rem; }
+.summary-dialog-actions { justify-content: flex-end; margin-top: 20px; }
+.summary-dialog-actions button:not(.summary-primary-button) { padding: 10px 13px; border: 1px solid #c5c8c2; border-radius: 7px; background: #fff; font: inherit; cursor: pointer; }
+
+@media (max-width: 700px) {
+    .order-summary-page { width: min(100% - 20px, 600px); margin-top: 16px; }
+    .summary-document { padding: 22px 17px; }
+    .summary-header, .summary-columns, .summary-bottom { display: block; }
+    .summary-heading { margin-top: 22px; text-align: left; }
+    .summary-columns section + section { margin-top: 22px; }
+    .summary-bottom .summary-totals { margin-top: 18px; }
+    .summary-action-panel { padding: 20px 17px; }
+    .summary-actions { align-items: stretch; }
+    .summary-actions a, .summary-actions button { width: 100%; text-align: center; }
+}
