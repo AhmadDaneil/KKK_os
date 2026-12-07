@@ -15,7 +15,7 @@ class CustomerOrderReviewController extends Controller
 
         if ($order->status !== 'DETAILS_INCOMPLETE') {
             return redirect()->route('orders.dashboard', [
-            'orderId' => $order->order_id,
+                'orderId' => $order->order_id,
             ]);
         }
         $validation = $validator->validate($order);
@@ -28,6 +28,10 @@ class CustomerOrderReviewController extends Controller
         return view('orders.final-review', [
             'order' => $order,
             'review' => $review->build($order),
+            'confirmationAcknowledgements' => $request->session()->get(
+                'customer_order_confirmation_acknowledgements:'.$order->order_id,
+                [],
+            ),
         ]);
     }
 }

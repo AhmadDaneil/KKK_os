@@ -149,6 +149,66 @@ label {
     margin-top: 0.2rem;
 }
 
+.customer-confirmation-card {
+    margin: 24px 0;
+    padding: clamp(18px, 4vw, 28px);
+    border: 1px solid #e2d2b2;
+    border-radius: 18px;
+    background: #fffdfa;
+    box-shadow: 0 8px 28px rgba(43, 57, 49, 0.05);
+}
+
+.customer-confirmation-card h2 {
+    margin: 0 0 1rem;
+    color: #302719;
+}
+
+.customer-confirmation-note {
+    margin: 0 0 1rem;
+    padding: 1rem;
+    border-radius: 10px;
+    background: #f8f4e9;
+    color: #514638;
+}
+
+.customer-confirmation-card .confirmation-checkbox {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.85rem;
+    margin: 0.75rem 0;
+    padding: 1rem;
+    border: 1px solid #e2d2b2;
+    border-radius: 10px;
+    background: #faf7ef;
+    color: #302719;
+    font-weight: 700;
+    line-height: 1.55;
+    cursor: pointer;
+}
+
+.customer-confirmation-card .confirmation-checkbox input {
+    flex: 0 0 auto;
+    width: 1.2rem;
+    height: 1.2rem;
+    margin: 0.15rem 0 0;
+    accent-color: #805d25;
+    cursor: pointer;
+}
+
+.customer-confirmation-card .confirmation-checkbox:has(input:checked) {
+    border-color: #b88c43;
+    background: #f8f0dc;
+}
+
+.customer-confirmation-card .confirmation-checkbox:focus-within {
+    outline: 3px solid rgba(128, 93, 37, 0.16);
+    outline-offset: 2px;
+}
+
+.confirmation-acknowledgement-error {
+    margin: -0.35rem 0 0.75rem 3rem;
+}
+
 .courier-details {
     margin-top: 1.25rem;
 }

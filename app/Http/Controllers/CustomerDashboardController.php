@@ -146,6 +146,10 @@ class CustomerDashboardController extends Controller
             'progress' => $customerProgress->build($order),
             'quantityOptions' => $quantityOptions,
             'validQuantityPairs' => $validQuantityPairs,
+            'confirmationAcknowledgements' => $request->session()->get(
+                'customer_order_confirmation_acknowledgements:'.$order->order_id,
+                [],
+            ),
         ]);
     }
 

@@ -20,6 +20,10 @@
             'PICKUP' => 'Self Pickup at KKK',
             default => $review['fulfilment']['method'] ?? '-',
         };
+
+        $confirmationAcknowledgements = $confirmationAcknowledgements ?? [];
+        $hasConfirmedAcknowledgements = ($confirmationAcknowledgements['responsibility_acknowledged'] ?? false)
+            && ($confirmationAcknowledgements['post_confirmation_liability_acknowledged'] ?? false);
     @endphp
 
     <main class="final-review-page">
@@ -358,47 +362,24 @@
             <h2>Final Confirmation</h2>
 
             <p class="confirmation-note">
-                After confirmation, these order details can no longer be edited by the customer.
-                Make sure all names, dates, times, addresses, design choices and phone numbers are correct.
+                You confirmed that these details are correct on the order information page. Confirming below will lock the order details from further customer edits.
             </p>
 
             <form id="final-confirmation-form" method="POST" action="{{ route('orders.confirm.store', ['orderId' => $review['order_id']]) }}">
                 @csrf
+                <input type="hidden" name="responsibility_acknowledged" value="{{ ($confirmationAcknowledgements['responsibility_acknowledged'] ?? false) ? '1' : '0' }}">
+                <input type="hidden" name="post_confirmation_liability_acknowledged" value="{{ ($confirmationAcknowledgements['post_confirmation_liability_acknowledged'] ?? false) ? '1' : '0' }}">
 
-                <label class="confirmation-checkbox">
-                    <input
-                        type="checkbox"
-                        name="responsibility_acknowledged"
-                        value="1"
-                        required
-                        @checked(old('responsibility_acknowledged'))
-                    >
-                    <span>
-                        I have reviewed all the details above and confirm that they are correct.
-                    </span>
-                </label>
-                @error('responsibility_acknowledged')<p class="field-error" role="alert">{{ $message }}</p>@enderror
-
-                <label class="confirmation-checkbox">
-                    <input
-                        type="checkbox"
-                        name="post_confirmation_liability_acknowledged"
-                        value="1"
-                        required
-                        @checked(old('post_confirmation_liability_acknowledged'))
-                    >
-                    <span>
-                        I understand and agree that KingKadKahwin is not responsible for errors in the information found after this final confirmation.
-                    </span>
-                </label>
-                @error('post_confirmation_liability_acknowledged')<p class="field-error" role="alert">{{ $message }}</p>@enderror
+                @unless ($hasConfirmedAcknowledgements)
+                    <p class="field-error" role="alert">Return to the order information page and confirm both statements below Delivery / Pickup before continuing.</p>
+                @endunless
 
                 <div class="review-actions">
                     <a class="back-link" href="{{ route('orders.dashboard', ['orderId' => $review['order_id']]) }}">
                         Back & Edit Details
                     </a>
 
-                    <button id="final-confirmation-submit" class="confirm-button" type="submit">
+                    <button id="final-confirmation-submit" class="confirm-button" type="submit" @disabled(! $hasConfirmedAcknowledgements)>
                         Confirm Order Details
                     </button>
                 </div>

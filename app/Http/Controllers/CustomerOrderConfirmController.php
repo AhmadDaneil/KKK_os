@@ -26,7 +26,7 @@ class CustomerOrderConfirmController extends Controller
         SynchronizeOrderFinancialsService $financials,
         AdvancePaidConfirmedOrderToDesignService $designReadiness,
     ) {
-        $validated = $request->validate([
+        $request->validate([
             'responsibility_acknowledged' => ['required', 'accepted'],
             'post_confirmation_liability_acknowledged' => ['required', 'accepted'],
         ], [
@@ -35,6 +35,26 @@ class CustomerOrderConfirmController extends Controller
         ]);
 
         $order = $access->resolve($request, $orderId);
+        $confirmationSessionKey = 'customer_order_confirmation_acknowledgements:'.$order->order_id;
+
+        if ($request->session()->has($confirmationSessionKey)) {
+            $confirmationAcknowledgements = $request->session()->get($confirmationSessionKey, []);
+            $acknowledgementErrors = [];
+
+            if (! ($confirmationAcknowledgements['responsibility_acknowledged'] ?? false)) {
+                $acknowledgementErrors['responsibility_acknowledged'] = 'You must confirm that you have reviewed all details.';
+            }
+
+            if (! ($confirmationAcknowledgements['post_confirmation_liability_acknowledged'] ?? false)) {
+                $acknowledgementErrors['post_confirmation_liability_acknowledged'] = 'You must agree to the post-confirmation liability statement.';
+            }
+
+            if ($acknowledgementErrors !== []) {
+                return redirect()->route('orders.dashboard', ['orderId' => $order->order_id])
+                    ->withErrors($acknowledgementErrors);
+            }
+        }
+
         if ($order->booking_payment_status !== 'PAID') {
             throw ValidationException::withMessages([
                 'payment' => 'The booking payment must succeed before final confirmation.',
@@ -68,6 +88,8 @@ class CustomerOrderConfirmController extends Controller
                 'order_id' => $order->id,
             ]);
         }
+
+        $request->session()->forget($confirmationSessionKey);
 
         return redirect()->route('orders.thank-you.show', ['orderId' => $order->order_id])
             ->with('success', 'The order details have been confirmed.');

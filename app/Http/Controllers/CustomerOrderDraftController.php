@@ -136,9 +136,13 @@ class CustomerOrderDraftController extends Controller
             'fulfilment.recipient_name' => ['nullable', 'string', 'max:255'],
             'fulfilment.recipient_phone' => ['nullable', 'string', 'regex:/^01\d{8,9}$/'],
             'fulfilment.shipping_address' => ['nullable', 'string', 'max:2000'],
+            'responsibility_acknowledged' => ['sometimes', 'accepted'],
+            'post_confirmation_liability_acknowledged' => ['sometimes', 'accepted'],
         ], [
             'sides.*.event.contacts.*.contact_phone.regex' => 'The phone number must contain 10 or 11 digits and start with 01.',
             'fulfilment.recipient_phone.regex' => 'The phone number must contain 10 or 11 digits and start with 01.',
+            'responsibility_acknowledged.accepted' => 'You must confirm that you have reviewed all details.',
+            'post_confirmation_liability_acknowledged.accepted' => 'You must agree to the post-confirmation liability statement.',
         ]);
 
         if ($needsSinglePackageSide) {
@@ -178,7 +182,20 @@ class CustomerOrderDraftController extends Controller
             unset($validated['sides'][$side]['design']['card_title_choice']);
         }
 
+        $confirmationAcknowledgements = [
+            'responsibility_acknowledged' => (bool) ($validated['responsibility_acknowledged'] ?? false),
+            'post_confirmation_liability_acknowledged' => (bool) ($validated['post_confirmation_liability_acknowledged'] ?? false),
+        ];
+        unset(
+            $validated['responsibility_acknowledged'],
+            $validated['post_confirmation_liability_acknowledged'],
+        );
+
         $saveDraft->save($order, $validated);
+        $request->session()->put(
+            'customer_order_confirmation_acknowledgements:'.$order->order_id,
+            $confirmationAcknowledgements,
+        );
 
         if ($request->expectsJson()) {
             return response()->json([
