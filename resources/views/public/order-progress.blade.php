@@ -76,7 +76,7 @@
                 @if (($orderStatus ?? null) === 'DESIGN_APPROVED' || ! empty($balance) || ($canPayAdditionalBalance ?? false))
                     <section id="balance-payment" class="balance-payment-card" data-status="{{ strtolower($balance['status'] ?? 'new') }}">
                         <div class="balance-payment-heading">
-                            <div><small>REMAINING BALANCE</small><h4>Order balance due</h4></div>
+                            <div><small>REMAINING BALANCE</small><h4>{{ ($balance['status'] ?? null) === 'PAID' ? 'Balance paid' : 'Order balance due' }}</h4></div>
                             @if ((float) ($balanceAmount ?? 0) > 0)<strong>RM {{ number_format((float) $balanceAmount, 2) }}</strong>@endif
                         </div>
 
