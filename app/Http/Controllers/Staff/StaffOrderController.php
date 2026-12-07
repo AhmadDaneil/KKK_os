@@ -50,7 +50,16 @@ class StaffOrderController extends Controller
         $this->applyWorkstream($query, $workstream);
         $this->applyFilters($query, $request, $user);
 
-        if ($user->hasStaffRole(User::ROLE_DESIGNER)) {
+        if ($user->isAdmin()) {
+            $query->with([
+                'designJobs' => fn (HasMany $jobQuery) => $jobQuery
+                    ->whereIn('status', ['READY_FOR_DESIGN', 'DESIGN_IN_PROGRESS', 'CORRECTION_REQUESTED'])
+                    ->select(['id', 'order_id', 'status', 'assigned_at', 'started_at']),
+                'printJobs' => fn (HasMany $jobQuery) => $jobQuery
+                    ->whereIn('status', ['WAITING_FOR_PAYMENT', 'READY_FOR_PRINT', 'PRINTING'])
+                    ->select(['id', 'order_id', 'status', 'assigned_at', 'started_at']),
+            ]);
+        } elseif ($user->hasStaffRole(User::ROLE_DESIGNER)) {
             $query->with(['designJobs' => fn (HasMany $jobQuery) => $jobQuery
                 ->where('assigned_user_id', $user->id)
                 ->whereIn('status', ['READY_FOR_DESIGN', 'DESIGN_IN_PROGRESS', 'CORRECTION_REQUESTED'])

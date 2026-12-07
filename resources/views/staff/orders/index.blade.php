@@ -20,7 +20,7 @@
     $isDesignerStaff = auth()->user()->hasStaffRole(\App\Models\User::ROLE_DESIGNER);
     $isDesignerQueue = ! $isAdminPortal && $isDesignerStaff && $workstream === 'design';
     $isProductionStaff = auth()->user()->hasStaffRole(\App\Models\User::ROLE_PRODUCTION);
-    $showWorkDuration = $isDesignerStaff || $isProductionStaff;
+    $showWorkDuration = $isAdminPortal || $isDesignerStaff || $isProductionStaff;
     $attentionLabels = [
         'pending_payment' => 'Pending Payments',
         'pending_orders' => 'Pending Orders',
@@ -193,8 +193,18 @@
             <div id="staff-order-list" class="staff-order-list">
                 @forelse ($orders as $order)
                     @php
+                        $adminDesignDuration = $isAdminPortal && (
+                            $workstream === 'design'
+                                || ($workstream === null && in_array($order->status, ['DETAILS_CONFIRMED', 'READY_FOR_DESIGN', 'DESIGN_IN_PROGRESS', 'DESIGN_READY', 'CORRECTION_REQUESTED'], true))
+                        );
+                        $adminProductionDuration = $isAdminPortal && (
+                            $workstream === 'printing'
+                                || ($workstream === null && in_array($order->status, ['PAID', 'READY_FOR_PRINT', 'PRINTING'], true))
+                        );
                         $durationJobs = $showWorkDuration
-                            ? ($isDesignerStaff ? $order->designJobs : $order->printJobs)
+                            ? (($isDesignerStaff || $adminDesignDuration)
+                                ? $order->designJobs
+                                : (($isProductionStaff || $adminProductionDuration) ? $order->printJobs : collect()))
                             : collect();
                         $durationStartedAt = $durationJobs
                             ->map(fn ($job) => $job->started_at)
