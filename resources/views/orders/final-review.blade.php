@@ -14,13 +14,16 @@
     @php
         $secondCouple = $review['second_couple'] ?? [];
         $hasSecondCouple = collect($secondCouple)->filter(fn ($value) => filled($value))->isNotEmpty();
-        $isFullTestPayment = $order->source === 'TEST' && $order->payment_plan === 'FULL';
 
         $fulfilmentLabel = match ($review['fulfilment']['method'] ?? null) {
             'COURIER' => 'Post / Courier',
             'PICKUP' => 'Self Pickup at KKK',
             default => $review['fulfilment']['method'] ?? '-',
         };
+
+        $confirmationAcknowledgements = $confirmationAcknowledgements ?? [];
+        $hasConfirmedAcknowledgements = ($confirmationAcknowledgements['responsibility_acknowledged'] ?? false)
+            && ($confirmationAcknowledgements['post_confirmation_liability_acknowledged'] ?? false);
     @endphp
 
     <main class="final-review-page">
@@ -287,82 +290,12 @@
             </div>
         </section>
 
-<section class="review-card confirmation-card">
-            <h2>Final Confirmation</h2>
-
-            <p class="confirmation-note">
-                After confirmation, these order details can no longer be edited by the customer.
-                Make sure all names, dates, times, addresses, design choices and phone numbers are correct.
-            </p>
-
-            @if ($isFullTestPayment && $order->booking_payment_status !== 'PAID')
-                <label class="confirmation-checkbox">
-                    <input
-                        type="checkbox"
-                        name="responsibility_acknowledged"
-                        value="1"
-                        form="full-payment-form"
-                        required
-                        @checked(old('responsibility_acknowledged'))
-                    >
-                    <span>
-                        I have reviewed all the details above and confirm that they are correct.
-                    </span>
-                </label>
-                @error('responsibility_acknowledged')<p class="field-error" role="alert">{{ $message }}</p>@enderror
-
-                <label class="confirmation-checkbox">
-                    <input
-                        type="checkbox"
-                        name="post_confirmation_liability_acknowledged"
-                        value="1"
-                        form="full-payment-form"
-                        required
-                        @checked(old('post_confirmation_liability_acknowledged'))
-                    >
-                    <span>
-                        I understand and agree that KingKadKahwin is not responsible for errors in the information found after this final confirmation.
-                    </span>
-                </label>
-                @error('post_confirmation_liability_acknowledged')<p class="field-error" role="alert">{{ $message }}</p>@enderror
-
-                <p class="confirmation-note">After checking both boxes, complete the full card payment below. Successful payment will confirm your order.</p>
-
-                <div class="review-actions">
-                    <a class="back-link" href="{{ route('orders.dashboard', ['orderId' => $review['order_id']]) }}">
-                        Back &amp; Edit Details
-                    </a>
-                </div>
-            @else
-                <form id="final-confirmation-form" method="POST" action="{{ route('orders.confirm.store', ['orderId' => $review['order_id']]) }}">
-                    @csrf
-
-                    <label class="confirmation-checkbox">
-                        <input type="checkbox" name="responsibility_acknowledged" value="1" required @checked(old('responsibility_acknowledged'))>
-                        <span>I have reviewed all the details above and confirm that they are correct.</span>
-                    </label>
-                    @error('responsibility_acknowledged')<p class="field-error" role="alert">{{ $message }}</p>@enderror
-
-                    <label class="confirmation-checkbox">
-                        <input type="checkbox" name="post_confirmation_liability_acknowledged" value="1" required @checked(old('post_confirmation_liability_acknowledged'))>
-                        <span>I understand and agree that KingKadKahwin is not responsible for errors in the information found after this final confirmation.</span>
-                    </label>
-                    @error('post_confirmation_liability_acknowledged')<p class="field-error" role="alert">{{ $message }}</p>@enderror
-
-                    <div class="review-actions">
-                        <a class="back-link" href="{{ route('orders.dashboard', ['orderId' => $review['order_id']]) }}">Back &amp; Edit Details</a>
-                        <button id="final-confirmation-submit" class="confirm-button" type="submit">Confirm Order Details</button>
-                    </div>
-                </form>
-            @endif
-        </section>
-
-        @if ($order->booking_payment_status !== 'PAID' || $isFullTestPayment)
+        @if ($order->booking_payment_status !== 'PAID')
         <section class="review-card payment-card">
             <div class="payment-heading">
                 <div>
                     <p class="eyebrow">Order Payment</p>
-                    <h2>{{ $order->source === 'TEST' && $order->payment_plan === 'FULL' ? 'Full Card Payment' : 'Deposit Payment' }}</h2>
+                    <h2>Deposit Payment</h2>
                 </div>
                 <span class="deposit-amount">
                     RM {{ number_format((float) $review['pricing']['deposit_amount'], 2) }}
@@ -386,62 +319,36 @@
                 </div>
             </div>
 
-            @if ($order->source === 'TEST' && $order->payment_plan === 'FULL')
-                <div class="deposit-notice">
-                    <strong>This payment covers the selected card package.</strong>
-                    <p>Postage and add-ons are excluded from this test checkout.</p>
-                </div>
-            @else
-                <div class="deposit-notice">
-                    <strong>This is the deposit payment only.</strong>
-                    <p>The remaining balance is due after the design has been approved and you have been notified.</p>
-                </div>
-            @endif
+            <div class="deposit-notice">
+                <strong>This is the deposit payment only.</strong>
+                <p>The remaining balance is due after the design has been approved and you have been notified.</p>
+            </div>
 
             @if ($order->booking_payment_status === 'PAID')
                 <div class="deposit-notice">
-                    @if ($order->source === 'TEST' && $order->payment_plan === 'FULL')
-                        <strong>Full card payment has been confirmed.</strong>
-                        <p>No further card balance is due for this test order.</p>
-                    @else
-                        <strong>Booking payment has been confirmed.</strong>
-                        <p>The remaining balance is due after design approval.</p>
-                    @endif
+                    <strong>Booking payment has been confirmed.</strong>
+                    <p>The remaining balance is due after design approval.</p>
                 </div>
             @else
                 <div class="deposit-notice">
-                    <strong>{{ $order->source === 'TEST' && $order->payment_plan === 'FULL' ? 'Full card payment is still outstanding.' : 'Booking payment is still outstanding.' }}</strong>
-                    <p>{{ $isFullTestPayment ? 'Review the acknowledgements below, then complete full payment to confirm your order.' : 'Complete your booking payment before final confirmation.' }}</p>
+                    <strong>Booking payment is still outstanding.</strong>
+                    <p>Complete your booking payment before final confirmation.</p>
                     <div class="payment-method-actions">
-                        @if ($isFullTestPayment)
-                            <form id="full-payment-form" method="POST" action="{{ route('orders.booking-payment.store', ['orderId' => $order->order_id]) }}">
-                                @csrf
-                                <button class="confirm-button" type="submit" name="payment_method" value="BILLPLZ">
-                                    Pay full card package · RM {{ number_format((float) $review['pricing']['deposit_amount'], 2) }} · Online Banking
-                                </button>
-                                @if (config('services.billplz.duitnow_qr_enabled'))
-                                    <button class="confirm-button" type="submit" name="payment_method" value="DUITNOW_QR">
-                                        Pay full card package · RM {{ number_format((float) $review['pricing']['deposit_amount'], 2) }} · DuitNow QR
-                                    </button>
-                                @endif
-                            </form>
-                        @else
+                        <form method="POST" action="{{ route('orders.booking-payment.store', ['orderId' => $order->order_id]) }}">
+                            @csrf
+                            <input type="hidden" name="payment_method" value="BILLPLZ">
+                            <button class="confirm-button" type="submit">
+                                Pay booking deposit · RM {{ number_format((float) $review['pricing']['deposit_amount'], 2) }} · Online Banking
+                            </button>
+                        </form>
+                        @if (config('services.billplz.duitnow_qr_enabled'))
                             <form method="POST" action="{{ route('orders.booking-payment.store', ['orderId' => $order->order_id]) }}">
                                 @csrf
-                                <input type="hidden" name="payment_method" value="BILLPLZ">
+                                <input type="hidden" name="payment_method" value="DUITNOW_QR">
                                 <button class="confirm-button" type="submit">
-                                    Pay booking deposit · RM {{ number_format((float) $review['pricing']['deposit_amount'], 2) }} · Online Banking
+                                    Pay booking deposit · RM {{ number_format((float) $review['pricing']['deposit_amount'], 2) }} · DuitNow QR
                                 </button>
                             </form>
-                            @if (config('services.billplz.duitnow_qr_enabled'))
-                                <form method="POST" action="{{ route('orders.booking-payment.store', ['orderId' => $order->order_id]) }}">
-                                    @csrf
-                                    <input type="hidden" name="payment_method" value="DUITNOW_QR">
-                                    <button class="confirm-button" type="submit">
-                                        Pay booking deposit · RM {{ number_format((float) $review['pricing']['deposit_amount'], 2) }} · DuitNow QR
-                                    </button>
-                                </form>
-                            @endif
                         @endif
                     </div>
                     @error('payment')<p class="field-error" role="alert">{{ $message }}</p>@enderror
@@ -450,6 +357,34 @@
             @endif
         </section>
         @endif
+
+        <section class="review-card confirmation-card">
+            <h2>Final Confirmation</h2>
+
+            <p class="confirmation-note">
+                You confirmed that these details are correct on the order information page. Confirming below will lock the order details from further customer edits.
+            </p>
+
+            <form id="final-confirmation-form" method="POST" action="{{ route('orders.confirm.store', ['orderId' => $review['order_id']]) }}">
+                @csrf
+                <input type="hidden" name="responsibility_acknowledged" value="{{ ($confirmationAcknowledgements['responsibility_acknowledged'] ?? false) ? '1' : '0' }}">
+                <input type="hidden" name="post_confirmation_liability_acknowledged" value="{{ ($confirmationAcknowledgements['post_confirmation_liability_acknowledged'] ?? false) ? '1' : '0' }}">
+
+                @unless ($hasConfirmedAcknowledgements)
+                    <p class="field-error" role="alert">Return to the order information page and confirm both statements below Delivery / Pickup before continuing.</p>
+                @endunless
+
+                <div class="review-actions">
+                    <a class="back-link" href="{{ route('orders.dashboard', ['orderId' => $review['order_id']]) }}">
+                        Back & Edit Details
+                    </a>
+
+                    <button id="final-confirmation-submit" class="confirm-button" type="submit" @disabled(! $hasConfirmedAcknowledgements)>
+                        Confirm Order Details
+                    </button>
+                </div>
+            </form>
+        </section>
     </main>
 
     <dialog id="final-confirmation-dialog" class="final-confirmation-dialog" aria-labelledby="final-confirmation-dialog-title">
@@ -465,10 +400,6 @@
     <script>
         document.addEventListener('DOMContentLoaded', function () {
             const confirmationForm = document.getElementById('final-confirmation-form');
-            if (!confirmationForm) {
-                return;
-            }
-
             const submitButton = document.getElementById('final-confirmation-submit');
             const confirmationDialog = document.getElementById('final-confirmation-dialog');
             const confirmButton = document.getElementById('confirm-final-confirmation');

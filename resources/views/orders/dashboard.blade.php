@@ -767,6 +767,44 @@
         </div>
 
 @if ($isEditable)
+    <section class="customer-confirmation-card" aria-labelledby="customer-confirmation-title">
+        <h2 id="customer-confirmation-title">Final Confirmation</h2>
+
+        <p class="customer-confirmation-note">
+            After confirmation, these order details can no longer be edited by the customer. Make sure all names, dates, times, addresses, design choices and phone numbers are correct.
+        </p>
+
+        <label class="confirmation-checkbox">
+            <input
+                type="checkbox"
+                name="responsibility_acknowledged"
+                value="1"
+                data-final-confirmation-acknowledgement
+                @checked(old('responsibility_acknowledged', $confirmationAcknowledgements['responsibility_acknowledged'] ?? false))
+            >
+            <span>I have reviewed all the details above and confirm that they are correct.</span>
+        </label>
+        @error('responsibility_acknowledged')
+            <p class="field-error confirmation-acknowledgement-error" data-confirmation-server-error role="alert">{{ $message }}</p>
+        @enderror
+
+        <label class="confirmation-checkbox">
+            <input
+                type="checkbox"
+                name="post_confirmation_liability_acknowledged"
+                value="1"
+                data-final-confirmation-acknowledgement
+                @checked(old('post_confirmation_liability_acknowledged', $confirmationAcknowledgements['post_confirmation_liability_acknowledged'] ?? false))
+            >
+            <span>I understand and agree that KingKadKahwin is not responsible for errors in the information found after this final confirmation.</span>
+        </label>
+        @error('post_confirmation_liability_acknowledged')
+            <p class="field-error confirmation-acknowledgement-error" data-confirmation-server-error role="alert">{{ $message }}</p>
+        @enderror
+    </section>
+@endif
+
+@if ($isEditable)
     <div class="form-actions">
         <button type="submit">{{ $needsSinglePackageSide ? 'Continue to event details' : 'Save Draft' }}</button>
 
@@ -927,6 +965,12 @@ document.addEventListener('DOMContentLoaded', function () {
             .forEach(function (element) {
                 element.classList.remove('input-error');
             });
+
+        document
+            .querySelectorAll('[data-confirmation-server-error]')
+            .forEach(function (element) {
+                element.remove();
+            });
     }
 
     function addRequiredError(field, message) {
@@ -1016,6 +1060,25 @@ document.addEventListener('DOMContentLoaded', function () {
                 valid = false;
             }
         });
+
+        document
+            .querySelectorAll('[data-final-confirmation-acknowledgement]')
+            .forEach(function (checkbox) {
+                if (checkbox.checked) {
+                    return;
+                }
+
+                checkbox.classList.add('input-error');
+
+                const error = document.createElement('p');
+                error.className = 'field-error required-field-error confirmation-acknowledgement-error';
+                error.textContent = checkbox.name === 'responsibility_acknowledged'
+                    ? 'Please confirm that you have reviewed all details.'
+                    : 'Please agree to the post-confirmation liability statement.';
+
+                checkbox.closest('.confirmation-checkbox').insertAdjacentElement('afterend', error);
+                valid = false;
+            });
 
         document
             .querySelectorAll('fieldset[data-package-side]')
@@ -1318,6 +1381,23 @@ document.addEventListener('DOMContentLoaded', function () {
         }
 
         function scheduleAutosave(event) {
+            const isConfirmationAcknowledgement = event.target.matches('[data-final-confirmation-acknowledgement]');
+
+            if (isConfirmationAcknowledgement) {
+                event.target.classList.remove('input-error');
+                form.querySelectorAll('[data-confirmation-server-error]').forEach(function (error) {
+                    error.remove();
+                });
+            } else {
+                form.querySelectorAll('[data-final-confirmation-acknowledgement]').forEach(function (checkbox) {
+                    checkbox.checked = false;
+                    checkbox.classList.remove('input-error');
+                });
+                form.querySelectorAll('[data-confirmation-server-error]').forEach(function (error) {
+                    error.remove();
+                });
+            }
+
             const singlePackageSideSelector = form.querySelector('[data-single-package-side-selector]');
             if (singlePackageSideSelector && !singlePackageSideSelector.value) {
                 setStatus('Choose the package side before saving your details.', 'pending');
