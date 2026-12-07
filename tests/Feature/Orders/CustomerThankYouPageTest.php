@@ -79,10 +79,16 @@ class CustomerThankYouPageTest extends TestCase
 
         $this->get(route('orders.review.show', ['orderId' => $order->order_id]))
             ->assertOk()
-            ->assertSee('Deposit Payment')
+            ->assertSee('ORDER SUMMARY')
+            ->assertSee('Partially Paid')
+            ->assertSee('Pakej Puteri Manis')
+            ->assertSee('White Envelope 4x6 200 pcs')
+            ->assertSee('FREE Wooden Hanger 1 pc')
             ->assertSee('RM 188.00')
             ->assertSee('RM 50.00')
+            ->assertSee('RM 138.00')
             ->assertSee('Booking payment has been confirmed.')
+            ->assertDontSee('Final Review')
             ->assertDontSee('deposit_receipt', false)
             ->assertSee('post_confirmation_liability_acknowledged', false);
 
@@ -159,7 +165,7 @@ class CustomerThankYouPageTest extends TestCase
         $this->assertDatabaseCount('payment_transactions', 1);
     }
 
-    public function test_unpaid_booking_can_resume_online_payment_from_final_review(): void
+    public function test_unpaid_booking_can_resume_online_payment_from_order_summary(): void
     {
         $order = $this->completeOrder();
         $order->payments()->delete();
@@ -181,7 +187,8 @@ class CustomerThankYouPageTest extends TestCase
 
         $this->get(route('orders.review.show', ['orderId' => $order->order_id]))
             ->assertOk()
-            ->assertSee('Booking payment is still outstanding.')
+            ->assertSee('Deposit Payment')
+            ->assertSee('Deposit Due Now')
             ->assertSee('Continue to Payment RM 50.00')
             ->assertDontSee('Booking payment has been confirmed.');
 
@@ -197,13 +204,31 @@ class CustomerThankYouPageTest extends TestCase
         ]);
     }
 
-    public function test_legacy_order_id_url_redirects_to_final_review(): void
+    public function test_legacy_order_id_and_review_urls_redirect_to_order_summary(): void
     {
         $order = $this->completeOrder();
         $this->establishCustomerSession($order);
 
         $this->get(route('orders.order-id.legacy', ['orderId' => $order->order_id]))
             ->assertRedirect(route('orders.review.show', ['orderId' => $order->order_id]));
+
+        $this->get(route('orders.review.legacy', ['orderId' => $order->order_id]))
+            ->assertRedirect(route('orders.review.show', ['orderId' => $order->order_id]));
+    }
+
+    public function test_jelata_order_summary_shows_its_package_contents(): void
+    {
+        $order = $this->completeOrder('JELATA');
+        $this->establishCustomerSession($order);
+
+        $this->get(route('orders.review.show', ['orderId' => $order->order_id]))
+            ->assertOk()
+            ->assertSee('ORDER SUMMARY')
+            ->assertSee('Pakej Jelata')
+            ->assertSee('Kad Kahwin 4x6 200 pcs')
+            ->assertSee('Sampul 200 pcs')
+            ->assertSee('Live Card')
+            ->assertDontSee('FREE Wooden Hanger 1 pc');
     }
 
     public function test_unconfirmed_order_is_redirected_away_from_thank_you_page(): void
@@ -236,12 +261,12 @@ class CustomerThankYouPageTest extends TestCase
         ]))->assertNotFound();
     }
 
-    private function completeOrder(): Order
+    private function completeOrder(string $packageType = 'PUTERI_MANIS'): Order
     {
         $this->seed(KkkPackagePriceCatalogSeeder::class);
         $order = app(CreateOrderService::class)->create([
             'package_count' => 1,
-            'package_type' => 'PUTERI_MANIS',
+            'package_type' => $packageType,
             'side' => 'LELAKI',
             'customer_name' => 'Customer Thank You',
         ]);
