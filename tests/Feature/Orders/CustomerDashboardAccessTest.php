@@ -531,7 +531,7 @@ class CustomerDashboardAccessTest extends TestCase
         ]))
             ->assertOk()
             ->assertSee('Live Card Preview')
-            ->assertSee('Waiting for Deposit Confirmation')
+            ->assertSee('Details Received')
             ->assertSee('35%')
             ->assertSee('data-progress-tone="red"', false)
             ->assertDontSee('Review Design')

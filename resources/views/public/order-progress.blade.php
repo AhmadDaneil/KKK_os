@@ -84,7 +84,7 @@
                                 <div class="balance-status-message"><strong>Awaiting payment</strong><span>Complete your secure payment to continue your order.</span></div>
 
                             @else
-                                <div class="balance-status-message"><strong>Receipt under review</strong><span>Our operations team will confirm payment before printing begins.</span></div>
+                                <div class="balance-status-message"><strong>Payment pending</strong><span>Printing will begin when the payment is confirmed.</span></div>
                             @endif
                         @elseif (($balance['status'] ?? null) === 'PAID')
                             <div class="balance-status-message is-paid"><strong>Full payment confirmed</strong><span>Your order will proceed to printing.</span></div>
@@ -100,8 +100,8 @@
                     <div class="balance-payment-notice">
                         @if (($balance['status'] ?? null) === 'PENDING' && ($balance['provider'] ?? null) !== 'BILLPLZ')
                             <div>
-                                <strong>Balance payment is under review</strong>
-                                <span>Our operations team will confirm the payment before printing begins.</span>
+                                <strong>Balance payment pending</strong>
+                                <span>Printing will begin when the payment is confirmed.</span>
                             </div>
                         @else
                             <div>

@@ -6,7 +6,6 @@ use App\Http\Controllers\Controller;
 use App\Models\DesignJob;
 use App\Models\Order;
 use App\Models\PackingJob;
-use App\Models\PaymentTransaction;
 use App\Models\PrintJob;
 use App\Models\User;
 use App\Services\Admin\BuildSalesAnalysisService;
@@ -68,12 +67,6 @@ class AdminDashboardController extends Controller
                 ->whereNotIn('status', Order::TERMINAL_OPERATIONAL_STATUSES)
                 ->whereNotIn('status', ['COMPLETED'])
                 ->count(),
-            'pending_deposits' => PaymentTransaction::where('payment_type', 'BOOKING_DEPOSIT')
-                ->where('status', 'PENDING')
-                ->count(),
-            'pending_balances' => PaymentTransaction::where('payment_type', 'BALANCE')
-                ->where('status', 'PENDING')
-                ->count(),
             'orders_completed' => Order::where('status', 'COMPLETED')->count(),
         ];
 
@@ -84,7 +77,6 @@ class AdminDashboardController extends Controller
         ];
 
         $attention = [
-            'pending_payments' => PaymentTransaction::where('status', 'PENDING')->whereHas('order', fn ($query) => $query->whereNotIn('status', Order::TERMINAL_OPERATIONAL_STATUSES))->count(),
             'pending_orders' => Order::awaitingDesignerAssignment()->count(),
             'design_queue' => DesignJob::whereIn('status', ['READY_FOR_DESIGN', 'DESIGN_IN_PROGRESS', 'CORRECTION_REQUESTED'])->whereHas('order', fn ($query) => $query->whereNotIn('status', Order::TERMINAL_OPERATIONAL_STATUSES))->count(),
             'printing_queue' => PrintJob::whereIn('status', ['READY_FOR_PRINT', 'PRINTING'])->whereHas('order', fn ($query) => $query->whereNotIn('status', Order::TERMINAL_OPERATIONAL_STATUSES))->count(),
@@ -95,7 +87,6 @@ class AdminDashboardController extends Controller
         ];
 
         $attentionPulse = [
-            'pending_payments' => $attention['pending_payments'] > 0,
             'pending_orders' => $attention['pending_orders'] > 0,
             'design_queue' => $attentionPulseBuilder->hasOverdueDesignTasks(),
             'printing_queue' => $attentionPulseBuilder->hasOverdueProductionTasks(),

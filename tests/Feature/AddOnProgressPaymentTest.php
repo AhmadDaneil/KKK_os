@@ -111,7 +111,7 @@ class AddOnProgressPaymentTest extends TestCase
         Http::assertNothingSent();
     }
 
-    public function test_pending_manual_payment_shows_review_message_without_another_checkout(): void
+    public function test_pending_manual_payment_shows_pending_message_without_another_checkout(): void
     {
         $order = $this->printedOrder();
         $this->addHanger($order);
@@ -120,7 +120,7 @@ class AddOnProgressPaymentTest extends TestCase
         ]);
 
         $this->get(route('public.orders.progress', ['order_id' => $order->order_id]))
-            ->assertSee('Balance payment is under review')
+            ->assertSee('Balance payment pending')
             ->assertDontSee('Pay remaining balance')
             ->assertDontSee('Continue payment');
     }

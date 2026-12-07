@@ -58,7 +58,7 @@ class CreateBillplzBalancePaymentService
 
             foreach ($pendingPayments as $existing) {
                 if ($existing->provider !== 'BILLPLZ') {
-                    throw ValidationException::withMessages(['billplz' => 'An existing balance payment is awaiting review. Please use that transaction.']);
+                    throw ValidationException::withMessages(['billplz' => 'An existing balance payment is pending. Please use that transaction.']);
                 }
                 if ($existing->currency !== $snapshot->currency || $this->toSen((string) $existing->amount) <= 0) {
                     throw ValidationException::withMessages(['billplz' => 'The pending payment currency or amount is invalid. Please contact Customer Service.']);

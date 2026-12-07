@@ -213,9 +213,9 @@
 @endphp
 @if ($depositPayment)
     <section class="deposit-status-card" data-deposit-status="{{ strtolower($depositPayment->status) }}">
-        <div><span>{{ __('ui.deposit_status') }}</span><strong>{{ match ($depositPayment->status) { 'PAID' => __('ui.deposit_confirmed'), 'FAILED' => __('ui.receipt_rejected'), default => __('ui.pending_review') } }}</strong></div>
+        <div><span>{{ __('ui.deposit_status') }}</span><strong>{{ match ($depositPayment->status) { 'PAID' => __('ui.deposit_confirmed'), 'FAILED' => __('ui.receipt_rejected'), default => __('ui.payment_pending') } }}</strong></div>
         @if (session('deposit_status'))<p class="deposit-success">{{ session('deposit_status') }}</p>@endif
-        @if ($depositPayment->status === 'PENDING')<p>Your deposit receipt has been received and is being reviewed by Operations Management.</p>@endif
+        @if ($depositPayment->status === 'PENDING')<p>Your deposit receipt has been received. The payment status will be updated when it is confirmed.</p>@endif
         @if ($depositPayment->status === 'PAID')<p>Your deposit payment has been confirmed. Your order can proceed to design.</p>@endif
         @if ($depositPayment->status === 'FAILED')
             <p><strong>Rejection reason:</strong> {{ $depositPayment->metadata['rejection_reason'] ?? 'The receipt could not be verified.' }}</p>

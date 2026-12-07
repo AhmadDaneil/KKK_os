@@ -66,7 +66,7 @@ class AdminDashboardTest extends TestCase
             ->get(route('admin.dashboard'))
             ->assertOk()
             ->assertSee('Memerlukan Perhatian')
-            ->assertSee('Payment Review')
+            ->assertDontSee('Payment Review')
             ->assertSee('Design Tasks')
             ->assertSee('Production Tasks')
             ->assertSee('Unassigned Packing')
@@ -267,19 +267,20 @@ class AdminDashboardTest extends TestCase
         $this->assertAuthenticatedAs($designer, 'staff');
     }
 
-    public function test_payment_review_page_uses_the_payment_review_heading(): void
+    public function test_legacy_pending_payment_filter_has_no_payment_review_heading(): void
     {
         $admin = $this->staff(User::ROLE_ADMIN);
 
         $this->actingAs($admin, 'admin')
             ->get(route('admin.orders.index', ['attention' => 'pending_payment']))
             ->assertOk()
-            ->assertSee('<title>Payment Review - KKK OS</title>', false)
+            ->assertSee('<title>Pending Payments - KKK OS</title>', false)
             ->assertSeeInOrder([
                 'Operasi Admin',
-                'Semakan Bayaran',
-                'Semak deposit dan bayaran penuh yang masih menunggu pengesahan.',
-            ]);
+                'Pending Payments',
+                'Deposits and balance payments awaiting confirmation.',
+            ])
+            ->assertDontSee('Payment Review');
     }
 
     public function test_staff_operations_do_not_fall_back_to_an_admin_session(): void

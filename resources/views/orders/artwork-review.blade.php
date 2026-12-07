@@ -214,7 +214,7 @@
                             <form
                                 class="correction-payment-form js-artwork-confirmation-form"
                                 data-confirm-title="Submit a correction request?"
-                                data-confirm-message="Your request, RM10 charge and payment proof will be submitted for review. Make sure all corrections are clearly stated."
+                                data-confirm-message="Your request, RM10 charge and payment proof will be submitted for processing. Make sure all corrections are clearly stated."
                                 data-confirm-button="Yes, submit corrections"
                                 data-confirm-tone="danger"
                                 enctype="multipart/form-data"

@@ -62,7 +62,7 @@ class StaffDepositPaymentWorkflowTest extends TestCase
             'deposit_receipt' => UploadedFile::fake()->image('resit-baharu-dua.jpg'),
         ])
             ->assertRedirect()
-            ->assertSessionHas('deposit_status', 'Your new receipt has been submitted and is awaiting review.');
+            ->assertSessionHas('deposit_status', 'Your new receipt has been received. The payment status is pending.');
 
         $this->assertSame('PENDING', $payment->fresh()->status);
         $this->assertDatabaseCount('payment_events', 2);
