@@ -262,7 +262,7 @@ class AdminDashboardTest extends TestCase
             ->assertOk()
             ->assertSee('<title>Pending Payments - KKK OS</title>', false)
             ->assertSeeInOrder([
-                'Operasi Admin',
+                'Admin Operations',
                 'Pending Payments',
                 'Deposits and balance payments awaiting confirmation.',
             ])
