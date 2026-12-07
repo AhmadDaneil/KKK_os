@@ -108,15 +108,22 @@ class CustomerThankYouPageTest extends TestCase
         ]))
             ->assertOk()
             ->assertSee('Thank You')
-            ->assertSee('Order Details')
-            ->assertSee($order->fresh()->displayCustomerReference() ?: $order->order_id)
-            ->assertSee('Customer Thank You')
-            ->assertSee('Muhammad Syafiq')
-            ->assertSee('Nur Awanis')
+            ->assertDontSee('Order Details')
+            ->assertDontSee('Customer Thank You')
+            ->assertDontSee('Muhammad Syafiq')
+            ->assertDontSee('Nur Awanis')
+            ->assertSee('Download Invoice')
+            ->assertSee(route('orders.invoice.download', ['orderId' => $order->order_id]), false)
             ->assertSee('Track Order')
             ->assertSee(route('public.orders.progress', [
                 'order_id' => $order->fresh()->displayCustomerReference() ?: $order->order_id,
             ]), false);
+
+        $invoice = $order->fresh()->invoice;
+        $download = $this->get(route('orders.invoice.download', ['orderId' => $order->order_id]));
+        $download->assertOk()->assertHeader('content-type', 'application/pdf');
+        $this->assertStringStartsWith('%PDF-', $download->getContent());
+        $this->assertStringContainsString($invoice->invoice_number.'.pdf', $download->headers->get('content-disposition'));
 
         $payment = $order->fresh()->payments()->where('payment_type', 'BOOKING_DEPOSIT')->firstOrFail();
         $this->assertSame('PAID', $payment->status);
@@ -245,6 +252,10 @@ class CustomerThankYouPageTest extends TestCase
         ]))->assertRedirect(route('orders.dashboard', [
             'orderId' => $order->order_id,
         ]));
+
+        $this->get(route('orders.invoice.download', [
+            'orderId' => $order->order_id,
+        ]))->assertNotFound();
     }
 
     public function test_thank_you_page_requires_authorized_customer_session(): void
@@ -257,6 +268,10 @@ class CustomerThankYouPageTest extends TestCase
         $order->forceFill(['details_confirmed_at' => now()])->save();
 
         $this->get(route('orders.thank-you.show', [
+            'orderId' => $order->order_id,
+        ]))->assertNotFound();
+
+        $this->get(route('orders.invoice.download', [
             'orderId' => $order->order_id,
         ]))->assertNotFound();
     }

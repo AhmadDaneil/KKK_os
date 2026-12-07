@@ -2,7 +2,6 @@
 
 namespace App\Http\Controllers;
 
-use App\Services\Orders\BuildFinalReviewService;
 use App\Services\Orders\CustomerOrderSessionAccessService;
 use Illuminate\Http\Request;
 
@@ -12,7 +11,6 @@ class CustomerOrderThankYouController extends Controller
         Request $request,
         string $orderId,
         CustomerOrderSessionAccessService $access,
-        BuildFinalReviewService $review,
     ) {
         $order = $access->resolve($request, $orderId);
 
@@ -22,9 +20,12 @@ class CustomerOrderThankYouController extends Controller
             ]);
         }
 
+        $order->load('invoice');
+
         return view('orders.thank-you', [
             'order' => $order,
-            'review' => $review->build($order),
+            'invoiceAvailable' => $order->booking_payment_status === 'PAID'
+                && $order->invoice?->issued_at !== null,
         ]);
     }
 }
