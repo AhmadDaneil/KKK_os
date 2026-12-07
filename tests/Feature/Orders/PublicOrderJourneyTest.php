@@ -5,6 +5,7 @@ namespace Tests\Feature\Orders;
 use App\Models\Order;
 use App\Services\Orders\CreateOrderService;
 use App\Services\Orders\GenerateOrderAccessLinkService;
+use Carbon\Carbon;
 use Database\Seeders\KkkPackagePriceCatalogSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Http;
@@ -298,6 +299,32 @@ class PublicOrderJourneyTest extends TestCase
                 $response->getContent(),
             ),
         );
+    }
+
+    public function test_printing_progress_shows_working_days_without_a_design_stage(): void
+    {
+        $this->travelTo(Carbon::parse('2026-11-06 12:00:00'));
+        $order = app(CreateOrderService::class)->create([
+            'package_count' => 1,
+            'side' => 'LELAKI',
+            'customer_phone' => '0123456789',
+        ]);
+        $order->update(['status' => 'PRINTING', 'booking_payment_status' => 'PAID']);
+        $order->payments()->create([
+            'payment_type' => 'BALANCE',
+            'provider' => 'TEST',
+            'amount' => '100.00',
+            'currency' => 'MYR',
+            'status' => 'PAID',
+            'paid_at' => '2026-11-02 09:00:00',
+        ]);
+
+        $this->post(route('public.orders.progress.lookup'), ['order_id' => $order->order_id])
+            ->assertSee('Printing progress')
+            ->assertSee('Working day 5')
+            ->assertSee('aria-valuenow="5"', false)
+            ->assertSee('style="left: 36%"', false)
+            ->assertDontSee('<strong>Design</strong>', false);
     }
 
     public function test_printing_order_opens_proofing_without_granting_private_dashboard_access(): void

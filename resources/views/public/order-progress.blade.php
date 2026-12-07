@@ -9,6 +9,7 @@
     <link rel="stylesheet" href="{{ asset('css/customer-theme.css') }}?v={{ filemtime(public_path('css/customer-theme.css')) }}">
     <link rel="stylesheet" href="{{ asset('css/customer-service.css') }}?v={{ filemtime(public_path('css/customer-service.css')) }}">
     <link rel="stylesheet" href="{{ asset('css/customer-brand.css') }}?v={{ filemtime(public_path('css/customer-brand.css')) }}">
+    <link rel="stylesheet" href="{{ asset('css/printing-day-progress.css') }}?v={{ filemtime(public_path('css/printing-day-progress.css')) }}">
 </head>
 <body class="utility-page brand-order-progress">
     <header class="site-header compact-header">
@@ -47,9 +48,6 @@
                             <small>ORDER JOURNEY</small>
                             <h4 id="order-lifecycle-title">Your order progress</h4>
                         </div>
-                        @if (! empty($progress['active_day_counter']))
-                            <span class="stage-day-counter">{{ __('ui.stage_day_counter', $progress['active_day_counter']) }}</span>
-                        @endif
                     </div>
                     <ol class="order-lifecycle-list">
                         @foreach ($progress['stages'] as $stage)
@@ -60,6 +58,9 @@
                             </li>
                         @endforeach
                     </ol>
+                    @if (! empty($progress['active_day_counter']))
+                        @include('orders.partials.printing-day-progress', ['printingProgress' => $progress['active_day_counter']])
+                    @endif
                 </section>
                 @if (($orderStatus ?? null) !== 'DESIGN_APPROVED')
                     <h3>{{ $progress['label'] }}</h3>

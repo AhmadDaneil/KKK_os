@@ -87,6 +87,7 @@
     <link rel="stylesheet" href="{{ asset('css/staff.css') }}?v={{ filemtime(public_path('css/staff.css')) }}">
     <link rel="stylesheet" href="{{ asset('css/dashboard-compact.css') }}?v={{ filemtime(public_path('css/dashboard-compact.css')) }}">
     <link rel="stylesheet" href="{{ asset('css/operations-theme.css') }}?v={{ filemtime(public_path('css/operations-theme.css')) }}">
+    <link rel="stylesheet" href="{{ asset('css/printing-day-progress.css') }}?v={{ filemtime(public_path('css/printing-day-progress.css')) }}">
     @include('staff.partials.theme-init')
 </head>
 <body @class(['admin-operations-mode' => auth()->user()->isAdmin()])>
@@ -314,6 +315,9 @@
                         </li>
                     @endforeach
                 </ol>
+                @if (! empty($orderProgress['active_day_counter']))
+                    @include('orders.partials.printing-day-progress', ['printingProgress' => $orderProgress['active_day_counter']])
+                @endif
 
                 @if ($timelineEvents->isNotEmpty())
                     <details class="staff-activity-history">

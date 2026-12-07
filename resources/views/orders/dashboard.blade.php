@@ -14,6 +14,7 @@
     <link rel="stylesheet" href="{{ asset('css/customer-psd-item-fonts.css') }}?v={{ filemtime(public_path('css/customer-psd-item-fonts.css')) }}">
     <link rel="stylesheet" href="{{ asset('css/customer-rusty-layout.css') }}?v={{ filemtime(public_path('css/customer-rusty-layout.css')) }}">
     <link rel="stylesheet" href="{{ asset('css/customer-event-titles.css') }}?v={{ filemtime(public_path('css/customer-event-titles.css')) }}">
+    <link rel="stylesheet" href="{{ asset('css/printing-day-progress.css') }}?v={{ filemtime(public_path('css/printing-day-progress.css')) }}">
 </head>
 <body class="brand-order-dashboard">
 <main>
@@ -109,6 +110,9 @@
                 </div>
             @endforeach
         </div>
+        @if (! empty($progress['active_day_counter']))
+            @include('orders.partials.printing-day-progress', ['printingProgress' => $progress['active_day_counter']])
+        @endif
     </section>
 
     <div class="order-status-message">

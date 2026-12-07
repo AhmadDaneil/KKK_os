@@ -4,6 +4,7 @@ namespace Tests\Unit\Orders;
 
 use App\Models\Order;
 use App\Services\Orders\BuildCustomerProgressService;
+use Carbon\Carbon;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use PHPUnit\Framework\Attributes\DataProvider;
 use Tests\TestCase;
@@ -46,16 +47,15 @@ class BuildCustomerProgressServiceTest extends TestCase
         $this->assertSame([
             'Booking',
             'Details',
-            'Design',
             'Balance Payment',
             'Printing',
             'Packaging',
             'Shipped / Pickup',
             'Completed',
         ], array_column($progress['stages'], 'label'));
-        $this->assertSame('complete', $progress['stages'][2]['state']);
-        $this->assertSame('current', $progress['stages'][3]['state']);
-        $this->assertSame('pending', $progress['stages'][4]['state']);
+        $this->assertSame('complete', $progress['stages'][1]['state']);
+        $this->assertSame('current', $progress['stages'][2]['state']);
+        $this->assertSame('pending', $progress['stages'][3]['state']);
     }
 
     public function test_details_confirmed_remains_in_details_until_payment_is_confirmed(): void
@@ -67,5 +67,68 @@ class BuildCustomerProgressServiceTest extends TestCase
         $this->assertSame('Details Received', $progress['label']);
         $this->assertSame('current', $progress['stages'][1]['state']);
         $this->assertSame('pending', $progress['stages'][2]['state']);
+    }
+
+    public function test_design_work_remains_in_details_without_a_design_stage(): void
+    {
+        $progress = (new BuildCustomerProgressService)->build(
+            new Order(['status' => 'READY_FOR_DESIGN'])
+        );
+
+        $this->assertSame('current', $progress['stages'][1]['state']);
+        $this->assertSame('pending', $progress['stages'][2]['state']);
+        $this->assertNull($progress['active_day_counter']);
+    }
+
+    #[DataProvider('printingWorkingDays')]
+    public function test_printing_bar_counts_weekdays_and_uses_the_requested_colour_ranges(
+        string $today,
+        string $startedAt,
+        int $day,
+        string $tone,
+        int $percentage,
+    ): void {
+        $this->travelTo(Carbon::parse($today));
+        $order = Order::create([
+            'order_id' => 'KKK-261102-0001',
+            'package_count' => 1,
+            'status' => 'PRINTING',
+            'booking_payment_status' => 'PAID',
+        ]);
+        $order->payments()->create([
+            'payment_type' => 'BALANCE',
+            'provider' => 'TEST',
+            'amount' => '100.00',
+            'currency' => 'MYR',
+            'status' => 'PAID',
+            'paid_at' => $startedAt,
+        ]);
+
+        $progress = (new BuildCustomerProgressService)->build($order);
+
+        $this->assertSame('current', $progress['stages'][3]['state']);
+        $this->assertSame([
+            'day' => $day,
+            'min' => 7,
+            'max' => 14,
+            'percentage' => $percentage,
+            'tone' => $tone,
+        ], $progress['active_day_counter']);
+    }
+
+    public static function printingWorkingDays(): array
+    {
+        return [
+            'before first working day' => ['2026-11-08 12:00:00', '2026-11-07 09:00:00', 0, 'red', 0],
+            'first working day' => ['2026-11-02 12:00:00', '2026-11-02 09:00:00', 1, 'red', 7],
+            'last red day' => ['2026-11-05 12:00:00', '2026-11-02 09:00:00', 4, 'red', 29],
+            'first yellow day' => ['2026-11-06 12:00:00', '2026-11-02 09:00:00', 5, 'yellow', 36],
+            'weekend does not advance' => ['2026-11-07 12:00:00', '2026-11-02 09:00:00', 5, 'yellow', 36],
+            'local weekend start from UTC Friday' => ['2026-11-09 12:00:00', '2026-11-06 17:00:00', 1, 'red', 7],
+            'last yellow day' => ['2026-11-13 12:00:00', '2026-11-02 09:00:00', 10, 'yellow', 71],
+            'first green day' => ['2026-11-16 12:00:00', '2026-11-02 09:00:00', 11, 'green', 79],
+            'last estimated day' => ['2026-11-19 12:00:00', '2026-11-02 09:00:00', 14, 'green', 100],
+            'after estimated day' => ['2026-11-20 12:00:00', '2026-11-02 09:00:00', 15, 'green', 100],
+        ];
     }
 }

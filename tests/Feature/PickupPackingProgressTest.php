@@ -37,9 +37,9 @@ class PickupPackingProgressTest extends TestCase
         $this->assertSame('PACKED', $order->packingJob->fresh()->status);
         $this->assertSame('READY', $job->status);
         $progress = app(BuildCustomerProgressService::class)->build($order->fresh());
-        $this->assertSame('complete', $progress['stages'][6]['state']);
-        $this->assertSame('current', $progress['stages'][7]['state']);
-        $this->assertSame('pending', $progress['stages'][8]['state']);
+        $this->assertSame('complete', $progress['stages'][4]['state']);
+        $this->assertSame('current', $progress['stages'][5]['state']);
+        $this->assertSame('pending', $progress['stages'][6]['state']);
     }
 
     public function test_pickup_initialization_does_not_duplicate_jobs_or_status_events(): void
