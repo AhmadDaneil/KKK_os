@@ -109,7 +109,7 @@ class CustomerThankYouPageTest extends TestCase
             ->assertOk()
             ->assertSee('Thank You')
             ->assertSee('Order Details')
-            ->assertSee($order->displayCustomerReference() ?: $order->order_id)
+            ->assertSee($order->fresh()->displayCustomerReference() ?: $order->order_id)
             ->assertSee('Customer Thank You')
             ->assertSee('Muhammad Syafiq')
             ->assertSee('Nur Awanis')
