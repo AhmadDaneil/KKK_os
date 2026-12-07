@@ -44,14 +44,14 @@ class BuildCustomerProgressServiceTest extends TestCase
         );
 
         $this->assertSame([
-            'Order',
+            'Booking',
             'Details',
             'Design',
             'Balance Payment',
             'Printing',
-            'Packing',
-            'Delivery / Pickup',
-            'Complete',
+            'Packaging',
+            'Shipped / Pickup',
+            'Completed',
         ], array_column($progress['stages'], 'label'));
         $this->assertSame('complete', $progress['stages'][2]['state']);
         $this->assertSame('current', $progress['stages'][3]['state']);
