@@ -16,7 +16,7 @@ class BuildCustomerProgressService
             'BOOKING_PENDING' => [5, 'Order Processing', 'Your order is being processed.'],
             'BOOKED', 'DEPOSIT_PAID' => [10, 'Order Received', 'Your order has been received.'],
             'DETAILS_INCOMPLETE' => [20, 'Details Incomplete', 'Complete the required details before confirming your order.'],
-            'DETAILS_CONFIRMED' => [35, 'Awaiting Deposit Confirmation', 'Your deposit is awaiting staff review.'],
+            'DETAILS_CONFIRMED' => [35, 'Details Received', 'Your details have been received. Your order will proceed when payment is confirmed.'],
             'READY_FOR_DESIGN' => [40, 'Awaiting Design', 'Your details have been received and are ready for design.'],
             'DESIGN_IN_PROGRESS' => [50, ...$this->designProgressCopy($order)],
             'DESIGN_READY' => [60, 'Design in Progress', 'Our team is preparing your design for the next step.'],
@@ -111,29 +111,26 @@ class BuildCustomerProgressService
     {
         $currentStage = match ($status) {
             'BOOKING_PENDING' => 0,
-            'BOOKED', 'DEPOSIT_PAID', 'DETAILS_INCOMPLETE' => 1,
-            'DETAILS_CONFIRMED' => 2,
-            'READY_FOR_DESIGN', 'DESIGN_IN_PROGRESS' => 3,
-            'DESIGN_READY', 'CORRECTION_REQUESTED' => 3,
-            'DESIGN_APPROVED', 'BALANCE_PENDING' => 4,
-            'PAID', 'READY_FOR_PRINT', 'PRINTING' => 5,
-            'PRINTED', 'READY_FOR_PACKING', 'PACKING', 'PACKED', 'READY_FOR_FULFILMENT' => 6,
-            'READY_FOR_PICKUP', 'SHIPPED' => 7,
-            'COMPLETED', 'ARCHIVED' => 8,
+            'BOOKED', 'DEPOSIT_PAID', 'DETAILS_INCOMPLETE', 'DETAILS_CONFIRMED' => 1,
+            'READY_FOR_DESIGN', 'DESIGN_IN_PROGRESS', 'DESIGN_READY', 'CORRECTION_REQUESTED' => 2,
+            'DESIGN_APPROVED', 'BALANCE_PENDING' => 3,
+            'PAID', 'READY_FOR_PRINT', 'PRINTING' => 4,
+            'PRINTED', 'READY_FOR_PACKING', 'PACKING', 'PACKED', 'READY_FOR_FULFILMENT' => 5,
+            'READY_FOR_PICKUP', 'SHIPPED' => 6,
+            'COMPLETED', 'ARCHIVED' => 7,
             default => null,
         };
 
         $stageLabels = app()->bound('translator')
             ? __('ui.stages')
-            : ['Order', 'Details', 'Deposit Confirmation', 'Design', 'Balance Payment', 'Printing', 'Packing', 'Delivery / Pickup', 'Complete'];
+            : ['Order', 'Details', 'Design', 'Balance Payment', 'Printing', 'Packing', 'Delivery / Pickup', 'Complete'];
 
-        $designDays = $currentStage === 3 ? $this->elapsedStageDays($this->designStartedAt($order)) : null;
-        $productionDays = $currentStage === 5 ? $this->elapsedStageDays($this->productionStartedAt($order)) : null;
+        $designDays = $currentStage === 2 ? $this->elapsedStageDays($this->designStartedAt($order)) : null;
+        $productionDays = $currentStage === 4 ? $this->elapsedStageDays($this->productionStartedAt($order)) : null;
 
         return collect([
             ['label' => 'Order', 'description' => 'Order received'],
             ['label' => 'Details', 'description' => 'Details confirmed'],
-            ['label' => 'Deposit Confirmation', 'description' => 'Deposit reviewed and confirmed'],
             ['label' => 'Design', 'description' => 'Design being prepared'],
             ['label' => 'Balance Payment', 'description' => 'Full payment'],
             ['label' => 'Printing', 'description' => 'Cards printed'],
@@ -145,23 +142,23 @@ class BuildCustomerProgressService
             $stage['number'] = $index + 1;
             $stage['state'] = match (true) {
                 $currentStage === null => 'pending',
-                $currentStage === 8 && $index === 8 => 'complete',
+                $currentStage === 7 && $index === 7 => 'complete',
                 $index < $currentStage => 'complete',
                 $index === $currentStage => 'current',
                 default => 'pending',
             };
 
             $elapsedDays = match ($index) {
-                3 => $designDays,
-                5 => $productionDays,
+                2 => $designDays,
+                4 => $productionDays,
                 default => null,
             };
 
             if ($stage['state'] === 'current' && $elapsedDays !== null) {
                 $stage['day_counter'] = [
                     'day' => $elapsedDays,
-                    'min' => $index === 3 ? 1 : 7,
-                    'max' => $index === 3 ? 7 : 14,
+                    'min' => $index === 2 ? 1 : 7,
+                    'max' => $index === 2 ? 7 : 14,
                 ];
             }
 

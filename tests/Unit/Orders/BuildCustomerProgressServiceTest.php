@@ -34,7 +34,7 @@ class BuildCustomerProgressServiceTest extends TestCase
         ];
     }
 
-    public function test_it_returns_the_customer_lifecycle_with_deposit_confirmation_before_design(): void
+    public function test_it_returns_the_customer_lifecycle_without_a_payment_review_stage(): void
     {
         $progress = (new BuildCustomerProgressService)->build(
             new Order(['status' => 'BALANCE_PENDING'])
@@ -43,28 +43,26 @@ class BuildCustomerProgressServiceTest extends TestCase
         $this->assertSame([
             'Order',
             'Details',
-            'Deposit Confirmation',
             'Design',
-            'Approval',
             'Balance Payment',
             'Printing',
             'Packing',
             'Delivery / Pickup',
             'Complete',
         ], array_column($progress['stages'], 'label'));
-        $this->assertSame('complete', $progress['stages'][4]['state']);
-        $this->assertSame('current', $progress['stages'][5]['state']);
-        $this->assertSame('pending', $progress['stages'][6]['state']);
+        $this->assertSame('complete', $progress['stages'][2]['state']);
+        $this->assertSame('current', $progress['stages'][3]['state']);
+        $this->assertSame('pending', $progress['stages'][4]['state']);
     }
 
-    public function test_details_confirmed_is_waiting_for_deposit_confirmation_not_design(): void
+    public function test_details_confirmed_remains_in_details_until_payment_is_confirmed(): void
     {
         $progress = (new BuildCustomerProgressService)->build(
             new Order(['status' => 'DETAILS_CONFIRMED'])
         );
 
-        $this->assertSame('Awaiting Deposit Confirmation', $progress['label']);
-        $this->assertSame('current', $progress['stages'][2]['state']);
-        $this->assertSame('pending', $progress['stages'][3]['state']);
+        $this->assertSame('Details Received', $progress['label']);
+        $this->assertSame('current', $progress['stages'][1]['state']);
+        $this->assertSame('pending', $progress['stages'][2]['state']);
     }
 }

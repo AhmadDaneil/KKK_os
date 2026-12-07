@@ -66,7 +66,7 @@
         'DETAILS_INCOMPLETE' => 'Collect missing customer details',
         'READY_FOR_DESIGN' => 'Start or assign design work', 'DESIGN_IN_PROGRESS' => 'Continue design work',
         'DESIGN_READY' => 'Complete internal review of the design', 'CORRECTION_REQUESTED' => 'Complete design corrections',
-        'DESIGN_APPROVED' => 'Review balance payment', 'BALANCE_PENDING' => 'Review balance payment',
+        'DESIGN_APPROVED' => 'Await balance payment', 'BALANCE_PENDING' => 'Await balance payment',
         'READY_FOR_PRINT' => 'Start production', 'PRINTING' => 'Update or complete production',
         'PRINTED' => 'Start packing', 'READY_FOR_PACKING' => 'Start packing',
         'PACKING' => 'Upload proof and complete packing', 'PACKED' => 'Arrange handover or pickup',
@@ -717,7 +717,7 @@
                                                 <h4>Artwork Correction Instructions</h4>
                                             </div>
                                             <span class="staff-correction-note-state">
-                                                {{ $latestCorrectionPayment?->status === 'PENDING' ? 'Awaiting payment review' : 'For designer action' }}
+                                                {{ $latestCorrectionPayment?->status === 'PENDING' ? 'Payment pending' : 'For designer action' }}
                                             </span>
                                         </div>
                                         <p><strong>Affected items:</strong> {{ collect($correctionAssets)->map(fn ($asset) => ['CARD' => 'Wedding Card', 'BANNER' => 'Banner', 'BANTING' => 'Bunting'][$asset] ?? $asset)->join(', ') }}</p>
@@ -873,7 +873,7 @@
                                 <div class="staff-payment-actions">
                                     @if (auth()->user()->isOperationManagement())
                                         <div class="staff-receipt-action-row">
-                                            <div><strong>Payment proof</strong><small>Review the receipt before confirming payment.</small></div>
+                                            <div><strong>Payment proof</strong><small>Check the receipt details before confirming payment.</small></div>
                                             <a class="staff-button staff-receipt-button" target="_blank" rel="noopener" href="{{ route($operationRoutePrefix.'payments.receipt', $payment) }}" title="Open payment receipt in a new tab"><span aria-hidden="true">▤</span> View Receipt <small aria-hidden="true">↗</small></a>
                                         </div>
                                     @endif

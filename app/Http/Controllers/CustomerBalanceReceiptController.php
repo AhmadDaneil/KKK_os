@@ -73,6 +73,6 @@ class CustomerBalanceReceiptController extends Controller
 
         return redirect()
             ->route('public.orders.progress', ['order_id' => $order->order_id])
-            ->with('balance_success', 'The full payment receipt has been submitted for review.');
+            ->with('balance_success', 'The full payment receipt has been received. The payment status is pending.');
     }
 }

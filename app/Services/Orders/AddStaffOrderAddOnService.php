@@ -22,7 +22,7 @@ class AddStaffOrderAddOnService
             return 'Add-ons can only be changed before packing starts and while the order is active.';
         }
         if ($forRemoval && $order->payments->contains(fn ($payment): bool => $payment->payment_type === 'BALANCE' && $payment->status === 'PENDING')) {
-            return 'A balance payment is in progress. Complete or review that payment before changing Add-On items.';
+            return 'A balance payment is in progress. Wait until it is confirmed before changing Add-On items.';
         }
 
         return null;

@@ -26,7 +26,7 @@ class AdminInvoiceNavigationTest extends TestCase
     {
         return [
             'all orders' => [[]],
-            'payment review' => [['attention' => 'pending_payment']],
+            'pending payments' => [['attention' => 'pending_payment']],
             'design queue' => [['workstream' => 'design']],
             'production queue' => [['workstream' => 'printing']],
             'packing queue' => [['workstream' => 'packing']],

@@ -24,7 +24,6 @@
             <a href="{{ route('admin.staff.index') }}" @class(['is-active' => request()->routeIs('admin.staff.*')])><span>ST</span>{{ __('ui.staff_access') }}</a>
             <p>{{ __('ui.operations') }}</p>
             <a href="{{ route('admin.orders.index') }}"><span>OR</span>{{ __('ui.all_orders') }}</a>
-            <a href="{{ route('admin.orders.index', ['attention' => 'pending_payment']) }}"><span>RM</span>{{ __('ui.payment_review') }}</a>
             <a href="{{ route('admin.orders.index', ['workstream' => 'design']) }}"><span>DE</span>{{ __('ui.design_queue') }}</a>
             <a href="{{ route('admin.orders.index', ['workstream' => 'printing']) }}"><span>PR</span>{{ __('ui.production_queue') }}</a>
             <a href="{{ route('admin.orders.index', ['workstream' => 'packing']) }}"><span>PA</span>{{ __('ui.packing_queue') }}</a>

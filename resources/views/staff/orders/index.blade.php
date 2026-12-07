@@ -22,7 +22,7 @@
     $isProductionStaff = auth()->user()->hasStaffRole(\App\Models\User::ROLE_PRODUCTION);
     $showWorkDuration = $isDesignerStaff || $isProductionStaff;
     $attentionLabels = [
-        'pending_payment' => 'Payment Review',
+        'pending_payment' => 'Pending Payments',
         'pending_orders' => 'Pending Orders',
         'unassigned_design' => 'Unassigned Design Work',
         'unassigned_printing' => 'Unassigned Production Work',
@@ -30,7 +30,7 @@
         'packing_fulfilment' => 'Packing & Fulfilment Needs Attention',
     ];
     $attentionDescriptions = [
-        'pending_payment' => 'Review deposits and full payments awaiting confirmation.',
+        'pending_payment' => 'Deposits and balance payments awaiting confirmation.',
         'pending_orders' => 'Review orders that are waiting for designer assignment.',
         'packing_fulfilment' => 'Review orders requiring packing, courier handover or pickup preparation.',
     ];
@@ -76,7 +76,7 @@
         'DESIGN_IN_PROGRESS' => 'Continue design work',
         'DESIGN_READY' => 'Complete internal review of the design',
         'CORRECTION_REQUESTED' => 'Complete design corrections',
-        'DESIGN_APPROVED', 'BALANCE_PENDING' => 'Review balance payment',
+        'DESIGN_APPROVED', 'BALANCE_PENDING' => 'Await balance payment',
         'PAID', 'READY_FOR_PRINT' => 'Start production',
         'PRINTING' => 'Update or complete production',
         'PRINTED', 'READY_FOR_PACKING' => 'Start packing',

@@ -46,8 +46,6 @@
             </form>
         </article>
         <article><span>{{ __('ui.active_orders') }}</span><strong data-stat-value="{{ $statistics['orders_active'] }}">{{ number_format($statistics['orders_active']) }}</strong><small>Not completed or archived</small></article>
-        <article @class(['is-warning', 'has-alert' => $statistics['pending_deposits'] > 0, 'is-clear' => $statistics['pending_deposits'] === 0])><span>{{ __('ui.pending_deposits') }}</span><strong data-stat-value="{{ $statistics['pending_deposits'] }}">{{ number_format($statistics['pending_deposits']) }}</strong><small>{{ $statistics['pending_deposits'] > 0 ? 'Review promptly' : 'No pending reviews' }}</small></article>
-        <article @class(['is-warning', 'has-alert' => $statistics['pending_balances'] > 0, 'is-clear' => $statistics['pending_balances'] === 0])><span>{{ __('ui.pending_balances') }}</span><strong data-stat-value="{{ $statistics['pending_balances'] }}">{{ number_format($statistics['pending_balances']) }}</strong><small>{{ $statistics['pending_balances'] > 0 ? 'Review promptly' : 'No pending reviews' }}</small></article>
         <article class="is-success"><span>{{ __('ui.completed_orders') }}</span><strong data-stat-value="{{ $statistics['orders_completed'] }}">{{ number_format($statistics['orders_completed']) }}</strong><small>All fulfilment steps completed</small></article>
     </section>
 
@@ -105,7 +103,7 @@
             <article class="admin-sales-note">
                 <h3>{{ __('ui.important') }}</h3>
                 <ul>
-                    <li><strong>{{ $sales['summary']['pending_count'] }}</strong> payments are awaiting review.</li>
+                    <li><strong>{{ $sales['summary']['pending_count'] }}</strong> payments are pending confirmation.</li>
                     <li><strong>{{ $sales['summary']['year_orders'] }}</strong> orders have contributed to this year's sales.</li>
                     <li>
                         @if ($sales['summary']['best_month'])
@@ -116,7 +114,6 @@
                     </li>
                     <li>These collections include only confirmed paid transactions; operating costs, refunds and net profit are not recorded in this module.</li>
                 </ul>
-                @if ($sales['summary']['pending_count'] > 0)<a href="{{ route('admin.orders.index', ['attention' => 'pending_payment']) }}">Review payments now →</a>@endif
             </article>
         </div>
     </section>
@@ -124,7 +121,6 @@
     <section class="admin-panel admin-attention-panel">
         <div class="admin-panel-heading"><div><p class="admin-eyebrow">Admin Actions</p><h2>Needs Attention</h2></div><span @class(['admin-attention-total', 'has-alert' => $attentionTotal > 0, 'is-clear' => $attentionTotal === 0, 'is-pulsing' => $attentionPulse['total']])>{{ $attentionTotal > 0 ? $attentionTotal.' actions' : 'All clear' }}</span></div>
         <div class="admin-action-grid">
-            <a href="{{ route('admin.orders.index', ['attention' => 'pending_payment']) }}" @class(['has-alert' => $attention['pending_payments'] > 0, 'is-clear' => $attention['pending_payments'] === 0, 'is-pulsing' => $attentionPulse['pending_payments']])><span class="action-icon is-payment">RM</span><div><strong>Payment Review</strong><small>Pending deposit or full payments</small></div><b>{{ $attention['pending_payments'] }}</b></a>
             <a href="{{ route('admin.orders.index', ['attention' => 'pending_orders']) }}" @class(['has-alert' => $attention['pending_orders'] > 0, 'is-clear' => $attention['pending_orders'] === 0, 'is-pulsing' => $attentionPulse['pending_orders']])><span class="action-icon is-design">PO</span><div><strong>Pending Orders</strong><small>Orders awaiting designer assignment</small></div><b>{{ $attention['pending_orders'] }}</b></a>
             <a href="{{ route('admin.orders.index', ['workstream' => 'design']) }}" @class(['has-alert' => $attention['design_queue'] > 0, 'is-clear' => $attention['design_queue'] === 0, 'is-pulsing' => $attentionPulse['design_queue']])><span class="action-icon is-design">RB</span><div><strong>Design Tasks</strong><small>Automatically assigned to the lead designer</small></div><b>{{ $attention['design_queue'] }}</b></a>
             <a href="{{ route('admin.orders.index', ['workstream' => 'printing']) }}" @class(['has-alert' => $attention['printing_queue'] > 0, 'is-clear' => $attention['printing_queue'] === 0, 'is-pulsing' => $attentionPulse['printing_queue']])><span class="action-icon is-printing">CT</span><div><strong>Production Tasks</strong><small>Automatically assigned to lead production staff</small></div><b>{{ $attention['printing_queue'] }}</b></a>
