@@ -1,0 +1,3155 @@
+/* Reuse the front card typeface across matching item text for each design code. */
+/* Item font size, tracking, and uploaded-photo positioning stay item-specific. */
+.live-product[data-font-design-code="CKA-001"] {
+    --customer-preview-groom-font-family: "PSD BerastagiDEMO-Regular", cursive;
+    --customer-preview-groom-font-weight: 400;
+    --customer-preview-groom-font-style: normal;
+    --customer-preview-bride-font-family: "PSD BerastagiDEMO-Regular", cursive;
+    --customer-preview-bride-font-weight: 400;
+    --customer-preview-bride-font-style: normal;
+    --customer-preview-title-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-title-font-weight: 500;
+    --customer-preview-title-font-style: normal;
+    --customer-preview-day-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-day-font-weight: 500;
+    --customer-preview-day-font-style: normal;
+    --customer-preview-date-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-date-font-weight: 500;
+    --customer-preview-date-font-style: normal;
+}
+.live-product[data-font-design-code="CKA-002"] {
+    --customer-preview-groom-font-family: "PSD BerastagiDEMO-Regular", cursive;
+    --customer-preview-groom-font-weight: 400;
+    --customer-preview-groom-font-style: normal;
+    --customer-preview-bride-font-family: "PSD BerastagiDEMO-Regular", cursive;
+    --customer-preview-bride-font-weight: 400;
+    --customer-preview-bride-font-style: normal;
+    --customer-preview-title-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-title-font-weight: 500;
+    --customer-preview-title-font-style: normal;
+    --customer-preview-day-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-day-font-weight: 500;
+    --customer-preview-day-font-style: normal;
+    --customer-preview-date-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-date-font-weight: 500;
+    --customer-preview-date-font-style: normal;
+}
+.live-product[data-font-design-code="CKA-003"] {
+    --customer-preview-groom-font-family: "PSD BerastagiDEMO-Regular", cursive;
+    --customer-preview-groom-font-weight: 400;
+    --customer-preview-groom-font-style: normal;
+    --customer-preview-bride-font-family: "PSD BerastagiDEMO-Regular", cursive;
+    --customer-preview-bride-font-weight: 400;
+    --customer-preview-bride-font-style: normal;
+    --customer-preview-title-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-title-font-weight: 500;
+    --customer-preview-title-font-style: normal;
+    --customer-preview-day-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-day-font-weight: 500;
+    --customer-preview-day-font-style: normal;
+    --customer-preview-date-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-date-font-weight: 500;
+    --customer-preview-date-font-style: normal;
+}
+.live-product[data-font-design-code="CKA-004"] {
+    --customer-preview-groom-font-family: "PSD BerastagiDEMO-Regular", cursive;
+    --customer-preview-groom-font-weight: 400;
+    --customer-preview-groom-font-style: normal;
+    --customer-preview-bride-font-family: "PSD BerastagiDEMO-Regular", cursive;
+    --customer-preview-bride-font-weight: 400;
+    --customer-preview-bride-font-style: normal;
+    --customer-preview-title-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-title-font-weight: 500;
+    --customer-preview-title-font-style: normal;
+    --customer-preview-day-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-day-font-weight: 500;
+    --customer-preview-day-font-style: normal;
+    --customer-preview-date-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-date-font-weight: 500;
+    --customer-preview-date-font-style: normal;
+}
+.live-product[data-font-design-code="CKA-005"] {
+    --customer-preview-groom-font-family: "PSD BerastagiDEMO-Regular", cursive;
+    --customer-preview-groom-font-weight: 400;
+    --customer-preview-groom-font-style: normal;
+    --customer-preview-bride-font-family: "PSD BerastagiDEMO-Regular", cursive;
+    --customer-preview-bride-font-weight: 400;
+    --customer-preview-bride-font-style: normal;
+    --customer-preview-title-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-title-font-weight: 500;
+    --customer-preview-title-font-style: normal;
+    --customer-preview-day-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-day-font-weight: 500;
+    --customer-preview-day-font-style: normal;
+    --customer-preview-date-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-date-font-weight: 500;
+    --customer-preview-date-font-style: normal;
+}
+.live-product[data-font-design-code="CKA-006"] {
+    --customer-preview-groom-font-family: "PSD BerastagiDEMO-Regular", cursive;
+    --customer-preview-groom-font-weight: 400;
+    --customer-preview-groom-font-style: normal;
+    --customer-preview-bride-font-family: "PSD BerastagiDEMO-Regular", cursive;
+    --customer-preview-bride-font-weight: 400;
+    --customer-preview-bride-font-style: normal;
+    --customer-preview-title-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-title-font-weight: 500;
+    --customer-preview-title-font-style: normal;
+    --customer-preview-day-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-day-font-weight: 500;
+    --customer-preview-day-font-style: normal;
+    --customer-preview-date-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-date-font-weight: 500;
+    --customer-preview-date-font-style: normal;
+}
+.live-product[data-font-design-code="CKA-007"] {
+    --customer-preview-groom-font-family: "PSD BerastagiDEMO-Regular", cursive;
+    --customer-preview-groom-font-weight: 400;
+    --customer-preview-groom-font-style: normal;
+    --customer-preview-bride-font-family: "PSD BerastagiDEMO-Regular", cursive;
+    --customer-preview-bride-font-weight: 400;
+    --customer-preview-bride-font-style: normal;
+    --customer-preview-title-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-title-font-weight: 500;
+    --customer-preview-title-font-style: normal;
+    --customer-preview-day-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-day-font-weight: 500;
+    --customer-preview-day-font-style: normal;
+    --customer-preview-date-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-date-font-weight: 500;
+    --customer-preview-date-font-style: normal;
+}
+.live-product[data-font-design-code="CKA-008"] {
+    --customer-preview-groom-font-family: "PSD BerastagiDEMO-Regular", cursive;
+    --customer-preview-groom-font-weight: 400;
+    --customer-preview-groom-font-style: normal;
+    --customer-preview-bride-font-family: "PSD BerastagiDEMO-Regular", cursive;
+    --customer-preview-bride-font-weight: 400;
+    --customer-preview-bride-font-style: normal;
+    --customer-preview-title-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-title-font-weight: 500;
+    --customer-preview-title-font-style: normal;
+    --customer-preview-day-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-day-font-weight: 500;
+    --customer-preview-day-font-style: normal;
+    --customer-preview-date-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-date-font-weight: 500;
+    --customer-preview-date-font-style: normal;
+}
+.live-product[data-font-design-code="CKA-009"] {
+    --customer-preview-groom-font-family: "PSD BerastagiDEMO-Regular", cursive;
+    --customer-preview-groom-font-weight: 400;
+    --customer-preview-groom-font-style: normal;
+    --customer-preview-bride-font-family: "PSD BerastagiDEMO-Regular", cursive;
+    --customer-preview-bride-font-weight: 400;
+    --customer-preview-bride-font-style: normal;
+    --customer-preview-title-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-title-font-weight: 500;
+    --customer-preview-title-font-style: normal;
+    --customer-preview-day-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-day-font-weight: 500;
+    --customer-preview-day-font-style: normal;
+    --customer-preview-date-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-date-font-weight: 500;
+    --customer-preview-date-font-style: normal;
+}
+.live-product[data-font-design-code="CKA-010"] {
+    --customer-preview-groom-font-family: "PSD BerastagiDEMO-Regular", cursive;
+    --customer-preview-groom-font-weight: 400;
+    --customer-preview-groom-font-style: normal;
+    --customer-preview-bride-font-family: "PSD BerastagiDEMO-Regular", cursive;
+    --customer-preview-bride-font-weight: 400;
+    --customer-preview-bride-font-style: normal;
+    --customer-preview-title-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-title-font-weight: 500;
+    --customer-preview-title-font-style: normal;
+    --customer-preview-day-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-day-font-weight: 500;
+    --customer-preview-day-font-style: normal;
+    --customer-preview-date-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-date-font-weight: 500;
+    --customer-preview-date-font-style: normal;
+}
+.live-product[data-font-design-code="CKA-011"] {
+    --customer-preview-groom-font-family: "PSD BerastagiDEMO-Regular", cursive;
+    --customer-preview-groom-font-weight: 400;
+    --customer-preview-groom-font-style: normal;
+    --customer-preview-bride-font-family: "PSD BerastagiDEMO-Regular", cursive;
+    --customer-preview-bride-font-weight: 400;
+    --customer-preview-bride-font-style: normal;
+    --customer-preview-title-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-title-font-weight: 500;
+    --customer-preview-title-font-style: normal;
+    --customer-preview-day-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-day-font-weight: 500;
+    --customer-preview-day-font-style: normal;
+    --customer-preview-date-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-date-font-weight: 500;
+    --customer-preview-date-font-style: normal;
+}
+.live-product[data-font-design-code="CKA-012"] {
+    --customer-preview-groom-font-family: "PSD BerastagiDEMO-Regular", cursive;
+    --customer-preview-groom-font-weight: 400;
+    --customer-preview-groom-font-style: normal;
+    --customer-preview-bride-font-family: "PSD BerastagiDEMO-Regular", cursive;
+    --customer-preview-bride-font-weight: 400;
+    --customer-preview-bride-font-style: normal;
+    --customer-preview-title-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-title-font-weight: 500;
+    --customer-preview-title-font-style: normal;
+    --customer-preview-day-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-day-font-weight: 500;
+    --customer-preview-day-font-style: normal;
+    --customer-preview-date-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-date-font-weight: 500;
+    --customer-preview-date-font-style: normal;
+}
+.live-product[data-font-design-code="CKA-013"] {
+    --customer-preview-groom-font-family: "PSD BerastagiDEMO-Regular", cursive;
+    --customer-preview-groom-font-weight: 400;
+    --customer-preview-groom-font-style: normal;
+    --customer-preview-bride-font-family: "PSD BerastagiDEMO-Regular", cursive;
+    --customer-preview-bride-font-weight: 400;
+    --customer-preview-bride-font-style: normal;
+    --customer-preview-title-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-title-font-weight: 500;
+    --customer-preview-title-font-style: normal;
+    --customer-preview-day-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-day-font-weight: 500;
+    --customer-preview-day-font-style: normal;
+    --customer-preview-date-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-date-font-weight: 500;
+    --customer-preview-date-font-style: normal;
+}
+.live-product[data-font-design-code="CKA-014"] {
+    --customer-preview-groom-font-family: "PSD BerastagiDEMO-Regular", cursive;
+    --customer-preview-groom-font-weight: 400;
+    --customer-preview-groom-font-style: normal;
+    --customer-preview-bride-font-family: "PSD BerastagiDEMO-Regular", cursive;
+    --customer-preview-bride-font-weight: 400;
+    --customer-preview-bride-font-style: normal;
+    --customer-preview-title-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-title-font-weight: 500;
+    --customer-preview-title-font-style: normal;
+    --customer-preview-day-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-day-font-weight: 500;
+    --customer-preview-day-font-style: normal;
+    --customer-preview-date-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-date-font-weight: 500;
+    --customer-preview-date-font-style: normal;
+}
+.live-product[data-font-design-code="CKA-015"] {
+    --customer-preview-groom-font-family: "PSD BerastagiDEMO-Regular", cursive;
+    --customer-preview-groom-font-weight: 400;
+    --customer-preview-groom-font-style: normal;
+    --customer-preview-bride-font-family: "PSD BerastagiDEMO-Regular", cursive;
+    --customer-preview-bride-font-weight: 400;
+    --customer-preview-bride-font-style: normal;
+    --customer-preview-title-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-title-font-weight: 500;
+    --customer-preview-title-font-style: normal;
+    --customer-preview-day-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-day-font-weight: 500;
+    --customer-preview-day-font-style: normal;
+    --customer-preview-date-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-date-font-weight: 500;
+    --customer-preview-date-font-style: normal;
+}
+.live-product[data-font-design-code="CKA-016"] {
+    --customer-preview-groom-font-family: "PSD BerastagiDEMO-Regular", cursive;
+    --customer-preview-groom-font-weight: 400;
+    --customer-preview-groom-font-style: normal;
+    --customer-preview-bride-font-family: "PSD BerastagiDEMO-Regular", cursive;
+    --customer-preview-bride-font-weight: 400;
+    --customer-preview-bride-font-style: normal;
+    --customer-preview-title-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-title-font-weight: 500;
+    --customer-preview-title-font-style: normal;
+    --customer-preview-day-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-day-font-weight: 500;
+    --customer-preview-day-font-style: normal;
+    --customer-preview-date-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-date-font-weight: 500;
+    --customer-preview-date-font-style: normal;
+}
+.live-product[data-font-design-code="CKA-017"] {
+    --customer-preview-groom-font-family: "PSD BerastagiDEMO-Regular", cursive;
+    --customer-preview-groom-font-weight: 400;
+    --customer-preview-groom-font-style: normal;
+    --customer-preview-bride-font-family: "PSD BerastagiDEMO-Regular", cursive;
+    --customer-preview-bride-font-weight: 400;
+    --customer-preview-bride-font-style: normal;
+    --customer-preview-title-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-title-font-weight: 500;
+    --customer-preview-title-font-style: normal;
+    --customer-preview-day-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-day-font-weight: 500;
+    --customer-preview-day-font-style: normal;
+    --customer-preview-date-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-date-font-weight: 500;
+    --customer-preview-date-font-style: normal;
+}
+.live-product[data-font-design-code="CKA-018"] {
+    --customer-preview-groom-font-family: "PSD BerastagiDEMO-Regular", cursive;
+    --customer-preview-groom-font-weight: 400;
+    --customer-preview-groom-font-style: normal;
+    --customer-preview-bride-font-family: "PSD BerastagiDEMO-Regular", cursive;
+    --customer-preview-bride-font-weight: 400;
+    --customer-preview-bride-font-style: normal;
+    --customer-preview-title-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-title-font-weight: 500;
+    --customer-preview-title-font-style: normal;
+    --customer-preview-day-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-day-font-weight: 500;
+    --customer-preview-day-font-style: normal;
+    --customer-preview-date-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-date-font-weight: 500;
+    --customer-preview-date-font-style: normal;
+}
+.live-product[data-font-design-code="CKA-019"] {
+    --customer-preview-groom-font-family: "PSD BerastagiDEMO-Regular", cursive;
+    --customer-preview-groom-font-weight: 400;
+    --customer-preview-groom-font-style: normal;
+    --customer-preview-bride-font-family: "PSD BerastagiDEMO-Regular", cursive;
+    --customer-preview-bride-font-weight: 400;
+    --customer-preview-bride-font-style: normal;
+    --customer-preview-title-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-title-font-weight: 500;
+    --customer-preview-title-font-style: normal;
+    --customer-preview-day-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-day-font-weight: 500;
+    --customer-preview-day-font-style: normal;
+    --customer-preview-date-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-date-font-weight: 500;
+    --customer-preview-date-font-style: normal;
+}
+.live-product[data-font-design-code="CKA-020"] {
+    --customer-preview-groom-font-family: "PSD BerastagiDEMO-Regular", cursive;
+    --customer-preview-groom-font-weight: 400;
+    --customer-preview-groom-font-style: normal;
+    --customer-preview-bride-font-family: "PSD BerastagiDEMO-Regular", cursive;
+    --customer-preview-bride-font-weight: 400;
+    --customer-preview-bride-font-style: normal;
+    --customer-preview-title-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-title-font-weight: 500;
+    --customer-preview-title-font-style: normal;
+    --customer-preview-day-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-day-font-weight: 500;
+    --customer-preview-day-font-style: normal;
+    --customer-preview-date-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-date-font-weight: 500;
+    --customer-preview-date-font-style: normal;
+}
+.live-product[data-font-design-code="CKA-021"] {
+    --customer-preview-groom-font-family: "PSD BerastagiDEMO-Regular", cursive;
+    --customer-preview-groom-font-weight: 400;
+    --customer-preview-groom-font-style: normal;
+    --customer-preview-bride-font-family: "PSD BerastagiDEMO-Regular", cursive;
+    --customer-preview-bride-font-weight: 400;
+    --customer-preview-bride-font-style: normal;
+    --customer-preview-title-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-title-font-weight: 500;
+    --customer-preview-title-font-style: normal;
+    --customer-preview-day-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-day-font-weight: 500;
+    --customer-preview-day-font-style: normal;
+    --customer-preview-date-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-date-font-weight: 500;
+    --customer-preview-date-font-style: normal;
+}
+.live-product[data-font-design-code="CKA-022"] {
+    --customer-preview-groom-font-family: "PSD BerastagiDEMO-Regular", cursive;
+    --customer-preview-groom-font-weight: 400;
+    --customer-preview-groom-font-style: normal;
+    --customer-preview-bride-font-family: "PSD BerastagiDEMO-Regular", cursive;
+    --customer-preview-bride-font-weight: 400;
+    --customer-preview-bride-font-style: normal;
+    --customer-preview-title-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-title-font-weight: 500;
+    --customer-preview-title-font-style: normal;
+    --customer-preview-day-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-day-font-weight: 500;
+    --customer-preview-day-font-style: normal;
+    --customer-preview-date-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-date-font-weight: 500;
+    --customer-preview-date-font-style: normal;
+}
+.live-product[data-font-design-code="CKA-023"] {
+    --customer-preview-groom-font-family: "PSD BerastagiDEMO-Regular", cursive;
+    --customer-preview-groom-font-weight: 400;
+    --customer-preview-groom-font-style: normal;
+    --customer-preview-bride-font-family: "PSD BerastagiDEMO-Regular", cursive;
+    --customer-preview-bride-font-weight: 400;
+    --customer-preview-bride-font-style: normal;
+    --customer-preview-title-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-title-font-weight: 500;
+    --customer-preview-title-font-style: normal;
+    --customer-preview-day-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-day-font-weight: 500;
+    --customer-preview-day-font-style: normal;
+    --customer-preview-date-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-date-font-weight: 500;
+    --customer-preview-date-font-style: normal;
+}
+.live-product[data-font-design-code="CKA-024"] {
+    --customer-preview-groom-font-family: "PSD BerastagiDEMO-Regular", cursive;
+    --customer-preview-groom-font-weight: 400;
+    --customer-preview-groom-font-style: normal;
+    --customer-preview-bride-font-family: "PSD BerastagiDEMO-Regular", cursive;
+    --customer-preview-bride-font-weight: 400;
+    --customer-preview-bride-font-style: normal;
+    --customer-preview-title-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-title-font-weight: 500;
+    --customer-preview-title-font-style: normal;
+    --customer-preview-day-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-day-font-weight: 500;
+    --customer-preview-day-font-style: normal;
+    --customer-preview-date-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-date-font-weight: 500;
+    --customer-preview-date-font-style: normal;
+}
+.live-product[data-font-design-code="CKC-001"] {
+    --customer-preview-groom-font-family: "PSD AmalfiCoast", cursive;
+    --customer-preview-groom-font-weight: 400;
+    --customer-preview-groom-font-style: normal;
+    --customer-preview-bride-font-family: "PSD AmalfiCoast", cursive;
+    --customer-preview-bride-font-weight: 400;
+    --customer-preview-bride-font-style: normal;
+    --customer-preview-title-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-title-font-weight: 500;
+    --customer-preview-title-font-style: normal;
+    --customer-preview-day-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-day-font-weight: 500;
+    --customer-preview-day-font-style: normal;
+    --customer-preview-date-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-date-font-weight: 500;
+    --customer-preview-date-font-style: normal;
+}
+.live-product[data-font-design-code="CKC-002"] {
+    --customer-preview-groom-font-family: "PSD AmalfiCoast", cursive;
+    --customer-preview-groom-font-weight: 400;
+    --customer-preview-groom-font-style: normal;
+    --customer-preview-bride-font-family: "PSD AmalfiCoast", cursive;
+    --customer-preview-bride-font-weight: 400;
+    --customer-preview-bride-font-style: normal;
+    --customer-preview-title-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-title-font-weight: 500;
+    --customer-preview-title-font-style: normal;
+    --customer-preview-day-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-day-font-weight: 500;
+    --customer-preview-day-font-style: normal;
+    --customer-preview-date-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-date-font-weight: 500;
+    --customer-preview-date-font-style: normal;
+}
+.live-product[data-font-design-code="CKC-003"] {
+    --customer-preview-groom-font-family: "PSD AmalfiCoast", cursive;
+    --customer-preview-groom-font-weight: 400;
+    --customer-preview-groom-font-style: normal;
+    --customer-preview-bride-font-family: "PSD AmalfiCoast", cursive;
+    --customer-preview-bride-font-weight: 400;
+    --customer-preview-bride-font-style: normal;
+    --customer-preview-title-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-title-font-weight: 500;
+    --customer-preview-title-font-style: normal;
+    --customer-preview-day-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-day-font-weight: 500;
+    --customer-preview-day-font-style: normal;
+    --customer-preview-date-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-date-font-weight: 500;
+    --customer-preview-date-font-style: normal;
+}
+.live-product[data-font-design-code="CKC-004"] {
+    --customer-preview-groom-font-family: "PSD AmalfiCoast", cursive;
+    --customer-preview-groom-font-weight: 400;
+    --customer-preview-groom-font-style: normal;
+    --customer-preview-bride-font-family: "PSD AmalfiCoast", cursive;
+    --customer-preview-bride-font-weight: 400;
+    --customer-preview-bride-font-style: normal;
+    --customer-preview-title-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-title-font-weight: 500;
+    --customer-preview-title-font-style: normal;
+    --customer-preview-day-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-day-font-weight: 500;
+    --customer-preview-day-font-style: normal;
+    --customer-preview-date-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-date-font-weight: 500;
+    --customer-preview-date-font-style: normal;
+}
+.live-product[data-font-design-code="CKC-005"] {
+    --customer-preview-groom-font-family: "PSD AmalfiCoast", cursive;
+    --customer-preview-groom-font-weight: 400;
+    --customer-preview-groom-font-style: normal;
+    --customer-preview-bride-font-family: "PSD AmalfiCoast", cursive;
+    --customer-preview-bride-font-weight: 400;
+    --customer-preview-bride-font-style: normal;
+    --customer-preview-title-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-title-font-weight: 500;
+    --customer-preview-title-font-style: normal;
+    --customer-preview-day-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-day-font-weight: 500;
+    --customer-preview-day-font-style: normal;
+    --customer-preview-date-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-date-font-weight: 500;
+    --customer-preview-date-font-style: normal;
+}
+.live-product[data-font-design-code="CKC-006"] {
+    --customer-preview-groom-font-family: "PSD AmalfiCoast", cursive;
+    --customer-preview-groom-font-weight: 400;
+    --customer-preview-groom-font-style: normal;
+    --customer-preview-bride-font-family: "PSD AmalfiCoast", cursive;
+    --customer-preview-bride-font-weight: 400;
+    --customer-preview-bride-font-style: normal;
+    --customer-preview-title-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-title-font-weight: 500;
+    --customer-preview-title-font-style: normal;
+    --customer-preview-day-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-day-font-weight: 500;
+    --customer-preview-day-font-style: normal;
+    --customer-preview-date-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-date-font-weight: 500;
+    --customer-preview-date-font-style: normal;
+}
+.live-product[data-font-design-code="CKC-007"] {
+    --customer-preview-groom-font-family: "PSD AmalfiCoast", cursive;
+    --customer-preview-groom-font-weight: 400;
+    --customer-preview-groom-font-style: normal;
+    --customer-preview-bride-font-family: "PSD AmalfiCoast", cursive;
+    --customer-preview-bride-font-weight: 400;
+    --customer-preview-bride-font-style: normal;
+    --customer-preview-title-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-title-font-weight: 500;
+    --customer-preview-title-font-style: normal;
+    --customer-preview-day-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-day-font-weight: 500;
+    --customer-preview-day-font-style: normal;
+    --customer-preview-date-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-date-font-weight: 500;
+    --customer-preview-date-font-style: normal;
+}
+.live-product[data-font-design-code="CKC-008"] {
+    --customer-preview-groom-font-family: "PSD AmalfiCoast", cursive;
+    --customer-preview-groom-font-weight: 400;
+    --customer-preview-groom-font-style: normal;
+    --customer-preview-bride-font-family: "PSD AmalfiCoast", cursive;
+    --customer-preview-bride-font-weight: 400;
+    --customer-preview-bride-font-style: normal;
+    --customer-preview-title-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-title-font-weight: 500;
+    --customer-preview-title-font-style: normal;
+    --customer-preview-day-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-day-font-weight: 500;
+    --customer-preview-day-font-style: normal;
+    --customer-preview-date-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-date-font-weight: 500;
+    --customer-preview-date-font-style: normal;
+}
+.live-product[data-font-design-code="CKC-009"] {
+    --customer-preview-groom-font-family: "PSD AmalfiCoast", cursive;
+    --customer-preview-groom-font-weight: 400;
+    --customer-preview-groom-font-style: normal;
+    --customer-preview-bride-font-family: "PSD AmalfiCoast", cursive;
+    --customer-preview-bride-font-weight: 400;
+    --customer-preview-bride-font-style: normal;
+    --customer-preview-title-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-title-font-weight: 500;
+    --customer-preview-title-font-style: normal;
+    --customer-preview-day-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-day-font-weight: 500;
+    --customer-preview-day-font-style: normal;
+    --customer-preview-date-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-date-font-weight: 500;
+    --customer-preview-date-font-style: normal;
+}
+.live-product[data-font-design-code="CKC-010"] {
+    --customer-preview-groom-font-family: "PSD AmalfiCoast", cursive;
+    --customer-preview-groom-font-weight: 400;
+    --customer-preview-groom-font-style: normal;
+    --customer-preview-bride-font-family: "PSD AmalfiCoast", cursive;
+    --customer-preview-bride-font-weight: 400;
+    --customer-preview-bride-font-style: normal;
+    --customer-preview-title-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-title-font-weight: 500;
+    --customer-preview-title-font-style: normal;
+    --customer-preview-day-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-day-font-weight: 500;
+    --customer-preview-day-font-style: normal;
+    --customer-preview-date-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-date-font-weight: 500;
+    --customer-preview-date-font-style: normal;
+}
+.live-product[data-font-design-code="CKC-011"] {
+    --customer-preview-groom-font-family: "PSD AmalfiCoast", cursive;
+    --customer-preview-groom-font-weight: 400;
+    --customer-preview-groom-font-style: normal;
+    --customer-preview-bride-font-family: "PSD AmalfiCoast", cursive;
+    --customer-preview-bride-font-weight: 400;
+    --customer-preview-bride-font-style: normal;
+    --customer-preview-title-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-title-font-weight: 500;
+    --customer-preview-title-font-style: normal;
+    --customer-preview-day-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-day-font-weight: 500;
+    --customer-preview-day-font-style: normal;
+    --customer-preview-date-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-date-font-weight: 500;
+    --customer-preview-date-font-style: normal;
+}
+.live-product[data-font-design-code="CKC-012"] {
+    --customer-preview-groom-font-family: "PSD AmalfiCoast", cursive;
+    --customer-preview-groom-font-weight: 400;
+    --customer-preview-groom-font-style: normal;
+    --customer-preview-bride-font-family: "PSD AmalfiCoast", cursive;
+    --customer-preview-bride-font-weight: 400;
+    --customer-preview-bride-font-style: normal;
+    --customer-preview-title-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-title-font-weight: 500;
+    --customer-preview-title-font-style: normal;
+    --customer-preview-day-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-day-font-weight: 500;
+    --customer-preview-day-font-style: normal;
+    --customer-preview-date-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-date-font-weight: 500;
+    --customer-preview-date-font-style: normal;
+}
+.live-product[data-font-design-code="CKC-013"] {
+    --customer-preview-groom-font-family: "PSD AmalfiCoast", cursive;
+    --customer-preview-groom-font-weight: 400;
+    --customer-preview-groom-font-style: normal;
+    --customer-preview-bride-font-family: "PSD AmalfiCoast", cursive;
+    --customer-preview-bride-font-weight: 400;
+    --customer-preview-bride-font-style: normal;
+    --customer-preview-title-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-title-font-weight: 500;
+    --customer-preview-title-font-style: normal;
+    --customer-preview-day-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-day-font-weight: 500;
+    --customer-preview-day-font-style: normal;
+    --customer-preview-date-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-date-font-weight: 500;
+    --customer-preview-date-font-style: normal;
+}
+.live-product[data-font-design-code="CKC-014"] {
+    --customer-preview-groom-font-family: "PSD AmalfiCoast", cursive;
+    --customer-preview-groom-font-weight: 400;
+    --customer-preview-groom-font-style: normal;
+    --customer-preview-bride-font-family: "PSD AmalfiCoast", cursive;
+    --customer-preview-bride-font-weight: 400;
+    --customer-preview-bride-font-style: normal;
+    --customer-preview-title-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-title-font-weight: 500;
+    --customer-preview-title-font-style: normal;
+    --customer-preview-day-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-day-font-weight: 500;
+    --customer-preview-day-font-style: normal;
+    --customer-preview-date-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-date-font-weight: 500;
+    --customer-preview-date-font-style: normal;
+}
+.live-product[data-font-design-code="CKC-015"] {
+    --customer-preview-groom-font-family: "PSD AmalfiCoast", cursive;
+    --customer-preview-groom-font-weight: 400;
+    --customer-preview-groom-font-style: normal;
+    --customer-preview-bride-font-family: "PSD AmalfiCoast", cursive;
+    --customer-preview-bride-font-weight: 400;
+    --customer-preview-bride-font-style: normal;
+    --customer-preview-title-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-title-font-weight: 500;
+    --customer-preview-title-font-style: normal;
+    --customer-preview-day-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-day-font-weight: 500;
+    --customer-preview-day-font-style: normal;
+    --customer-preview-date-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-date-font-weight: 500;
+    --customer-preview-date-font-style: normal;
+}
+.live-product[data-font-design-code="CKC-016"] {
+    --customer-preview-groom-font-family: "PSD AmalfiCoast", cursive;
+    --customer-preview-groom-font-weight: 400;
+    --customer-preview-groom-font-style: normal;
+    --customer-preview-bride-font-family: "PSD AmalfiCoast", cursive;
+    --customer-preview-bride-font-weight: 400;
+    --customer-preview-bride-font-style: normal;
+    --customer-preview-title-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-title-font-weight: 500;
+    --customer-preview-title-font-style: normal;
+    --customer-preview-day-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-day-font-weight: 500;
+    --customer-preview-day-font-style: normal;
+    --customer-preview-date-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-date-font-weight: 500;
+    --customer-preview-date-font-style: normal;
+}
+.live-product[data-font-design-code="CKC-017"] {
+    --customer-preview-groom-font-family: "PSD AmalfiCoast", cursive;
+    --customer-preview-groom-font-weight: 400;
+    --customer-preview-groom-font-style: normal;
+    --customer-preview-bride-font-family: "PSD AmalfiCoast", cursive;
+    --customer-preview-bride-font-weight: 400;
+    --customer-preview-bride-font-style: normal;
+    --customer-preview-title-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-title-font-weight: 500;
+    --customer-preview-title-font-style: normal;
+    --customer-preview-day-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-day-font-weight: 500;
+    --customer-preview-day-font-style: normal;
+    --customer-preview-date-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-date-font-weight: 500;
+    --customer-preview-date-font-style: normal;
+}
+.live-product[data-font-design-code="CKC-018"] {
+    --customer-preview-groom-font-family: "PSD AmalfiCoast", cursive;
+    --customer-preview-groom-font-weight: 400;
+    --customer-preview-groom-font-style: normal;
+    --customer-preview-bride-font-family: "PSD AmalfiCoast", cursive;
+    --customer-preview-bride-font-weight: 400;
+    --customer-preview-bride-font-style: normal;
+    --customer-preview-title-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-title-font-weight: 500;
+    --customer-preview-title-font-style: normal;
+    --customer-preview-day-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-day-font-weight: 500;
+    --customer-preview-day-font-style: normal;
+    --customer-preview-date-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-date-font-weight: 500;
+    --customer-preview-date-font-style: normal;
+}
+.live-product[data-font-design-code="CKC-019"] {
+    --customer-preview-groom-font-family: "PSD AmalfiCoast", cursive;
+    --customer-preview-groom-font-weight: 400;
+    --customer-preview-groom-font-style: normal;
+    --customer-preview-bride-font-family: "PSD AmalfiCoast", cursive;
+    --customer-preview-bride-font-weight: 400;
+    --customer-preview-bride-font-style: normal;
+    --customer-preview-title-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-title-font-weight: 500;
+    --customer-preview-title-font-style: normal;
+    --customer-preview-day-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-day-font-weight: 500;
+    --customer-preview-day-font-style: normal;
+    --customer-preview-date-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-date-font-weight: 500;
+    --customer-preview-date-font-style: normal;
+}
+.live-product[data-font-design-code="CKC-020"] {
+    --customer-preview-groom-font-family: "PSD AmalfiCoast", cursive;
+    --customer-preview-groom-font-weight: 400;
+    --customer-preview-groom-font-style: normal;
+    --customer-preview-bride-font-family: "PSD AmalfiCoast", cursive;
+    --customer-preview-bride-font-weight: 400;
+    --customer-preview-bride-font-style: normal;
+    --customer-preview-title-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-title-font-weight: 500;
+    --customer-preview-title-font-style: normal;
+    --customer-preview-day-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-day-font-weight: 500;
+    --customer-preview-day-font-style: normal;
+    --customer-preview-date-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-date-font-weight: 500;
+    --customer-preview-date-font-style: normal;
+}
+.live-product[data-font-design-code="CKC-021"] {
+    --customer-preview-groom-font-family: "PSD AmalfiCoast", cursive;
+    --customer-preview-groom-font-weight: 400;
+    --customer-preview-groom-font-style: normal;
+    --customer-preview-bride-font-family: "PSD AmalfiCoast", cursive;
+    --customer-preview-bride-font-weight: 400;
+    --customer-preview-bride-font-style: normal;
+    --customer-preview-title-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-title-font-weight: 500;
+    --customer-preview-title-font-style: normal;
+    --customer-preview-day-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-day-font-weight: 500;
+    --customer-preview-day-font-style: normal;
+    --customer-preview-date-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-date-font-weight: 500;
+    --customer-preview-date-font-style: normal;
+}
+.live-product[data-font-design-code="CKC-022"] {
+    --customer-preview-groom-font-family: "PSD AmalfiCoast", cursive;
+    --customer-preview-groom-font-weight: 400;
+    --customer-preview-groom-font-style: normal;
+    --customer-preview-bride-font-family: "PSD AmalfiCoast", cursive;
+    --customer-preview-bride-font-weight: 400;
+    --customer-preview-bride-font-style: normal;
+    --customer-preview-title-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-title-font-weight: 500;
+    --customer-preview-title-font-style: normal;
+    --customer-preview-day-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-day-font-weight: 500;
+    --customer-preview-day-font-style: normal;
+    --customer-preview-date-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-date-font-weight: 500;
+    --customer-preview-date-font-style: normal;
+}
+.live-product[data-font-design-code="CKC-023"] {
+    --customer-preview-groom-font-family: "PSD AmalfiCoast", cursive;
+    --customer-preview-groom-font-weight: 400;
+    --customer-preview-groom-font-style: normal;
+    --customer-preview-bride-font-family: "PSD AmalfiCoast", cursive;
+    --customer-preview-bride-font-weight: 400;
+    --customer-preview-bride-font-style: normal;
+    --customer-preview-title-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-title-font-weight: 500;
+    --customer-preview-title-font-style: normal;
+    --customer-preview-day-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-day-font-weight: 500;
+    --customer-preview-day-font-style: normal;
+    --customer-preview-date-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-date-font-weight: 500;
+    --customer-preview-date-font-style: normal;
+}
+.live-product[data-font-design-code="CKC-024"] {
+    --customer-preview-groom-font-family: "PSD AmalfiCoast", cursive;
+    --customer-preview-groom-font-weight: 400;
+    --customer-preview-groom-font-style: normal;
+    --customer-preview-bride-font-family: "PSD AmalfiCoast", cursive;
+    --customer-preview-bride-font-weight: 400;
+    --customer-preview-bride-font-style: normal;
+    --customer-preview-title-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-title-font-weight: 500;
+    --customer-preview-title-font-style: normal;
+    --customer-preview-day-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-day-font-weight: 500;
+    --customer-preview-day-font-style: normal;
+    --customer-preview-date-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-date-font-weight: 500;
+    --customer-preview-date-font-style: normal;
+}
+.live-product[data-font-design-code="CKD-001"] {
+    --customer-preview-groom-font-family: "PSD Belladonia", cursive;
+    --customer-preview-groom-font-weight: 400;
+    --customer-preview-groom-font-style: normal;
+    --customer-preview-bride-font-family: "PSD Belladonia", cursive;
+    --customer-preview-bride-font-weight: 400;
+    --customer-preview-bride-font-style: normal;
+    --customer-preview-title-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-title-font-weight: 400;
+    --customer-preview-title-font-style: normal;
+    --customer-preview-day-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-day-font-weight: 700;
+    --customer-preview-day-font-style: normal;
+    --customer-preview-date-font-family: "PSD MyriadPro-Regular", serif;
+    --customer-preview-date-font-weight: 400;
+    --customer-preview-date-font-style: normal;
+}
+.live-product[data-font-design-code="CKD-002"] {
+    --customer-preview-groom-font-family: "PSD Belladonia", cursive;
+    --customer-preview-groom-font-weight: 400;
+    --customer-preview-groom-font-style: normal;
+    --customer-preview-bride-font-family: "PSD Belladonia", cursive;
+    --customer-preview-bride-font-weight: 400;
+    --customer-preview-bride-font-style: normal;
+    --customer-preview-title-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-title-font-weight: 400;
+    --customer-preview-title-font-style: normal;
+    --customer-preview-day-font-family: "PSD MyriadPro-Bold", serif;
+    --customer-preview-day-font-weight: 700;
+    --customer-preview-day-font-style: normal;
+    --customer-preview-date-font-family: "PSD MyriadPro-Bold", serif;
+    --customer-preview-date-font-weight: 700;
+    --customer-preview-date-font-style: normal;
+}
+.live-product[data-font-design-code="CKD-003"] {
+    --customer-preview-groom-font-family: "PSD Belladonia", cursive;
+    --customer-preview-groom-font-weight: 400;
+    --customer-preview-groom-font-style: normal;
+    --customer-preview-bride-font-family: "PSD Belladonia", cursive;
+    --customer-preview-bride-font-weight: 400;
+    --customer-preview-bride-font-style: normal;
+    --customer-preview-title-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-title-font-weight: 400;
+    --customer-preview-title-font-style: normal;
+    --customer-preview-day-font-family: "PSD MyriadPro-Bold", serif;
+    --customer-preview-day-font-weight: 700;
+    --customer-preview-day-font-style: normal;
+    --customer-preview-date-font-family: "PSD MyriadPro-Bold", serif;
+    --customer-preview-date-font-weight: 700;
+    --customer-preview-date-font-style: normal;
+}
+.live-product[data-font-design-code="CKD-004"] {
+    --customer-preview-groom-font-family: "PSD Belladonia", cursive;
+    --customer-preview-groom-font-weight: 400;
+    --customer-preview-groom-font-style: normal;
+    --customer-preview-bride-font-family: "PSD Belladonia", cursive;
+    --customer-preview-bride-font-weight: 400;
+    --customer-preview-bride-font-style: normal;
+    --customer-preview-title-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-title-font-weight: 400;
+    --customer-preview-title-font-style: normal;
+    --customer-preview-day-font-family: "PSD MyriadPro-Bold", serif;
+    --customer-preview-day-font-weight: 700;
+    --customer-preview-day-font-style: normal;
+    --customer-preview-date-font-family: "PSD MyriadPro-Bold", serif;
+    --customer-preview-date-font-weight: 700;
+    --customer-preview-date-font-style: normal;
+}
+.live-product[data-font-design-code="CKD-005"] {
+    --customer-preview-groom-font-family: "PSD Belladonia", cursive;
+    --customer-preview-groom-font-weight: 400;
+    --customer-preview-groom-font-style: normal;
+    --customer-preview-bride-font-family: "PSD Belladonia", cursive;
+    --customer-preview-bride-font-weight: 400;
+    --customer-preview-bride-font-style: normal;
+    --customer-preview-title-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-title-font-weight: 400;
+    --customer-preview-title-font-style: normal;
+    --customer-preview-day-font-family: "PSD MyriadPro-Bold", serif;
+    --customer-preview-day-font-weight: 700;
+    --customer-preview-day-font-style: normal;
+    --customer-preview-date-font-family: "PSD MyriadPro-Bold", serif;
+    --customer-preview-date-font-weight: 700;
+    --customer-preview-date-font-style: normal;
+}
+.live-product[data-font-design-code="CKD-006"] {
+    --customer-preview-groom-font-family: "PSD Belladonia", cursive;
+    --customer-preview-groom-font-weight: 400;
+    --customer-preview-groom-font-style: normal;
+    --customer-preview-bride-font-family: "PSD Belladonia", cursive;
+    --customer-preview-bride-font-weight: 400;
+    --customer-preview-bride-font-style: normal;
+    --customer-preview-title-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-title-font-weight: 400;
+    --customer-preview-title-font-style: normal;
+    --customer-preview-day-font-family: "PSD MyriadPro-Bold", serif;
+    --customer-preview-day-font-weight: 700;
+    --customer-preview-day-font-style: normal;
+    --customer-preview-date-font-family: "PSD MyriadPro-Bold", serif;
+    --customer-preview-date-font-weight: 700;
+    --customer-preview-date-font-style: normal;
+}
+.live-product[data-font-design-code="CKD-007"] {
+    --customer-preview-groom-font-family: "PSD Belladonia", cursive;
+    --customer-preview-groom-font-weight: 400;
+    --customer-preview-groom-font-style: normal;
+    --customer-preview-bride-font-family: "PSD Belladonia", cursive;
+    --customer-preview-bride-font-weight: 400;
+    --customer-preview-bride-font-style: normal;
+    --customer-preview-title-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-title-font-weight: 400;
+    --customer-preview-title-font-style: normal;
+    --customer-preview-day-font-family: "PSD MyriadPro-Bold", serif;
+    --customer-preview-day-font-weight: 700;
+    --customer-preview-day-font-style: normal;
+    --customer-preview-date-font-family: "PSD MyriadPro-Bold", serif;
+    --customer-preview-date-font-weight: 700;
+    --customer-preview-date-font-style: normal;
+}
+.live-product[data-font-design-code="CKD-008"] {
+    --customer-preview-groom-font-family: "PSD Belladonia", cursive;
+    --customer-preview-groom-font-weight: 400;
+    --customer-preview-groom-font-style: normal;
+    --customer-preview-bride-font-family: "PSD Belladonia", cursive;
+    --customer-preview-bride-font-weight: 400;
+    --customer-preview-bride-font-style: normal;
+    --customer-preview-title-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-title-font-weight: 400;
+    --customer-preview-title-font-style: normal;
+    --customer-preview-day-font-family: "PSD MyriadPro-Bold", serif;
+    --customer-preview-day-font-weight: 700;
+    --customer-preview-day-font-style: normal;
+    --customer-preview-date-font-family: "PSD MyriadPro-Bold", serif;
+    --customer-preview-date-font-weight: 700;
+    --customer-preview-date-font-style: normal;
+}
+.live-product[data-font-design-code="CKG-001"] {
+    --customer-preview-groom-font-family: "PSD Belladonia", cursive;
+    --customer-preview-groom-font-weight: 400;
+    --customer-preview-groom-font-style: normal;
+    --customer-preview-bride-font-family: "PSD Belladonia", cursive;
+    --customer-preview-bride-font-weight: 400;
+    --customer-preview-bride-font-style: normal;
+    --customer-preview-title-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-title-font-weight: 400;
+    --customer-preview-title-font-style: normal;
+    --customer-preview-day-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-day-font-weight: 500;
+    --customer-preview-day-font-style: normal;
+    --customer-preview-date-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-date-font-weight: 400;
+    --customer-preview-date-font-style: normal;
+}
+.live-product[data-font-design-code="CKG-002"] {
+    --customer-preview-groom-font-family: "PSD Belladonia", cursive;
+    --customer-preview-groom-font-weight: 400;
+    --customer-preview-groom-font-style: normal;
+    --customer-preview-bride-font-family: "PSD Belladonia", cursive;
+    --customer-preview-bride-font-weight: 400;
+    --customer-preview-bride-font-style: normal;
+    --customer-preview-title-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-title-font-weight: 400;
+    --customer-preview-title-font-style: normal;
+    --customer-preview-day-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-day-font-weight: 500;
+    --customer-preview-day-font-style: normal;
+    --customer-preview-date-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-date-font-weight: 400;
+    --customer-preview-date-font-style: normal;
+}
+.live-product[data-font-design-code="CKG-003"] {
+    --customer-preview-groom-font-family: "PSD Belladonia", cursive;
+    --customer-preview-groom-font-weight: 400;
+    --customer-preview-groom-font-style: normal;
+    --customer-preview-bride-font-family: "PSD Belladonia", cursive;
+    --customer-preview-bride-font-weight: 400;
+    --customer-preview-bride-font-style: normal;
+    --customer-preview-title-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-title-font-weight: 400;
+    --customer-preview-title-font-style: normal;
+    --customer-preview-day-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-day-font-weight: 500;
+    --customer-preview-day-font-style: normal;
+    --customer-preview-date-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-date-font-weight: 400;
+    --customer-preview-date-font-style: normal;
+}
+.live-product[data-font-design-code="CKG-004"] {
+    --customer-preview-groom-font-family: "PSD Belladonia", cursive;
+    --customer-preview-groom-font-weight: 400;
+    --customer-preview-groom-font-style: normal;
+    --customer-preview-bride-font-family: "PSD Belladonia", cursive;
+    --customer-preview-bride-font-weight: 400;
+    --customer-preview-bride-font-style: normal;
+    --customer-preview-title-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-title-font-weight: 400;
+    --customer-preview-title-font-style: normal;
+    --customer-preview-day-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-day-font-weight: 500;
+    --customer-preview-day-font-style: normal;
+    --customer-preview-date-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-date-font-weight: 400;
+    --customer-preview-date-font-style: normal;
+}
+.live-product[data-font-design-code="CKG-005"] {
+    --customer-preview-groom-font-family: "PSD Belladonia", cursive;
+    --customer-preview-groom-font-weight: 400;
+    --customer-preview-groom-font-style: normal;
+    --customer-preview-bride-font-family: "PSD Belladonia", cursive;
+    --customer-preview-bride-font-weight: 400;
+    --customer-preview-bride-font-style: normal;
+    --customer-preview-title-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-title-font-weight: 400;
+    --customer-preview-title-font-style: normal;
+    --customer-preview-day-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-day-font-weight: 500;
+    --customer-preview-day-font-style: normal;
+    --customer-preview-date-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-date-font-weight: 400;
+    --customer-preview-date-font-style: normal;
+}
+.live-product[data-font-design-code="CKG-006"] {
+    --customer-preview-groom-font-family: "PSD Belladonia", cursive;
+    --customer-preview-groom-font-weight: 400;
+    --customer-preview-groom-font-style: normal;
+    --customer-preview-bride-font-family: "PSD Belladonia", cursive;
+    --customer-preview-bride-font-weight: 400;
+    --customer-preview-bride-font-style: normal;
+    --customer-preview-title-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-title-font-weight: 400;
+    --customer-preview-title-font-style: normal;
+    --customer-preview-day-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-day-font-weight: 500;
+    --customer-preview-day-font-style: normal;
+    --customer-preview-date-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-date-font-weight: 400;
+    --customer-preview-date-font-style: normal;
+}
+.live-product[data-font-design-code="CKG-007"] {
+    --customer-preview-groom-font-family: "PSD Belladonia", cursive;
+    --customer-preview-groom-font-weight: 400;
+    --customer-preview-groom-font-style: normal;
+    --customer-preview-bride-font-family: "PSD Belladonia", cursive;
+    --customer-preview-bride-font-weight: 400;
+    --customer-preview-bride-font-style: normal;
+    --customer-preview-title-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-title-font-weight: 400;
+    --customer-preview-title-font-style: normal;
+    --customer-preview-day-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-day-font-weight: 500;
+    --customer-preview-day-font-style: normal;
+    --customer-preview-date-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-date-font-weight: 400;
+    --customer-preview-date-font-style: normal;
+}
+.live-product[data-font-design-code="CKG-008"] {
+    --customer-preview-groom-font-family: "PSD Belladonia", cursive;
+    --customer-preview-groom-font-weight: 400;
+    --customer-preview-groom-font-style: normal;
+    --customer-preview-bride-font-family: "PSD Belladonia", cursive;
+    --customer-preview-bride-font-weight: 400;
+    --customer-preview-bride-font-style: normal;
+    --customer-preview-title-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-title-font-weight: 400;
+    --customer-preview-title-font-style: normal;
+    --customer-preview-day-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-day-font-weight: 500;
+    --customer-preview-day-font-style: normal;
+    --customer-preview-date-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-date-font-weight: 400;
+    --customer-preview-date-font-style: normal;
+}
+.live-product[data-font-design-code="CKI-801"] {
+    --customer-preview-groom-font-family: "PSD ChopinScript", cursive;
+    --customer-preview-groom-font-weight: 400;
+    --customer-preview-groom-font-style: normal;
+    --customer-preview-bride-font-family: "PSD ChopinScript", cursive;
+    --customer-preview-bride-font-weight: 400;
+    --customer-preview-bride-font-style: normal;
+    --customer-preview-title-font-family: "PSD AllustDEMO-Regular", serif;
+    --customer-preview-title-font-weight: 700;
+    --customer-preview-title-font-style: normal;
+    --customer-preview-day-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-day-font-weight: 500;
+    --customer-preview-day-font-style: normal;
+    --customer-preview-date-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-date-font-weight: 500;
+    --customer-preview-date-font-style: normal;
+}
+.live-product[data-font-design-code="CKI-802"] {
+    --customer-preview-groom-font-family: "PSD ChopinScript", cursive;
+    --customer-preview-groom-font-weight: 400;
+    --customer-preview-groom-font-style: normal;
+    --customer-preview-bride-font-family: "PSD ChopinScript", cursive;
+    --customer-preview-bride-font-weight: 400;
+    --customer-preview-bride-font-style: normal;
+    --customer-preview-title-font-family: "PSD AllustDEMO-Regular", serif;
+    --customer-preview-title-font-weight: 700;
+    --customer-preview-title-font-style: normal;
+    --customer-preview-day-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-day-font-weight: 500;
+    --customer-preview-day-font-style: normal;
+    --customer-preview-date-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-date-font-weight: 500;
+    --customer-preview-date-font-style: normal;
+}
+.live-product[data-font-design-code="CKI-803"] {
+    --customer-preview-groom-font-family: "PSD ChopinScript", cursive;
+    --customer-preview-groom-font-weight: 400;
+    --customer-preview-groom-font-style: normal;
+    --customer-preview-bride-font-family: "PSD ChopinScript", cursive;
+    --customer-preview-bride-font-weight: 400;
+    --customer-preview-bride-font-style: normal;
+    --customer-preview-title-font-family: "PSD AllustDEMO-Regular", serif;
+    --customer-preview-title-font-weight: 700;
+    --customer-preview-title-font-style: normal;
+    --customer-preview-day-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-day-font-weight: 500;
+    --customer-preview-day-font-style: normal;
+    --customer-preview-date-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-date-font-weight: 500;
+    --customer-preview-date-font-style: normal;
+}
+.live-product[data-font-design-code="CKI-804"] {
+    --customer-preview-groom-font-family: "PSD ChopinScript", cursive;
+    --customer-preview-groom-font-weight: 400;
+    --customer-preview-groom-font-style: normal;
+    --customer-preview-bride-font-family: "PSD ChopinScript", cursive;
+    --customer-preview-bride-font-weight: 400;
+    --customer-preview-bride-font-style: normal;
+    --customer-preview-title-font-family: "PSD AllustDEMO-Regular", serif;
+    --customer-preview-title-font-weight: 700;
+    --customer-preview-title-font-style: normal;
+    --customer-preview-day-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-day-font-weight: 500;
+    --customer-preview-day-font-style: normal;
+    --customer-preview-date-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-date-font-weight: 500;
+    --customer-preview-date-font-style: normal;
+}
+.live-product[data-font-design-code="CKI-805"] {
+    --customer-preview-groom-font-family: "PSD ChopinScript", cursive;
+    --customer-preview-groom-font-weight: 400;
+    --customer-preview-groom-font-style: normal;
+    --customer-preview-bride-font-family: "PSD ChopinScript", cursive;
+    --customer-preview-bride-font-weight: 400;
+    --customer-preview-bride-font-style: normal;
+    --customer-preview-title-font-family: "PSD AllustDEMO-Regular", serif;
+    --customer-preview-title-font-weight: 700;
+    --customer-preview-title-font-style: normal;
+    --customer-preview-day-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-day-font-weight: 500;
+    --customer-preview-day-font-style: normal;
+    --customer-preview-date-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-date-font-weight: 500;
+    --customer-preview-date-font-style: normal;
+}
+.live-product[data-font-design-code="CKI-806"] {
+    --customer-preview-groom-font-family: "PSD ChopinScript", cursive;
+    --customer-preview-groom-font-weight: 400;
+    --customer-preview-groom-font-style: normal;
+    --customer-preview-bride-font-family: "PSD ChopinScript", cursive;
+    --customer-preview-bride-font-weight: 400;
+    --customer-preview-bride-font-style: normal;
+    --customer-preview-title-font-family: "PSD AllustDEMO-Regular", serif;
+    --customer-preview-title-font-weight: 700;
+    --customer-preview-title-font-style: normal;
+    --customer-preview-day-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-day-font-weight: 500;
+    --customer-preview-day-font-style: normal;
+    --customer-preview-date-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-date-font-weight: 500;
+    --customer-preview-date-font-style: normal;
+}
+.live-product[data-font-design-code="CKI-807"] {
+    --customer-preview-groom-font-family: "PSD ChopinScript", cursive;
+    --customer-preview-groom-font-weight: 400;
+    --customer-preview-groom-font-style: normal;
+    --customer-preview-bride-font-family: "PSD ChopinScript", cursive;
+    --customer-preview-bride-font-weight: 400;
+    --customer-preview-bride-font-style: normal;
+    --customer-preview-title-font-family: "PSD AllustDEMO-Regular", serif;
+    --customer-preview-title-font-weight: 700;
+    --customer-preview-title-font-style: normal;
+    --customer-preview-day-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-day-font-weight: 500;
+    --customer-preview-day-font-style: normal;
+    --customer-preview-date-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-date-font-weight: 500;
+    --customer-preview-date-font-style: normal;
+}
+.live-product[data-font-design-code="CKI-808"] {
+    --customer-preview-groom-font-family: "PSD ChopinScript", cursive;
+    --customer-preview-groom-font-weight: 400;
+    --customer-preview-groom-font-style: normal;
+    --customer-preview-bride-font-family: "PSD ChopinScript", cursive;
+    --customer-preview-bride-font-weight: 400;
+    --customer-preview-bride-font-style: normal;
+    --customer-preview-title-font-family: "PSD AllustDEMO-Regular", serif;
+    --customer-preview-title-font-weight: 700;
+    --customer-preview-title-font-style: normal;
+    --customer-preview-day-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-day-font-weight: 500;
+    --customer-preview-day-font-style: normal;
+    --customer-preview-date-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-date-font-weight: 500;
+    --customer-preview-date-font-style: normal;
+}
+.live-product[data-font-design-code="CKI-809"] {
+    --customer-preview-groom-font-family: "PSD ChopinScript", cursive;
+    --customer-preview-groom-font-weight: 400;
+    --customer-preview-groom-font-style: normal;
+    --customer-preview-bride-font-family: "PSD ChopinScript", cursive;
+    --customer-preview-bride-font-weight: 400;
+    --customer-preview-bride-font-style: normal;
+    --customer-preview-title-font-family: "PSD AllustDEMO-Regular", serif;
+    --customer-preview-title-font-weight: 700;
+    --customer-preview-title-font-style: normal;
+    --customer-preview-day-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-day-font-weight: 500;
+    --customer-preview-day-font-style: normal;
+    --customer-preview-date-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-date-font-weight: 500;
+    --customer-preview-date-font-style: normal;
+}
+.live-product[data-font-design-code="CKI-810"] {
+    --customer-preview-groom-font-family: "PSD ChopinScript", cursive;
+    --customer-preview-groom-font-weight: 400;
+    --customer-preview-groom-font-style: normal;
+    --customer-preview-bride-font-family: "PSD ChopinScript", cursive;
+    --customer-preview-bride-font-weight: 400;
+    --customer-preview-bride-font-style: normal;
+    --customer-preview-title-font-family: "PSD AllustDEMO-Regular", serif;
+    --customer-preview-title-font-weight: 700;
+    --customer-preview-title-font-style: normal;
+    --customer-preview-day-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-day-font-weight: 500;
+    --customer-preview-day-font-style: normal;
+    --customer-preview-date-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-date-font-weight: 500;
+    --customer-preview-date-font-style: normal;
+}
+.live-product[data-font-design-code="CKI-811"] {
+    --customer-preview-groom-font-family: "PSD ChopinScript", cursive;
+    --customer-preview-groom-font-weight: 400;
+    --customer-preview-groom-font-style: normal;
+    --customer-preview-bride-font-family: "PSD ChopinScript", cursive;
+    --customer-preview-bride-font-weight: 400;
+    --customer-preview-bride-font-style: normal;
+    --customer-preview-title-font-family: "PSD AllustDEMO-Regular", serif;
+    --customer-preview-title-font-weight: 700;
+    --customer-preview-title-font-style: normal;
+    --customer-preview-day-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-day-font-weight: 500;
+    --customer-preview-day-font-style: normal;
+    --customer-preview-date-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-date-font-weight: 500;
+    --customer-preview-date-font-style: normal;
+}
+.live-product[data-font-design-code="CKI-812"] {
+    --customer-preview-groom-font-family: "PSD ChopinScript", cursive;
+    --customer-preview-groom-font-weight: 400;
+    --customer-preview-groom-font-style: normal;
+    --customer-preview-bride-font-family: "PSD ChopinScript", cursive;
+    --customer-preview-bride-font-weight: 400;
+    --customer-preview-bride-font-style: normal;
+    --customer-preview-title-font-family: "PSD AllustDEMO-Regular", serif;
+    --customer-preview-title-font-weight: 700;
+    --customer-preview-title-font-style: normal;
+    --customer-preview-day-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-day-font-weight: 500;
+    --customer-preview-day-font-style: normal;
+    --customer-preview-date-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-date-font-weight: 500;
+    --customer-preview-date-font-style: normal;
+}
+.live-product[data-font-design-code="CKI-813"] {
+    --customer-preview-groom-font-family: "PSD ChopinScript", cursive;
+    --customer-preview-groom-font-weight: 400;
+    --customer-preview-groom-font-style: normal;
+    --customer-preview-bride-font-family: "PSD ChopinScript", cursive;
+    --customer-preview-bride-font-weight: 400;
+    --customer-preview-bride-font-style: normal;
+    --customer-preview-title-font-family: "PSD AllustDEMO-Regular", serif;
+    --customer-preview-title-font-weight: 700;
+    --customer-preview-title-font-style: normal;
+    --customer-preview-day-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-day-font-weight: 500;
+    --customer-preview-day-font-style: normal;
+    --customer-preview-date-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-date-font-weight: 500;
+    --customer-preview-date-font-style: normal;
+}
+.live-product[data-font-design-code="CKI-814"] {
+    --customer-preview-groom-font-family: "PSD ChopinScript", cursive;
+    --customer-preview-groom-font-weight: 400;
+    --customer-preview-groom-font-style: normal;
+    --customer-preview-bride-font-family: "PSD ChopinScript", cursive;
+    --customer-preview-bride-font-weight: 400;
+    --customer-preview-bride-font-style: normal;
+    --customer-preview-title-font-family: "PSD AllustDEMO-Regular", serif;
+    --customer-preview-title-font-weight: 700;
+    --customer-preview-title-font-style: normal;
+    --customer-preview-day-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-day-font-weight: 500;
+    --customer-preview-day-font-style: normal;
+    --customer-preview-date-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-date-font-weight: 500;
+    --customer-preview-date-font-style: normal;
+}
+.live-product[data-font-design-code="CKI-815"] {
+    --customer-preview-groom-font-family: "PSD ChopinScript", cursive;
+    --customer-preview-groom-font-weight: 400;
+    --customer-preview-groom-font-style: normal;
+    --customer-preview-bride-font-family: "PSD ChopinScript", cursive;
+    --customer-preview-bride-font-weight: 400;
+    --customer-preview-bride-font-style: normal;
+    --customer-preview-title-font-family: "PSD AllustDEMO-Regular", serif;
+    --customer-preview-title-font-weight: 700;
+    --customer-preview-title-font-style: normal;
+    --customer-preview-day-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-day-font-weight: 500;
+    --customer-preview-day-font-style: normal;
+    --customer-preview-date-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-date-font-weight: 500;
+    --customer-preview-date-font-style: normal;
+}
+.live-product[data-font-design-code="CKI-816"] {
+    --customer-preview-groom-font-family: "PSD ChopinScript", cursive;
+    --customer-preview-groom-font-weight: 400;
+    --customer-preview-groom-font-style: normal;
+    --customer-preview-bride-font-family: "PSD ChopinScript", cursive;
+    --customer-preview-bride-font-weight: 400;
+    --customer-preview-bride-font-style: normal;
+    --customer-preview-title-font-family: "PSD AllustDEMO-Regular", serif;
+    --customer-preview-title-font-weight: 700;
+    --customer-preview-title-font-style: normal;
+    --customer-preview-day-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-day-font-weight: 500;
+    --customer-preview-day-font-style: normal;
+    --customer-preview-date-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-date-font-weight: 500;
+    --customer-preview-date-font-style: normal;
+}
+.live-product[data-font-design-code="CKI-817"] {
+    --customer-preview-groom-font-family: "PSD ChopinScript", serif;
+    --customer-preview-groom-font-weight: 400;
+    --customer-preview-groom-font-style: normal;
+    --customer-preview-bride-font-family: "PSD ChopinScript", serif;
+    --customer-preview-bride-font-weight: 400;
+    --customer-preview-bride-font-style: normal;
+    --customer-preview-title-font-family: "PSD AllustDEMO-Regular", serif;
+    --customer-preview-title-font-weight: 700;
+    --customer-preview-title-font-style: normal;
+    --customer-preview-day-font-family: "PSD Montserrat-Regular", serif;
+    --customer-preview-day-font-weight: 500;
+    --customer-preview-day-font-style: normal;
+    --customer-preview-date-font-family: "PSD Montserrat-Regular", serif;
+    --customer-preview-date-font-weight: 500;
+    --customer-preview-date-font-style: normal;
+}
+.live-product[data-font-design-code="CKI-818"] {
+    --customer-preview-groom-font-family: "PSD ChopinScript", cursive;
+    --customer-preview-groom-font-weight: 400;
+    --customer-preview-groom-font-style: normal;
+    --customer-preview-bride-font-family: "PSD ChopinScript", cursive;
+    --customer-preview-bride-font-weight: 400;
+    --customer-preview-bride-font-style: normal;
+    --customer-preview-title-font-family: "PSD AllustDEMO-Regular", serif;
+    --customer-preview-title-font-weight: 700;
+    --customer-preview-title-font-style: normal;
+    --customer-preview-day-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-day-font-weight: 500;
+    --customer-preview-day-font-style: normal;
+    --customer-preview-date-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-date-font-weight: 500;
+    --customer-preview-date-font-style: normal;
+}
+.live-product[data-font-design-code="CKI-819"] {
+    --customer-preview-groom-font-family: "PSD ChopinScript", cursive;
+    --customer-preview-groom-font-weight: 400;
+    --customer-preview-groom-font-style: normal;
+    --customer-preview-bride-font-family: "PSD ChopinScript", cursive;
+    --customer-preview-bride-font-weight: 400;
+    --customer-preview-bride-font-style: normal;
+    --customer-preview-title-font-family: "PSD AllustDEMO-Regular", serif;
+    --customer-preview-title-font-weight: 700;
+    --customer-preview-title-font-style: normal;
+    --customer-preview-day-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-day-font-weight: 500;
+    --customer-preview-day-font-style: normal;
+    --customer-preview-date-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-date-font-weight: 500;
+    --customer-preview-date-font-style: normal;
+}
+.live-product[data-font-design-code="CKI-820"] {
+    --customer-preview-groom-font-family: "PSD ChopinScript", cursive;
+    --customer-preview-groom-font-weight: 400;
+    --customer-preview-groom-font-style: normal;
+    --customer-preview-bride-font-family: "PSD ChopinScript", cursive;
+    --customer-preview-bride-font-weight: 400;
+    --customer-preview-bride-font-style: normal;
+    --customer-preview-title-font-family: "PSD AllustDEMO-Regular", serif;
+    --customer-preview-title-font-weight: 700;
+    --customer-preview-title-font-style: normal;
+    --customer-preview-day-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-day-font-weight: 500;
+    --customer-preview-day-font-style: normal;
+    --customer-preview-date-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-date-font-weight: 500;
+    --customer-preview-date-font-style: normal;
+}
+.live-product[data-font-design-code="CKI-821"] {
+    --customer-preview-groom-font-family: "PSD ChopinScript", cursive;
+    --customer-preview-groom-font-weight: 400;
+    --customer-preview-groom-font-style: normal;
+    --customer-preview-bride-font-family: "PSD ChopinScript", cursive;
+    --customer-preview-bride-font-weight: 400;
+    --customer-preview-bride-font-style: normal;
+    --customer-preview-title-font-family: "PSD AllustDEMO-Regular", serif;
+    --customer-preview-title-font-weight: 700;
+    --customer-preview-title-font-style: normal;
+    --customer-preview-day-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-day-font-weight: 500;
+    --customer-preview-day-font-style: normal;
+    --customer-preview-date-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-date-font-weight: 500;
+    --customer-preview-date-font-style: normal;
+}
+.live-product[data-font-design-code="CKI-822"] {
+    --customer-preview-groom-font-family: "PSD ChopinScript", cursive;
+    --customer-preview-groom-font-weight: 400;
+    --customer-preview-groom-font-style: normal;
+    --customer-preview-bride-font-family: "PSD ChopinScript", cursive;
+    --customer-preview-bride-font-weight: 400;
+    --customer-preview-bride-font-style: normal;
+    --customer-preview-title-font-family: "PSD AllustDEMO-Regular", serif;
+    --customer-preview-title-font-weight: 700;
+    --customer-preview-title-font-style: normal;
+    --customer-preview-day-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-day-font-weight: 500;
+    --customer-preview-day-font-style: normal;
+    --customer-preview-date-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-date-font-weight: 500;
+    --customer-preview-date-font-style: normal;
+}
+.live-product[data-font-design-code="CKI-823"] {
+    --customer-preview-groom-font-family: "PSD ChopinScript", cursive;
+    --customer-preview-groom-font-weight: 400;
+    --customer-preview-groom-font-style: normal;
+    --customer-preview-bride-font-family: "PSD ChopinScript", cursive;
+    --customer-preview-bride-font-weight: 400;
+    --customer-preview-bride-font-style: normal;
+    --customer-preview-title-font-family: "PSD AllustDEMO-Regular", serif;
+    --customer-preview-title-font-weight: 700;
+    --customer-preview-title-font-style: normal;
+    --customer-preview-day-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-day-font-weight: 500;
+    --customer-preview-day-font-style: normal;
+    --customer-preview-date-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-date-font-weight: 500;
+    --customer-preview-date-font-style: normal;
+}
+.live-product[data-font-design-code="CKI-824"] {
+    --customer-preview-groom-font-family: "PSD ChopinScript", cursive;
+    --customer-preview-groom-font-weight: 400;
+    --customer-preview-groom-font-style: normal;
+    --customer-preview-bride-font-family: "PSD ChopinScript", cursive;
+    --customer-preview-bride-font-weight: 400;
+    --customer-preview-bride-font-style: normal;
+    --customer-preview-title-font-family: "PSD AllustDEMO-Regular", serif;
+    --customer-preview-title-font-weight: 700;
+    --customer-preview-title-font-style: normal;
+    --customer-preview-day-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-day-font-weight: 500;
+    --customer-preview-day-font-style: normal;
+    --customer-preview-date-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-date-font-weight: 500;
+    --customer-preview-date-font-style: normal;
+}
+.live-product[data-font-design-code="CKM-001"] {
+    --customer-preview-groom-font-family: "PSD AmalfiCoast", cursive;
+    --customer-preview-groom-font-weight: 400;
+    --customer-preview-groom-font-style: normal;
+    --customer-preview-bride-font-family: "PSD AmalfiCoast", cursive;
+    --customer-preview-bride-font-weight: 400;
+    --customer-preview-bride-font-style: normal;
+    --customer-preview-title-font-family: "Agency FB", serif;
+    --customer-preview-title-font-weight: 400;
+    --customer-preview-title-font-style: normal;
+    --customer-preview-day-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-day-font-weight: 500;
+    --customer-preview-day-font-style: normal;
+    --customer-preview-date-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-date-font-weight: 500;
+    --customer-preview-date-font-style: normal;
+}
+.live-product[data-font-design-code="CKM-002"] {
+    --customer-preview-groom-font-family: "PSD AmalfiCoast", cursive;
+    --customer-preview-groom-font-weight: 400;
+    --customer-preview-groom-font-style: normal;
+    --customer-preview-bride-font-family: "PSD AmalfiCoast", cursive;
+    --customer-preview-bride-font-weight: 400;
+    --customer-preview-bride-font-style: normal;
+    --customer-preview-title-font-family: "Agency FB", serif;
+    --customer-preview-title-font-weight: 400;
+    --customer-preview-title-font-style: normal;
+    --customer-preview-day-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-day-font-weight: 500;
+    --customer-preview-day-font-style: normal;
+    --customer-preview-date-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-date-font-weight: 500;
+    --customer-preview-date-font-style: normal;
+}
+.live-product[data-font-design-code="CKM-003"] {
+    --customer-preview-groom-font-family: "PSD AmalfiCoast", cursive;
+    --customer-preview-groom-font-weight: 400;
+    --customer-preview-groom-font-style: normal;
+    --customer-preview-bride-font-family: "PSD AmalfiCoast", cursive;
+    --customer-preview-bride-font-weight: 400;
+    --customer-preview-bride-font-style: normal;
+    --customer-preview-title-font-family: "Agency FB", serif;
+    --customer-preview-title-font-weight: 400;
+    --customer-preview-title-font-style: normal;
+    --customer-preview-day-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-day-font-weight: 500;
+    --customer-preview-day-font-style: normal;
+    --customer-preview-date-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-date-font-weight: 500;
+    --customer-preview-date-font-style: normal;
+}
+.live-product[data-font-design-code="CKM-004"] {
+    --customer-preview-groom-font-family: "PSD AmalfiCoast", cursive;
+    --customer-preview-groom-font-weight: 400;
+    --customer-preview-groom-font-style: normal;
+    --customer-preview-bride-font-family: "PSD AmalfiCoast", cursive;
+    --customer-preview-bride-font-weight: 400;
+    --customer-preview-bride-font-style: normal;
+    --customer-preview-title-font-family: "Agency FB", serif;
+    --customer-preview-title-font-weight: 400;
+    --customer-preview-title-font-style: normal;
+    --customer-preview-day-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-day-font-weight: 500;
+    --customer-preview-day-font-style: normal;
+    --customer-preview-date-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-date-font-weight: 500;
+    --customer-preview-date-font-style: normal;
+}
+.live-product[data-font-design-code="CKM-005"] {
+    --customer-preview-groom-font-family: "PSD AmalfiCoast", cursive;
+    --customer-preview-groom-font-weight: 400;
+    --customer-preview-groom-font-style: normal;
+    --customer-preview-bride-font-family: "PSD AmalfiCoast", cursive;
+    --customer-preview-bride-font-weight: 400;
+    --customer-preview-bride-font-style: normal;
+    --customer-preview-title-font-family: "Agency FB", serif;
+    --customer-preview-title-font-weight: 400;
+    --customer-preview-title-font-style: normal;
+    --customer-preview-day-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-day-font-weight: 500;
+    --customer-preview-day-font-style: normal;
+    --customer-preview-date-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-date-font-weight: 500;
+    --customer-preview-date-font-style: normal;
+}
+.live-product[data-font-design-code="CKM-006"] {
+    --customer-preview-groom-font-family: "PSD AmalfiCoast", cursive;
+    --customer-preview-groom-font-weight: 400;
+    --customer-preview-groom-font-style: normal;
+    --customer-preview-bride-font-family: "PSD AmalfiCoast", cursive;
+    --customer-preview-bride-font-weight: 400;
+    --customer-preview-bride-font-style: normal;
+    --customer-preview-title-font-family: "Agency FB", serif;
+    --customer-preview-title-font-weight: 400;
+    --customer-preview-title-font-style: normal;
+    --customer-preview-day-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-day-font-weight: 500;
+    --customer-preview-day-font-style: normal;
+    --customer-preview-date-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-date-font-weight: 500;
+    --customer-preview-date-font-style: normal;
+}
+.live-product[data-font-design-code="CKM-007"] {
+    --customer-preview-groom-font-family: "PSD AmalfiCoast", cursive;
+    --customer-preview-groom-font-weight: 400;
+    --customer-preview-groom-font-style: normal;
+    --customer-preview-bride-font-family: "PSD AmalfiCoast", cursive;
+    --customer-preview-bride-font-weight: 400;
+    --customer-preview-bride-font-style: normal;
+    --customer-preview-title-font-family: "Agency FB", serif;
+    --customer-preview-title-font-weight: 400;
+    --customer-preview-title-font-style: normal;
+    --customer-preview-day-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-day-font-weight: 500;
+    --customer-preview-day-font-style: normal;
+    --customer-preview-date-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-date-font-weight: 500;
+    --customer-preview-date-font-style: normal;
+}
+.live-product[data-font-design-code="CKM-008"] {
+    --customer-preview-groom-font-family: "PSD AmalfiCoast", cursive;
+    --customer-preview-groom-font-weight: 400;
+    --customer-preview-groom-font-style: normal;
+    --customer-preview-bride-font-family: "PSD AmalfiCoast", cursive;
+    --customer-preview-bride-font-weight: 400;
+    --customer-preview-bride-font-style: normal;
+    --customer-preview-title-font-family: "Agency FB", serif;
+    --customer-preview-title-font-weight: 400;
+    --customer-preview-title-font-style: normal;
+    --customer-preview-day-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-day-font-weight: 500;
+    --customer-preview-day-font-style: normal;
+    --customer-preview-date-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-date-font-weight: 500;
+    --customer-preview-date-font-style: normal;
+}
+.live-product[data-font-design-code="CKM-009"] {
+    --customer-preview-groom-font-family: "PSD AmalfiCoast", cursive;
+    --customer-preview-groom-font-weight: 400;
+    --customer-preview-groom-font-style: normal;
+    --customer-preview-bride-font-family: "PSD AmalfiCoast", cursive;
+    --customer-preview-bride-font-weight: 400;
+    --customer-preview-bride-font-style: normal;
+    --customer-preview-title-font-family: "Agency FB", serif;
+    --customer-preview-title-font-weight: 400;
+    --customer-preview-title-font-style: normal;
+    --customer-preview-day-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-day-font-weight: 500;
+    --customer-preview-day-font-style: normal;
+    --customer-preview-date-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-date-font-weight: 500;
+    --customer-preview-date-font-style: normal;
+}
+.live-product[data-font-design-code="CKM-010"] {
+    --customer-preview-groom-font-family: "PSD AmalfiCoast", cursive;
+    --customer-preview-groom-font-weight: 400;
+    --customer-preview-groom-font-style: normal;
+    --customer-preview-bride-font-family: "PSD AmalfiCoast", cursive;
+    --customer-preview-bride-font-weight: 400;
+    --customer-preview-bride-font-style: normal;
+    --customer-preview-title-font-family: "Agency FB", serif;
+    --customer-preview-title-font-weight: 400;
+    --customer-preview-title-font-style: normal;
+    --customer-preview-day-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-day-font-weight: 500;
+    --customer-preview-day-font-style: normal;
+    --customer-preview-date-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-date-font-weight: 500;
+    --customer-preview-date-font-style: normal;
+}
+.live-product[data-font-design-code="CKM-011"] {
+    --customer-preview-groom-font-family: "PSD AmalfiCoast", cursive;
+    --customer-preview-groom-font-weight: 400;
+    --customer-preview-groom-font-style: normal;
+    --customer-preview-bride-font-family: "PSD AmalfiCoast", cursive;
+    --customer-preview-bride-font-weight: 400;
+    --customer-preview-bride-font-style: normal;
+    --customer-preview-title-font-family: "Agency FB", serif;
+    --customer-preview-title-font-weight: 400;
+    --customer-preview-title-font-style: normal;
+    --customer-preview-day-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-day-font-weight: 500;
+    --customer-preview-day-font-style: normal;
+    --customer-preview-date-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-date-font-weight: 500;
+    --customer-preview-date-font-style: normal;
+}
+.live-product[data-font-design-code="CKM-012"] {
+    --customer-preview-groom-font-family: "PSD AmalfiCoast", cursive;
+    --customer-preview-groom-font-weight: 400;
+    --customer-preview-groom-font-style: normal;
+    --customer-preview-bride-font-family: "PSD AmalfiCoast", cursive;
+    --customer-preview-bride-font-weight: 400;
+    --customer-preview-bride-font-style: normal;
+    --customer-preview-title-font-family: "Agency FB", serif;
+    --customer-preview-title-font-weight: 400;
+    --customer-preview-title-font-style: normal;
+    --customer-preview-day-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-day-font-weight: 500;
+    --customer-preview-day-font-style: normal;
+    --customer-preview-date-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-date-font-weight: 500;
+    --customer-preview-date-font-style: normal;
+}
+.live-product[data-font-design-code="CKM-013"] {
+    --customer-preview-groom-font-family: "PSD AmalfiCoast", cursive;
+    --customer-preview-groom-font-weight: 400;
+    --customer-preview-groom-font-style: normal;
+    --customer-preview-bride-font-family: "PSD AmalfiCoast", cursive;
+    --customer-preview-bride-font-weight: 400;
+    --customer-preview-bride-font-style: normal;
+    --customer-preview-title-font-family: "Agency FB", serif;
+    --customer-preview-title-font-weight: 400;
+    --customer-preview-title-font-style: normal;
+    --customer-preview-day-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-day-font-weight: 500;
+    --customer-preview-day-font-style: normal;
+    --customer-preview-date-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-date-font-weight: 500;
+    --customer-preview-date-font-style: normal;
+}
+.live-product[data-font-design-code="CKM-014"] {
+    --customer-preview-groom-font-family: "PSD Acardia-Regular", "PSD Montserrat-Regular", serif;
+    --customer-preview-groom-font-weight: 400;
+    --customer-preview-groom-font-style: normal;
+    --customer-preview-bride-font-family: "PSD Acardia-Regular", "PSD Montserrat-Regular", serif;
+    --customer-preview-bride-font-weight: 400;
+    --customer-preview-bride-font-style: normal;
+    --customer-preview-date-font-family: "PSD MyriadPro-Regular", serif;
+    --customer-preview-date-font-weight: 400;
+    --customer-preview-date-font-style: normal;
+}
+.live-product[data-font-design-code="CKM-015"] {
+    --customer-preview-groom-font-family: "PSD AmalfiCoast", cursive;
+    --customer-preview-groom-font-weight: 400;
+    --customer-preview-groom-font-style: normal;
+    --customer-preview-bride-font-family: "PSD AmalfiCoast", cursive;
+    --customer-preview-bride-font-weight: 400;
+    --customer-preview-bride-font-style: normal;
+    --customer-preview-title-font-family: "Agency FB", serif;
+    --customer-preview-title-font-weight: 400;
+    --customer-preview-title-font-style: normal;
+    --customer-preview-day-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-day-font-weight: 500;
+    --customer-preview-day-font-style: normal;
+    --customer-preview-date-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-date-font-weight: 500;
+    --customer-preview-date-font-style: normal;
+}
+.live-product[data-font-design-code="CKM-016"] {
+    --customer-preview-groom-font-family: "PSD AmalfiCoast", cursive;
+    --customer-preview-groom-font-weight: 400;
+    --customer-preview-groom-font-style: normal;
+    --customer-preview-bride-font-family: "PSD AmalfiCoast", cursive;
+    --customer-preview-bride-font-weight: 400;
+    --customer-preview-bride-font-style: normal;
+    --customer-preview-title-font-family: "Agency FB", serif;
+    --customer-preview-title-font-weight: 400;
+    --customer-preview-title-font-style: normal;
+    --customer-preview-day-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-day-font-weight: 500;
+    --customer-preview-day-font-style: normal;
+    --customer-preview-date-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-date-font-weight: 500;
+    --customer-preview-date-font-style: normal;
+}
+.live-product[data-font-design-code="CKM-017"] {
+    --customer-preview-groom-font-family: "PSD AmalfiCoast", cursive;
+    --customer-preview-groom-font-weight: 400;
+    --customer-preview-groom-font-style: normal;
+    --customer-preview-bride-font-family: "PSD AmalfiCoast", cursive;
+    --customer-preview-bride-font-weight: 400;
+    --customer-preview-bride-font-style: normal;
+    --customer-preview-title-font-family: "Agency FB", serif;
+    --customer-preview-title-font-weight: 400;
+    --customer-preview-title-font-style: normal;
+    --customer-preview-day-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-day-font-weight: 500;
+    --customer-preview-day-font-style: normal;
+    --customer-preview-date-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-date-font-weight: 500;
+    --customer-preview-date-font-style: normal;
+}
+.live-product[data-font-design-code="CKM-018"] {
+    --customer-preview-groom-font-family: "PSD AmalfiCoast", cursive;
+    --customer-preview-groom-font-weight: 400;
+    --customer-preview-groom-font-style: normal;
+    --customer-preview-bride-font-family: "PSD AmalfiCoast", cursive;
+    --customer-preview-bride-font-weight: 400;
+    --customer-preview-bride-font-style: normal;
+    --customer-preview-title-font-family: "Agency FB", serif;
+    --customer-preview-title-font-weight: 400;
+    --customer-preview-title-font-style: normal;
+    --customer-preview-day-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-day-font-weight: 500;
+    --customer-preview-day-font-style: normal;
+    --customer-preview-date-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-date-font-weight: 500;
+    --customer-preview-date-font-style: normal;
+}
+.live-product[data-font-design-code="CKM-019"] {
+    --customer-preview-groom-font-family: "PSD AmalfiCoast", cursive;
+    --customer-preview-groom-font-weight: 400;
+    --customer-preview-groom-font-style: normal;
+    --customer-preview-bride-font-family: "PSD AmalfiCoast", cursive;
+    --customer-preview-bride-font-weight: 400;
+    --customer-preview-bride-font-style: normal;
+    --customer-preview-title-font-family: "Agency FB", serif;
+    --customer-preview-title-font-weight: 400;
+    --customer-preview-title-font-style: normal;
+    --customer-preview-day-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-day-font-weight: 500;
+    --customer-preview-day-font-style: normal;
+    --customer-preview-date-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-date-font-weight: 500;
+    --customer-preview-date-font-style: normal;
+}
+.live-product[data-font-design-code="CKM-020"] {
+    --customer-preview-groom-font-family: "PSD AmalfiCoast", cursive;
+    --customer-preview-groom-font-weight: 400;
+    --customer-preview-groom-font-style: normal;
+    --customer-preview-bride-font-family: "PSD AmalfiCoast", cursive;
+    --customer-preview-bride-font-weight: 400;
+    --customer-preview-bride-font-style: normal;
+    --customer-preview-title-font-family: "Agency FB", serif;
+    --customer-preview-title-font-weight: 400;
+    --customer-preview-title-font-style: normal;
+    --customer-preview-day-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-day-font-weight: 500;
+    --customer-preview-day-font-style: normal;
+    --customer-preview-date-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-date-font-weight: 500;
+    --customer-preview-date-font-style: normal;
+}
+.live-product[data-font-design-code="CKM-021"] {
+    --customer-preview-groom-font-family: "PSD AmalfiCoast", cursive;
+    --customer-preview-groom-font-weight: 400;
+    --customer-preview-groom-font-style: normal;
+    --customer-preview-bride-font-family: "PSD AmalfiCoast", cursive;
+    --customer-preview-bride-font-weight: 400;
+    --customer-preview-bride-font-style: normal;
+    --customer-preview-title-font-family: "Agency FB", serif;
+    --customer-preview-title-font-weight: 400;
+    --customer-preview-title-font-style: normal;
+    --customer-preview-day-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-day-font-weight: 500;
+    --customer-preview-day-font-style: normal;
+    --customer-preview-date-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-date-font-weight: 500;
+    --customer-preview-date-font-style: normal;
+}
+.live-product[data-font-design-code="CKM-022"] {
+    --customer-preview-groom-font-family: "PSD AmalfiCoast", cursive;
+    --customer-preview-groom-font-weight: 400;
+    --customer-preview-groom-font-style: normal;
+    --customer-preview-bride-font-family: "PSD AmalfiCoast", cursive;
+    --customer-preview-bride-font-weight: 400;
+    --customer-preview-bride-font-style: normal;
+    --customer-preview-title-font-family: "Agency FB", serif;
+    --customer-preview-title-font-weight: 400;
+    --customer-preview-title-font-style: normal;
+    --customer-preview-day-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-day-font-weight: 500;
+    --customer-preview-day-font-style: normal;
+    --customer-preview-date-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-date-font-weight: 500;
+    --customer-preview-date-font-style: normal;
+}
+.live-product[data-font-design-code="CKM-023"] {
+    --customer-preview-groom-font-family: "PSD AmalfiCoast", cursive;
+    --customer-preview-groom-font-weight: 400;
+    --customer-preview-groom-font-style: normal;
+    --customer-preview-bride-font-family: "PSD AmalfiCoast", cursive;
+    --customer-preview-bride-font-weight: 400;
+    --customer-preview-bride-font-style: normal;
+    --customer-preview-title-font-family: "Agency FB", serif;
+    --customer-preview-title-font-weight: 400;
+    --customer-preview-title-font-style: normal;
+    --customer-preview-day-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-day-font-weight: 500;
+    --customer-preview-day-font-style: normal;
+    --customer-preview-date-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-date-font-weight: 500;
+    --customer-preview-date-font-style: normal;
+}
+.live-product[data-font-design-code="CKM-024"] {
+    --customer-preview-groom-font-family: "PSD AmalfiCoast", cursive;
+    --customer-preview-groom-font-weight: 400;
+    --customer-preview-groom-font-style: normal;
+    --customer-preview-bride-font-family: "PSD AmalfiCoast", cursive;
+    --customer-preview-bride-font-weight: 400;
+    --customer-preview-bride-font-style: normal;
+    --customer-preview-title-font-family: "Agency FB", serif;
+    --customer-preview-title-font-weight: 400;
+    --customer-preview-title-font-style: normal;
+    --customer-preview-day-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-day-font-weight: 500;
+    --customer-preview-day-font-style: normal;
+    --customer-preview-date-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-date-font-weight: 500;
+    --customer-preview-date-font-style: normal;
+}
+.live-product[data-font-design-code="CKN-001"] {
+    --customer-preview-groom-font-family: "PSD Belladonia", cursive;
+    --customer-preview-groom-font-weight: 400;
+    --customer-preview-groom-font-style: normal;
+    --customer-preview-bride-font-family: "PSD Belladonia", cursive;
+    --customer-preview-bride-font-weight: 400;
+    --customer-preview-bride-font-style: normal;
+    --customer-preview-title-font-family: "PSD HandBoys", serif;
+    --customer-preview-title-font-weight: 400;
+    --customer-preview-title-font-style: normal;
+    --customer-preview-day-font-family: "PSD MomsHand", cursive;
+    --customer-preview-day-font-weight: 400;
+    --customer-preview-day-font-style: normal;
+    --customer-preview-date-font-family: "PSD MomsHand", cursive;
+    --customer-preview-date-font-weight: 400;
+    --customer-preview-date-font-style: normal;
+}
+.live-product[data-font-design-code="CKN-002"] {
+    --customer-preview-groom-font-family: "PSD Belladonia", cursive;
+    --customer-preview-groom-font-weight: 400;
+    --customer-preview-groom-font-style: normal;
+    --customer-preview-bride-font-family: "PSD Belladonia", cursive;
+    --customer-preview-bride-font-weight: 400;
+    --customer-preview-bride-font-style: normal;
+    --customer-preview-title-font-family: "PSD HandBoys", serif;
+    --customer-preview-title-font-weight: 400;
+    --customer-preview-title-font-style: normal;
+    --customer-preview-day-font-family: "PSD MomsHand", cursive;
+    --customer-preview-day-font-weight: 400;
+    --customer-preview-day-font-style: normal;
+    --customer-preview-date-font-family: "PSD MomsHand", cursive;
+    --customer-preview-date-font-weight: 400;
+    --customer-preview-date-font-style: normal;
+}
+.live-product[data-font-design-code="CKN-003"] {
+    --customer-preview-groom-font-family: "PSD Belladonia", cursive;
+    --customer-preview-groom-font-weight: 400;
+    --customer-preview-groom-font-style: normal;
+    --customer-preview-bride-font-family: "PSD Belladonia", cursive;
+    --customer-preview-bride-font-weight: 400;
+    --customer-preview-bride-font-style: normal;
+    --customer-preview-title-font-family: "PSD HandBoys", serif;
+    --customer-preview-title-font-weight: 400;
+    --customer-preview-title-font-style: normal;
+    --customer-preview-day-font-family: "PSD MomsHand", cursive;
+    --customer-preview-day-font-weight: 400;
+    --customer-preview-day-font-style: normal;
+    --customer-preview-date-font-family: "PSD MomsHand", cursive;
+    --customer-preview-date-font-weight: 400;
+    --customer-preview-date-font-style: normal;
+}
+.live-product[data-font-design-code="CKN-004"] {
+    --customer-preview-groom-font-family: "PSD Belladonia", cursive;
+    --customer-preview-groom-font-weight: 400;
+    --customer-preview-groom-font-style: normal;
+    --customer-preview-bride-font-family: "PSD Belladonia", cursive;
+    --customer-preview-bride-font-weight: 400;
+    --customer-preview-bride-font-style: normal;
+    --customer-preview-title-font-family: "PSD HandBoys", serif;
+    --customer-preview-title-font-weight: 400;
+    --customer-preview-title-font-style: normal;
+    --customer-preview-day-font-family: "PSD MomsHand", cursive;
+    --customer-preview-day-font-weight: 400;
+    --customer-preview-day-font-style: normal;
+    --customer-preview-date-font-family: "PSD MomsHand", cursive;
+    --customer-preview-date-font-weight: 400;
+    --customer-preview-date-font-style: normal;
+}
+.live-product[data-font-design-code="CKN-005"] {
+    --customer-preview-groom-font-family: "PSD Belladonia", cursive;
+    --customer-preview-groom-font-weight: 400;
+    --customer-preview-groom-font-style: normal;
+    --customer-preview-bride-font-family: "PSD Belladonia", cursive;
+    --customer-preview-bride-font-weight: 400;
+    --customer-preview-bride-font-style: normal;
+    --customer-preview-title-font-family: "PSD HandBoys", serif;
+    --customer-preview-title-font-weight: 400;
+    --customer-preview-title-font-style: normal;
+    --customer-preview-day-font-family: "PSD MomsHand", cursive;
+    --customer-preview-day-font-weight: 400;
+    --customer-preview-day-font-style: normal;
+    --customer-preview-date-font-family: "PSD MomsHand", cursive;
+    --customer-preview-date-font-weight: 400;
+    --customer-preview-date-font-style: normal;
+}
+.live-product[data-font-design-code="CKN-006"] {
+    --customer-preview-groom-font-family: "PSD Belladonia", cursive;
+    --customer-preview-groom-font-weight: 400;
+    --customer-preview-groom-font-style: normal;
+    --customer-preview-bride-font-family: "PSD Belladonia", cursive;
+    --customer-preview-bride-font-weight: 400;
+    --customer-preview-bride-font-style: normal;
+    --customer-preview-title-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-title-font-weight: 400;
+    --customer-preview-title-font-style: normal;
+    --customer-preview-day-font-family: "PSD MomsHand", cursive;
+    --customer-preview-day-font-weight: 400;
+    --customer-preview-day-font-style: normal;
+    --customer-preview-date-font-family: "PSD MomsHand", cursive;
+    --customer-preview-date-font-weight: 400;
+    --customer-preview-date-font-style: normal;
+}
+.live-product[data-font-design-code="CKN-007"] {
+    --customer-preview-groom-font-family: "PSD Belladonia", cursive;
+    --customer-preview-groom-font-weight: 400;
+    --customer-preview-groom-font-style: normal;
+    --customer-preview-bride-font-family: "PSD Belladonia", cursive;
+    --customer-preview-bride-font-weight: 400;
+    --customer-preview-bride-font-style: normal;
+    --customer-preview-title-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-title-font-weight: 400;
+    --customer-preview-title-font-style: normal;
+    --customer-preview-day-font-family: "PSD MomsHand", cursive;
+    --customer-preview-day-font-weight: 400;
+    --customer-preview-day-font-style: normal;
+    --customer-preview-date-font-family: "PSD MomsHand", cursive;
+    --customer-preview-date-font-weight: 400;
+    --customer-preview-date-font-style: normal;
+}
+.live-product[data-font-design-code="CKN-008"] {
+    --customer-preview-groom-font-family: "PSD Belladonia", cursive;
+    --customer-preview-groom-font-weight: 400;
+    --customer-preview-groom-font-style: normal;
+    --customer-preview-bride-font-family: "PSD Belladonia", cursive;
+    --customer-preview-bride-font-weight: 400;
+    --customer-preview-bride-font-style: normal;
+    --customer-preview-title-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-title-font-weight: 400;
+    --customer-preview-title-font-style: normal;
+    --customer-preview-day-font-family: "PSD MomsHand", cursive;
+    --customer-preview-day-font-weight: 400;
+    --customer-preview-day-font-style: normal;
+    --customer-preview-date-font-family: "PSD MomsHand", cursive;
+    --customer-preview-date-font-weight: 400;
+    --customer-preview-date-font-style: normal;
+}
+.live-product[data-font-design-code="CKP-001"] {
+    --customer-preview-groom-font-family: "PSD ChopinScript", cursive;
+    --customer-preview-groom-font-weight: 400;
+    --customer-preview-groom-font-style: normal;
+    --customer-preview-bride-font-family: "PSD ChopinScript", cursive;
+    --customer-preview-bride-font-weight: 400;
+    --customer-preview-bride-font-style: normal;
+    --customer-preview-title-font-family: "PSD AllustDEMO-Regular", serif;
+    --customer-preview-title-font-weight: 700;
+    --customer-preview-title-font-style: normal;
+    --customer-preview-day-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-day-font-weight: 400;
+    --customer-preview-day-font-style: normal;
+    --customer-preview-date-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-date-font-weight: 400;
+    --customer-preview-date-font-style: normal;
+}
+.live-product[data-font-design-code="CKP-002"] {
+    --customer-preview-groom-font-family: "PSD SantillanaDaughter-Regular", serif;
+    --customer-preview-groom-font-weight: 400;
+    --customer-preview-groom-font-style: normal;
+    --customer-preview-bride-font-family: "PSD SantillanaDaughter-Regular", serif;
+    --customer-preview-bride-font-weight: 400;
+    --customer-preview-bride-font-style: normal;
+    --customer-preview-title-font-family: "Palatino Linotype", serif;
+    --customer-preview-title-font-weight: 400;
+    --customer-preview-title-font-style: normal;
+    --customer-preview-day-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-day-font-weight: 600;
+    --customer-preview-day-font-style: normal;
+    --customer-preview-date-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-date-font-weight: 400;
+    --customer-preview-date-font-style: normal;
+}
+.live-product[data-font-design-code="CKP-003"] {
+    --customer-preview-groom-font-family: "PSD SpecialNightDemoRegular", serif;
+    --customer-preview-groom-font-weight: 400;
+    --customer-preview-groom-font-style: normal;
+    --customer-preview-bride-font-family: "PSD SpecialNightDemoRegular", serif;
+    --customer-preview-bride-font-weight: 400;
+    --customer-preview-bride-font-style: normal;
+    --customer-preview-title-font-family: "PSD AllustDEMO-Regular", serif;
+    --customer-preview-title-font-weight: 700;
+    --customer-preview-title-font-style: normal;
+    --customer-preview-day-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-day-font-weight: 500;
+    --customer-preview-day-font-style: normal;
+    --customer-preview-date-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-date-font-weight: 500;
+    --customer-preview-date-font-style: normal;
+}
+.live-product[data-font-design-code="CKP-004"] {
+    --customer-preview-groom-font-family: "PSD GreatVibes-Regular", cursive;
+    --customer-preview-groom-font-weight: 400;
+    --customer-preview-groom-font-style: normal;
+    --customer-preview-bride-font-family: "PSD GreatVibes-Regular", cursive;
+    --customer-preview-bride-font-weight: 400;
+    --customer-preview-bride-font-style: normal;
+    --customer-preview-title-font-family: "PSD AllustDEMO-Regular", serif;
+    --customer-preview-title-font-weight: 700;
+    --customer-preview-title-font-style: normal;
+    --customer-preview-day-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-day-font-weight: 600;
+    --customer-preview-day-font-style: normal;
+    --customer-preview-date-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-date-font-weight: 500;
+    --customer-preview-date-font-style: normal;
+}
+.live-product[data-font-design-code="CKP-005"] {
+    --customer-preview-groom-font-family: "PSD Baskervville", serif;
+    --customer-preview-groom-font-weight: 600;
+    --customer-preview-groom-font-style: normal;
+    --customer-preview-bride-font-family: "PSD Baskervville", serif;
+    --customer-preview-bride-font-weight: 600;
+    --customer-preview-bride-font-style: normal;
+    --customer-preview-title-font-family: "Palatino Linotype", serif;
+    --customer-preview-title-font-weight: 400;
+    --customer-preview-title-font-style: normal;
+    --customer-preview-day-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-day-font-weight: 600;
+    --customer-preview-day-font-style: normal;
+    --customer-preview-date-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-date-font-weight: 500;
+    --customer-preview-date-font-style: normal;
+}
+.live-product[data-font-design-code="CKP-006"] {
+    --customer-preview-groom-font-family: "PSD Baskerville-Regular", serif;
+    --customer-preview-groom-font-weight: 400;
+    --customer-preview-groom-font-style: normal;
+    --customer-preview-bride-font-family: "PSD Baskerville-Regular", serif;
+    --customer-preview-bride-font-weight: 400;
+    --customer-preview-bride-font-style: normal;
+    --customer-preview-title-font-family: "PSD AllustDEMO-Regular", serif;
+    --customer-preview-title-font-weight: 700;
+    --customer-preview-title-font-style: normal;
+    --customer-preview-day-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-day-font-weight: 500;
+    --customer-preview-day-font-style: normal;
+    --customer-preview-date-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-date-font-weight: 500;
+    --customer-preview-date-font-style: normal;
+}
+.live-product[data-font-design-code="CKP-007"] {
+    --customer-preview-groom-font-family: "PSD Baskerville-Regular", serif;
+    --customer-preview-groom-font-weight: 400;
+    --customer-preview-groom-font-style: normal;
+    --customer-preview-bride-font-family: "PSD Baskerville-Regular", serif;
+    --customer-preview-bride-font-weight: 400;
+    --customer-preview-bride-font-style: normal;
+    --customer-preview-title-font-family: "PSD AllustDEMO-Regular", serif;
+    --customer-preview-title-font-weight: 700;
+    --customer-preview-title-font-style: normal;
+    --customer-preview-day-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-day-font-weight: 400;
+    --customer-preview-day-font-style: normal;
+    --customer-preview-date-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-date-font-weight: 400;
+    --customer-preview-date-font-style: normal;
+}
+.live-product[data-font-design-code="CKP-008"] {
+    --customer-preview-groom-font-family: "Baskerville Old Face", serif;
+    --customer-preview-groom-font-weight: 400;
+    --customer-preview-groom-font-style: normal;
+    --customer-preview-bride-font-family: "Baskerville Old Face", serif;
+    --customer-preview-bride-font-weight: 400;
+    --customer-preview-bride-font-style: normal;
+    --customer-preview-title-font-family: "PSD AllustDEMO-Regular", serif;
+    --customer-preview-title-font-weight: 700;
+    --customer-preview-title-font-style: normal;
+    --customer-preview-day-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-day-font-weight: 600;
+    --customer-preview-day-font-style: normal;
+    --customer-preview-date-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-date-font-weight: 600;
+    --customer-preview-date-font-style: normal;
+}
+.live-product[data-font-design-code="CKQ-001"] {
+    --customer-preview-groom-font-family: "PSD ChopinScript", cursive;
+    --customer-preview-groom-font-weight: 400;
+    --customer-preview-groom-font-style: normal;
+    --customer-preview-bride-font-family: "PSD ChopinScript", cursive;
+    --customer-preview-bride-font-weight: 400;
+    --customer-preview-bride-font-style: normal;
+    --customer-preview-title-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-title-font-weight: 600;
+    --customer-preview-title-font-style: normal;
+    --customer-preview-day-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-day-font-weight: 500;
+    --customer-preview-day-font-style: normal;
+    --customer-preview-date-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-date-font-weight: 500;
+    --customer-preview-date-font-style: normal;
+}
+.live-product[data-font-design-code="CKQ-002"] {
+    --customer-preview-groom-font-family: "PSD ChopinScript", cursive;
+    --customer-preview-groom-font-weight: 400;
+    --customer-preview-groom-font-style: normal;
+    --customer-preview-bride-font-family: "PSD ChopinScript", cursive;
+    --customer-preview-bride-font-weight: 400;
+    --customer-preview-bride-font-style: normal;
+    --customer-preview-title-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-title-font-weight: 600;
+    --customer-preview-title-font-style: normal;
+    --customer-preview-day-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-day-font-weight: 500;
+    --customer-preview-day-font-style: normal;
+    --customer-preview-date-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-date-font-weight: 500;
+    --customer-preview-date-font-style: normal;
+}
+.live-product[data-font-design-code="CKQ-003"] {
+    --customer-preview-groom-font-family: "PSD ChopinScript", cursive;
+    --customer-preview-groom-font-weight: 400;
+    --customer-preview-groom-font-style: normal;
+    --customer-preview-bride-font-family: "PSD ChopinScript", cursive;
+    --customer-preview-bride-font-weight: 400;
+    --customer-preview-bride-font-style: normal;
+    --customer-preview-title-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-title-font-weight: 600;
+    --customer-preview-title-font-style: normal;
+    --customer-preview-day-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-day-font-weight: 500;
+    --customer-preview-day-font-style: normal;
+    --customer-preview-date-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-date-font-weight: 500;
+    --customer-preview-date-font-style: normal;
+}
+.live-product[data-font-design-code="CKQ-004"] {
+    --customer-preview-groom-font-family: "PSD ChopinScript", cursive;
+    --customer-preview-groom-font-weight: 400;
+    --customer-preview-groom-font-style: normal;
+    --customer-preview-bride-font-family: "PSD ChopinScript", cursive;
+    --customer-preview-bride-font-weight: 400;
+    --customer-preview-bride-font-style: normal;
+    --customer-preview-title-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-title-font-weight: 600;
+    --customer-preview-title-font-style: normal;
+    --customer-preview-day-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-day-font-weight: 500;
+    --customer-preview-day-font-style: normal;
+    --customer-preview-date-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-date-font-weight: 500;
+    --customer-preview-date-font-style: normal;
+}
+.live-product[data-font-design-code="CKQ-005"] {
+    --customer-preview-groom-font-family: "PSD ChopinScript", cursive;
+    --customer-preview-groom-font-weight: 400;
+    --customer-preview-groom-font-style: normal;
+    --customer-preview-bride-font-family: "PSD ChopinScript", cursive;
+    --customer-preview-bride-font-weight: 400;
+    --customer-preview-bride-font-style: normal;
+    --customer-preview-title-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-title-font-weight: 600;
+    --customer-preview-title-font-style: normal;
+    --customer-preview-day-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-day-font-weight: 500;
+    --customer-preview-day-font-style: normal;
+    --customer-preview-date-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-date-font-weight: 500;
+    --customer-preview-date-font-style: normal;
+}
+.live-product[data-font-design-code="CKQ-006"] {
+    --customer-preview-groom-font-family: "PSD ChopinScript", cursive;
+    --customer-preview-groom-font-weight: 400;
+    --customer-preview-groom-font-style: normal;
+    --customer-preview-bride-font-family: "PSD ChopinScript", cursive;
+    --customer-preview-bride-font-weight: 400;
+    --customer-preview-bride-font-style: normal;
+    --customer-preview-title-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-title-font-weight: 600;
+    --customer-preview-title-font-style: normal;
+    --customer-preview-day-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-day-font-weight: 500;
+    --customer-preview-day-font-style: normal;
+    --customer-preview-date-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-date-font-weight: 500;
+    --customer-preview-date-font-style: normal;
+}
+.live-product[data-font-design-code="CKQ-007"] {
+    --customer-preview-groom-font-family: "PSD ChopinScript", cursive;
+    --customer-preview-groom-font-weight: 400;
+    --customer-preview-groom-font-style: normal;
+    --customer-preview-bride-font-family: "PSD ChopinScript", cursive;
+    --customer-preview-bride-font-weight: 400;
+    --customer-preview-bride-font-style: normal;
+    --customer-preview-title-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-title-font-weight: 600;
+    --customer-preview-title-font-style: normal;
+    --customer-preview-day-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-day-font-weight: 500;
+    --customer-preview-day-font-style: normal;
+    --customer-preview-date-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-date-font-weight: 500;
+    --customer-preview-date-font-style: normal;
+}
+.live-product[data-font-design-code="CKQ-008"] {
+    --customer-preview-groom-font-family: "PSD ChopinScript", cursive;
+    --customer-preview-groom-font-weight: 400;
+    --customer-preview-groom-font-style: normal;
+    --customer-preview-bride-font-family: "PSD ChopinScript", cursive;
+    --customer-preview-bride-font-weight: 400;
+    --customer-preview-bride-font-style: normal;
+    --customer-preview-title-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-title-font-weight: 600;
+    --customer-preview-title-font-style: normal;
+    --customer-preview-day-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-day-font-weight: 500;
+    --customer-preview-day-font-style: normal;
+    --customer-preview-date-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-date-font-weight: 500;
+    --customer-preview-date-font-style: normal;
+}
+.live-product[data-font-design-code="CKR-001"] {
+    --customer-preview-groom-font-family: "PSD BerastagiDEMO-Regular", cursive;
+    --customer-preview-groom-font-weight: 400;
+    --customer-preview-groom-font-style: normal;
+    --customer-preview-bride-font-family: "PSD BerastagiDEMO-Regular", cursive;
+    --customer-preview-bride-font-weight: 400;
+    --customer-preview-bride-font-style: normal;
+    --customer-preview-title-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-title-font-weight: 500;
+    --customer-preview-title-font-style: normal;
+    --customer-preview-day-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-day-font-weight: 500;
+    --customer-preview-day-font-style: normal;
+    --customer-preview-date-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-date-font-weight: 500;
+    --customer-preview-date-font-style: normal;
+}
+.live-product[data-font-design-code="CKR-002"] {
+    --customer-preview-groom-font-family: "PSD BerastagiDEMO-Regular", cursive;
+    --customer-preview-groom-font-weight: 400;
+    --customer-preview-groom-font-style: normal;
+    --customer-preview-bride-font-family: "PSD BerastagiDEMO-Regular", cursive;
+    --customer-preview-bride-font-weight: 400;
+    --customer-preview-bride-font-style: normal;
+    --customer-preview-title-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-title-font-weight: 500;
+    --customer-preview-title-font-style: normal;
+    --customer-preview-day-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-day-font-weight: 500;
+    --customer-preview-day-font-style: normal;
+    --customer-preview-date-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-date-font-weight: 500;
+    --customer-preview-date-font-style: normal;
+}
+.live-product[data-font-design-code="CKR-003"] {
+    --customer-preview-groom-font-family: "PSD BerastagiDEMO-Regular", cursive;
+    --customer-preview-groom-font-weight: 400;
+    --customer-preview-groom-font-style: normal;
+    --customer-preview-bride-font-family: "PSD BerastagiDEMO-Regular", cursive;
+    --customer-preview-bride-font-weight: 400;
+    --customer-preview-bride-font-style: normal;
+    --customer-preview-title-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-title-font-weight: 500;
+    --customer-preview-title-font-style: normal;
+    --customer-preview-day-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-day-font-weight: 500;
+    --customer-preview-day-font-style: normal;
+    --customer-preview-date-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-date-font-weight: 500;
+    --customer-preview-date-font-style: normal;
+}
+.live-product[data-font-design-code="CKR-004"] {
+    --customer-preview-groom-font-family: "PSD BerastagiDEMO-Regular", cursive;
+    --customer-preview-groom-font-weight: 400;
+    --customer-preview-groom-font-style: normal;
+    --customer-preview-bride-font-family: "PSD BerastagiDEMO-Regular", cursive;
+    --customer-preview-bride-font-weight: 400;
+    --customer-preview-bride-font-style: normal;
+    --customer-preview-title-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-title-font-weight: 500;
+    --customer-preview-title-font-style: normal;
+    --customer-preview-day-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-day-font-weight: 500;
+    --customer-preview-day-font-style: normal;
+    --customer-preview-date-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-date-font-weight: 500;
+    --customer-preview-date-font-style: normal;
+}
+.live-product[data-font-design-code="CKR-005"] {
+    --customer-preview-groom-font-family: "PSD BerastagiDEMO-Regular", cursive;
+    --customer-preview-groom-font-weight: 400;
+    --customer-preview-groom-font-style: normal;
+    --customer-preview-bride-font-family: "PSD BerastagiDEMO-Regular", cursive;
+    --customer-preview-bride-font-weight: 400;
+    --customer-preview-bride-font-style: normal;
+    --customer-preview-title-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-title-font-weight: 500;
+    --customer-preview-title-font-style: normal;
+    --customer-preview-day-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-day-font-weight: 500;
+    --customer-preview-day-font-style: normal;
+    --customer-preview-date-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-date-font-weight: 500;
+    --customer-preview-date-font-style: normal;
+}
+.live-product[data-font-design-code="CKR-006"] {
+    --customer-preview-groom-font-family: "PSD BerastagiDEMO-Regular", cursive;
+    --customer-preview-groom-font-weight: 400;
+    --customer-preview-groom-font-style: normal;
+    --customer-preview-bride-font-family: "PSD BerastagiDEMO-Regular", cursive;
+    --customer-preview-bride-font-weight: 400;
+    --customer-preview-bride-font-style: normal;
+    --customer-preview-title-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-title-font-weight: 500;
+    --customer-preview-title-font-style: normal;
+    --customer-preview-day-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-day-font-weight: 500;
+    --customer-preview-day-font-style: normal;
+    --customer-preview-date-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-date-font-weight: 500;
+    --customer-preview-date-font-style: normal;
+}
+.live-product[data-font-design-code="CKR-007"] {
+    --customer-preview-groom-font-family: "PSD BerastagiDEMO-Regular", cursive;
+    --customer-preview-groom-font-weight: 400;
+    --customer-preview-groom-font-style: normal;
+    --customer-preview-bride-font-family: "PSD BerastagiDEMO-Regular", cursive;
+    --customer-preview-bride-font-weight: 400;
+    --customer-preview-bride-font-style: normal;
+    --customer-preview-title-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-title-font-weight: 500;
+    --customer-preview-title-font-style: normal;
+    --customer-preview-day-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-day-font-weight: 500;
+    --customer-preview-day-font-style: normal;
+    --customer-preview-date-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-date-font-weight: 500;
+    --customer-preview-date-font-style: normal;
+}
+.live-product[data-font-design-code="CKR-008"] {
+    --customer-preview-groom-font-family: "PSD BerastagiDEMO-Regular", cursive;
+    --customer-preview-groom-font-weight: 400;
+    --customer-preview-groom-font-style: normal;
+    --customer-preview-bride-font-family: "PSD BerastagiDEMO-Regular", cursive;
+    --customer-preview-bride-font-weight: 400;
+    --customer-preview-bride-font-style: normal;
+    --customer-preview-title-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-title-font-weight: 500;
+    --customer-preview-title-font-style: normal;
+    --customer-preview-day-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-day-font-weight: 500;
+    --customer-preview-day-font-style: normal;
+    --customer-preview-date-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-date-font-weight: 500;
+    --customer-preview-date-font-style: normal;
+}
+.live-product[data-font-design-code="CKR-009"] {
+    --customer-preview-groom-font-family: "PSD BerastagiDEMO-Regular", cursive;
+    --customer-preview-groom-font-weight: 400;
+    --customer-preview-groom-font-style: normal;
+    --customer-preview-bride-font-family: "PSD BerastagiDEMO-Regular", cursive;
+    --customer-preview-bride-font-weight: 400;
+    --customer-preview-bride-font-style: normal;
+    --customer-preview-title-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-title-font-weight: 500;
+    --customer-preview-title-font-style: normal;
+    --customer-preview-day-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-day-font-weight: 500;
+    --customer-preview-day-font-style: normal;
+    --customer-preview-date-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-date-font-weight: 500;
+    --customer-preview-date-font-style: normal;
+}
+.live-product[data-font-design-code="CKR-010"] {
+    --customer-preview-groom-font-family: "PSD BerastagiDEMO-Regular", cursive;
+    --customer-preview-groom-font-weight: 400;
+    --customer-preview-groom-font-style: normal;
+    --customer-preview-bride-font-family: "PSD BerastagiDEMO-Regular", cursive;
+    --customer-preview-bride-font-weight: 400;
+    --customer-preview-bride-font-style: normal;
+    --customer-preview-title-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-title-font-weight: 500;
+    --customer-preview-title-font-style: normal;
+    --customer-preview-day-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-day-font-weight: 500;
+    --customer-preview-day-font-style: normal;
+    --customer-preview-date-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-date-font-weight: 500;
+    --customer-preview-date-font-style: normal;
+}
+.live-product[data-font-design-code="CKR-011"] {
+    --customer-preview-groom-font-family: "PSD BerastagiDEMO-Regular", cursive;
+    --customer-preview-groom-font-weight: 400;
+    --customer-preview-groom-font-style: normal;
+    --customer-preview-bride-font-family: "PSD BerastagiDEMO-Regular", cursive;
+    --customer-preview-bride-font-weight: 400;
+    --customer-preview-bride-font-style: normal;
+    --customer-preview-title-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-title-font-weight: 500;
+    --customer-preview-title-font-style: normal;
+    --customer-preview-day-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-day-font-weight: 500;
+    --customer-preview-day-font-style: normal;
+    --customer-preview-date-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-date-font-weight: 500;
+    --customer-preview-date-font-style: normal;
+}
+.live-product[data-font-design-code="CKR-012"] {
+    --customer-preview-groom-font-family: "PSD BerastagiDEMO-Regular", cursive;
+    --customer-preview-groom-font-weight: 400;
+    --customer-preview-groom-font-style: normal;
+    --customer-preview-bride-font-family: "PSD BerastagiDEMO-Regular", cursive;
+    --customer-preview-bride-font-weight: 400;
+    --customer-preview-bride-font-style: normal;
+    --customer-preview-title-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-title-font-weight: 500;
+    --customer-preview-title-font-style: normal;
+    --customer-preview-day-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-day-font-weight: 500;
+    --customer-preview-day-font-style: normal;
+    --customer-preview-date-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-date-font-weight: 500;
+    --customer-preview-date-font-style: normal;
+}
+.live-product[data-font-design-code="CKR-013"] {
+    --customer-preview-groom-font-family: "PSD BerastagiDEMO-Regular", cursive;
+    --customer-preview-groom-font-weight: 400;
+    --customer-preview-groom-font-style: normal;
+    --customer-preview-bride-font-family: "PSD BerastagiDEMO-Regular", cursive;
+    --customer-preview-bride-font-weight: 400;
+    --customer-preview-bride-font-style: normal;
+    --customer-preview-title-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-title-font-weight: 500;
+    --customer-preview-title-font-style: normal;
+    --customer-preview-day-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-day-font-weight: 500;
+    --customer-preview-day-font-style: normal;
+    --customer-preview-date-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-date-font-weight: 500;
+    --customer-preview-date-font-style: normal;
+}
+.live-product[data-font-design-code="CKR-014"] {
+    --customer-preview-groom-font-family: "PSD BerastagiDEMO-Regular", cursive;
+    --customer-preview-groom-font-weight: 400;
+    --customer-preview-groom-font-style: normal;
+    --customer-preview-bride-font-family: "PSD BerastagiDEMO-Regular", cursive;
+    --customer-preview-bride-font-weight: 400;
+    --customer-preview-bride-font-style: normal;
+    --customer-preview-title-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-title-font-weight: 500;
+    --customer-preview-title-font-style: normal;
+    --customer-preview-day-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-day-font-weight: 500;
+    --customer-preview-day-font-style: normal;
+    --customer-preview-date-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-date-font-weight: 500;
+    --customer-preview-date-font-style: normal;
+}
+.live-product[data-font-design-code="CKR-015"] {
+    --customer-preview-groom-font-family: "PSD BerastagiDEMO-Regular", cursive;
+    --customer-preview-groom-font-weight: 400;
+    --customer-preview-groom-font-style: normal;
+    --customer-preview-bride-font-family: "PSD BerastagiDEMO-Regular", cursive;
+    --customer-preview-bride-font-weight: 400;
+    --customer-preview-bride-font-style: normal;
+    --customer-preview-title-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-title-font-weight: 500;
+    --customer-preview-title-font-style: normal;
+    --customer-preview-day-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-day-font-weight: 500;
+    --customer-preview-day-font-style: normal;
+    --customer-preview-date-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-date-font-weight: 500;
+    --customer-preview-date-font-style: normal;
+}
+.live-product[data-font-design-code="CKR-016"] {
+    --customer-preview-groom-font-family: "PSD BerastagiDEMO-Regular", cursive;
+    --customer-preview-groom-font-weight: 400;
+    --customer-preview-groom-font-style: normal;
+    --customer-preview-bride-font-family: "PSD BerastagiDEMO-Regular", cursive;
+    --customer-preview-bride-font-weight: 400;
+    --customer-preview-bride-font-style: normal;
+    --customer-preview-title-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-title-font-weight: 500;
+    --customer-preview-title-font-style: normal;
+    --customer-preview-day-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-day-font-weight: 500;
+    --customer-preview-day-font-style: normal;
+    --customer-preview-date-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-date-font-weight: 500;
+    --customer-preview-date-font-style: normal;
+}
+.live-product[data-font-design-code="CKR-017"] {
+    --customer-preview-groom-font-family: "PSD BerastagiDEMO-Regular", cursive;
+    --customer-preview-groom-font-weight: 400;
+    --customer-preview-groom-font-style: normal;
+    --customer-preview-bride-font-family: "PSD BerastagiDEMO-Regular", cursive;
+    --customer-preview-bride-font-weight: 400;
+    --customer-preview-bride-font-style: normal;
+    --customer-preview-title-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-title-font-weight: 500;
+    --customer-preview-title-font-style: normal;
+    --customer-preview-day-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-day-font-weight: 500;
+    --customer-preview-day-font-style: normal;
+    --customer-preview-date-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-date-font-weight: 500;
+    --customer-preview-date-font-style: normal;
+}
+.live-product[data-font-design-code="CKR-018"] {
+    --customer-preview-groom-font-family: "PSD BerastagiDEMO-Regular", cursive;
+    --customer-preview-groom-font-weight: 400;
+    --customer-preview-groom-font-style: normal;
+    --customer-preview-bride-font-family: "PSD BerastagiDEMO-Regular", cursive;
+    --customer-preview-bride-font-weight: 400;
+    --customer-preview-bride-font-style: normal;
+    --customer-preview-title-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-title-font-weight: 500;
+    --customer-preview-title-font-style: normal;
+    --customer-preview-day-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-day-font-weight: 500;
+    --customer-preview-day-font-style: normal;
+    --customer-preview-date-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-date-font-weight: 500;
+    --customer-preview-date-font-style: normal;
+}
+.live-product[data-font-design-code="CKR-019"] {
+    --customer-preview-groom-font-family: "PSD BerastagiDEMO-Regular", cursive;
+    --customer-preview-groom-font-weight: 400;
+    --customer-preview-groom-font-style: normal;
+    --customer-preview-bride-font-family: "PSD BerastagiDEMO-Regular", cursive;
+    --customer-preview-bride-font-weight: 400;
+    --customer-preview-bride-font-style: normal;
+    --customer-preview-title-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-title-font-weight: 500;
+    --customer-preview-title-font-style: normal;
+    --customer-preview-day-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-day-font-weight: 500;
+    --customer-preview-day-font-style: normal;
+    --customer-preview-date-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-date-font-weight: 500;
+    --customer-preview-date-font-style: normal;
+}
+.live-product[data-font-design-code="CKR-020"] {
+    --customer-preview-groom-font-family: "PSD BerastagiDEMO-Regular", cursive;
+    --customer-preview-groom-font-weight: 400;
+    --customer-preview-groom-font-style: normal;
+    --customer-preview-bride-font-family: "PSD BerastagiDEMO-Regular", cursive;
+    --customer-preview-bride-font-weight: 400;
+    --customer-preview-bride-font-style: normal;
+    --customer-preview-title-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-title-font-weight: 500;
+    --customer-preview-title-font-style: normal;
+    --customer-preview-day-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-day-font-weight: 500;
+    --customer-preview-day-font-style: normal;
+    --customer-preview-date-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-date-font-weight: 500;
+    --customer-preview-date-font-style: normal;
+}
+.live-product[data-font-design-code="CKR-021"] {
+    --customer-preview-groom-font-family: "PSD BerastagiDEMO-Regular", cursive;
+    --customer-preview-groom-font-weight: 400;
+    --customer-preview-groom-font-style: normal;
+    --customer-preview-bride-font-family: "PSD BerastagiDEMO-Regular", cursive;
+    --customer-preview-bride-font-weight: 400;
+    --customer-preview-bride-font-style: normal;
+    --customer-preview-title-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-title-font-weight: 500;
+    --customer-preview-title-font-style: normal;
+    --customer-preview-day-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-day-font-weight: 500;
+    --customer-preview-day-font-style: normal;
+    --customer-preview-date-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-date-font-weight: 500;
+    --customer-preview-date-font-style: normal;
+}
+.live-product[data-font-design-code="CKR-022"] {
+    --customer-preview-groom-font-family: "PSD BerastagiDEMO-Regular", cursive;
+    --customer-preview-groom-font-weight: 400;
+    --customer-preview-groom-font-style: normal;
+    --customer-preview-bride-font-family: "PSD BerastagiDEMO-Regular", cursive;
+    --customer-preview-bride-font-weight: 400;
+    --customer-preview-bride-font-style: normal;
+    --customer-preview-title-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-title-font-weight: 500;
+    --customer-preview-title-font-style: normal;
+    --customer-preview-day-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-day-font-weight: 500;
+    --customer-preview-day-font-style: normal;
+    --customer-preview-date-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-date-font-weight: 500;
+    --customer-preview-date-font-style: normal;
+}
+.live-product[data-font-design-code="CKR-023"] {
+    --customer-preview-groom-font-family: "PSD BerastagiDEMO-Regular", cursive;
+    --customer-preview-groom-font-weight: 400;
+    --customer-preview-groom-font-style: normal;
+    --customer-preview-bride-font-family: "PSD BerastagiDEMO-Regular", cursive;
+    --customer-preview-bride-font-weight: 400;
+    --customer-preview-bride-font-style: normal;
+    --customer-preview-title-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-title-font-weight: 500;
+    --customer-preview-title-font-style: normal;
+    --customer-preview-day-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-day-font-weight: 500;
+    --customer-preview-day-font-style: normal;
+    --customer-preview-date-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-date-font-weight: 500;
+    --customer-preview-date-font-style: normal;
+}
+.live-product[data-font-design-code="CKR-024"] {
+    --customer-preview-groom-font-family: "PSD BerastagiDEMO-Regular", cursive;
+    --customer-preview-groom-font-weight: 400;
+    --customer-preview-groom-font-style: normal;
+    --customer-preview-bride-font-family: "PSD BerastagiDEMO-Regular", cursive;
+    --customer-preview-bride-font-weight: 400;
+    --customer-preview-bride-font-style: normal;
+    --customer-preview-title-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-title-font-weight: 500;
+    --customer-preview-title-font-style: normal;
+    --customer-preview-day-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-day-font-weight: 500;
+    --customer-preview-day-font-style: normal;
+    --customer-preview-date-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-date-font-weight: 500;
+    --customer-preview-date-font-style: normal;
+}
+.live-product[data-font-design-code="CKS-201"] {
+    --customer-preview-groom-font-family: "PSD GreatVibes-Regular", cursive;
+    --customer-preview-groom-font-weight: 400;
+    --customer-preview-groom-font-style: normal;
+    --customer-preview-bride-font-family: "PSD GreatVibes-Regular", cursive;
+    --customer-preview-bride-font-weight: 400;
+    --customer-preview-bride-font-style: normal;
+    --customer-preview-title-font-family: "PSD GreatVibes-Regular", cursive;
+    --customer-preview-title-font-weight: 400;
+    --customer-preview-title-font-style: normal;
+    --customer-preview-day-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-day-font-weight: 500;
+    --customer-preview-day-font-style: normal;
+    --customer-preview-date-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-date-font-weight: 500;
+    --customer-preview-date-font-style: normal;
+}
+.live-product[data-font-design-code="CKS-202"] {
+    --customer-preview-groom-font-family: "PSD GreatVibes-Regular", cursive;
+    --customer-preview-groom-font-weight: 400;
+    --customer-preview-groom-font-style: normal;
+    --customer-preview-bride-font-family: "PSD GreatVibes-Regular", cursive;
+    --customer-preview-bride-font-weight: 400;
+    --customer-preview-bride-font-style: normal;
+    --customer-preview-title-font-family: "PSD GreatVibes-Regular", cursive;
+    --customer-preview-title-font-weight: 400;
+    --customer-preview-title-font-style: normal;
+    --customer-preview-day-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-day-font-weight: 500;
+    --customer-preview-day-font-style: normal;
+    --customer-preview-date-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-date-font-weight: 500;
+    --customer-preview-date-font-style: normal;
+}
+.live-product[data-font-design-code="CKS-203"] {
+    --customer-preview-groom-font-family: "PSD GreatVibes-Regular", cursive;
+    --customer-preview-groom-font-weight: 400;
+    --customer-preview-groom-font-style: normal;
+    --customer-preview-bride-font-family: "PSD GreatVibes-Regular", cursive;
+    --customer-preview-bride-font-weight: 400;
+    --customer-preview-bride-font-style: normal;
+    --customer-preview-title-font-family: "PSD GreatVibes-Regular", cursive;
+    --customer-preview-title-font-weight: 400;
+    --customer-preview-title-font-style: normal;
+    --customer-preview-day-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-day-font-weight: 500;
+    --customer-preview-day-font-style: normal;
+    --customer-preview-date-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-date-font-weight: 500;
+    --customer-preview-date-font-style: normal;
+}
+.live-product[data-font-design-code="CKS-204"] {
+    --customer-preview-groom-font-family: "PSD GreatVibes-Regular", cursive;
+    --customer-preview-groom-font-weight: 400;
+    --customer-preview-groom-font-style: normal;
+    --customer-preview-bride-font-family: "PSD GreatVibes-Regular", cursive;
+    --customer-preview-bride-font-weight: 400;
+    --customer-preview-bride-font-style: normal;
+    --customer-preview-title-font-family: "PSD GreatVibes-Regular", cursive;
+    --customer-preview-title-font-weight: 400;
+    --customer-preview-title-font-style: normal;
+    --customer-preview-day-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-day-font-weight: 500;
+    --customer-preview-day-font-style: normal;
+    --customer-preview-date-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-date-font-weight: 500;
+    --customer-preview-date-font-style: normal;
+}
+.live-product[data-font-design-code="CKS-205"] {
+    --customer-preview-groom-font-family: "PSD GreatVibes-Regular", cursive;
+    --customer-preview-groom-font-weight: 400;
+    --customer-preview-groom-font-style: normal;
+    --customer-preview-bride-font-family: "PSD GreatVibes-Regular", cursive;
+    --customer-preview-bride-font-weight: 400;
+    --customer-preview-bride-font-style: normal;
+    --customer-preview-title-font-family: "PSD GreatVibes-Regular", cursive;
+    --customer-preview-title-font-weight: 400;
+    --customer-preview-title-font-style: normal;
+    --customer-preview-day-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-day-font-weight: 500;
+    --customer-preview-day-font-style: normal;
+    --customer-preview-date-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-date-font-weight: 500;
+    --customer-preview-date-font-style: normal;
+}
+.live-product[data-font-design-code="CKS-206"] {
+    --customer-preview-groom-font-family: "PSD GreatVibes-Regular", cursive;
+    --customer-preview-groom-font-weight: 400;
+    --customer-preview-groom-font-style: normal;
+    --customer-preview-bride-font-family: "PSD GreatVibes-Regular", cursive;
+    --customer-preview-bride-font-weight: 400;
+    --customer-preview-bride-font-style: normal;
+    --customer-preview-title-font-family: "PSD GreatVibes-Regular", cursive;
+    --customer-preview-title-font-weight: 400;
+    --customer-preview-title-font-style: normal;
+    --customer-preview-day-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-day-font-weight: 500;
+    --customer-preview-day-font-style: normal;
+    --customer-preview-date-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-date-font-weight: 500;
+    --customer-preview-date-font-style: normal;
+}
+.live-product[data-font-design-code="CKS-207"] {
+    --customer-preview-groom-font-family: "PSD GreatVibes-Regular", cursive;
+    --customer-preview-groom-font-weight: 400;
+    --customer-preview-groom-font-style: normal;
+    --customer-preview-bride-font-family: "PSD GreatVibes-Regular", cursive;
+    --customer-preview-bride-font-weight: 400;
+    --customer-preview-bride-font-style: normal;
+    --customer-preview-title-font-family: "PSD GreatVibes-Regular", cursive;
+    --customer-preview-title-font-weight: 400;
+    --customer-preview-title-font-style: normal;
+    --customer-preview-day-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-day-font-weight: 500;
+    --customer-preview-day-font-style: normal;
+    --customer-preview-date-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-date-font-weight: 500;
+    --customer-preview-date-font-style: normal;
+}
+.live-product[data-font-design-code="CKS-208"] {
+    --customer-preview-groom-font-family: "PSD GreatVibes-Regular", cursive;
+    --customer-preview-groom-font-weight: 400;
+    --customer-preview-groom-font-style: normal;
+    --customer-preview-bride-font-family: "PSD GreatVibes-Regular", cursive;
+    --customer-preview-bride-font-weight: 400;
+    --customer-preview-bride-font-style: normal;
+    --customer-preview-title-font-family: "PSD GreatVibes-Regular", cursive;
+    --customer-preview-title-font-weight: 400;
+    --customer-preview-title-font-style: normal;
+    --customer-preview-day-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-day-font-weight: 500;
+    --customer-preview-day-font-style: normal;
+    --customer-preview-date-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-date-font-weight: 500;
+    --customer-preview-date-font-style: normal;
+}
+.live-product[data-font-design-code="CKS-209"] {
+    --customer-preview-groom-font-family: "PSD GreatVibes-Regular", cursive;
+    --customer-preview-groom-font-weight: 400;
+    --customer-preview-groom-font-style: normal;
+    --customer-preview-bride-font-family: "PSD GreatVibes-Regular", cursive;
+    --customer-preview-bride-font-weight: 400;
+    --customer-preview-bride-font-style: normal;
+    --customer-preview-title-font-family: "PSD GreatVibes-Regular", cursive;
+    --customer-preview-title-font-weight: 400;
+    --customer-preview-title-font-style: normal;
+    --customer-preview-day-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-day-font-weight: 500;
+    --customer-preview-day-font-style: normal;
+    --customer-preview-date-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-date-font-weight: 500;
+    --customer-preview-date-font-style: normal;
+}
+.live-product[data-font-design-code="CKS-210"] {
+    --customer-preview-groom-font-family: "PSD GreatVibes-Regular", cursive;
+    --customer-preview-groom-font-weight: 400;
+    --customer-preview-groom-font-style: normal;
+    --customer-preview-bride-font-family: "PSD GreatVibes-Regular", cursive;
+    --customer-preview-bride-font-weight: 400;
+    --customer-preview-bride-font-style: normal;
+    --customer-preview-title-font-family: "PSD GreatVibes-Regular", cursive;
+    --customer-preview-title-font-weight: 400;
+    --customer-preview-title-font-style: normal;
+    --customer-preview-day-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-day-font-weight: 500;
+    --customer-preview-day-font-style: normal;
+    --customer-preview-date-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-date-font-weight: 500;
+    --customer-preview-date-font-style: normal;
+}
+.live-product[data-font-design-code="CKS-211"] {
+    --customer-preview-groom-font-family: "PSD GreatVibes-Regular", cursive;
+    --customer-preview-groom-font-weight: 400;
+    --customer-preview-groom-font-style: normal;
+    --customer-preview-bride-font-family: "PSD GreatVibes-Regular", cursive;
+    --customer-preview-bride-font-weight: 400;
+    --customer-preview-bride-font-style: normal;
+    --customer-preview-title-font-family: "PSD GreatVibes-Regular", cursive;
+    --customer-preview-title-font-weight: 400;
+    --customer-preview-title-font-style: normal;
+    --customer-preview-day-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-day-font-weight: 500;
+    --customer-preview-day-font-style: normal;
+    --customer-preview-date-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-date-font-weight: 500;
+    --customer-preview-date-font-style: normal;
+}
+.live-product[data-font-design-code="CKS-212"] {
+    --customer-preview-groom-font-family: "PSD GreatVibes-Regular", cursive;
+    --customer-preview-groom-font-weight: 400;
+    --customer-preview-groom-font-style: normal;
+    --customer-preview-bride-font-family: "PSD GreatVibes-Regular", cursive;
+    --customer-preview-bride-font-weight: 400;
+    --customer-preview-bride-font-style: normal;
+    --customer-preview-title-font-family: "PSD GreatVibes-Regular", cursive;
+    --customer-preview-title-font-weight: 400;
+    --customer-preview-title-font-style: normal;
+    --customer-preview-day-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-day-font-weight: 500;
+    --customer-preview-day-font-style: normal;
+    --customer-preview-date-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-date-font-weight: 500;
+    --customer-preview-date-font-style: normal;
+}
+.live-product[data-font-design-code="CKS-213"] {
+    --customer-preview-groom-font-family: "PSD GreatVibes-Regular", cursive;
+    --customer-preview-groom-font-weight: 400;
+    --customer-preview-groom-font-style: normal;
+    --customer-preview-bride-font-family: "PSD GreatVibes-Regular", cursive;
+    --customer-preview-bride-font-weight: 400;
+    --customer-preview-bride-font-style: normal;
+    --customer-preview-title-font-family: "PSD GreatVibes-Regular", cursive;
+    --customer-preview-title-font-weight: 400;
+    --customer-preview-title-font-style: normal;
+    --customer-preview-day-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-day-font-weight: 500;
+    --customer-preview-day-font-style: normal;
+    --customer-preview-date-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-date-font-weight: 500;
+    --customer-preview-date-font-style: normal;
+}
+.live-product[data-font-design-code="CKS-214"] {
+    --customer-preview-groom-font-family: "PSD GreatVibes-Regular", cursive;
+    --customer-preview-groom-font-weight: 400;
+    --customer-preview-groom-font-style: normal;
+    --customer-preview-bride-font-family: "PSD GreatVibes-Regular", cursive;
+    --customer-preview-bride-font-weight: 400;
+    --customer-preview-bride-font-style: normal;
+    --customer-preview-title-font-family: "PSD GreatVibes-Regular", cursive;
+    --customer-preview-title-font-weight: 400;
+    --customer-preview-title-font-style: normal;
+    --customer-preview-day-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-day-font-weight: 500;
+    --customer-preview-day-font-style: normal;
+    --customer-preview-date-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-date-font-weight: 500;
+    --customer-preview-date-font-style: normal;
+}
+.live-product[data-font-design-code="CKS-215"] {
+    --customer-preview-groom-font-family: "PSD GreatVibes-Regular", cursive;
+    --customer-preview-groom-font-weight: 400;
+    --customer-preview-groom-font-style: normal;
+    --customer-preview-bride-font-family: "PSD GreatVibes-Regular", cursive;
+    --customer-preview-bride-font-weight: 400;
+    --customer-preview-bride-font-style: normal;
+    --customer-preview-title-font-family: "PSD GreatVibes-Regular", cursive;
+    --customer-preview-title-font-weight: 400;
+    --customer-preview-title-font-style: normal;
+    --customer-preview-day-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-day-font-weight: 500;
+    --customer-preview-day-font-style: normal;
+    --customer-preview-date-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-date-font-weight: 500;
+    --customer-preview-date-font-style: normal;
+}
+.live-product[data-font-design-code="CKS-216"] {
+    --customer-preview-groom-font-family: "PSD GreatVibes-Regular", cursive;
+    --customer-preview-groom-font-weight: 400;
+    --customer-preview-groom-font-style: normal;
+    --customer-preview-bride-font-family: "PSD GreatVibes-Regular", cursive;
+    --customer-preview-bride-font-weight: 400;
+    --customer-preview-bride-font-style: normal;
+    --customer-preview-title-font-family: "PSD GreatVibes-Regular", cursive;
+    --customer-preview-title-font-weight: 400;
+    --customer-preview-title-font-style: normal;
+    --customer-preview-day-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-day-font-weight: 500;
+    --customer-preview-day-font-style: normal;
+    --customer-preview-date-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-date-font-weight: 500;
+    --customer-preview-date-font-style: normal;
+}
+.live-product[data-font-design-code="CKS-217"] {
+    --customer-preview-groom-font-family: "PSD GreatVibes-Regular", cursive;
+    --customer-preview-groom-font-weight: 400;
+    --customer-preview-groom-font-style: normal;
+    --customer-preview-bride-font-family: "PSD GreatVibes-Regular", cursive;
+    --customer-preview-bride-font-weight: 400;
+    --customer-preview-bride-font-style: normal;
+    --customer-preview-title-font-family: "PSD GreatVibes-Regular", cursive;
+    --customer-preview-title-font-weight: 400;
+    --customer-preview-title-font-style: normal;
+    --customer-preview-day-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-day-font-weight: 500;
+    --customer-preview-day-font-style: normal;
+    --customer-preview-date-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-date-font-weight: 500;
+    --customer-preview-date-font-style: normal;
+}
+.live-product[data-font-design-code="CKS-218"] {
+    --customer-preview-groom-font-family: "PSD GreatVibes-Regular", cursive;
+    --customer-preview-groom-font-weight: 400;
+    --customer-preview-groom-font-style: normal;
+    --customer-preview-bride-font-family: "PSD GreatVibes-Regular", cursive;
+    --customer-preview-bride-font-weight: 400;
+    --customer-preview-bride-font-style: normal;
+    --customer-preview-title-font-family: "PSD GreatVibes-Regular", cursive;
+    --customer-preview-title-font-weight: 400;
+    --customer-preview-title-font-style: normal;
+    --customer-preview-day-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-day-font-weight: 500;
+    --customer-preview-day-font-style: normal;
+    --customer-preview-date-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-date-font-weight: 500;
+    --customer-preview-date-font-style: normal;
+}
+.live-product[data-font-design-code="CKS-219"] {
+    --customer-preview-groom-font-family: "PSD GreatVibes-Regular", cursive;
+    --customer-preview-groom-font-weight: 400;
+    --customer-preview-groom-font-style: normal;
+    --customer-preview-bride-font-family: "PSD GreatVibes-Regular", cursive;
+    --customer-preview-bride-font-weight: 400;
+    --customer-preview-bride-font-style: normal;
+    --customer-preview-title-font-family: "PSD GreatVibes-Regular", cursive;
+    --customer-preview-title-font-weight: 400;
+    --customer-preview-title-font-style: normal;
+    --customer-preview-day-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-day-font-weight: 500;
+    --customer-preview-day-font-style: normal;
+    --customer-preview-date-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-date-font-weight: 500;
+    --customer-preview-date-font-style: normal;
+}
+.live-product[data-font-design-code="CKS-220"] {
+    --customer-preview-groom-font-family: "PSD GreatVibes-Regular", cursive;
+    --customer-preview-groom-font-weight: 400;
+    --customer-preview-groom-font-style: normal;
+    --customer-preview-bride-font-family: "PSD GreatVibes-Regular", cursive;
+    --customer-preview-bride-font-weight: 400;
+    --customer-preview-bride-font-style: normal;
+    --customer-preview-title-font-family: "PSD GreatVibes-Regular", cursive;
+    --customer-preview-title-font-weight: 400;
+    --customer-preview-title-font-style: normal;
+    --customer-preview-day-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-day-font-weight: 500;
+    --customer-preview-day-font-style: normal;
+    --customer-preview-date-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-date-font-weight: 500;
+    --customer-preview-date-font-style: normal;
+}
+.live-product[data-font-design-code="CKS-221"] {
+    --customer-preview-groom-font-family: "PSD GreatVibes-Regular", cursive;
+    --customer-preview-groom-font-weight: 400;
+    --customer-preview-groom-font-style: normal;
+    --customer-preview-bride-font-family: "PSD GreatVibes-Regular", cursive;
+    --customer-preview-bride-font-weight: 400;
+    --customer-preview-bride-font-style: normal;
+    --customer-preview-title-font-family: "PSD GreatVibes-Regular", cursive;
+    --customer-preview-title-font-weight: 400;
+    --customer-preview-title-font-style: normal;
+    --customer-preview-day-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-day-font-weight: 500;
+    --customer-preview-day-font-style: normal;
+    --customer-preview-date-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-date-font-weight: 500;
+    --customer-preview-date-font-style: normal;
+}
+.live-product[data-font-design-code="CKS-222"] {
+    --customer-preview-groom-font-family: "PSD GreatVibes-Regular", cursive;
+    --customer-preview-groom-font-weight: 400;
+    --customer-preview-groom-font-style: normal;
+    --customer-preview-bride-font-family: "PSD GreatVibes-Regular", cursive;
+    --customer-preview-bride-font-weight: 400;
+    --customer-preview-bride-font-style: normal;
+    --customer-preview-title-font-family: "PSD GreatVibes-Regular", cursive;
+    --customer-preview-title-font-weight: 400;
+    --customer-preview-title-font-style: normal;
+    --customer-preview-day-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-day-font-weight: 500;
+    --customer-preview-day-font-style: normal;
+    --customer-preview-date-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-date-font-weight: 500;
+    --customer-preview-date-font-style: normal;
+}
+.live-product[data-font-design-code="CKS-223"] {
+    --customer-preview-groom-font-family: "PSD GreatVibes-Regular", cursive;
+    --customer-preview-groom-font-weight: 400;
+    --customer-preview-groom-font-style: normal;
+    --customer-preview-bride-font-family: "PSD GreatVibes-Regular", cursive;
+    --customer-preview-bride-font-weight: 400;
+    --customer-preview-bride-font-style: normal;
+    --customer-preview-title-font-family: "PSD GreatVibes-Regular", cursive;
+    --customer-preview-title-font-weight: 400;
+    --customer-preview-title-font-style: normal;
+    --customer-preview-day-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-day-font-weight: 500;
+    --customer-preview-day-font-style: normal;
+    --customer-preview-date-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-date-font-weight: 500;
+    --customer-preview-date-font-style: normal;
+}
+.live-product[data-font-design-code="CKS-224"] {
+    --customer-preview-groom-font-family: "PSD GreatVibes-Regular", cursive;
+    --customer-preview-groom-font-weight: 400;
+    --customer-preview-groom-font-style: normal;
+    --customer-preview-bride-font-family: "PSD GreatVibes-Regular", cursive;
+    --customer-preview-bride-font-weight: 400;
+    --customer-preview-bride-font-style: normal;
+    --customer-preview-title-font-family: "PSD GreatVibes-Regular", cursive;
+    --customer-preview-title-font-weight: 400;
+    --customer-preview-title-font-style: normal;
+    --customer-preview-day-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-day-font-weight: 500;
+    --customer-preview-day-font-style: normal;
+    --customer-preview-date-font-family: "PSD Montserrat-Regular", cursive;
+    --customer-preview-date-font-weight: 500;
+    --customer-preview-date-font-style: normal;
+}
+.live-product[data-font-design-code][data-preview-artwork-slot] [data-preview-field="groom_display"] { font-family: var(--customer-preview-groom-font-family) !important; font-weight: var(--customer-preview-groom-font-weight) !important; font-style: var(--customer-preview-groom-font-style) !important; }
+.live-product[data-design-code][data-font-design-code][data-preview-artwork-slot][data-design-artwork]:not(.has-customer-photo):not(.has-live-customer-photo) [data-preview-field="groom_display"] { font-family: var(--customer-preview-groom-font-family) !important; font-weight: var(--customer-preview-groom-font-weight) !important; font-style: var(--customer-preview-groom-font-style) !important; }
+.live-product[data-design-code][data-font-design-code][data-preview-artwork-slot][data-design-artwork].has-live-customer-photo [data-preview-field="groom_display"] { font-family: var(--customer-preview-groom-font-family) !important; font-weight: var(--customer-preview-groom-font-weight) !important; font-style: var(--customer-preview-groom-font-style) !important; }
+.live-product[data-font-design-code][data-preview-artwork-slot] [data-preview-field="bride_display"] { font-family: var(--customer-preview-bride-font-family) !important; font-weight: var(--customer-preview-bride-font-weight) !important; font-style: var(--customer-preview-bride-font-style) !important; }
+.live-product[data-design-code][data-font-design-code][data-preview-artwork-slot][data-design-artwork]:not(.has-customer-photo):not(.has-live-customer-photo) [data-preview-field="bride_display"] { font-family: var(--customer-preview-bride-font-family) !important; font-weight: var(--customer-preview-bride-font-weight) !important; font-style: var(--customer-preview-bride-font-style) !important; }
+.live-product[data-design-code][data-font-design-code][data-preview-artwork-slot][data-design-artwork].has-live-customer-photo [data-preview-field="bride_display"] { font-family: var(--customer-preview-bride-font-family) !important; font-weight: var(--customer-preview-bride-font-weight) !important; font-style: var(--customer-preview-bride-font-style) !important; }
+.live-product[data-font-design-code]:not([data-font-design-code="CKM-014"])[data-preview-artwork-slot] [data-preview-field="card_title_malay"] { font-family: var(--customer-preview-title-font-family) !important; font-weight: var(--customer-preview-title-font-weight) !important; font-style: var(--customer-preview-title-font-style) !important; }
+.live-product[data-design-code][data-font-design-code]:not([data-font-design-code="CKM-014"])[data-preview-artwork-slot][data-design-artwork]:not(.has-customer-photo):not(.has-live-customer-photo) [data-preview-field="card_title_malay"] { font-family: var(--customer-preview-title-font-family) !important; font-weight: var(--customer-preview-title-font-weight) !important; font-style: var(--customer-preview-title-font-style) !important; }
+.live-product[data-design-code][data-font-design-code]:not([data-font-design-code="CKM-014"])[data-preview-artwork-slot][data-design-artwork].has-live-customer-photo [data-preview-field="card_title_malay"] { font-family: var(--customer-preview-title-font-family) !important; font-weight: var(--customer-preview-title-font-weight) !important; font-style: var(--customer-preview-title-font-style) !important; }
+.live-product[data-font-design-code]:not([data-font-design-code="CKM-014"])[data-preview-artwork-slot] [data-preview-field="day_name_malay"] { font-family: var(--customer-preview-day-font-family) !important; font-weight: var(--customer-preview-day-font-weight) !important; font-style: var(--customer-preview-day-font-style) !important; }
+.live-product[data-design-code][data-font-design-code]:not([data-font-design-code="CKM-014"])[data-preview-artwork-slot][data-design-artwork]:not(.has-customer-photo):not(.has-live-customer-photo) [data-preview-field="day_name_malay"] { font-family: var(--customer-preview-day-font-family) !important; font-weight: var(--customer-preview-day-font-weight) !important; font-style: var(--customer-preview-day-font-style) !important; }
+.live-product[data-design-code][data-font-design-code]:not([data-font-design-code="CKM-014"])[data-preview-artwork-slot][data-design-artwork].has-live-customer-photo [data-preview-field="day_name_malay"] { font-family: var(--customer-preview-day-font-family) !important; font-weight: var(--customer-preview-day-font-weight) !important; font-style: var(--customer-preview-day-font-style) !important; }
+.live-product[data-font-design-code][data-preview-artwork-slot] [data-preview-field="event_date"] { font-family: var(--customer-preview-date-font-family) !important; font-weight: var(--customer-preview-date-font-weight) !important; font-style: var(--customer-preview-date-font-style) !important; }
+.live-product[data-design-code][data-font-design-code][data-preview-artwork-slot][data-design-artwork]:not(.has-customer-photo):not(.has-live-customer-photo) [data-preview-field="event_date"] { font-family: var(--customer-preview-date-font-family) !important; font-weight: var(--customer-preview-date-font-weight) !important; font-style: var(--customer-preview-date-font-style) !important; }
+.live-product[data-design-code][data-font-design-code][data-preview-artwork-slot][data-design-artwork].has-live-customer-photo [data-preview-field="event_date"] { font-family: var(--customer-preview-date-font-family) !important; font-weight: var(--customer-preview-date-font-weight) !important; font-style: var(--customer-preview-date-font-style) !important; }
+.live-product[data-font-design-code][data-preview-artwork-slot="vip-card"] [data-preview-field="groom_name"] { font-family: var(--customer-preview-groom-font-family) !important; font-weight: var(--customer-preview-groom-font-weight) !important; font-style: var(--customer-preview-groom-font-style) !important; }
+.live-product[data-design-code][data-font-design-code][data-preview-artwork-slot="vip-card"][data-catalog-artwork]:not(.has-customer-photo):not(.has-live-customer-photo) [data-preview-field="groom_name"] { font-family: var(--customer-preview-groom-font-family) !important; font-weight: var(--customer-preview-groom-font-weight) !important; font-style: var(--customer-preview-groom-font-style) !important; }
+.live-product[data-font-design-code][data-preview-artwork-slot="vip-card"] [data-preview-field="bride_name"] { font-family: var(--customer-preview-bride-font-family) !important; font-weight: var(--customer-preview-bride-font-weight) !important; font-style: var(--customer-preview-bride-font-style) !important; }
+.live-product[data-design-code][data-font-design-code][data-preview-artwork-slot="vip-card"][data-catalog-artwork]:not(.has-customer-photo):not(.has-live-customer-photo) [data-preview-field="bride_name"] { font-family: var(--customer-preview-bride-font-family) !important; font-weight: var(--customer-preview-bride-font-weight) !important; font-style: var(--customer-preview-bride-font-style) !important; }
+.live-product[data-font-design-code][data-preview-artwork-slot="vip-card"] [data-preview-field="day_name_malay"] { font-family: var(--customer-preview-day-font-family) !important; font-weight: var(--customer-preview-day-font-weight) !important; font-style: var(--customer-preview-day-font-style) !important; }
+.live-product[data-design-code][data-font-design-code][data-preview-artwork-slot="vip-card"][data-catalog-artwork]:not(.has-customer-photo):not(.has-live-customer-photo) [data-preview-field="day_name_malay"] { font-family: var(--customer-preview-day-font-family) !important; font-weight: var(--customer-preview-day-font-weight) !important; font-style: var(--customer-preview-day-font-style) !important; }
+.live-product[data-font-design-code][data-preview-artwork-slot="vip-card"] [data-preview-field="event_date_day"] { font-family: var(--customer-preview-date-font-family) !important; font-weight: var(--customer-preview-date-font-weight) !important; font-style: var(--customer-preview-date-font-style) !important; }
+.live-product[data-design-code][data-font-design-code][data-preview-artwork-slot="vip-card"][data-catalog-artwork]:not(.has-customer-photo):not(.has-live-customer-photo) [data-preview-field="event_date_day"] { font-family: var(--customer-preview-date-font-family) !important; font-weight: var(--customer-preview-date-font-weight) !important; font-style: var(--customer-preview-date-font-style) !important; }
+.live-product[data-font-design-code][data-preview-artwork-slot="vip-card"] [data-preview-field="event_date_month_year"] { font-family: var(--customer-preview-date-font-family) !important; font-weight: var(--customer-preview-date-font-weight) !important; font-style: var(--customer-preview-date-font-style) !important; }
+.live-product[data-design-code][data-font-design-code][data-preview-artwork-slot="vip-card"][data-catalog-artwork]:not(.has-customer-photo):not(.has-live-customer-photo) [data-preview-field="event_date_month_year"] { font-family: var(--customer-preview-date-font-family) !important; font-weight: var(--customer-preview-date-font-weight) !important; font-style: var(--customer-preview-date-font-style) !important; }
+.live-product[data-font-design-code]:not([data-font-design-code="CKM-014"])[data-preview-artwork-slot="banner"] .desa-product-copy-subtitle { font-family: var(--customer-preview-title-font-family) !important; font-weight: var(--customer-preview-title-font-weight) !important; font-style: var(--customer-preview-title-font-style) !important; }
+.live-product[data-design-code][data-font-design-code]:not([data-font-design-code="CKM-014"])[data-preview-artwork-slot="banner"][data-design-artwork]:not(.has-customer-photo):not(.has-live-customer-photo) .desa-product-copy-subtitle { font-family: var(--customer-preview-title-font-family) !important; font-weight: var(--customer-preview-title-font-weight) !important; font-style: var(--customer-preview-title-font-style) !important; }
+.live-product[data-design-code][data-font-design-code]:not([data-font-design-code="CKM-014"])[data-preview-artwork-slot="banner"][data-design-artwork].has-live-customer-photo .desa-product-copy-subtitle { font-family: var(--customer-preview-title-font-family) !important; font-weight: var(--customer-preview-title-font-weight) !important; font-style: var(--customer-preview-title-font-style) !important; }
+.live-product[data-font-design-code]:not([data-font-design-code="CKM-014"])[data-preview-artwork-slot="bunting"] .desa-product-copy-kicker { font-family: var(--customer-preview-title-font-family) !important; font-weight: var(--customer-preview-title-font-weight) !important; font-style: var(--customer-preview-title-font-style) !important; }
+.live-product[data-design-code][data-font-design-code]:not([data-font-design-code="CKM-014"])[data-preview-artwork-slot="bunting"][data-design-artwork]:not(.has-customer-photo):not(.has-live-customer-photo) .desa-product-copy-kicker { font-family: var(--customer-preview-title-font-family) !important; font-weight: var(--customer-preview-title-font-weight) !important; font-style: var(--customer-preview-title-font-style) !important; }
+.live-product[data-design-code][data-font-design-code]:not([data-font-design-code="CKM-014"])[data-preview-artwork-slot="bunting"][data-design-artwork].has-live-customer-photo .desa-product-copy-kicker { font-family: var(--customer-preview-title-font-family) !important; font-weight: var(--customer-preview-title-font-weight) !important; font-style: var(--customer-preview-title-font-style) !important; }
