@@ -1240,3 +1240,15 @@ button {
         height: 60px;
     }
 }
+
+.brand-order-dashboard .live-preview :is(.wedding-card, .live-product[data-preview-artwork-slot]),
+.brand-order-dashboard .live-preview-lightbox-item {
+    border-radius: 0;
+    filter: none;
+}
+
+.brand-order-dashboard .live-preview img,
+.brand-order-dashboard .live-preview-lightbox-item img {
+    filter: none;
+    image-rendering: auto;
+}
