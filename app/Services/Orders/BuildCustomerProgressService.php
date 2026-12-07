@@ -4,6 +4,7 @@ namespace App\Services\Orders;
 
 use App\Models\Order;
 use App\Models\PrintJobEvent;
+use App\Services\Payments\CreateBillplzBalancePaymentService;
 use Carbon\Carbon;
 
 class BuildCustomerProgressService
@@ -42,6 +43,17 @@ class BuildCustomerProgressService
             $translationStatus = $status === 'DEPOSIT_PAID' ? 'BOOKED' : $status;
             $translations = __('ui.progress');
             [$label, $message] = $translations[array_key_exists($translationStatus, $translations) ? $translationStatus : 'DEFAULT'];
+        }
+
+        if ($this->isConfirmedDesignOrder($order, $status)) {
+            $snapshot = $order->relationLoaded('pricingSnapshot')
+                ? $order->pricingSnapshot
+                : ($order->exists ? $order->pricingSnapshot()->first() : null);
+            if ((float) ($snapshot?->outstanding_amount ?? 0) > 0) {
+                [$label, $message] = ['Awaiting Balance Payment', 'Your details are confirmed. Pay the remaining balance while your design is being prepared.'];
+            } else {
+                [$label, $message] = ['Payment Complete', 'Your balance is paid. Your design is being prepared before printing.'];
+            }
         }
 
         $stages = $this->stages($order, $status);
@@ -121,6 +133,10 @@ class BuildCustomerProgressService
             default => null,
         };
 
+        if ($this->isConfirmedDesignOrder($order, $status)) {
+            $currentStage = 2;
+        }
+
         $stageLabels = app()->bound('translator')
             ? __('ui.stages')
             : ['Order', 'Details', 'Balance Payment', 'Printing', 'Packing', 'Delivery / Pickup', 'Complete'];
@@ -165,6 +181,13 @@ class BuildCustomerProgressService
         })->all();
     }
 
+    private function isConfirmedDesignOrder(Order $order, string $status): bool
+    {
+        return in_array($status, CreateBillplzBalancePaymentService::CONFIRMED_DESIGN_STATUSES, true)
+            && $order->details_confirmed_at !== null
+            && $order->booking_payment_status === 'PAID';
+    }
+
     private function productionStartedAt(Order $order): ?string
     {
         $printJobIds = $order->printJobs()->select('id');
@@ -183,7 +206,8 @@ class BuildCustomerProgressService
             ->where('status', 'PAID')
             ->whereNotNull('paid_at')
             ->orderBy('paid_at')
-            ->value('paid_at');
+            ->get()
+            ->first(fn ($payment) => ! (bool) data_get($payment->metadata, 'early_balance_payment', false))?->paid_at;
 
         return $startedAt ?? $order->printJobs()->min('created_at');
     }

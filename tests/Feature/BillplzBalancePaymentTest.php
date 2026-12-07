@@ -62,6 +62,58 @@ class BillplzBalancePaymentTest extends TestCase
         $this->assertSame('BALANCE_PENDING', $order->fresh()->status);
     }
 
+    public function test_confirmed_deposit_order_can_pay_balance_before_design_approval(): void
+    {
+        $order = $this->createApprovedOrder(1, '300.00', '50.00', '250.00');
+        $order->update(['status' => 'READY_FOR_DESIGN', 'details_confirmed_at' => now()]);
+        $this->fakeBillCreation('bill-early-balance', 25000);
+
+        $this->get(route('public.orders.progress', ['order_id' => $order->order_id]))
+            ->assertOk()
+            ->assertViewHas('progress', fn (array $progress): bool => $progress['stages'][1]['state'] === 'complete'
+                && $progress['stages'][2]['state'] === 'current')
+            ->assertSee('Pay remaining balance · RM 250.00 · Online Transfer');
+
+        $this->post(route('orders.balance-payment.billplz.store', ['orderId' => $order->order_id]))
+            ->assertRedirect('https://www.billplz-sandbox.com/bills/bill-early-balance');
+
+        $payment = $order->payments()->where('payment_type', 'BALANCE')->firstOrFail();
+        $this->assertTrue($payment->metadata['early_balance_payment']);
+        $this->assertSame('READY_FOR_DESIGN', $order->fresh()->status);
+
+        $this->postJson(route('api.billplz-sandbox.callback'), $this->signedPayload([
+            'id' => 'bill-early-balance',
+            'collection_id' => 'sandbox-collection-001',
+            'paid' => 'true',
+            'state' => 'paid',
+            'amount' => '25000',
+            'paid_amount' => '25000',
+            'paid_at' => '2026-12-07 16:00:00 +0800',
+        ]))->assertOk()->assertJsonPath('payment_status', 'PAID');
+
+        $this->assertSame('READY_FOR_DESIGN', $order->fresh()->status);
+        $this->assertSame('0.00', $order->pricingSnapshot()->value('outstanding_amount'));
+    }
+
+    public function test_balance_checkout_waits_for_both_deposit_and_details_confirmation(): void
+    {
+        $order = $this->createApprovedOrder(1, '300.00', '50.00', '250.00');
+        $order->update(['status' => 'READY_FOR_DESIGN']);
+        Http::preventStrayRequests();
+
+        $this->get(route('public.orders.progress', ['order_id' => $order->order_id]))
+            ->assertOk()
+            ->assertViewHas('canPayAdditionalBalance', false);
+        $this->post(route('orders.balance-payment.billplz.store', ['orderId' => $order->order_id]))
+            ->assertSessionHasErrors('billplz');
+
+        $order->update(['details_confirmed_at' => now(), 'booking_payment_status' => 'PENDING']);
+        $this->post(route('orders.balance-payment.billplz.store', ['orderId' => $order->order_id]))
+            ->assertSessionHasErrors('billplz');
+        Http::assertNothingSent();
+        $this->assertDatabaseCount('payment_transactions', 1);
+    }
+
     public function test_two_package_checkout_uses_snapshot_balance_as_sen(): void
     {
         $order = $this->createApprovedOrder(2, '500.00', '100.00', '400.00');

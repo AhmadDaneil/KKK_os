@@ -103,7 +103,8 @@ class HandlePaymentCallbackService
                             'status' => $outstanding > 0 ? 'BALANCE_PENDING' : 'PAID',
                         ]);
                     }
-                    if ($becamePaid && (bool) data_get($payment->metadata, 'preserve_workflow_status', false)) {
+                    if ($becamePaid && (bool) data_get($payment->metadata, 'preserve_workflow_status', false)
+                        && ! (bool) data_get($payment->metadata, 'early_balance_payment', false)) {
                         app(CustomerOrderWabotNotificationService::class)
                             ->queueStatusUpdate($order->fresh(), 'ADDON_PAID', $payment->id);
                     }
