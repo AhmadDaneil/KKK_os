@@ -33,7 +33,7 @@ class InitializeDesignJobsForOrderService
             }
 
             $jobs = collect();
-            $designer = $this->assignees->soleActiveStaff(User::DESIGNER_ROLES);
+            $designer = $this->assignees->firstActiveStaff(User::ROLE_DESIGNER);
 
             foreach ($order->mergeJobs as $mergeJob) {
                 $designJob = DesignJob::firstOrCreate(
@@ -85,7 +85,7 @@ class InitializeDesignJobsForOrderService
             'occurred_at' => now(),
             'metadata' => [
                 'assigned_user_id' => $designer->id,
-                'assignment_mode' => 'AUTOMATIC_SINGLE_ACTIVE_DESIGNER',
+                'assignment_mode' => 'AUTOMATIC_ACTIVE_DESIGNER',
             ],
         ]);
     }
