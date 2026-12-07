@@ -80,6 +80,38 @@ class BuildCustomerProgressServiceTest extends TestCase
         $this->assertNull($progress['active_day_counter']);
     }
 
+    public function test_full_payment_moves_confirmed_design_orders_to_printing_stage(): void
+    {
+        $order = Order::create([
+            'order_id' => 'KKK-261207-0001',
+            'package_count' => 1,
+            'status' => 'READY_FOR_DESIGN',
+            'booking_payment_status' => 'PAID',
+            'details_confirmed_at' => now(),
+        ]);
+        $order->pricingSnapshot()->create([
+            'currency' => 'MYR',
+            'subtotal' => '300.00',
+            'postage_amount' => '0.00',
+            'discount_amount' => '0.00',
+            'total_amount' => '300.00',
+            'booking_amount' => '50.00',
+            'paid_amount' => '300.00',
+            'outstanding_amount' => '0.00',
+            'calculation_snapshot' => [],
+        ]);
+
+        foreach (['READY_FOR_DESIGN', 'DESIGN_IN_PROGRESS', 'DESIGN_READY', 'CORRECTION_REQUESTED'] as $status) {
+            $order->update(['status' => $status]);
+            $progress = (new BuildCustomerProgressService)->build($order);
+
+            $this->assertSame(80, $progress['percentage']);
+            $this->assertSame('complete', $progress['stages'][2]['state']);
+            $this->assertSame('current', $progress['stages'][3]['state']);
+            $this->assertNull($progress['active_day_counter']);
+        }
+    }
+
     #[DataProvider('printingWorkingDays')]
     public function test_printing_bar_counts_weekdays_and_uses_the_requested_colour_ranges(
         string $today,

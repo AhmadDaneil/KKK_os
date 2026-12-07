@@ -93,6 +93,16 @@ class BillplzBalancePaymentTest extends TestCase
 
         $this->assertSame('READY_FOR_DESIGN', $order->fresh()->status);
         $this->assertSame('0.00', $order->pricingSnapshot()->value('outstanding_amount'));
+
+        $this->get(route('public.orders.progress', ['order_id' => $order->order_id]))
+            ->assertOk()
+            ->assertViewHas('progress', fn (array $progress): bool => $progress['percentage'] === 80
+                && $progress['stages'][2]['state'] === 'complete'
+                && $progress['stages'][3]['state'] === 'current'
+                && $progress['active_day_counter'] === null)
+            ->assertSee('Awaiting Printing')
+            ->assertSee('Balance paid')
+            ->assertDontSee('Pay remaining balance · RM 250.00 · Online Transfer');
     }
 
     public function test_balance_checkout_waits_for_both_deposit_and_details_confirmation(): void

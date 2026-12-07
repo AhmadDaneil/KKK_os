@@ -46,13 +46,11 @@ class BuildCustomerProgressService
         }
 
         if ($this->isConfirmedDesignOrder($order, $status)) {
-            $snapshot = $order->relationLoaded('pricingSnapshot')
-                ? $order->pricingSnapshot
-                : ($order->exists ? $order->pricingSnapshot()->first() : null);
-            if ((float) ($snapshot?->outstanding_amount ?? 0) > 0) {
-                [$label, $message] = ['Awaiting Balance Payment', 'Your details are confirmed. Pay the remaining balance while your design is being prepared.'];
+            if ($this->isFullyPaidConfirmedDesignOrder($order, $status)) {
+                $percentage = 80;
+                [$label, $message] = ['Awaiting Printing', 'Your balance is paid. Your design is being prepared before printing.'];
             } else {
-                [$label, $message] = ['Payment Complete', 'Your balance is paid. Your design is being prepared before printing.'];
+                [$label, $message] = ['Awaiting Balance Payment', 'Your details are confirmed. Pay the remaining balance while your design is being prepared.'];
             }
         }
 
@@ -134,14 +132,16 @@ class BuildCustomerProgressService
         };
 
         if ($this->isConfirmedDesignOrder($order, $status)) {
-            $currentStage = 2;
+            $currentStage = $this->isFullyPaidConfirmedDesignOrder($order, $status) ? 3 : 2;
         }
 
         $stageLabels = app()->bound('translator')
             ? __('ui.stages')
             : ['Order', 'Details', 'Balance Payment', 'Printing', 'Packing', 'Delivery / Pickup', 'Complete'];
 
-        $productionDays = $currentStage === 3 ? $this->elapsedWorkingDays($this->productionStartedAt($order)) : null;
+        $productionDays = $currentStage === 3 && in_array($status, ['READY_FOR_PRINT', 'PRINTING'], true)
+            ? $this->elapsedWorkingDays($this->productionStartedAt($order))
+            : null;
 
         return collect([
             ['label' => 'Order', 'description' => 'Order received'],
@@ -162,8 +162,8 @@ class BuildCustomerProgressService
                 default => 'pending',
             };
 
-            if ($stage['state'] === 'current' && $index === 3) {
-                $elapsedDays = $productionDays ?? 0;
+            if ($stage['state'] === 'current' && $index === 3 && $productionDays !== null) {
+                $elapsedDays = $productionDays;
                 $stage['day_counter'] = [
                     'day' => $elapsedDays,
                     'min' => 7,
@@ -186,6 +186,19 @@ class BuildCustomerProgressService
         return in_array($status, CreateBillplzBalancePaymentService::CONFIRMED_DESIGN_STATUSES, true)
             && $order->details_confirmed_at !== null
             && $order->booking_payment_status === 'PAID';
+    }
+
+    private function isFullyPaidConfirmedDesignOrder(Order $order, string $status): bool
+    {
+        if (! $this->isConfirmedDesignOrder($order, $status)) {
+            return false;
+        }
+
+        $snapshot = $order->relationLoaded('pricingSnapshot')
+            ? $order->pricingSnapshot
+            : ($order->exists ? $order->pricingSnapshot()->first() : null);
+
+        return $snapshot !== null && (float) $snapshot->outstanding_amount <= 0;
     }
 
     private function productionStartedAt(Order $order): ?string
