@@ -1658,6 +1658,15 @@ document.addEventListener('DOMContentLoaded', function () {
             }).format(date);
         }
 
+        function formatBackCardMonthYear(date) {
+            const monthAbbreviations = [
+                'JAN.', 'FEB.', 'MAR.', 'APR.', 'MAY', 'JUN.',
+                'JUL.', 'AUG.', 'SEP.', 'OCT.', 'NOV.', 'DEC.'
+            ];
+
+            return monthAbbreviations[date.getMonth()] + ' ' + date.getFullYear();
+        }
+
         function designCardTitle(title) {
             const normalizedTitle = String(title || '').trim().toUpperCase().replace(/\s+/g, ' ');
             const malayTitles = {
@@ -1841,7 +1850,7 @@ document.addEventListener('DOMContentLoaded', function () {
                 ? new Intl.DateTimeFormat('en-MY', { day: 'numeric' }).format(parsedEventDate)
                 : 'DD');
             setText(scope, 'event_date_month_year', parsedEventDate
-                ? new Intl.DateTimeFormat('en-MY', { month: 'long', year: 'numeric' }).format(parsedEventDate).toUpperCase()
+                ? formatBackCardMonthYear(parsedEventDate)
                 : 'BULAN TAHUN');
             setText(scope, 'hijri_date', value(prefix + '[event][hijri_date]', ''));
             const rawMealStart = value(prefix + '[event][meal_time]', '');
