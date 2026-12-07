@@ -1,6 +1,6 @@
 /* Keep the item edge visible without changing the artwork dimensions. */
 .brand-order-dashboard .live-preview :is(.wedding-card, .live-product[data-preview-artwork-slot]),
 .brand-order-dashboard .live-preview-lightbox-item {
-    outline: 2px solid #1c1b19;
+    outline: 3px solid #1c1b19;
     outline-offset: -3px;
 }
