@@ -10,7 +10,22 @@ use Illuminate\Validation\ValidationException;
 
 class CreateBillplzBalancePaymentService
 {
-    public const PAYABLE_STATUSES = ['DESIGN_APPROVED', 'BALANCE_PENDING', 'PAID', 'READY_FOR_PRINT', 'PRINTING', 'PRINTED', 'READY_FOR_PACKING'];
+    public const CONFIRMED_DESIGN_STATUSES = ['DETAILS_CONFIRMED', 'READY_FOR_DESIGN', 'DESIGN_IN_PROGRESS', 'DESIGN_READY', 'CORRECTION_REQUESTED'];
+
+    public const PAYABLE_STATUSES = [...self::CONFIRMED_DESIGN_STATUSES, 'DESIGN_APPROVED', 'BALANCE_PENDING', 'PAID', 'READY_FOR_PRINT', 'PRINTING', 'PRINTED', 'READY_FOR_PACKING'];
+
+    public static function canStartFor(Order $order): bool
+    {
+        if (! in_array($order->status, self::PAYABLE_STATUSES, true)) {
+            return false;
+        }
+
+        if (in_array($order->status, self::CONFIRMED_DESIGN_STATUSES, true)) {
+            return $order->details_confirmed_at !== null && $order->booking_payment_status === 'PAID';
+        }
+
+        return true;
+    }
 
     public function __construct(private BillplzPaymentGateway $gateway, private HandlePaymentCallbackService $callbacks) {}
 
@@ -30,9 +45,9 @@ class CreateBillplzBalancePaymentService
                 ->lockForUpdate()
                 ->firstOrFail();
 
-            if (! in_array($lockedOrder->status, self::PAYABLE_STATUSES, true)) {
+            if (! self::canStartFor($lockedOrder)) {
                 throw ValidationException::withMessages([
-                    'billplz' => 'The balance can only be paid after the artwork is approved.',
+                    'billplz' => 'Confirm your order details and complete the deposit before paying the balance.',
                 ]);
             }
 
@@ -115,6 +130,7 @@ class CreateBillplzBalancePaymentService
                 'status' => 'PENDING',
                 'metadata' => [
                     'preserve_workflow_status' => ! in_array($lockedOrder->status, ['DESIGN_APPROVED', 'BALANCE_PENDING'], true),
+                    'early_balance_payment' => in_array($lockedOrder->status, self::CONFIRMED_DESIGN_STATUSES, true),
                     'billplz' => [
                         'checkout_status' => 'CREATING',
                         'payment_method' => $paymentMethod,

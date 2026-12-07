@@ -143,6 +143,15 @@ class CustomerThankYouPageTest extends TestCase
         ]);
         $this->assertSame('PAID', $order->fresh()->booking_payment_status);
         $this->assertSame('READY_FOR_DESIGN', $order->fresh()->status);
+        config()->set('services.billplz.enabled', true);
+        $this->get(route('public.orders.progress', [
+            'order_id' => $order->fresh()->displayCustomerReference() ?: $order->order_id,
+        ]))
+            ->assertOk()
+            ->assertViewHas('progress', fn (array $progress): bool => $progress['stages'][1]['state'] === 'complete'
+                && $progress['stages'][2]['state'] === 'current')
+            ->assertViewHas('canPayAdditionalBalance', true)
+            ->assertSee('Pay remaining balance · RM 138.00 · Online Transfer');
         $this->assertDatabaseCount('merge_jobs', 1);
         $this->assertDatabaseCount('design_jobs', 1);
         $this->assertDatabaseHas('order_status_events', [

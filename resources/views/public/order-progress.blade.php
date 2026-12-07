@@ -85,10 +85,10 @@
                                 <div class="balance-status-message"><strong>Awaiting payment</strong><span>Complete your secure payment to continue your order.</span></div>
 
                             @else
-                                <div class="balance-status-message"><strong>Payment pending</strong><span>Printing will begin when the payment is confirmed.</span></div>
+                                <div class="balance-status-message"><strong>Payment pending</strong><span>Printing will begin after the design is approved and payment is confirmed.</span></div>
                             @endif
                         @elseif (($balance['status'] ?? null) === 'PAID')
-                            <div class="balance-status-message is-paid"><strong>Full payment confirmed</strong><span>Your order will proceed to printing.</span></div>
+                            <div class="balance-status-message is-paid"><strong>Full payment confirmed</strong><span>{{ ($awaitingDesignApproval ?? false) ? 'Your design is being prepared before printing.' : 'Your order will proceed to printing.' }}</span></div>
                         @else
                             @if (($balance['status'] ?? null) === 'FAILED')
                                 <div class="balance-status-message is-failed"><strong>Payment failed</strong><span>{{ $balance['reason'] ?: 'Please try your payment again.' }}</span></div>
@@ -102,7 +102,7 @@
                         @if (($balance['status'] ?? null) === 'PENDING' && ($balance['provider'] ?? null) !== 'BILLPLZ')
                             <div>
                                 <strong>Balance payment pending</strong>
-                                <span>Printing will begin when the payment is confirmed.</span>
+                                <span>Printing will begin after the design is approved and payment is confirmed.</span>
                             </div>
                         @else
                             <div>

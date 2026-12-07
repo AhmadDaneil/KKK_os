@@ -142,7 +142,7 @@ class PublicOrderController extends Controller
         $order->load(['fulfilmentJob', 'payments', 'designJobs.artworkVersions', 'pricingSnapshot']);
         $deposit = $order->payments->firstWhere('payment_type', 'BOOKING_DEPOSIT');
         $balance = $order->payments->where('payment_type', 'BALANCE')->sortByDesc('id')->first();
-        $canPayAdditionalBalance = in_array($order->status, CreateBillplzBalancePaymentService::PAYABLE_STATUSES, true)
+        $canPayAdditionalBalance = CreateBillplzBalancePaymentService::canStartFor($order)
             && (float) ($order->pricingSnapshot?->outstanding_amount ?? 0) > 0;
         if ($canPayAdditionalBalance && $balance?->status === 'PAID') {
             $balance = null;
@@ -180,6 +180,7 @@ class PublicOrderController extends Controller
             ] : null,
             'balanceAmount' => (string) ($order->pricingSnapshot?->outstanding_amount ?? config('kingkadkahwin.balance.amount', '0.00')),
             'canPayAdditionalBalance' => $canPayAdditionalBalance,
+            'awaitingDesignApproval' => in_array($order->status, CreateBillplzBalancePaymentService::CONFIRMED_DESIGN_STATUSES, true),
             'balanceBillplzAmount' => $order->pricingSnapshot?->outstanding_amount,
             'balanceQrImage' => (string) config('kingkadkahwin.balance.qr_image'),
         ]);

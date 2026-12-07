@@ -24,7 +24,7 @@
                         Download Invoice
                     </a>
                 @endif
-                <a class="progress-button" href="{{ route('public.orders.progress', ['order_id' => $order->displayCustomerReference() ?: $order->order_id]) }}">
+                <a class="progress-button" href="{{ route('public.orders.progress', ['order_id' => $order->displayCustomerReference() ?: $order->order_id]) }}#balance-payment">
                     Track Order
                 </a>
             </div>
