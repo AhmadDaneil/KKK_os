@@ -115,7 +115,7 @@ class CustomerThankYouPageTest extends TestCase
             ->assertSee('Nur Awanis')
             ->assertSee('Track Order')
             ->assertSee(route('public.orders.progress', [
-                'order_id' => $order->order_id,
+                'order_id' => $order->fresh()->displayCustomerReference() ?: $order->order_id,
             ]), false);
 
         $payment = $order->fresh()->payments()->where('payment_type', 'BOOKING_DEPOSIT')->firstOrFail();
