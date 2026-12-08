@@ -4,3 +4,33 @@
     outline: 3px solid #1c1b19;
     outline-offset: -3px;
 }
+
+/* CKD-004 sticker typography follows the centered master layout. */
+.live-product--sticker[data-design-artwork][data-design-code="CKD-004"][data-preview-artwork-slot="sticker"] {
+    --desa-sticker-couple-y: 34.5%;
+    --desa-master-name-color: #5b371f;
+    --desa-master-outline-color: #fff;
+    --desa-master-title-color: #5b371f;
+    --desa-master-date-color: #5b371f;
+}
+
+.live-product--sticker[data-design-code="CKD-004"][data-preview-artwork-slot="sticker"] .desa-product-copy-kicker {
+    top: 14%;
+}
+
+.live-product--sticker[data-design-code="CKD-004"][data-preview-artwork-slot="sticker"] .desa-product-copy-couple {
+    top: var(--desa-sticker-couple-y);
+}
+
+.live-product--sticker[data-design-code="CKD-004"][data-preview-artwork-slot="sticker"] .desa-product-copy-couple > span {
+    font-size: 10.25cqw;
+    -webkit-text-stroke: .055em #fff;
+    paint-order: stroke fill;
+    text-shadow: 0 1px 1px rgba(75, 45, 27, .22);
+}
+
+.live-product--sticker[data-design-code="CKD-004"][data-preview-artwork-slot="sticker"] .desa-product-copy-date > span {
+    -webkit-text-stroke: .055em #fff;
+    paint-order: stroke fill;
+    text-shadow: 0 1px 1px rgba(75, 45, 27, .22);
+}

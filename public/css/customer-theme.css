@@ -1818,8 +1818,11 @@ html[data-customer-theme="dark"] .wedding-card-back .card-social-logo {
 }
 
 /* Keep customer-entered copy crisp while giving CKD-004's product illustrations a softer vintage tone. */
-.live-product[data-theme="desa"][data-design-code="CKD-004"][data-preview-artwork-slot="bunting"]:not(.has-live-customer-photo) .desa-product-artwork,
-.live-product[data-theme="desa"][data-design-code="CKD-004"][data-preview-artwork-slot="sticker"] .desa-product-artwork {
+.live-product[data-theme="desa"][data-design-code="CKD-004"][data-preview-artwork-slot="bunting"]:not(.has-live-customer-photo) .desa-product-artwork {
     filter: saturate(.76);
+}
+
+.live-product[data-theme="desa"][data-design-code="CKD-004"][data-preview-artwork-slot="sticker"] .desa-product-artwork {
+    filter: saturate(.68) contrast(.92) brightness(1.025) sepia(.055);
 }
 
