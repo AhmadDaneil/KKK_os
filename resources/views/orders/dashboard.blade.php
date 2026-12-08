@@ -19,6 +19,7 @@
     <link rel="stylesheet" href="{{ asset('css/customer-preview-outline.css') }}?v={{ filemtime(public_path('css/customer-preview-outline.css')) }}">
     <link rel="stylesheet" href="{{ asset('css/customer-songket-font-overrides.css') }}?v={{ filemtime(public_path('css/customer-songket-font-overrides.css')) }}">
     <link rel="stylesheet" href="{{ asset('css/customer-uploaded-photo-font.css') }}?v={{ filemtime(public_path('css/customer-uploaded-photo-font.css')) }}">
+    <link rel="stylesheet" href="{{ asset('css/customer-desa-quality-overrides.css') }}?v={{ filemtime(public_path('css/customer-desa-quality-overrides.css')) }}">
 </head>
 <body class="brand-order-dashboard">
 <main>
@@ -2927,13 +2928,13 @@ document.addEventListener('DOMContentLoaded', function () {
                         : banner.classList.contains('live-product--sticker') ? 0.20 : 0.16;
                     const isDesaMaster = banner.dataset.designCode?.startsWith('CKD-');
                     const sourceHeight = parseFloat(style.getPropertyValue('--psd-name-height'));
-                    const maximumHeight = banner.getBoundingClientRect().height * (sourceHeight > 0 ? sourceHeight / 100 * (isPortraitMaster ? 1.35 : isDesaMaster ? 1.05 : 1) : stackedHeight > 0 ? stackedHeight / 100 : heightRatio);
+                    const maximumHeight = banner.getBoundingClientRect().height * (sourceHeight > 0 ? sourceHeight / 100 * (isPortraitMaster ? 1.35 : isDesaMaster ? 1.10 : 1) : stackedHeight > 0 ? stackedHeight / 100 : heightRatio);
                     const fittedMaximumHeight = isPhotoBunting
                         ? Math.min(maximumHeight, banner.getBoundingClientRect().height * 0.08)
                         : maximumHeight;
                     // Portrait's exported artwork uses larger names than some
                     // of its PSD placeholder text boxes, especially CKP-001.
-                    const widthFitRatio = isPortraitMaster || isDesaMaster ? 0.98 : 0.88;
+                    const widthFitRatio = isPortraitMaster ? 0.98 : isDesaMaster ? 1.01 : 0.88;
                     let low = 0.1;
                     let high = fittedMaximumSize;
                     for (let step = 0; step < 16; step++) {
