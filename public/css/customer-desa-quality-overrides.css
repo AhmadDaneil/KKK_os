@@ -1,21 +1,23 @@
 /* Keep DESA previews soft while preserving per-design artwork and layout anchors. */
-body.brand-order-dashboard .live-preview [data-design-code^="CKD-"] :is(
+body.brand-order-dashboard :is(.live-preview, .live-preview-lightbox) [data-design-code^="CKD-"] :is(
     .desa-product-artwork,
     .desa-card-artwork,
     .desa-card-back-artwork
 ) {
-    filter: saturate(.78) contrast(.93) brightness(1.03) sepia(.05) !important;
+    filter: saturate(.74) contrast(.91) brightness(1.04) sepia(.06) !important;
 }
 
 /* Couple names use the approved dark-brown fill and a proportional white sticker edge. */
-body.brand-order-dashboard .live-preview :is(
+body.brand-order-dashboard :is(.live-preview, .live-preview-lightbox) :is(
     .live-product[data-design-code^="CKD-"][data-font-design-code][data-preview-artwork-slot][data-design-artwork],
-    .wedding-card[data-design-code^="CKD-"][data-font-design-code][data-design-artwork]
+    .wedding-card[data-design-code^="CKD-"][data-design-artwork]
 ) :is(
     .desa-product-copy-couple > [data-preview-field="groom_display"],
     .desa-product-copy-couple > [data-preview-field="bride_display"],
     .desa-card-custom-couple > [data-preview-field="groom_display"],
-    .desa-card-custom-couple > [data-preview-field="bride_display"]
+    .desa-card-custom-couple > [data-preview-field="bride_display"],
+    .desa-back-custom-groom,
+    .desa-back-custom-bride
 ) {
     color: #4b321f !important;
     -webkit-text-stroke: .11em #fff !important;
@@ -24,15 +26,15 @@ body.brand-order-dashboard .live-preview :is(
 }
 
 /* Give the anchored couple lockup a small proportional size and position adjustment. */
-body.brand-order-dashboard .live-preview .live-product[data-design-code^="CKD-"]:not(.live-product--hanger) .desa-product-copy-couple,
-body.brand-order-dashboard .live-preview .wedding-card-front[data-design-code^="CKD-"] .desa-card-custom-couple {
+body.brand-order-dashboard :is(.live-preview, .live-preview-lightbox) .live-product[data-design-code^="CKD-"]:not(.live-product--hanger) .desa-product-copy-couple,
+body.brand-order-dashboard :is(.live-preview, .live-preview-lightbox) .wedding-card-front[data-design-code^="CKD-"] .desa-card-custom-couple {
     translate: 0 .12em;
 }
 
 /* Keep the hanger's centered engraving and the back card's distinct name layout intact. */
 
 /* Day and date fields stay dark brown and gain the same visible white outline. */
-body.brand-order-dashboard .live-preview :is(
+body.brand-order-dashboard :is(.live-preview, .live-preview-lightbox) :is(
     .live-product[data-design-code^="CKD-"][data-font-design-code][data-preview-artwork-slot][data-design-artwork],
     .wedding-card[data-design-code^="CKD-"][data-design-artwork]
 ) :is(
@@ -41,7 +43,7 @@ body.brand-order-dashboard .live-preview :is(
     .desa-back-custom-date,
     .card-date-lockup
 ) [data-preview-field="day_name_malay"],
-body.brand-order-dashboard .live-preview :is(
+body.brand-order-dashboard :is(.live-preview, .live-preview-lightbox) :is(
     .live-product[data-design-code^="CKD-"][data-font-design-code][data-preview-artwork-slot][data-design-artwork],
     .wedding-card[data-design-code^="CKD-"][data-design-artwork]
 ) :is(
@@ -57,16 +59,17 @@ body.brand-order-dashboard .live-preview :is(
     [data-preview-field="hijri_date"]
 ) {
     color: #4b321f !important;
+    font-family: "PSD Montserrat-Regular", sans-serif !important;
     -webkit-text-stroke: .11em #fff !important;
     paint-order: stroke fill;
     text-shadow: 0 0 .055em #fff, 0 .025em .045em rgba(76, 47, 27, .2) !important;
 }
 
 /* Titles move down slightly without changing their individual centering transforms. */
-body.brand-order-dashboard .live-preview .live-product[data-design-code^="CKD-"] :is(
+body.brand-order-dashboard :is(.live-preview, .live-preview-lightbox) .live-product[data-design-code^="CKD-"] :is(
     .desa-product-copy-subtitle,
     .desa-product-copy-kicker
 ),
-body.brand-order-dashboard .live-preview .wedding-card-front[data-design-code^="CKD-"] .desa-card-custom-title {
+body.brand-order-dashboard :is(.live-preview, .live-preview-lightbox) .wedding-card-front[data-design-code^="CKD-"] .desa-card-custom-title {
     translate: 0 .14em;
 }
