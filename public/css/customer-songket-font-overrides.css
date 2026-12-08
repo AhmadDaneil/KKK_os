@@ -1,4 +1,4 @@
-/* Songket theme typography overrides: align every design code to Alex Brush. */
+/* Songket names and titles use Alex Brush; wooden hangers keep WeddingNightRegular. */
 @font-face {
     font-family: "Alex Brush";
     src: url("../fonts/alex-brush/AlexBrush-Regular.ttf") format("truetype");
@@ -8,11 +8,27 @@
 }
 
 .wedding-card-front[data-font-design-code^="CKS-"],
-.wedding-card-back[data-design-code^="CKS-"],
-.live-product[data-font-design-code^="CKS-"] {
+.wedding-card-back[data-design-code^="CKS-"] {
     --customer-preview-groom-font-family: "Alex Brush", cursive;
     --customer-preview-bride-font-family: "Alex Brush", cursive;
     --customer-preview-title-font-family: "Alex Brush", cursive;
+}
+
+.live-product[data-font-design-code^="CKS-"]:is(
+    [data-preview-artwork-slot="banner"],
+    [data-preview-artwork-slot="bunting"],
+    [data-preview-artwork-slot="sticker"],
+    [data-preview-artwork-slot="arrow-left"],
+    [data-preview-artwork-slot="arrow-right"]
+) {
+    --customer-preview-groom-font-family: "Alex Brush", cursive;
+    --customer-preview-bride-font-family: "Alex Brush", cursive;
+    --customer-preview-title-font-family: "Alex Brush", cursive;
+}
+
+.live-product[data-preview-artwork-slot="wooden-hanger"][data-font-design-code^="CKS-"] {
+    --customer-preview-groom-font-family: "PSD WeddingNightRegular", serif;
+    --customer-preview-bride-font-family: "PSD WeddingNightRegular", serif;
 }
 
 .wedding-card-front[data-font-design-code^="CKS-"] [data-preview-field="groom_display"],
@@ -22,11 +38,19 @@
 .wedding-card-front[data-font-design-code^="CKS-"] .desa-card-custom-title,
 .wedding-card-back[data-design-code^="CKS-"] [data-preview-field="card_title_malay"],
 .wedding-card-back[data-design-code^="CKS-"] [data-preview-field="card_title_malay_sentence"],
-.live-product[data-font-design-code^="CKS-"] [data-preview-field="groom_display"],
-.live-product[data-font-design-code^="CKS-"] [data-preview-field="bride_display"],
-.live-product[data-font-design-code^="CKS-"] [data-preview-field="card_title_malay"],
-.live-product[data-font-design-code^="CKS-"] [data-preview-field="card_title"],
-.live-product[data-font-design-code^="CKS-"] .desa-product-copy-kicker {
+.live-product[data-font-design-code^="CKS-"]:is(
+    [data-preview-artwork-slot="banner"],
+    [data-preview-artwork-slot="bunting"],
+    [data-preview-artwork-slot="sticker"],
+    [data-preview-artwork-slot="arrow-left"],
+    [data-preview-artwork-slot="arrow-right"]
+) :is(
+    [data-preview-field="groom_display"],
+    [data-preview-field="bride_display"],
+    [data-preview-field="card_title_malay"],
+    [data-preview-field="card_title"],
+    .desa-product-copy-kicker
+) {
     font-family: "Alex Brush", cursive !important;
     font-weight: 400;
     font-style: normal;
