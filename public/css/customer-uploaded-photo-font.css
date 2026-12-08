@@ -1,0 +1,7 @@
+/* Use the customer-supplied Chopin Script font only for uploaded-photo Banner and Bunting copy. */
+.live-product--banner[data-design-code][data-font-design-code][data-preview-artwork-slot="banner"][data-design-artwork].has-customer-uploaded-photo .desa-product-custom-copy,
+.live-product--banner[data-design-code][data-font-design-code][data-preview-artwork-slot="banner"][data-design-artwork].has-customer-uploaded-photo .desa-product-custom-copy *,
+.live-product--banting[data-design-code][data-font-design-code][data-preview-artwork-slot="bunting"][data-design-artwork].has-customer-uploaded-photo .desa-product-custom-copy,
+.live-product--banting[data-design-code][data-font-design-code][data-preview-artwork-slot="bunting"][data-design-artwork].has-customer-uploaded-photo .desa-product-custom-copy * {
+    font-family: "PSD ChopinScript", cursive !important;
+}

@@ -18,6 +18,7 @@
     <link rel="stylesheet" href="{{ asset('css/customer-preview-font-consistency.css') }}?v={{ filemtime(public_path('css/customer-preview-font-consistency.css')) }}">
     <link rel="stylesheet" href="{{ asset('css/customer-preview-outline.css') }}?v={{ filemtime(public_path('css/customer-preview-outline.css')) }}">
     <link rel="stylesheet" href="{{ asset('css/customer-songket-font-overrides.css') }}?v={{ filemtime(public_path('css/customer-songket-font-overrides.css')) }}">
+    <link rel="stylesheet" href="{{ asset('css/customer-uploaded-photo-font.css') }}?v={{ filemtime(public_path('css/customer-uploaded-photo-font.css')) }}">
 </head>
 <body class="brand-order-dashboard">
 <main>
@@ -2768,6 +2769,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
                 if (product) {
                     product.classList.toggle('has-live-customer-photo', showProductPhoto);
+                    product.classList.toggle('has-customer-uploaded-photo', isBannerOrBunting && Boolean(photoUrl));
                     if (isBannerOrBunting && theme !== 'PORTRAIT' && theme !== 'POTRAIT') {
                         const item = product.classList.contains('live-product--banner') ? 'banner' : 'bunting';
                         const artwork = product.querySelector('[data-desa-product-artwork]');
