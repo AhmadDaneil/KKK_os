@@ -1122,16 +1122,14 @@ html[data-customer-theme="dark"] .wedding-card-back .card-social-logo {
     display: flex;
     flex-direction: column;
     gap: .1rem;
-    text-align: left;
+    text-align: center;
 }
-.desa-back-custom-venue strong,
 .desa-back-custom-venue p {
     margin: 0;
     font-size: .78em;
     line-height: 1.05;
     overflow-wrap: anywhere;
 }
-.desa-back-custom-venue strong { text-transform: uppercase; }
 .desa-back-custom-venue p { font-size: .82em; }
 
 .live-product--banner[data-design-artwork] {

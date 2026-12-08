@@ -59,7 +59,7 @@
 /* Songket back-card event titles use Century Gothic; other items keep Alex Brush. */
 .wedding-card-back[data-design-code^="CKS-"] [data-preview-field="card_title_malay"] {
     font-family: "PSD CenturyGothic", sans-serif !important;
-    font-weight: 400;
+    font-weight: 700;
     font-style: normal;
 }
 

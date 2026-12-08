@@ -142,7 +142,6 @@
                         <span aria-hidden="true"></span>
                     </div>
                     <div class="desa-back-custom-venue">
-                        <strong data-preview-field="venue_name">LOKASI MAJLIS</strong>
                         <p data-preview-field="full_address">ALAMAT MAJLIS</p>
                     </div>
                     </div>
