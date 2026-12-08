@@ -69,54 +69,6 @@
     font-size: 10.729167cqw;
 }
 
-/* Place CKS-207 names on either side of the ampersand printed in the master artwork. */
-.wedding-card-front[data-design-code="CKS-207"][data-font-design-code="CKS-207"][data-preview-artwork-slot="card-front"][data-design-artwork]:not(.has-customer-photo):not(.has-live-customer-photo) .desa-card-custom-couple,
-.live-product[data-design-code="CKS-207"][data-font-design-code="CKS-207"][data-preview-artwork-slot="banner"][data-design-artwork]:not(.has-customer-photo):not(.has-live-customer-photo) .desa-product-copy-couple {
-    position: absolute !important;
-    inset: auto !important;
-    top: 57.1% !important;
-    right: auto !important;
-    bottom: auto !important;
-    left: 50% !important;
-    width: 58% !important;
-    height: auto !important;
-    margin: 0 !important;
-    display: grid !important;
-    grid-template-columns: minmax(0, 1fr) 8% minmax(0, 1fr) !important;
-    grid-template-rows: auto !important;
-    align-items: center !important;
-    gap: 0 !important;
-    transform: translate(-50%, -50%) !important;
-}
-
-.live-product[data-design-code="CKS-207"][data-font-design-code="CKS-207"][data-preview-artwork-slot="banner"][data-design-artwork]:not(.has-customer-photo):not(.has-live-customer-photo) .desa-product-copy-couple {
-    top: 52.166667% !important;
-    left: 57.6% !important;
-    width: 56% !important;
-}
-
-.wedding-card-front[data-design-code="CKS-207"][data-font-design-code="CKS-207"][data-preview-artwork-slot="card-front"][data-design-artwork]:not(.has-customer-photo):not(.has-live-customer-photo) .desa-card-custom-couple > span,
-.live-product[data-design-code="CKS-207"][data-font-design-code="CKS-207"][data-preview-artwork-slot="banner"][data-design-artwork]:not(.has-customer-photo):not(.has-live-customer-photo) .desa-product-copy-couple > span {
-    position: static !important;
-    display: block !important;
-    width: auto !important;
-    min-width: 0 !important;
-    margin: 0 !important;
-    padding: 0 !important;
-    text-align: center !important;
-    transform: none !important;
-}
-
-.wedding-card-front[data-design-code="CKS-207"][data-font-design-code="CKS-207"][data-preview-artwork-slot="card-front"][data-design-artwork]:not(.has-customer-photo):not(.has-live-customer-photo) .desa-card-custom-couple > span:first-child,
-.live-product[data-design-code="CKS-207"][data-font-design-code="CKS-207"][data-preview-artwork-slot="banner"][data-design-artwork]:not(.has-customer-photo):not(.has-live-customer-photo) .desa-product-copy-couple > span:first-child {
-    text-align: right !important;
-}
-
-.wedding-card-front[data-design-code="CKS-207"][data-font-design-code="CKS-207"][data-preview-artwork-slot="card-front"][data-design-artwork]:not(.has-customer-photo):not(.has-live-customer-photo) .desa-card-custom-couple > span:last-child,
-.live-product[data-design-code="CKS-207"][data-font-design-code="CKS-207"][data-preview-artwork-slot="banner"][data-design-artwork]:not(.has-customer-photo):not(.has-live-customer-photo) .desa-product-copy-couple > span:last-child {
-    text-align: left !important;
-}
-
 .live-product[data-preview-artwork-slot="sticker"][data-font-design-code^="CKS-"] [data-preview-field="groom_display"],
 .live-product[data-preview-artwork-slot="sticker"][data-font-design-code^="CKS-"] [data-preview-field="bride_display"] {
     --psd-font-size: 10.995052;
