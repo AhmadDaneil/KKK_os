@@ -6449,6 +6449,7 @@
 
 .wedding-card-back[data-back-reference-layout][data-preview-artwork-slot="card-back"] .desa-back-custom-schedule strong:first-child {
     top: 65%;
+    background: transparent;
 }
 
 .wedding-card-back[data-back-reference-layout][data-preview-artwork-slot="card-back"] .desa-back-custom-schedule strong:last-child {
