@@ -1,0 +1,83 @@
+/* Songket theme typography overrides: align every design code to Alex Brush. */
+@font-face {
+    font-family: "Alex Brush";
+    src: url("../fonts/alex-brush/AlexBrush-Regular.ttf") format("truetype");
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+}
+
+.wedding-card-front[data-font-design-code^="CKS-"],
+.wedding-card-back[data-design-code^="CKS-"],
+.live-product[data-font-design-code^="CKS-"] {
+    --customer-preview-groom-font-family: "Alex Brush", cursive;
+    --customer-preview-bride-font-family: "Alex Brush", cursive;
+    --customer-preview-title-font-family: "Alex Brush", cursive;
+}
+
+.wedding-card-front[data-font-design-code^="CKS-"] [data-preview-field="groom_display"],
+.wedding-card-front[data-font-design-code^="CKS-"] [data-preview-field="bride_display"],
+.wedding-card-front[data-font-design-code^="CKS-"] [data-preview-field="card_title_malay"],
+.wedding-card-front[data-font-design-code^="CKS-"] [data-preview-field="card_title"],
+.wedding-card-front[data-font-design-code^="CKS-"] .desa-card-custom-title,
+.wedding-card-back[data-design-code^="CKS-"] [data-preview-field="card_title_malay"],
+.wedding-card-back[data-design-code^="CKS-"] [data-preview-field="card_title_malay_sentence"],
+.live-product[data-font-design-code^="CKS-"] [data-preview-field="groom_display"],
+.live-product[data-font-design-code^="CKS-"] [data-preview-field="bride_display"],
+.live-product[data-font-design-code^="CKS-"] [data-preview-field="card_title_malay"],
+.live-product[data-font-design-code^="CKS-"] [data-preview-field="card_title"],
+.live-product[data-font-design-code^="CKS-"] .desa-product-copy-kicker {
+    font-family: "Alex Brush", cursive !important;
+    font-weight: 400;
+    font-style: normal;
+}
+
+/* Keep the source font scale consistent per preview item; long names still auto-fit. */
+.wedding-card-front[data-font-design-code^="CKS-"] [data-preview-field="groom_display"],
+.wedding-card-front[data-font-design-code^="CKS-"] [data-preview-field="bride_display"] {
+    --psd-font-size: 9.7222216;
+    font-size: 9.7222216cqw;
+}
+
+.live-product[data-preview-artwork-slot="sticker"][data-font-design-code^="CKS-"] [data-preview-field="groom_display"],
+.live-product[data-preview-artwork-slot="sticker"][data-font-design-code^="CKS-"] [data-preview-field="bride_display"] {
+    --psd-font-size: 10.995052;
+    font-size: 10.995052cqw;
+}
+
+.live-product[data-preview-artwork-slot="arrow-left"][data-font-design-code^="CKS-"] [data-preview-field="groom_display"],
+.live-product[data-preview-artwork-slot="arrow-left"][data-font-design-code^="CKS-"] [data-preview-field="bride_display"],
+.live-product[data-preview-artwork-slot="arrow-right"][data-font-design-code^="CKS-"] [data-preview-field="groom_display"],
+.live-product[data-preview-artwork-slot="arrow-right"][data-font-design-code^="CKS-"] [data-preview-field="bride_display"] {
+    --psd-font-size: 14.784945;
+    font-size: 14.784945cqw;
+}
+
+.live-product.live-product--banner[data-font-design-code^="CKS-"] .desa-product-copy-couple > [data-preview-field="groom_display"],
+.live-product.live-product--banner[data-font-design-code^="CKS-"] .desa-product-copy-couple > [data-preview-field="bride_display"] {
+    --psd-font-size: 9.104938;
+    font-size: 9.104938cqw;
+}
+
+.live-product.live-product--banting[data-font-design-code^="CKS-"] .desa-product-copy-couple > [data-preview-field="groom_display"],
+.live-product.live-product--banting[data-font-design-code^="CKS-"] .desa-product-copy-couple > [data-preview-field="bride_display"] {
+    --psd-font-size: 16.666666;
+    font-size: 16.666666cqw;
+}
+
+.wedding-card-front[data-font-design-code^="CKS-"] [data-preview-field="card_title_malay"],
+.wedding-card-front[data-font-design-code^="CKS-"] .desa-card-custom-title {
+    --psd-font-size: 6.2499993;
+    font-size: 6.2499993cqw !important;
+}
+
+.live-product[data-preview-artwork-slot="arrow-left"][data-font-design-code^="CKS-"] [data-preview-field="card_title_malay"],
+.live-product[data-preview-artwork-slot="arrow-right"][data-font-design-code^="CKS-"] [data-preview-field="card_title_malay"] {
+    --psd-font-size: 9.7446239;
+    font-size: 9.7446239cqw !important;
+}
+
+.live-product.live-product--banting[data-font-design-code^="CKS-"] .desa-product-copy-kicker {
+    --psd-font-size: 10.37204;
+    font-size: 10.37204cqw !important;
+}

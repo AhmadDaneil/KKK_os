@@ -17,6 +17,7 @@
     <link rel="stylesheet" href="{{ asset('css/printing-day-progress.css') }}?v={{ filemtime(public_path('css/printing-day-progress.css')) }}">
     <link rel="stylesheet" href="{{ asset('css/customer-preview-font-consistency.css') }}?v={{ filemtime(public_path('css/customer-preview-font-consistency.css')) }}">
     <link rel="stylesheet" href="{{ asset('css/customer-preview-outline.css') }}?v={{ filemtime(public_path('css/customer-preview-outline.css')) }}">
+    <link rel="stylesheet" href="{{ asset('css/customer-songket-font-overrides.css') }}?v={{ filemtime(public_path('css/customer-songket-font-overrides.css')) }}">
 </head>
 <body class="brand-order-dashboard">
 <main>
