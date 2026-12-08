@@ -1702,6 +1702,15 @@ document.addEventListener('DOMContentLoaded', function () {
                 product.querySelector('.live-product-signature-overlay')?.remove();
             }
 
+            if (product) {
+                if (source) {
+                    const escapedSource = source.replaceAll('\\', '\\\\').replaceAll('"', '\\"');
+                    product.style.setProperty('--desa-product-artwork-image', 'url("' + escapedSource + '")');
+                } else {
+                    product.style.removeProperty('--desa-product-artwork-image');
+                }
+            }
+
             image.hidden = !source;
             image.alt = source ? label : '';
 
