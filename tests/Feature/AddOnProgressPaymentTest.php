@@ -90,6 +90,35 @@ class AddOnProgressPaymentTest extends TestCase
         return [['BILLPLZ', ''], ['DUITNOW_QR', '?auto_submit=true']];
     }
 
+    public function test_signed_progress_checkout_survives_a_lost_proofing_session(): void
+    {
+        $order = $this->printedOrder();
+        $this->addHanger($order);
+        Http::preventStrayRequests();
+        Http::fake(['www.billplz-sandbox.com/*' => Http::response([
+            'id' => 'signed-progress-bill', 'collection_id' => 'test-collection', 'amount' => 1000,
+            'url' => 'https://www.billplz-sandbox.com/bills/signed-progress-bill',
+        ])]);
+
+        $progress = $this->get(route('public.orders.progress', ['order_id' => $order->order_id]));
+        $progress->assertOk()->assertSee('signature=', false);
+        $this->assertSame(1, preg_match('/<form method="POST" action="([^"]*balance-payment\/billplz[^"]*)">/', $progress->getContent(), $matches));
+        $checkoutUrl = html_entity_decode($matches[1], ENT_QUOTES);
+
+        $this->flushSession()
+            ->post(route('orders.balance-payment.billplz.store', ['orderId' => $order->order_id]), ['payment_method' => 'BILLPLZ'])
+            ->assertNotFound();
+
+        $this->post($checkoutUrl.'&invalid=1', ['payment_method' => 'BILLPLZ'])
+            ->assertNotFound();
+
+        $this->post($checkoutUrl, ['payment_method' => 'BILLPLZ'])
+            ->assertRedirect('https://www.billplz-sandbox.com/bills/signed-progress-bill');
+
+        $this->assertSame('10.00', $order->payments()->where('provider_reference', 'signed-progress-bill')->value('amount'));
+        Http::assertSentCount(1);
+    }
+
     public function test_printed_order_resumes_its_existing_gateway_payment_without_creating_another(): void
     {
         $order = $this->printedOrder();

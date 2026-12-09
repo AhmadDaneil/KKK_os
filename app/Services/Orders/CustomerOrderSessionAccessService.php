@@ -66,6 +66,10 @@ class CustomerOrderSessionAccessService
         $order = Order::where('order_id', $orderId)->firstOrFail();
         abort_if($order->source === 'WABOT' && $order->booking_payment_status !== 'PAID', 404);
 
+        if (URL::hasValidSignature($request, false)) {
+            return $order;
+        }
+
         if ($this->hasAccess($request, $order)) {
             return $order;
         }
