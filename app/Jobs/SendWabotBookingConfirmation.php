@@ -42,13 +42,34 @@ class SendWabotBookingConfirmation implements ShouldQueue
         }
 
         $dashboardUrl = Crypt::decryptString($encryptedUrl);
+        $reference = $order->displayCustomerReference() ?? $order->order_id;
+        $depositAmount = number_format((float) $payment->amount, 2, '.', '');
         $message = "Booking anda telah berjaya ✅\n\n"
-            .'No Tempahan: '.($order->displayCustomerReference() ?? $order->order_id)."\n"
+            .'No Tempahan: '.$reference."\n"
             .'Bayaran Booking: RM'.number_format((float) $payment->amount, 2)."\n\n"
             ."Sila lengkapkan maklumat tempahan anda di:\n{$dashboardUrl}";
 
         $log->update(['attempts' => $log->attempts + 1, 'requested_at' => now(), 'status' => 'PENDING']);
-        $result = $wabot->sendText((string) $order->wabot_channel, $log->phone, $message);
+        $channel = (string) $order->wabot_channel;
+        $buttonTemplate = trim((string) config('services.wabot.booking_confirmation.templates.'.$channel));
+        if ($channel === 'royalicious' && $buttonTemplate !== '') {
+            $publicUrl = rtrim(trim((string) config('services.wabot.booking_confirmation.public_url')), '/');
+            $result = $wabot->sendTemplateWithUrlButton(
+                $channel,
+                $log->phone,
+                $buttonTemplate,
+                'ms',
+                [$reference, $depositAmount],
+                $dashboardUrl,
+                $publicUrl.'/',
+            );
+
+            if (! $result['success'] && ! $result['retryable']) {
+                $result = $wabot->sendText($channel, $log->phone, $message);
+            }
+        } else {
+            $result = $wabot->sendText($channel, $log->phone, $message);
+        }
         $log->update([
             'status' => $result['success'] ? 'SENT' : ($result['retryable'] ? 'PENDING' : 'FAILED'),
             'http_status' => $result['http_status'],
