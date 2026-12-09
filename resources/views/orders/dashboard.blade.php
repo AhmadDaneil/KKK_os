@@ -777,7 +777,6 @@
                     @php
                         $selectedAddOn = $selectedAddOns->get($code, []);
                         $quantity = old("add_ons.$code.quantity", $selectedAddOn['quantity'] ?? 0);
-                        $notes = old("add_ons.$code.notes", $selectedAddOn['notes'] ?? '');
                     @endphp
                     <div class="customer-add-on-item" data-add-on-code="{{ $code }}" data-add-on-unit-cents="{{ $option['unit_price_cents'] }}" data-add-on-min-quantity="{{ $option['min_quantity'] }}" @if ((int) $quantity < 1) hidden @endif>
                         <div class="customer-add-on-description">
@@ -799,10 +798,6 @@
                             @error("add_ons.$code.quantity")
                                 <p class="field-error" role="alert">{{ $message }}</p>
                             @enderror
-                        </div>
-                        <div class="customer-add-on-notes">
-                            <label for="add-on-notes-{{ $code }}">Colour / customisation (optional)</label>
-                            <input id="add-on-notes-{{ $code }}" name="add_ons[{{ $code }}][notes]" maxlength="80" value="{{ $notes }}" placeholder="Example: Rosegold">
                         </div>
                     </div>
                 @endforeach
@@ -927,7 +922,6 @@ document.addEventListener('DOMContentLoaded', function () {
         const item = remove.closest('[data-add-on-code]');
         const quantity = item.querySelector('[data-add-on-quantity]');
         quantity.value = '0';
-        item.querySelector('[name$="[notes]"]').value = '';
         item.hidden = true;
         syncOptions();
         updateTotal();

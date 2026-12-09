@@ -153,7 +153,6 @@ class CustomerDashboardController extends Controller
             'selectedAddOns' => $order->items->where('item_type', 'ADDON')->groupBy('item_code')->map(
                 fn ($items): array => [
                     'quantity' => $items->sum('quantity'),
-                    'notes' => data_get($items->first()?->metadata, 'notes'),
                 ],
             ),
             'confirmationAcknowledgements' => $request->session()->get(

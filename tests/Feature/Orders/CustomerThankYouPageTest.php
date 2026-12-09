@@ -82,11 +82,12 @@ class CustomerThankYouPageTest extends TestCase
             ->assertSee('Add-Ons (Optional)')
             ->assertSee('Select an item to add')
             ->assertSee('data-add-on-selector', false)
+            ->assertDontSee('Colour / customisation')
             ->assertSee('Welcome Board - Crystal Transparent');
 
         $this->postJson(route('orders.draft.update', ['orderId' => $order->order_id]), [
             'add_ons' => [
-                'WELCOME_BOARD_CRYSTAL_TRANSPARENT' => ['quantity' => 1, 'notes' => 'Gold'],
+                'WELCOME_BOARD_CRYSTAL_TRANSPARENT' => ['quantity' => 1],
                 'BUTTON_BADGE_READY_MADE' => ['quantity' => 10],
             ],
             'responsibility_acknowledged' => '1',
@@ -116,7 +117,7 @@ class CustomerThankYouPageTest extends TestCase
         $this->assertSame('277.00', $invoice->total_amount);
         $this->assertSame('227.00', $invoice->balance_due);
         $rows = app(BuildInvoiceLineItemsService::class)->build($order->fresh(), $invoice);
-        $this->assertContains('Welcome Board - Crystal Transparent (includes RM 15.00 postage) - Gold', array_column($rows, 'description'));
+        $this->assertContains('Welcome Board - Crystal Transparent (includes RM 15.00 postage)', array_column($rows, 'description'));
         $this->assertContains('Button Badge Ready Made (MOQ 10 pcs)', array_column($rows, 'description'));
     }
 
