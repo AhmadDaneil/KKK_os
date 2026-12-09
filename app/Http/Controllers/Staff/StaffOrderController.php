@@ -13,9 +13,7 @@ use App\Services\Design\MarkDesignReadyService;
 use App\Services\Design\ResumeDesignAfterCorrectionService;
 use App\Services\Design\StartDesignJobService;
 use App\Services\Design\SyncOrderDesignStatusService;
-use App\Services\Orders\AddStaffOrderAddOnService;
 use App\Services\Orders\BuildCustomerProgressService;
-use App\Services\Orders\OrderAddOnCatalogService;
 use App\Services\Packing\BuildPackingChecklistService;
 use App\Services\Packing\InitializePackingJobForOrderService;
 use App\Services\Photoshop\GeneratePhotoshopCsvForOrdersService;
@@ -290,7 +288,7 @@ class StaffOrderController extends Controller
             ->deleteFileAfterSend(true);
     }
 
-    public function show(Request $request, string $orderId, BuildCustomerProgressService $progressBuilder, BuildPackingChecklistService $packingChecklist, OrderAddOnCatalogService $addOnCatalog, AddStaffOrderAddOnService $addOns): View
+    public function show(Request $request, string $orderId, BuildCustomerProgressService $progressBuilder, BuildPackingChecklistService $packingChecklist): View
     {
         /** @var User $user */
         $user = $request->user();
@@ -464,11 +462,6 @@ class StaffOrderController extends Controller
             'order' => $order,
             'orderProgress' => $progressBuilder->build($order),
             'timelineEvents' => $timelineEvents,
-            'canManageAddOns' => $user->isOperationManagement(),
-            'staffAddOnOptions' => $user->isOperationManagement() ? $addOnCatalog->options() : [],
-            'staffOrderAddOns' => $user->isOperationManagement() ? $order->items()->where('item_type', 'ADDON')->get() : collect(),
-            'addOnBlockingReason' => $user->isOperationManagement() ? $addOns->blockingReason($order) : null,
-            'addOnRemovalBlockingReason' => $user->isOperationManagement() ? $addOns->blockingReason($order, forRemoval: true) : null,
             'packingChecklist' => in_array($order->packingJob?->status, ['READY_FOR_PACKING', 'PACKING'], true) && $user->isOperationManagement()
                 ? $packingChecklist->build($order)
                 : [],

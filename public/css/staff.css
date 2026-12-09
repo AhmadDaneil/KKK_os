@@ -1644,25 +1644,16 @@ a.staff-pagination-link:hover {
 .staff-attention-total.is-pulsing{animation:staff-attention-flash 1s ease-in-out infinite}
 @media(prefers-reduced-motion:reduce){.staff-attention-card.is-pulsing,.staff-attention-card.is-pulsing b,.staff-attention-total.is-pulsing{animation:none}}
 
-.staff-add-on-form { display:grid; gap:10px; max-width:760px; margin:16px 0 24px; padding:16px; border:1px solid var(--staff-border); border-radius:10px; }
-.staff-add-on-form label { font-weight:800; }
-.staff-add-on-form input:not([type=hidden]), .staff-add-on-form select { box-sizing:border-box; width:100%; min-height:44px; padding:10px 12px; border:1px solid var(--staff-border); border-radius:8px; background:var(--staff-surface); color:inherit; font:inherit; }
-.staff-add-on-form p { margin:0; }
-.staff-add-on-form button { justify-self:start; }
-
-/* Add-On panel spacing */
-#order-add-ons { margin-bottom:24px; }
-#order-add-ons > .staff-card { padding:24px; }
-#order-add-ons > .staff-card > p:first-child { margin-top:0; }
-#order-add-ons > .staff-card > .staff-muted-text { margin-top:12px; }
-#order-add-ons > .staff-card > h3 { margin:20px 0 10px; }
-#order-add-ons > .staff-card > h3 + p { margin-top:0; }
-@media (max-width:560px) {
-    #order-add-ons > .staff-card { padding:18px; }
-}
 .staff-bulk-complete { display:flex; flex-wrap:wrap; align-items:center; gap:12px; margin:16px 0; padding:12px 16px; border:1px solid var(--staff-border,#d8cba9); border-radius:12px; background:var(--staff-surface,#fff); }
 .staff-bulk-complete [data-bulk-count] { font-weight:700; }
 .staff-bulk-message { font-size:13px; }
 .staff-bulk-select { display:inline-flex; align-items:center; gap:7px; cursor:pointer; padding:8px 11px; border:1px solid var(--staff-border,#d8cba9); border-radius:9px; background:var(--staff-surface,#fff); font-size:13px; font-weight:700; white-space:nowrap; }
 .staff-bulk-select:has(input:checked) { border-color:#886321; background:#f8ebc8; }
 .staff-bulk-select input { margin:0; accent-color:#886321; }
+.staff-production-attention .staff-attention-grid { grid-template-columns:repeat(3,minmax(0,1fr)); }
+@media (max-width:850px) {
+    .staff-production-attention .staff-attention-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+@media (max-width:650px) {
+    .staff-production-attention .staff-attention-grid { grid-template-columns:1fr; }
+}

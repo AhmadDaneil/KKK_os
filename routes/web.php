@@ -43,7 +43,6 @@ use App\Http\Controllers\Staff\StaffDesignWorkflowController;
 use App\Http\Controllers\Staff\StaffDigitalDesignerController;
 use App\Http\Controllers\Staff\StaffInvoiceController;
 use App\Http\Controllers\Staff\StaffJobAssignmentController;
-use App\Http\Controllers\Staff\StaffOrderAddOnController;
 use App\Http\Controllers\Staff\StaffOrderController;
 use App\Http\Controllers\Staff\StaffOrderDeletionController;
 use App\Http\Controllers\Staff\StaffOrderLifecycleController;
@@ -173,8 +172,6 @@ Route::middleware(['auth:admin', 'active.staff', 'staff.role:ADMIN'])
             ->name('digital-designer.orders.page-csv');
         Route::get('/motion-video-alive-card/{order}/csv', [StaffDigitalDesignerController::class, 'downloadCsv'])
             ->name('digital-designer.orders.csv');
-        Route::post('/orders/{order}/add-ons', [StaffOrderAddOnController::class, 'store'])->name('orders.add-ons.store');
-        Route::delete('/orders/{order}/add-ons/{orderItem}', [StaffOrderAddOnController::class, 'destroy'])->name('orders.add-ons.destroy');
         Route::get('/orders/{orderId}', [StaffOrderController::class, 'show'])->name('orders.show');
         Route::get('/invoices/{invoice}/print', [StaffInvoiceController::class, 'print'])
             ->middleware(['auth:admin', 'active.staff', 'staff.role:ADMIN'])
@@ -365,8 +362,6 @@ Route::middleware(['auth:staff', 'active.staff'])
             ->middleware('staff.role:'.User::ROLE_DESIGNER.','.User::ROLE_PRODUCTION)
             ->name('orders.bulk-complete');
 
-        Route::post('/orders/{order}/add-ons', [StaffOrderAddOnController::class, 'store'])->name('orders.add-ons.store');
-        Route::delete('/orders/{order}/add-ons/{orderItem}', [StaffOrderAddOnController::class, 'destroy'])->name('orders.add-ons.destroy');
         Route::post('/orders/{order}/post-order-add-ons', [StaffPostOrderAddOnController::class, 'store'])
             ->middleware('staff.role:'.User::ROLE_CUSTOMER_SERVICE)
             ->name('orders.post-order-add-ons.store');
