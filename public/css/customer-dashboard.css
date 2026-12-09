@@ -1210,25 +1210,25 @@ button {
 @media(max-width:520px){.live-product.live-product--hanger{grid-column:auto;min-height:220px;padding:42px 12px 14px}.hanger-couple-names{font-size:22px}.hanger-event-date{font-size:10px}}
 
 
-/* Puteri Manis preview layout: place the hanger above the final sticker slot. */
-.live-product-grid--puteri-manis .live-product--banner{grid-column:1/span 8;grid-row:1}
-.live-product-grid--puteri-manis .live-product--hanger{grid-column:9/span 4;grid-row:1}
-.live-product-grid--puteri-manis .live-product--banting{grid-column:1/span 3;grid-row:2}
-.live-product-grid--puteri-manis .live-product--arrow-left{grid-column:4/span 3;grid-row:2}
-.live-product-grid--puteri-manis .live-product--arrow-right{grid-column:7/span 3;grid-row:2}
-.live-product-grid--puteri-manis .live-product--sticker{grid-column:10/span 3;grid-row:2;width:min(100%,240px);height:auto;min-height:0;aspect-ratio:1;justify-self:center;align-self:center;padding:14px}
-.live-product-grid--puteri-manis .live-product--sticker .live-product-label{top:8px;left:8px;padding:3px 6px;font-size:.58rem}
-.live-product-grid--puteri-manis .live-product--sticker p{font-size:.86rem}
-.live-product-grid--puteri-manis .live-product--sticker strong{font-size:1.1rem}
-.live-product-grid--puteri-manis .live-product--sticker strong i{font-size:.95rem}
-.live-product-grid--puteri-manis .live-product--sticker small{margin-top:6px;font-size:.58rem}
+/* Keep all design item previews in the same hanger-aware layout. */
+.live-product-grid--with-hanger .live-product--banner{grid-column:1/span 8;grid-row:1}
+.live-product-grid--with-hanger .live-product--hanger{grid-column:9/span 4;grid-row:1}
+.live-product-grid--with-hanger .live-product--banting{grid-column:1/span 3;grid-row:2}
+.live-product-grid--with-hanger .live-product--arrow-left{grid-column:4/span 3;grid-row:2}
+.live-product-grid--with-hanger .live-product--arrow-right{grid-column:7/span 3;grid-row:2}
+.live-product-grid--with-hanger .live-product--sticker{grid-column:10/span 3;grid-row:2;width:min(100%,240px);height:auto;min-height:0;aspect-ratio:1;justify-self:center;align-self:center;padding:14px}
+.live-product-grid--with-hanger .live-product--sticker .live-product-label{top:8px;left:8px;padding:3px 6px;font-size:.58rem}
+.live-product-grid--with-hanger .live-product--sticker p{font-size:.86rem}
+.live-product-grid--with-hanger .live-product--sticker strong{font-size:1.1rem}
+.live-product-grid--with-hanger .live-product--sticker strong i{font-size:.95rem}
+.live-product-grid--with-hanger .live-product--sticker small{margin-top:6px;font-size:.58rem}
 @media(max-width:760px){
- .live-product-grid--puteri-manis .live-product--banner,.live-product-grid--puteri-manis .live-product--hanger{grid-column:1/-1;grid-row:auto}
- .live-product-grid--puteri-manis .live-product--banting,.live-product-grid--puteri-manis .live-product--arrow-left,.live-product-grid--puteri-manis .live-product--arrow-right,.live-product-grid--puteri-manis .live-product--sticker{grid-column:span 1;grid-row:auto}
- .live-product-grid--puteri-manis .live-product--sticker{width:100%;height:auto;min-height:0;aspect-ratio:1;align-self:center;border-radius:20px}
+ .live-product-grid--with-hanger .live-product--banner,.live-product-grid--with-hanger .live-product--hanger{grid-column:1/-1;grid-row:auto}
+ .live-product-grid--with-hanger .live-product--banting,.live-product-grid--with-hanger .live-product--arrow-left,.live-product-grid--with-hanger .live-product--arrow-right,.live-product-grid--with-hanger .live-product--sticker{grid-column:span 1;grid-row:auto}
+ .live-product-grid--with-hanger .live-product--sticker{width:100%;height:auto;min-height:0;aspect-ratio:1;align-self:center;border-radius:20px}
 }
 @media(max-width:520px){
- .live-product-grid--puteri-manis .live-product--sticker{width:100%;min-height:220px;aspect-ratio:auto}
+ .live-product-grid--with-hanger .live-product--sticker{width:100%;min-height:220px;aspect-ratio:auto}
 }
 
 /* Customer form and live-preview switcher. */
