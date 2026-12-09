@@ -12,6 +12,7 @@ use App\Services\Payments\CreateBillplzBookingPaymentService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
+use Illuminate\Support\Facades\URL;
 use Illuminate\View\View;
 
 class PublicOrderController extends Controller
@@ -192,6 +193,14 @@ class PublicOrderController extends Controller
             ] : null,
             'balanceAmount' => (string) ($order->pricingSnapshot?->outstanding_amount ?? config('kingkadkahwin.balance.amount', '0.00')),
             'canPayAdditionalBalance' => $canPayAdditionalBalance,
+            'balancePaymentUrl' => $canPayAdditionalBalance && config('services.billplz.enabled')
+                ? URL::temporarySignedRoute(
+                    'orders.balance-payment.billplz.store',
+                    now()->addHours(2),
+                    ['orderId' => $order->order_id],
+                    false,
+                )
+                : null,
             'awaitingDesignApproval' => in_array($order->status, CreateBillplzBalancePaymentService::CONFIRMED_DESIGN_STATUSES, true),
             'balanceBillplzAmount' => $order->pricingSnapshot?->outstanding_amount,
             'balanceQrImage' => (string) config('kingkadkahwin.balance.qr_image'),
