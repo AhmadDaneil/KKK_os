@@ -1325,7 +1325,7 @@ button {
 
 .customer-add-on-item {
     display: grid;
-    grid-template-columns: minmax(0, 1.5fr) minmax(100px, .45fr) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr) minmax(95px, 125px);
     align-items: end;
     gap: 12px;
     padding: 14px;
@@ -1371,12 +1371,6 @@ button {
     font-weight: 700;
 }
 
-@media (max-width: 680px) {
-    .customer-add-on-item { grid-template-columns: minmax(0, 1fr) minmax(90px, .5fr); }
-    .customer-add-on-description { grid-column: 1 / -1; }
-}
-
 @media (max-width: 440px) {
     .customer-add-on-item { grid-template-columns: 1fr; }
-    .customer-add-on-description { grid-column: auto; }
 }
