@@ -765,6 +765,13 @@
         <fieldset class="customer-add-ons" data-customer-add-ons>
             <legend>Add-Ons (Optional)</legend>
             <p class="field-help">Choose any extra items you would like to include. Their prices will appear in your Order Summary and invoice.</p>
+            <label for="customer-add-on-selector">Choose an Add-On</label>
+            <select id="customer-add-on-selector" data-add-on-selector>
+                <option value="">Select an item to add</option>
+                @foreach ($customerAddOnOptions as $code => $option)
+                    <option value="{{ $code }}">{{ $option['option_label'] }}</option>
+                @endforeach
+            </select>
             <div class="customer-add-on-list">
                 @foreach ($customerAddOnOptions as $code => $option)
                     @php
@@ -772,7 +779,7 @@
                         $quantity = old("add_ons.$code.quantity", $selectedAddOn['quantity'] ?? 0);
                         $notes = old("add_ons.$code.notes", $selectedAddOn['notes'] ?? '');
                     @endphp
-                    <div class="customer-add-on-item" data-add-on-unit-cents="{{ $option['unit_price_cents'] }}">
+                    <div class="customer-add-on-item" data-add-on-code="{{ $code }}" data-add-on-unit-cents="{{ $option['unit_price_cents'] }}" data-add-on-min-quantity="{{ $option['min_quantity'] }}" @if ((int) $quantity < 1) hidden @endif>
                         <div class="customer-add-on-description">
                             <strong>{{ $option['label'] }}</strong>
                             <span>RM {{ number_format($option['unit_price_cents'] / 100, 2) }} each</span>
@@ -781,6 +788,9 @@
                             @endif
                             @if ($option['min_quantity'] > 1)
                                 <small>Minimum {{ $option['min_quantity'] }} when selected.</small>
+                            @endif
+                            @if ($isEditable)
+                                <button type="button" class="customer-add-on-remove" data-add-on-remove>Remove item</button>
                             @endif
                         </div>
                         <div class="customer-add-on-inputs">
@@ -875,6 +885,16 @@ document.addEventListener('DOMContentLoaded', function () {
     const list = document.querySelector('[data-customer-add-ons]');
     const total = list?.querySelector('[data-add-ons-total]');
     if (!list || !total) return;
+    const selector = list.querySelector('[data-add-on-selector]');
+    const items = [...list.querySelectorAll('[data-add-on-code]')];
+
+    const syncOptions = () => {
+        selector.querySelectorAll('option[value]').forEach((option) => {
+            if (!option.value) return;
+            const item = items.find((row) => row.dataset.addOnCode === option.value);
+            option.disabled = item ? !item.hidden : false;
+        });
+    };
 
     const updateTotal = () => {
         let cents = 0;
@@ -887,7 +907,35 @@ document.addEventListener('DOMContentLoaded', function () {
         total.textContent = 'RM ' + (cents / 100).toFixed(2);
     };
 
+    selector.addEventListener('change', () => {
+        const item = items.find((row) => row.dataset.addOnCode === selector.value);
+        if (!item) return;
+
+        item.hidden = false;
+        const quantity = item.querySelector('[data-add-on-quantity]');
+        quantity.value = String(Number(item.dataset.addOnMinQuantity || 1));
+        selector.value = '';
+        syncOptions();
+        updateTotal();
+        quantity.dispatchEvent(new Event('change', { bubbles: true }));
+        quantity.focus();
+    });
+
+    list.addEventListener('click', (event) => {
+        const remove = event.target.closest('[data-add-on-remove]');
+        if (!remove) return;
+        const item = remove.closest('[data-add-on-code]');
+        const quantity = item.querySelector('[data-add-on-quantity]');
+        quantity.value = '0';
+        item.querySelector('[name$="[notes]"]').value = '';
+        item.hidden = true;
+        syncOptions();
+        updateTotal();
+        quantity.dispatchEvent(new Event('change', { bubbles: true }));
+    });
+
     list.addEventListener('input', updateTotal);
+    syncOptions();
     updateTotal();
 });
 

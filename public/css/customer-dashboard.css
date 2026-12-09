@@ -1306,6 +1306,10 @@ button {
     margin-top: 18px;
 }
 
+.customer-add-ons > select {
+    width: 100%;
+}
+
 .customer-add-on-item {
     display: grid;
     grid-template-columns: minmax(0, 1.5fr) minmax(100px, .45fr) minmax(0, 1fr);
@@ -1317,6 +1321,8 @@ button {
     background: #f8fbf9;
 }
 
+.customer-add-on-item[hidden] { display: none; }
+
 .customer-add-on-description {
     display: grid;
     gap: 2px;
@@ -1325,6 +1331,19 @@ button {
 .customer-add-on-description strong { color: #193c2d; }
 .customer-add-on-description span { font-weight: 700; }
 .customer-add-on-description small { color: #53665a; }
+.customer-add-on-remove {
+    width: fit-content;
+    margin-top: 5px;
+    padding: 0;
+    border: 0;
+    color: #a33428;
+    background: transparent;
+    font: inherit;
+    font-size: .85rem;
+    font-weight: 700;
+    text-decoration: underline;
+    cursor: pointer;
+}
 .customer-add-on-item label { margin-top: 0; font-size: .85rem; }
 .customer-add-on-item input { margin-top: 5px; }
 

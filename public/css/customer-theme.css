@@ -1813,6 +1813,10 @@ html[data-customer-theme="dark"] .customer-add-on-description :is(strong, small)
     color: #e5eee7;
 }
 
+html[data-customer-theme="dark"] .customer-add-on-remove {
+    color: #ffd1c9;
+}
+
 html[data-customer-theme="dark"] .customer-add-on-total {
     color: #e5eee7;
     background: #2b4936;

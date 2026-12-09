@@ -80,6 +80,8 @@ class CustomerThankYouPageTest extends TestCase
         $this->get(route('orders.dashboard', ['orderId' => $order->order_id]))
             ->assertOk()
             ->assertSee('Add-Ons (Optional)')
+            ->assertSee('Select an item to add')
+            ->assertSee('data-add-on-selector', false)
             ->assertSee('Welcome Board - Crystal Transparent');
 
         $this->postJson(route('orders.draft.update', ['orderId' => $order->order_id]), [
@@ -93,6 +95,10 @@ class CustomerThankYouPageTest extends TestCase
 
         $this->assertSame('74.00', $order->items()->where('item_code', 'WELCOME_BOARD_CRYSTAL_TRANSPARENT')->value('line_total'));
         $this->assertSame('15.00', $order->items()->where('item_code', 'BUTTON_BADGE_READY_MADE')->value('line_total'));
+        $this->get(route('orders.dashboard', ['orderId' => $order->order_id]))
+            ->assertOk()
+            ->assertSee('data-add-on-code="WELCOME_BOARD_CRYSTAL_TRANSPARENT"', false)
+            ->assertSee('value="1" data-add-on-quantity', false);
 
         $this->get(route('orders.review.show', ['orderId' => $order->order_id]))
             ->assertOk()
