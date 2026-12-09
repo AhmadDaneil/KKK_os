@@ -49,6 +49,16 @@ return [
     ],
 
     'wabot' => [
+        'royalicious_booking' => [
+            'payment_button_template' => env('WABOT_RYC_DEPOSIT_BUTTON_TEMPLATE', ''),
+            'payment_button_url_prefix' => env('WABOT_RYC_DEPOSIT_BUTTON_URL_PREFIX', 'https://www.billplz-sandbox.com/'),
+        ],
+        'booking_confirmation' => [
+            'public_url' => env('WABOT_BOOKING_CONFIRMATION_PUBLIC_URL', env('APP_URL')),
+            'templates' => [
+                'royalicious' => env('WABOT_BOOKING_CONFIRMATION_ROYALICIOUS_BUTTON_TEMPLATE', ''),
+            ],
+        ],
         'progress_notifications' => [
             'enabled' => env('WABOT_PROGRESS_NOTIFICATIONS_ENABLED', true),
             'public_url' => env('WABOT_PROGRESS_NOTIFICATIONS_PUBLIC_URL', env('APP_URL')),
@@ -57,6 +67,9 @@ return [
                 'kingkadkahwin' => env('WABOT_PROGRESS_NOTIFICATIONS_KINGKADKAHWIN_TEMPLATE', ''),
                 'destinasi-raja-sehari' => env('WABOT_PROGRESS_NOTIFICATIONS_DRS_TEMPLATE', ''),
                 'cetaking' => env('WABOT_PROGRESS_NOTIFICATIONS_CETAKING_TEMPLATE', ''),
+            ],
+            'button_templates' => [
+                'royalicious' => env('WABOT_PROGRESS_NOTIFICATIONS_ROYALICIOUS_BUTTON_TEMPLATE', ''),
             ],
         ],
         'payment_reminders' => [
@@ -67,6 +80,9 @@ return [
             'templates' => [
                 'royalicious' => env('WABOT_PAYMENT_REMINDERS_ROYALICIOUS_TEMPLATE', ''),
                 'kingkadkahwin' => env('WABOT_PAYMENT_REMINDERS_KINGKADKAHWIN_TEMPLATE', ''),
+            ],
+            'button_templates' => [
+                'royalicious' => env('WABOT_PAYMENT_REMINDERS_ROYALICIOUS_BUTTON_TEMPLATE', ''),
             ],
         ],
         'token' => env('WABOT_API_TOKEN'),

@@ -113,12 +113,30 @@ class CustomerOrderWabotNotificationService
         if ($milestone === 'COMPLETE' && $order->fulfilmentJob?->method === 'COURIER' && $order->fulfilmentJob->shipped_at) {
             $message = self::MESSAGES['SHIPPED'].' Nombor tracking: '.$order->fulfilmentJob->tracking_number;
         }
-        $result = $this->wabot->sendTemplate($channel, $log->phone,
-            (string) config("services.wabot.progress_notifications.templates.{$channel}"),
-            [$name, $reference, $message, $url]);
+        $template = (string) config("services.wabot.progress_notifications.templates.{$channel}");
+        $buttonTemplate = trim((string) config("services.wabot.progress_notifications.button_templates.{$channel}"));
+        if ($channel === 'royalicious' && $buttonTemplate !== '') {
+            $result = $this->wabot->sendTemplateWithUrlButton(
+                $channel,
+                $log->phone,
+                $buttonTemplate,
+                'ms',
+                [$name, $reference, $message],
+                $url,
+                $publicUrl.'/',
+            );
+
+            if (! $result['success'] && ! $result['retryable']) {
+                $result = $this->wabot->sendTemplate($channel, $log->phone, $template, [$name, $reference, $message, $url]);
+            }
+        } else {
+            $result = $this->wabot->sendTemplate($channel, $log->phone, $template, [$name, $reference, $message, $url]);
+        }
         $body = json_decode((string) $result['response'], true);
         $accepted = $result['success'] && is_array($body)
-            && (in_array($body['status'] ?? null, ['success', true], true) || ($body['success'] ?? null) === true);
+            && (in_array($body['status'] ?? null, ['success', true], true)
+                || ($body['success'] ?? null) === true
+                || filled($body['messages'][0]['id'] ?? null));
         $rejected = is_array($body)
             && (in_array($body['status'] ?? null, ['error', 'failed', false], true) || ($body['success'] ?? null) === false);
         $unknown = $result['retryable'] || ($result['success'] && ! $accepted && ! $rejected);
