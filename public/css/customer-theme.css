@@ -1802,3 +1802,17 @@ html[data-customer-theme="dark"] .wedding-card-back .card-social-logo {
     left: 49%;
 }
 
+html[data-customer-theme="dark"] .customer-add-on-item {
+    border-color: #405a4b;
+    background: #24382e;
+}
+
+html[data-customer-theme="dark"] .customer-add-on-description :is(strong, small) {
+    color: #e5eee7;
+}
+
+html[data-customer-theme="dark"] .customer-add-on-total {
+    color: #e5eee7;
+    background: #2b4936;
+}
+

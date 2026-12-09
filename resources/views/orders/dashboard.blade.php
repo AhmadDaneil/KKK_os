@@ -766,6 +766,44 @@
 </div>
 </fieldset>
 
+        <fieldset class="customer-add-ons" data-customer-add-ons>
+            <legend>Add-Ons (Optional)</legend>
+            <p class="field-help">Choose any extra items you would like to include. Their prices will appear in your Order Summary and invoice.</p>
+            <div class="customer-add-on-list">
+                @foreach ($customerAddOnOptions as $code => $option)
+                    @php
+                        $selectedAddOn = $selectedAddOns->get($code, []);
+                        $quantity = old("add_ons.$code.quantity", $selectedAddOn['quantity'] ?? 0);
+                        $notes = old("add_ons.$code.notes", $selectedAddOn['notes'] ?? '');
+                    @endphp
+                    <div class="customer-add-on-item" data-add-on-unit-cents="{{ $option['unit_price_cents'] }}">
+                        <div class="customer-add-on-description">
+                            <strong>{{ $option['label'] }}</strong>
+                            <span>RM {{ number_format($option['unit_price_cents'] / 100, 2) }} each</span>
+                            @if ($option['postage_cents'] > 0)
+                                <small>Includes RM {{ number_format($option['postage_cents'] / 100, 2) }} postage per item.</small>
+                            @endif
+                            @if ($option['min_quantity'] > 1)
+                                <small>Minimum {{ $option['min_quantity'] }} when selected.</small>
+                            @endif
+                        </div>
+                        <div class="customer-add-on-inputs">
+                            <label for="add-on-quantity-{{ $code }}">Quantity</label>
+                            <input id="add-on-quantity-{{ $code }}" type="number" name="add_ons[{{ $code }}][quantity]" min="0" max="100000" step="1" value="{{ $quantity }}" data-add-on-quantity>
+                            @error("add_ons.$code.quantity")
+                                <p class="field-error" role="alert">{{ $message }}</p>
+                            @enderror
+                        </div>
+                        <div class="customer-add-on-notes">
+                            <label for="add-on-notes-{{ $code }}">Colour / customisation (optional)</label>
+                            <input id="add-on-notes-{{ $code }}" name="add_ons[{{ $code }}][notes]" maxlength="80" value="{{ $notes }}" placeholder="Example: Rosegold">
+                        </div>
+                    </div>
+                @endforeach
+            </div>
+            <p class="customer-add-on-total">Add-Ons total <strong data-add-ons-total>RM 0.00</strong></p>
+        </fieldset>
+
     </fieldset>
             </div>
         </div>
@@ -837,6 +875,26 @@
 </main>
 <script type="application/json" id="valid-package-quantity-pairs">@json($validQuantityPairs)</script>
 <script>
+document.addEventListener('DOMContentLoaded', function () {
+    const list = document.querySelector('[data-customer-add-ons]');
+    const total = list?.querySelector('[data-add-ons-total]');
+    if (!list || !total) return;
+
+    const updateTotal = () => {
+        let cents = 0;
+        list.querySelectorAll('[data-add-on-unit-cents]').forEach((item) => {
+            const quantity = Number(item.querySelector('[data-add-on-quantity]')?.value || 0);
+            if (Number.isInteger(quantity) && quantity > 0) {
+                cents += quantity * Number(item.dataset.addOnUnitCents || 0);
+            }
+        });
+        total.textContent = 'RM ' + (cents / 100).toFixed(2);
+    };
+
+    list.addEventListener('input', updateTotal);
+    updateTotal();
+});
+
 document.addEventListener('DOMContentLoaded', function () {
     const form = document.getElementById('customer-order-form');
     const pairsElement = document.getElementById('valid-package-quantity-pairs');

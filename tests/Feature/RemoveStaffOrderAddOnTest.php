@@ -98,7 +98,7 @@ class RemoveStaffOrderAddOnTest extends TestCase
 
     public static function unauthorizedRoles(): array
     {
-        return [['DESIGNER'], ['DIGITAL_DESIGNER'], ['PRODUCTION']];
+        return [['CUSTOMER_SERVICE'], ['DESIGNER'], ['DIGITAL_DESIGNER'], ['PRODUCTION']];
     }
 
     public function test_paid_items_requiring_a_refund_are_not_silently_removed(): void
@@ -160,7 +160,7 @@ class RemoveStaffOrderAddOnTest extends TestCase
     /** @return array{Order, User} */
     private function order(): array
     {
-        $cs = User::factory()->create(['role' => User::ROLE_CUSTOMER_SERVICE, 'is_active' => true]);
+        $cs = User::factory()->create(['role' => User::ROLE_OM, 'is_active' => true]);
         $order = app(CreateOrderService::class)->create(['package_count' => 1, 'side' => 'LELAKI', 'package_type' => 'PUTERI_MANIS', 'customer_name' => 'Remove Add-On Customer']);
         $order->packageSides()->update(['card_quantity' => 200]);
         $order->forceFill(['status' => 'READY_FOR_DESIGN', 'booking_payment_status' => 'PAID', 'card_quantity' => 200])->save();

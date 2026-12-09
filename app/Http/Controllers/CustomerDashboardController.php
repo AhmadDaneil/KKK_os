@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\PriceCatalogItem;
 use App\Services\Orders\BuildCustomerProgressService;
 use App\Services\Orders\CustomerOrderSessionAccessService;
+use App\Services\Orders\OrderAddOnCatalogService;
 use App\Services\Orders\ResolveOrderAccessService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
@@ -19,6 +20,7 @@ class CustomerDashboardController extends Controller
         ResolveOrderAccessService $tokenAccess,
         CustomerOrderSessionAccessService $sessionAccess,
         BuildCustomerProgressService $customerProgress,
+        OrderAddOnCatalogService $addOnCatalog,
     ) {
         $plainToken = (string) $request->query('token', '');
 
@@ -54,6 +56,7 @@ class CustomerDashboardController extends Controller
             'fulfilmentJob',
             'packingJob',
             'payments',
+            'items',
             'invoice',
             'pricingSnapshot',
             'confirmation',
@@ -146,6 +149,13 @@ class CustomerDashboardController extends Controller
             'progress' => $customerProgress->build($order),
             'quantityOptions' => $quantityOptions,
             'validQuantityPairs' => $validQuantityPairs,
+            'customerAddOnOptions' => $addOnCatalog->options(),
+            'selectedAddOns' => $order->items->where('item_type', 'ADDON')->groupBy('item_code')->map(
+                fn ($items): array => [
+                    'quantity' => $items->sum('quantity'),
+                    'notes' => data_get($items->first()?->metadata, 'notes'),
+                ],
+            ),
             'confirmationAcknowledgements' => $request->session()->get(
                 'customer_order_confirmation_acknowledgements:'.$order->order_id,
                 [],

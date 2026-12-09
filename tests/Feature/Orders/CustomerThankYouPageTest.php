@@ -4,6 +4,7 @@ namespace Tests\Feature\Orders;
 
 use App\Models\Order;
 use App\Models\User;
+use App\Services\Invoices\BuildInvoiceLineItemsService;
 use App\Services\Orders\CreateOrderService;
 use App\Services\Orders\GenerateOrderAccessLinkService;
 use App\Services\Orders\SaveOrderDraftService;
@@ -69,6 +70,60 @@ class CustomerThankYouPageTest extends TestCase
             'groom_name' => 'Nama Simpan Draf',
         ]);
         $this->assertDatabaseCount('orders', 1);
+    }
+
+    public function test_customer_add_ons_flow_into_order_summary_and_invoice(): void
+    {
+        $order = $this->completeOrder();
+        $this->establishCustomerSession($order);
+
+        $this->get(route('orders.dashboard', ['orderId' => $order->order_id]))
+            ->assertOk()
+            ->assertSee('Add-Ons (Optional)')
+            ->assertSee('Welcome Board - Crystal Transparent');
+
+        $this->postJson(route('orders.draft.update', ['orderId' => $order->order_id]), [
+            'add_ons' => [
+                'WELCOME_BOARD_CRYSTAL_TRANSPARENT' => ['quantity' => 1, 'notes' => 'Gold'],
+                'BUTTON_BADGE_READY_MADE' => ['quantity' => 10],
+            ],
+            'responsibility_acknowledged' => '1',
+            'post_confirmation_liability_acknowledged' => '1',
+        ])->assertOk()->assertJson(['saved' => true]);
+
+        $this->assertSame('74.00', $order->items()->where('item_code', 'WELCOME_BOARD_CRYSTAL_TRANSPARENT')->value('line_total'));
+        $this->assertSame('15.00', $order->items()->where('item_code', 'BUTTON_BADGE_READY_MADE')->value('line_total'));
+
+        $this->get(route('orders.review.show', ['orderId' => $order->order_id]))
+            ->assertOk()
+            ->assertSee('Welcome Board - Crystal Transparent')
+            ->assertSee('Button Badge Ready Made')
+            ->assertSee('RM 277.00')
+            ->assertSee('RM 227.00');
+
+        $this->post(route('orders.confirm.store', ['orderId' => $order->order_id]), [
+            'responsibility_acknowledged' => '1',
+            'post_confirmation_liability_acknowledged' => '1',
+        ])->assertRedirect(route('orders.thank-you.show', ['orderId' => $order->order_id]));
+
+        $invoice = $order->fresh()->invoice;
+        $this->assertSame('277.00', $invoice->total_amount);
+        $this->assertSame('227.00', $invoice->balance_due);
+        $rows = app(BuildInvoiceLineItemsService::class)->build($order->fresh(), $invoice);
+        $this->assertContains('Welcome Board - Crystal Transparent (includes RM 15.00 postage) - Gold', array_column($rows, 'description'));
+        $this->assertContains('Button Badge Ready Made (MOQ 10 pcs)', array_column($rows, 'description'));
+    }
+
+    public function test_customer_add_on_minimum_is_enforced_without_changing_the_order(): void
+    {
+        $order = $this->completeOrder();
+        $this->establishCustomerSession($order);
+
+        $this->postJson(route('orders.draft.update', ['orderId' => $order->order_id]), [
+            'add_ons' => ['BUTTON_BADGE_READY_MADE' => ['quantity' => 9]],
+        ])->assertUnprocessable()->assertJsonValidationErrors('add_ons.BUTTON_BADGE_READY_MADE.quantity');
+
+        $this->assertSame(0, $order->items()->where('item_type', 'ADDON')->count());
     }
 
     public function test_successful_confirmation_redirects_to_thank_you_page(): void
