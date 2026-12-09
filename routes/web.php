@@ -333,8 +333,6 @@ Route::middleware(['auth:staff', 'active.staff'])
     ->group(function () {
         Route::post('/orders/{order}/payment-reminder', StaffPaymentReminderController::class)
             ->middleware('throttle:6,1')->name('orders.payment-reminder');
-        Route::post('/orders/{order}/add-ons/submit', [StaffPaymentReminderController::class, 'submitAddOn'])
-            ->middleware('throttle:6,1')->name('orders.add-ons.submit');
         Route::get('/', [StaffDashboardController::class, 'index'])
             ->name('dashboard');
 

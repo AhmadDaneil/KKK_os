@@ -17,6 +17,7 @@ class SaveOrderDraftService
 {
     public function __construct(
         private ResolvePackagePriceService $packagePriceResolver,
+        private OrderAddOnCatalogService $addOnCatalog,
     ) {}
 
     public function save(Order $order, array $data): Order
@@ -39,6 +40,11 @@ class SaveOrderDraftService
                 &$oldPathsToDelete,
                 &$unusedUploadedPaths
             ): Order {
+                $order = Order::query()->whereKey($order->id)->lockForUpdate()->firstOrFail();
+                if ($order->status !== 'DETAILS_INCOMPLETE') {
+                    throw ValidationException::withMessages(['order' => 'Confirmed order details cannot be changed.']);
+                }
+
                 $order->load([
                     'couples',
                     'packageSides.design',
@@ -413,6 +419,10 @@ class SaveOrderDraftService
                     ]);
                 }
 
+                if (array_key_exists('add_ons', $data)) {
+                    $this->syncAddOns($order, $data['add_ons']);
+                }
+
                 // Save Draft never confirms the order.
                 $order->forceFill([
                     'status' => 'DETAILS_INCOMPLETE',
@@ -446,6 +456,65 @@ class SaveOrderDraftService
         }
 
         return $savedOrder;
+    }
+
+    /** @param array<string, array{quantity: int|string, notes?: string|null}> $selections */
+    private function syncAddOns(Order $order, array $selections): void
+    {
+        $options = $this->addOnCatalog->options();
+
+        foreach ($selections as $code => $selection) {
+            $option = $options[$code] ?? null;
+            $quantity = is_array($selection) ? filter_var($selection['quantity'] ?? null, FILTER_VALIDATE_INT) : false;
+            if ($option === null || $quantity === false || $quantity < 0 || $quantity > 100000
+                || ($quantity > 0 && $quantity < $option['min_quantity'])) {
+                throw ValidationException::withMessages([
+                    "add_ons.{$code}.quantity" => 'Choose a valid Add-On quantity. Minimum for this item: '.($option['min_quantity'] ?? 1).'.',
+                ]);
+            }
+        }
+
+        $existingByCode = $order->items()->where('item_type', 'ADDON')->get()->groupBy('item_code');
+
+        foreach ($options as $code => $option) {
+            $quantity = (int) ($selections[$code]['quantity'] ?? 0);
+            $notes = $quantity > 0 ? $this->cleanString($selections[$code]['notes'] ?? null) : null;
+            $description = Str::limit($option['description'].($notes ? ' - '.$notes : ''), 160);
+            $unitPrice = $this->addOnCatalog->formatCents($option['unit_price_cents']);
+            $existingItems = $existingByCode->get($code, collect());
+
+            if ($quantity > 0 && $existingItems->count() === 1) {
+                $existing = $existingItems->first();
+                if ($existing->quantity === $quantity && (string) $existing->unit_price === $unitPrice
+                    && $existing->description === $description) {
+                    continue;
+                }
+            }
+
+            foreach ($existingItems as $item) {
+                $item->delete();
+            }
+
+            if ($quantity === 0) {
+                continue;
+            }
+
+            $order->items()->create([
+                'item_type' => 'ADDON',
+                'item_code' => $code,
+                'description' => $description,
+                'quantity' => $quantity,
+                'unit_price' => $unitPrice,
+                'line_total' => $this->addOnCatalog->formatCents($option['unit_price_cents'] * $quantity),
+                'metadata' => [
+                    'source' => 'CUSTOMER',
+                    'notes' => $notes,
+                    'base_unit_price' => $this->addOnCatalog->formatCents($option['base_unit_price_cents']),
+                    'welcome_board_postage_per_unit' => $this->addOnCatalog->formatCents($option['postage_cents']),
+                    'minimum_quantity' => $option['min_quantity'],
+                ],
+            ]);
+        }
     }
 
     private function malayDayName(string $date): string

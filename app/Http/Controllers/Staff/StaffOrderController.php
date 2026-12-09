@@ -357,16 +357,11 @@ class StaffOrderController extends Controller
             'order' => $order,
             'orderProgress' => $progressBuilder->build($order),
             'timelineEvents' => $timelineEvents,
-            'canManageAddOns' => $user->isOperationManagement() || $user->isCustomerService(),
-            'staffAddOnOptions' => $user->canMonitorAllDepartments() ? $addOnCatalog->options() : [],
-            'staffOrderAddOns' => $user->canMonitorAllDepartments() ? $order->items()->where('item_type', 'ADDON')->get() : collect(),
-            'addOnBlockingReason' => $user->canMonitorAllDepartments() ? $addOns->blockingReason($order) : null,
-            'addOnRemovalBlockingReason' => $user->canMonitorAllDepartments() ? $addOns->blockingReason($order, forRemoval: true) : null,
-            'canSubmitAddOnReminder' => $user->isCustomerService()
-                && $order->items()->where('item_type', 'ADDON')->exists()
-                && $addOns->blockingReason($order) === null
-                && $order->payments()->exists()
-                && (float) ($order->pricingSnapshot?->outstanding_amount ?? 0) > 0,
+            'canManageAddOns' => $user->isOperationManagement(),
+            'staffAddOnOptions' => $user->isOperationManagement() ? $addOnCatalog->options() : [],
+            'staffOrderAddOns' => $user->isOperationManagement() ? $order->items()->where('item_type', 'ADDON')->get() : collect(),
+            'addOnBlockingReason' => $user->isOperationManagement() ? $addOns->blockingReason($order) : null,
+            'addOnRemovalBlockingReason' => $user->isOperationManagement() ? $addOns->blockingReason($order, forRemoval: true) : null,
             'packingChecklist' => $order->packingJob?->status === 'READY_FOR_PACKING' && $user->isOperationManagement()
                 ? $packingChecklist->build($order)
                 : [],

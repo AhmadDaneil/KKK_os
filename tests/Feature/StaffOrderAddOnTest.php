@@ -44,7 +44,26 @@ class StaffOrderAddOnTest extends TestCase
         $this->assertSame(10, $options['BUTTON_BADGE_READY_MADE']['min_quantity']);
     }
 
-    public function test_customer_service_can_add_items_to_existing_invoice_once_with_server_prices(): void
+    public function test_customer_service_cannot_see_or_add_add_ons(): void
+    {
+        [$order] = $this->pricedOrder();
+        $customerService = User::factory()->create(['role' => User::ROLE_CUSTOMER_SERVICE, 'is_active' => true]);
+
+        $this->actingAs($customerService, 'staff')
+            ->get(route('staff.orders.show', $order->order_id))
+            ->assertOk()
+            ->assertDontSee('Add Add-On');
+
+        $this->post(route('staff.orders.add-ons.store', $order), [
+            'code' => 'BANTING_2X4',
+            'quantity' => 1,
+            'request_id' => (string) Str::uuid(),
+        ])->assertForbidden();
+
+        $this->assertSame(0, $order->items()->where('item_type', 'ADDON')->count());
+    }
+
+    public function test_operations_can_add_items_to_existing_invoice_once_with_server_prices(): void
     {
         [$order, $cs] = $this->pricedOrder();
         $invoice = $order->invoice;
@@ -110,7 +129,7 @@ class StaffOrderAddOnTest extends TestCase
 
     public static function disallowedRoles(): array
     {
-        return [['DESIGNER'], ['DIGITAL_DESIGNER'], ['PRODUCTION']];
+        return [['CUSTOMER_SERVICE'], ['DESIGNER'], ['DIGITAL_DESIGNER'], ['PRODUCTION']];
     }
 
     #[DataProvider('closedStatuses')]
@@ -153,7 +172,7 @@ class StaffOrderAddOnTest extends TestCase
     public function test_items_added_before_confirmation_are_included_when_pricing_snapshot_is_created(): void
     {
         $this->seed(KkkPackagePriceCatalogSeeder::class);
-        $cs = User::factory()->create(['role' => User::ROLE_CUSTOMER_SERVICE, 'is_active' => true]);
+        $cs = User::factory()->create(['role' => User::ROLE_OM, 'is_active' => true]);
         $order = app(CreateOrderService::class)->create(['package_count' => 1, 'side' => 'LELAKI', 'package_type' => 'JELATA', 'source' => 'TEST']);
         $order->packageSides()->update(['card_quantity' => 100]);
         $order->forceFill(['card_quantity' => 100])->save();
@@ -267,7 +286,7 @@ class StaffOrderAddOnTest extends TestCase
     /** @return array{Order, User} */
     private function pricedOrder(bool $fullyPaid = false): array
     {
-        $cs = User::factory()->create(['role' => User::ROLE_CUSTOMER_SERVICE, 'is_active' => true]);
+        $cs = User::factory()->create(['role' => User::ROLE_OM, 'is_active' => true]);
         $order = app(CreateOrderService::class)->create([
             'package_count' => 1, 'side' => 'LELAKI', 'package_type' => 'PUTERI_MANIS',
             'customer_name' => 'Add-On Customer', 'customer_email' => 'addon@example.test', 'customer_phone' => '0123456789',

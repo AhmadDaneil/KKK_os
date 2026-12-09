@@ -281,7 +281,7 @@ class AddOnProgressPaymentTest extends TestCase
 
     private function addHanger(Order $order): void
     {
-        $cs = User::factory()->create(['role' => User::ROLE_CUSTOMER_SERVICE, 'is_active' => true]);
+        $cs = User::factory()->create(['role' => User::ROLE_OM, 'is_active' => true]);
         app(AddStaffOrderAddOnService::class)->add($order, $cs, 'WOODEN_HANGER_ENGRAVED', 1, null, (string) Str::uuid());
     }
 

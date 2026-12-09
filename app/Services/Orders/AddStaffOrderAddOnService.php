@@ -30,7 +30,7 @@ class AddStaffOrderAddOnService
 
     public function add(Order $order, User $actor, string $code, int $quantity, ?string $notes, string $requestId): OrderItem
     {
-        abort_unless($actor->isOperationManagement() || $actor->isCustomerService(), 403);
+        abort_unless($actor->isOperationManagement(), 403);
         $option = $this->catalog->find($code);
         if ($option === null || $quantity < $option['min_quantity'] || $quantity > 100000) {
             throw ValidationException::withMessages(['add_on' => 'Choose a valid add-on and its minimum quantity.']);
@@ -88,7 +88,7 @@ class AddStaffOrderAddOnService
 
     public function remove(Order $order, OrderItem $item, User $actor): void
     {
-        abort_unless($actor->isOperationManagement() || $actor->isCustomerService(), 403);
+        abort_unless($actor->isOperationManagement(), 403);
 
         DB::transaction(function () use ($order, $item, $actor): void {
             $lockedOrder = Order::query()->whereKey($order->id)->lockForUpdate()->firstOrFail();

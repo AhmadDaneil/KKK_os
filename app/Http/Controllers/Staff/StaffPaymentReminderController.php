@@ -23,19 +23,4 @@ class StaffPaymentReminderController extends Controller
 
         return back()->with('status', 'Payment Reminder diterima oleh Wabot untuk penghantaran. Penerimaan oleh customer belum disahkan; semak Queue Message di Wabot.');
     }
-
-    public function submitAddOn(Request $request, Order $order, SendCustomerPaymentReminderService $reminders): RedirectResponse
-    {
-        abort_unless($request->user()->isCustomerService(), 403);
-        $data = $request->validate(['request_id' => ['required', 'uuid']]);
-        $log = $reminders->sendAddOnReminder($order, $request->user(), $data['request_id']);
-        if (! in_array($log->status, ['ACCEPTED', 'SENT'], true)) {
-            return back()->withErrors(['add_on_reminder' => $log->status === 'FAILED'
-                ? 'Wabot menolak penghantaran Add-On. Sila semak sambungan dan cuba semula selepas refresh.'
-                : 'Status penghantaran Add-On belum dapat disahkan. Semak Wabot sebelum menghantar semula.']);
-        }
-
-        return back()->with('status', 'Maklumat Add-On dan baki bayaran diterima oleh Wabot untuk dihantar kepada customer. Semak Queue Message di Wabot.');
-    }
 }
-

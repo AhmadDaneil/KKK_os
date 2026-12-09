@@ -15,7 +15,7 @@ class StaffOrderAddOnController extends Controller
 {
     public function store(Request $request, Order $order, OrderAddOnCatalogService $catalog, AddStaffOrderAddOnService $addOns): RedirectResponse
     {
-        abort_unless($request->user()->isOperationManagement() || $request->user()->isCustomerService(), 403);
+        abort_unless($request->user()->isOperationManagement(), 403);
         $validated = $request->validate([
             'code' => ['required', Rule::in($catalog->codes())],
             'quantity' => ['required', 'integer', 'min:1', 'max:100000'],
@@ -33,7 +33,7 @@ class StaffOrderAddOnController extends Controller
 
     public function destroy(Request $request, Order $order, OrderItem $orderItem, AddStaffOrderAddOnService $addOns): RedirectResponse
     {
-        abort_unless($request->user()->isOperationManagement() || $request->user()->isCustomerService(), 403);
+        abort_unless($request->user()->isOperationManagement(), 403);
         $addOns->remove($order, $orderItem, $request->user());
 
         return back()->with('status', 'Add-On removed. The invoice and remaining balance have been updated.');

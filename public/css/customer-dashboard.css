@@ -1300,3 +1300,51 @@ button {
         height: 60px;
     }
 }
+.customer-add-on-list {
+    display: grid;
+    gap: 12px;
+    margin-top: 18px;
+}
+
+.customer-add-on-item {
+    display: grid;
+    grid-template-columns: minmax(0, 1.5fr) minmax(100px, .45fr) minmax(0, 1fr);
+    align-items: end;
+    gap: 12px;
+    padding: 14px;
+    border: 1px solid #dce7df;
+    border-radius: 12px;
+    background: #f8fbf9;
+}
+
+.customer-add-on-description {
+    display: grid;
+    gap: 2px;
+}
+
+.customer-add-on-description strong { color: #193c2d; }
+.customer-add-on-description span { font-weight: 700; }
+.customer-add-on-description small { color: #53665a; }
+.customer-add-on-item label { margin-top: 0; font-size: .85rem; }
+.customer-add-on-item input { margin-top: 5px; }
+
+.customer-add-on-total {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    margin: 18px 0 0;
+    padding: 14px 16px;
+    border-radius: 10px;
+    background: #eaf4ed;
+    font-weight: 700;
+}
+
+@media (max-width: 680px) {
+    .customer-add-on-item { grid-template-columns: minmax(0, 1fr) minmax(90px, .5fr); }
+    .customer-add-on-description { grid-column: 1 / -1; }
+}
+
+@media (max-width: 440px) {
+    .customer-add-on-item { grid-template-columns: 1fr; }
+    .customer-add-on-description { grid-column: auto; }
+}

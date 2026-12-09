@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Services\Orders\CustomerOrderSessionAccessService;
 use App\Services\Orders\InitializeOrderStructureService;
+use App\Services\Orders\OrderAddOnCatalogService;
 use App\Services\Orders\SaveOrderDraftService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
@@ -18,6 +19,7 @@ class CustomerOrderDraftController extends Controller
         CustomerOrderSessionAccessService $access,
         InitializeOrderStructureService $initializeOrderStructure,
         SaveOrderDraftService $saveDraft,
+        OrderAddOnCatalogService $addOnCatalog,
     ): RedirectResponse|JsonResponse {
         $order = $access->resolve($request, $orderId);
         $order->loadMissing('packageSides');
@@ -47,6 +49,10 @@ class CustomerOrderDraftController extends Controller
 
         $validated = $request->validate([
             'card_quantity' => ['sometimes', 'nullable', 'integer', 'min:1'],
+            'add_ons' => ['sometimes', 'array:'.implode(',', $addOnCatalog->codes())],
+            'add_ons.*' => ['array:quantity,notes'],
+            'add_ons.*.quantity' => ['required', 'integer', 'min:0', 'max:100000'],
+            'add_ons.*.notes' => ['nullable', 'string', 'max:80'],
             'couple' => ['sometimes', 'array'],
             'couple.groom_name' => ['nullable', 'string', 'max:255'],
             'couple.groom_abbreviation' => ['nullable', 'string', 'max:6'],
