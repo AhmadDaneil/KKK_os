@@ -52,6 +52,12 @@ return [
         'reference_prefix_aliases' => [
             'royalicious' => ['RYC'],
         ],
+        'order_id_prefixes' => [
+            'kingkadkahwin' => 'KKK',
+            'destinasi-raja-sehari' => 'KKK',
+            'cetaking' => 'KKK',
+            'royalicious' => 'RYL',
+        ],
     ],
 
     'photoshop' => [

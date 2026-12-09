@@ -18,7 +18,7 @@ class CustomerDashboardAccessController extends Controller
         $orderId = strtoupper(trim((string) $request->query('order_id', '')));
 
         return view('orders.access', [
-            'prefilledOrderId' => preg_match('/^(?:KKK-\d{6}-\d{4}|[A-Z]{2,3}\d{6}-\d{3})$/', $orderId) === 1
+            'prefilledOrderId' => preg_match('/^(?:(?:KKK|RYL)-\d{6}-\d{4}|[A-Z]{2,3}\d{6}-\d{3})$/', $orderId) === 1
                 ? $orderId
                 : null,
         ]);
@@ -37,7 +37,7 @@ class CustomerDashboardAccessController extends Controller
                 'required',
                 'string',
                 'max:32',
-                'regex:/^(?:KKK-\d{6}-\d{4}|[A-Z]{2,3}\d{6}-\d{3})$/',
+                'regex:/^(?:(?:KKK|RYL)-\d{6}-\d{4}|[A-Z]{2,3}\d{6}-\d{3})$/',
             ],
             'customer_phone' => ['required', 'string', 'max:32'],
         ], [

@@ -78,15 +78,17 @@
                 @error('side')<p class="field-error">{{ $message }}</p>@enderror
             </fieldset>
 
-            <fieldset>
-                <label for="test-payment-plan">Payment</label>
-                <select id="test-payment-plan" name="payment_plan" required>
-                    <option value="DEPOSIT" @selected(old('payment_plan', 'DEPOSIT') === 'DEPOSIT')>Deposit payment</option>
-                    <option value="FULL" @selected(old('payment_plan') === 'FULL')>Full card package payment</option>
-                </select>
-                <p class="field-help" id="booking-payment-help">Pay RM50 for one package or RM100 for two packages now. Any remaining card balance is due after design approval. Postage and add-ons are excluded from this checkout.</p>
-                @error('payment_plan')<p class="field-error">{{ $message }}</p>@enderror
-            </fieldset>
+            @unless ($brand === 'royalicious')
+                <fieldset>
+                    <label for="test-payment-plan">Payment</label>
+                    <select id="test-payment-plan" name="payment_plan" required>
+                        <option value="DEPOSIT" @selected(old('payment_plan', 'DEPOSIT') === 'DEPOSIT')>Deposit payment</option>
+                        <option value="FULL" @selected(old('payment_plan') === 'FULL')>Full card package payment</option>
+                    </select>
+                    <p class="field-help" id="booking-payment-help">Pay RM50 for one package or RM100 for two packages now. Any remaining card balance is due after design approval. Postage and add-ons are excluded from this checkout.</p>
+                    @error('payment_plan')<p class="field-error">{{ $message }}</p>@enderror
+                </fieldset>
+            @endunless
 
             <label for="test-customer-name">Customer name <span class="required-marker" aria-hidden="true">*</span></label>
             <input id="test-customer-name" name="customer_name" value="{{ old('customer_name') }}" autocomplete="name" required>
@@ -170,9 +172,9 @@
             @error('payment')<p class="field-error" role="alert">{{ $message }}</p>@enderror
             <button class="button button-primary submit-button" type="submit" data-booking-submit>
                 @if ($quantityStep)
-                    {{ $brand === 'royalicious' && $bookingDetails['payment_plan'] === 'FULL' ? 'Pay & Create Order →' : 'Continue to payment →' }}
+                    {{ $brand === 'royalicious' ? 'Pay Deposit & Create Order →' : 'Continue to payment →' }}
                 @elseif ($brand === 'royalicious')
-                    {{ old('payment_plan', 'DEPOSIT') === 'DEPOSIT' ? 'Pay & Create Order →' : 'Continue to card quantities →' }}
+                    Pay Deposit & Create Order →
                 @else
                     Continue →
                 @endif
@@ -197,21 +199,15 @@
             packageInputs.forEach((input) => input.addEventListener('change', updatePackageFields));
             updatePackageFields();
             const paymentPlan = document.getElementById('test-payment-plan');
-            function updatePaymentHelp() {
-                document.getElementById('booking-payment-help').textContent = paymentPlan.value === 'FULL'
-                    ? 'Choose card quantity on the next page, then pay the full card package price. Postage and add-ons are excluded from this checkout.'
-                    : (@json($brand === 'royalicious')
-                        ? 'Pay RM50 for one package or RM100 for two packages now. After payment, complete your card quantity and order details. Any remaining balance is due after design approval.'
-                        : 'Pay RM50 for one package or RM100 for two packages now. Any remaining card balance is due after design approval. Postage and add-ons are excluded from this checkout.');
-                const submitButton = document.querySelector('[data-booking-submit]');
-                if (submitButton && @json($brand === 'royalicious')) {
-                    submitButton.textContent = paymentPlan.value === 'DEPOSIT'
-                        ? 'Pay & Create Order →'
-                        : 'Continue to card quantities →';
+            if (paymentPlan) {
+                function updatePaymentHelp() {
+                    document.getElementById('booking-payment-help').textContent = paymentPlan.value === 'FULL'
+                        ? 'Choose card quantity on the next page, then pay the full card package price. Postage and add-ons are excluded from this checkout.'
+                        : 'Pay RM50 for one package or RM100 for two packages now. Any remaining card balance is due after design approval. Postage and add-ons are excluded from this checkout.';
                 }
+                paymentPlan.addEventListener('change', updatePaymentHelp);
+                updatePaymentHelp();
             }
-            paymentPlan.addEventListener('change', updatePaymentHelp);
-            updatePaymentHelp();
         } else {
             const details = @json($bookingDetails ?? []);
             const twoPackagesSelected = Number(details.package_count) === 2;

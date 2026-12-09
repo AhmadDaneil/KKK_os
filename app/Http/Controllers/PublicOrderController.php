@@ -88,7 +88,7 @@ class PublicOrderController extends Controller
         $orderId = strtoupper(trim((string) $request->query('order_id', '')));
         $isSupport = $request->query('purpose') === 'support';
         $message = $isSupport
-            ? (preg_match('/^KKK-\d{6}-\d{4}$/', $orderId) === 1
+            ? (preg_match('/^(?:KKK|RYL)-\d{6}-\d{4}$/', $orderId) === 1
                 ? "Hello {$brand}, I need help with order {$orderId}."
                 : "Hello {$brand}, I would like help with a wedding card order.")
             : "Hello {$brand}, I would like to book a wedding card package.";
@@ -118,7 +118,7 @@ class PublicOrderController extends Controller
         ]);
 
         $validated = $request->validate([
-            'order_id' => ['required', 'string', 'max:32', 'regex:/^(?:KKK-\d{6}-\d{4}|[A-Z]{2,3}\d{6}-\d{3})$/'],
+            'order_id' => ['required', 'string', 'max:32', 'regex:/^(?:(?:KKK|RYL)-\d{6}-\d{4}|[A-Z]{2,3}\d{6}-\d{3})$/'],
         ], [
             'order_id.required' => 'Please enter your order ID.',
             'order_id.regex' => 'Invalid order ID format.',

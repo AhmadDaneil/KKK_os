@@ -39,6 +39,10 @@ class BrandBookingController extends Controller
         $this->channel($brand);
         $this->ensureCheckoutEnabled();
 
+        if ($brand === 'royalicious') {
+            $request->merge(['payment_plan' => 'DEPOSIT']);
+        }
+
         $validated = $request->validate([
             'package_count' => ['required', 'integer', 'in:1,2'],
             'side' => ['exclude_unless:package_count,1', 'required', 'string', 'in:LELAKI,PEREMPUAN'],
@@ -134,6 +138,10 @@ class BrandBookingController extends Controller
             return redirect()->route('public.orders.brand-booking.create', ['brand' => $brand]);
         }
         $request->merge($draft['details']);
+
+        if ($brand === 'royalicious') {
+            $request->merge(['payment_plan' => 'DEPOSIT']);
+        }
 
         $options = $quantityOptions->build();
         $selected = $options[(string) $request->input('package_type')] ?? ['single' => [], 'pairs' => []];
