@@ -8,35 +8,106 @@
     <link rel="stylesheet" href="{{ asset('css/customer-theme.css') }}?v={{ filemtime(public_path('css/customer-theme.css')) }}">
     <link rel="stylesheet" href="{{ asset('css/customer-service.css') }}?v={{ filemtime(public_path('css/customer-service.css')) }}">
     <link rel="stylesheet" href="{{ asset('css/customer-brand.css') }}?v={{ filemtime(public_path('css/customer-brand.css')) }}">
+    @if ($brand === 'royalicious')
+        <link rel="stylesheet" href="{{ asset('css/royalicious-order.css') }}?v={{ filemtime(public_path('css/royalicious-order.css')) }}">
+    @endif
 </head>
-<body class="utility-page brand-start-order">
-    <header class="site-header compact-header">
+<body class="utility-page brand-start-order{{ $brand === 'royalicious' ? ' brand-order-royalicious' : '' }}">
+    <header class="site-header compact-header{{ $brand === 'royalicious' ? ' royalicious-order-header' : '' }}">
         <a class="brand" href="{{ route('home', ['brand' => $brand]) }}">
             @if ($brand === 'royalicious')
                 <img class="brand-logo-image" src="{{ asset('images/brands/royalicious-logo.png') }}" alt="" width="62" height="62" decoding="async">
             @endif
-            <span><b>{{ $brandName }}</b><small>Beautiful cards, meaningful memories</small></span>
+            <span><b>{{ $brandName }}</b>@unless ($brand === 'royalicious')<small>Beautiful cards, meaningful memories</small>@endunless</span>
         </a>
         <nav aria-label="Order page navigation">
             <a class="header-link nav-progress" href="{{ route('home', ['brand' => $brand]) }}">← Back to home</a>
         </nav>
     </header>
 
-    <main class="form-page">
-        <section class="form-intro">
-            <p class="eyebrow">{{ $brandName }}</p>
-            <h1>{{ $quantityStep ? 'Choose card quantity' : 'Place your order' }}</h1>
-            <p>Choose your package and enter your details to begin your order.</p>
-            @include('public.partials.booking-benefits')
-            @if ($isSandbox)
-            <div class="landing-resume-order" role="note">
-                <strong>Test payment environment</strong>
-                <p>Payments on this page are processed through Billplz Sandbox.</p>
-            </div>
-            @endif
-        </section>
+    <main class="{{ $brand === 'royalicious' ? 'royalicious-order-page' : 'form-page' }}">
+        @if ($brand === 'royalicious')
+            <section class="royalicious-order-hero">
+                <div class="royalicious-order-hero-copy">
+                    <p class="royalicious-order-eyebrow"><span>Royalicious ordering system</span></p>
+                    <h1>Wedding card ordering, now easier, faster &amp; organized</h1>
+                    <p class="royalicious-order-hero-text">Choose your package, fill in your order details, view live previews, and track order progress — all in one easy-to-use system.</p>
+                    @if ($isSandbox)
+                        <div class="royalicious-sandbox-note" role="note">
+                            <strong>Test payment environment</strong>
+                            <span>Payments on this page are processed through Billplz Sandbox.</span>
+                        </div>
+                    @endif
+                </div>
+                <div class="royalicious-order-hero-art" aria-hidden="true">
+                    <span class="royalicious-silk-ribbon royalicious-silk-ribbon-back"></span>
+                    <span class="royalicious-silk-ribbon royalicious-silk-ribbon-front"></span>
+                    <div class="royalicious-order-card">
+                        <img src="{{ asset('images/landing/card-garden-purple.png') }}" alt="" decoding="async">
+                    </div>
+                    <span class="royalicious-order-card-glow"></span>
+                </div>
+            </section>
 
-        <form class="public-form" method="POST" action="{{ route($quantityStep ? 'public.orders.brand-booking.checkout' : 'public.orders.brand-booking.store', ['brand' => $brand]) }}">
+            <section class="royalicious-order-benefits" aria-labelledby="royalicious-benefits-heading">
+                <h2 id="royalicious-benefits-heading">Why order through this system?</h2>
+                <div class="royalicious-benefit-grid">
+                    <article>
+                        <span class="royalicious-icon-badge" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m13 2-9 12h7l-1 8 10-13h-7l1-7Z"/></svg></span>
+                        <p>Faster ordering without waiting for manual replies.</p>
+                    </article>
+                    <article>
+                        <span class="royalicious-icon-badge" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m15 5 4 4M4 20l4.5-1 11-11a2.83 2.83 0 0 0-4-4l-11 11L4 20Z"/><path d="M13 6 18 11"/></svg></span>
+                        <p>Details can be updated before submission to avoid mistakes.</p>
+                    </article>
+                    <article>
+                        <span class="royalicious-icon-badge" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 22h8m-4-4v4"/></svg></span>
+                        <p>View your card's live preview much faster.</p>
+                    </article>
+                    <article>
+                        <span class="royalicious-icon-badge" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5M3 16l9 5 9-5"/></svg></span>
+                        <p>Invoices, payments, and order progress all organized in one place.</p>
+                    </article>
+                </div>
+                <div class="royalicious-trust-pill">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"/><path d="m9 12 2 2 4-4"/></svg>
+                    <p>Ideal for first-time customers — easy to follow, clear, and user-friendly.</p>
+                </div>
+            </section>
+
+            <section class="royalicious-order-steps" aria-labelledby="royalicious-steps-heading">
+                <h2 id="royalicious-steps-heading">How ordering works</h2>
+                <ol>
+                    <li>
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5M3 16l9 5 9-5"/></svg>
+                        <span>1. Choose package</span>
+                    </li>
+                    <li>
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6M8 13h8m-8 4h5"/><path d="m15 17 4 4 3-3-4-4-3 3Z"/></svg>
+                        <span>2. Fill in details</span>
+                    </li>
+                    <li>
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m8 12 3 3 5-6"/></svg>
+                        <span>3. Review &amp; confirm</span>
+                    </li>
+                </ol>
+            </section>
+        @else
+            <section class="form-intro">
+                <p class="eyebrow">{{ $brandName }}</p>
+                <h1>{{ $quantityStep ? 'Choose card quantity' : 'Place your order' }}</h1>
+                <p>Choose your package and enter your details to begin your order.</p>
+                @include('public.partials.booking-benefits')
+                @if ($isSandbox)
+                <div class="landing-resume-order" role="note">
+                    <strong>Test payment environment</strong>
+                    <p>Payments on this page are processed through Billplz Sandbox.</p>
+                </div>
+                @endif
+            </section>
+        @endif
+
+        <form class="public-form{{ $brand === 'royalicious' ? ' royalicious-form-card' : '' }}" method="POST" action="{{ route($quantityStep ? 'public.orders.brand-booking.checkout' : 'public.orders.brand-booking.store', ['brand' => $brand]) }}">
             @csrf
             <p class="field-help"><span class="required-marker" aria-hidden="true">*</span> Fields marked * must be completed.</p>
             @if ($errors->any())
