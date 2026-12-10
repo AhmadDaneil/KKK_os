@@ -1739,27 +1739,28 @@ document.addEventListener('DOMContentLoaded', function () {
         }
 
         function masterFontFamily(fontName) {
-            const font = String(fontName || '').toLowerCase();
+            const font = String(fontName || '').toLowerCase().replace(/[^a-z0-9]/g, '');
 
-            if (font.includes('greatvibes')) return '"Great Vibes", cursive';
-            if (font.includes('montserrat')) return 'Montserrat, Arial, sans-serif';
-            if (font.includes('centurygothic')) return '"Century Gothic", Arial, sans-serif';
-            if (font.includes('constantia')) return 'Constantia, Georgia, serif';
-            if (font.includes('baskervville')) return 'Baskervville, Baskerville, Georgia, serif';
-            if (font.includes('baskoldface')) return '"Baskerville Old Face", Baskerville, Georgia, serif';
-            if (font.includes('baskerville')) return 'Baskerville, Georgia, serif';
-            if (font.includes('mongolianbaiti')) return '"Mongolian Baiti", serif';
-            if (font.includes('amalficoast')) return '"Amalfi Coast", cursive';
-            if (font.includes('berastagi')) return '"Berastagi DEMO", cursive';
-            if (font.includes('breathingpersonaluseonly')) return '"Breathing Personal Use Only", "Breathing", cursive';
-            if (font.includes('breathing')) return 'Breathing, cursive';
-            if (font.includes('belladonia')) return 'Belladonia, cursive';
-            if (font.includes('chopinscript')) return '"Chopin Script", cursive';
-            if (font.includes('heartway')) return 'Heartway, cursive';
-            if (font.includes('momshand')) return '"Moms Hand", cursive';
-            if (font.includes('santillanadaughter')) return '"Santillana Daughter", cursive';
-            if (font.includes('specialnight')) return '"Special Night Demo", cursive';
-            if (font.includes('myriadpro')) return '"Myriad Pro", Arial, sans-serif';
+            if (font.includes('greatvibes')) return '"PSD GreatVibes-Regular", cursive';
+            if (font.includes('montserrat')) return '"PSD Montserrat-Regular", Arial, sans-serif';
+            if (font.includes('centurygothic')) return '"PSD CenturyGothic", "Century Gothic", Arial, sans-serif';
+            if (font.includes('constantia')) return 'Constantia, "PSD Baskervville", Georgia, serif';
+            if (font.includes('baskervville')) return '"PSD Baskervville", Baskerville, Georgia, serif';
+            if (font.includes('baskoldface')) return '"PSD BaskOldFace", "Baskerville Old Face", Baskerville, Georgia, serif';
+            if (font.includes('baskerville') && font.includes('semibold')) return '"PSD Baskerville-SemiBold", Baskerville, Georgia, serif';
+            if (font.includes('baskerville')) return '"PSD Baskerville-Regular", Baskerville, Georgia, serif';
+            if (font.includes('mongolianbaiti')) return '"Mongolian Baiti", "PSD Perpetua", serif';
+            if (font.includes('amalficoast')) return '"PSD AmalfiCoast", cursive';
+            if (font.includes('berastagi')) return '"PSD BerastagiDEMO-Regular", cursive';
+            if (font.includes('breathing')) return '"Breathing Personal Use Only", "PSD WeddingNightRegular", cursive';
+            if (font.includes('belladonia')) return '"PSD Belladonia", cursive';
+            if (font.includes('chopinscript')) return '"PSD ChopinScript", cursive';
+            if (font.includes('heartway')) return 'Heartway, "PSD Belladonia", cursive';
+            if (font.includes('momshand')) return '"PSD MomsHand", cursive';
+            if (font.includes('santillanadaughter')) return '"PSD SantillanaDaughter-Regular", cursive';
+            if (font.includes('specialnight')) return '"PSD SpecialNightDemoRegular", cursive';
+            if (font.includes('myriadprobold')) return '"PSD MyriadPro-Bold", Arial, sans-serif';
+            if (font.includes('myriadpro')) return '"PSD MyriadPro-Regular", Arial, sans-serif';
 
             return 'Georgia, serif';
         }
@@ -1953,6 +1954,13 @@ document.addEventListener('DOMContentLoaded', function () {
                 card.dataset.previewLoadedCode = requestKey;
                 syncPreviewScope(card.closest('[data-card-preview]'), card.closest('[data-card-preview]').dataset.cardPreview, true);
                 fitMasterText(card);
+                if (document.fonts && document.fonts.ready) {
+                    document.fonts.ready.then(function () {
+                        if (card.dataset.previewRequestKey === requestKey) {
+                            fitMasterText(card);
+                        }
+                    });
+                }
             }).catch(function () {
                 if (card.dataset.previewRequestKey !== requestKey) return;
 

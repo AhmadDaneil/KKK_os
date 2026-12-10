@@ -1402,7 +1402,7 @@ button {
     pointer-events: none;
 }
 
-.wedding-card--master > :not(.master-card-artwork):not(.master-card-overlays) {
+.wedding-card--master > :not(.master-card-artwork):not(.master-card-overlays):not([data-preview-zoom-trigger]) {
     display: none !important;
 }
 
