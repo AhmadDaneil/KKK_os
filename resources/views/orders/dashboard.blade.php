@@ -3333,6 +3333,8 @@ document.addEventListener('DOMContentLoaded', function () {
                 if (banner.getBoundingClientRect().width === 0) {
                     return;
                 }
+                const isCardFace = banner.classList.contains('wedding-card-front')
+                    || banner.classList.contains('wedding-card-back');
                 const names = [...banner.querySelectorAll('.desa-product-copy-couple > span, .desa-card-custom-couple > span, .desa-back-custom-groom, .desa-back-custom-bride')];
                 names.forEach(function (name) {
                     name.style.removeProperty('font-size');
@@ -3355,7 +3357,7 @@ document.addEventListener('DOMContentLoaded', function () {
                         && banner.classList.contains('has-live-customer-photo');
                     const fittedMaximumSize = isPhotoBunting
                         ? Math.min(maximumSize * 0.9, banner.getBoundingClientRect().width * 0.12)
-                        : maximumSize * (isDesaMaster ? 1.06 : 1);
+                        : maximumSize * (isCardFace ? 1.35 : isDesaMaster ? 1.06 : 1);
                     const heightRatio = banner.classList.contains('wedding-card-front') ? 0.10
                         : banner.classList.contains('live-product--arrow') ? 0.12
                         : banner.classList.contains('live-product--hanger') ? 0.24
@@ -3364,10 +3366,12 @@ document.addEventListener('DOMContentLoaded', function () {
                     const maximumHeight = banner.getBoundingClientRect().height * (sourceHeight > 0 ? sourceHeight / 100 * (isPortraitMaster ? 1.35 : isDesaMaster ? 1.10 : 1) : stackedHeight > 0 ? stackedHeight / 100 : heightRatio);
                     const fittedMaximumHeight = isPhotoBunting
                         ? Math.min(maximumHeight, banner.getBoundingClientRect().height * 0.08)
-                        : maximumHeight;
+                        : isCardFace && sourceHeight > 0
+                            ? maximumHeight * 1.35
+                            : isCardFace ? Math.min(maximumHeight, name.clientHeight * 1.35) : maximumHeight;
                     // Portrait's exported artwork uses larger names than some
                     // of its PSD placeholder text boxes, especially CKP-001.
-                    const widthFitRatio = isPortraitMaster ? 0.98 : isDesaMaster ? 1.01 : 0.88;
+                    const widthFitRatio = isCardFace ? 1 : isPortraitMaster ? 0.98 : isDesaMaster ? 1.01 : 0.88;
                     let low = 0.1;
                     let high = fittedMaximumSize;
                     for (let step = 0; step < 16; step++) {
@@ -3387,7 +3391,7 @@ document.addEventListener('DOMContentLoaded', function () {
                             high = size;
                         }
                     }
-                    name.style.setProperty('font-size', Math.max(0.1, Math.floor(low * 10) / 10) + 'px', isDesaMaster ? 'important' : '');
+                    name.style.setProperty('font-size', Math.max(0.1, Math.floor(low * 10) / 10) + 'px', isCardFace || isDesaMaster ? 'important' : '');
                     const fittedStyle = getComputedStyle(name);
                     context.font = fittedStyle.fontStyle + ' ' + fittedStyle.fontWeight + ' ' + fittedStyle.fontSize + ' ' + fittedStyle.fontFamily;
                     const fittedMetrics = context.measureText(name.textContent.trim());
@@ -3407,7 +3411,7 @@ document.addEventListener('DOMContentLoaded', function () {
                 const fittedNames = names.filter(name => name.textContent.trim() && parseFloat(name.style.fontSize) > 0);
                 const sharedSize = Math.min(...fittedNames.map(name => parseFloat(name.style.fontSize)));
                 fittedNames.forEach(function (name) {
-                    name.style.setProperty('font-size', sharedSize + 'px', banner.dataset.designCode?.startsWith('CKD-') ? 'important' : '');
+                    name.style.setProperty('font-size', sharedSize + 'px', isCardFace || banner.dataset.designCode?.startsWith('CKD-') ? 'important' : '');
                     name.style.removeProperty('scale');
                     const style = getComputedStyle(name);
                     context.font = style.fontStyle + ' ' + style.fontWeight + ' ' + style.fontSize + ' ' + style.fontFamily;
