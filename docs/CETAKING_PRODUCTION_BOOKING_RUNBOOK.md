@@ -12,7 +12,7 @@ Use the staging host for the sandbox endpoint and the production domain only
 for the production endpoint:
 
 ```text
-POST https://167.71.196.30/api/v1/integrations/wabot/cetaking/booking/{sandbox-token}
+POST ${STAGING_APP_URL}/api/v1/integrations/wabot/cetaking/booking/{sandbox-token}
 POST https://order.kingkadkahwin.com/api/v1/integrations/wabot/cetaking/production-booking/{token}
 ```
 

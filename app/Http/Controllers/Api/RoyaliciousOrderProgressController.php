@@ -5,13 +5,17 @@ namespace App\Http\Controllers\Api;
 use App\Http\Controllers\Controller;
 use App\Models\Order;
 use App\Services\Orders\BuildCustomerProgressService;
+use App\Services\Orders\CustomerOrderLinkService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 
 class RoyaliciousOrderProgressController extends Controller
 {
-    public function __invoke(Request $request, BuildCustomerProgressService $progress): JsonResponse
-    {
+    public function __invoke(
+        Request $request,
+        BuildCustomerProgressService $progress,
+        CustomerOrderLinkService $links,
+    ): JsonResponse {
         $validated = $request->validate([
             'order_reference' => ['required', 'string', 'max:32', 'regex:/^RY[LC]\\d{6}-\\d{3}$/i'],
         ]);
@@ -32,7 +36,10 @@ class RoyaliciousOrderProgressController extends Controller
             'progress_percentage' => $summary['percentage'],
             'status_label' => $summary['label'],
             'status_message' => $summary['message'],
-            'tracking_url' => route('public.orders.progress', ['order_id' => $order->displayCustomerReference()]),
+            'tracking_url' => $links->shortProgressUrl(
+                (string) $order->displayCustomerReference(),
+                (string) config('services.wabot.progress_notifications.public_url'),
+            ),
         ])->header('Cache-Control', 'private, no-store');
     }
 }

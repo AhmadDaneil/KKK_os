@@ -5,6 +5,7 @@ namespace App\Services\Wabot;
 use App\Jobs\SendCustomerWabotProgressNotification;
 use App\Models\Order;
 use App\Models\WabotMessageLog;
+use App\Services\Orders\CustomerOrderLinkService;
 use App\Services\Orders\NormalizeCustomerPhoneService;
 use Illuminate\Validation\ValidationException;
 
@@ -41,6 +42,7 @@ class CustomerOrderWabotNotificationService
     public function __construct(
         private readonly WabotService $wabot,
         private readonly NormalizeCustomerPhoneService $phones,
+        private readonly CustomerOrderLinkService $links,
     ) {}
 
     public function queueStatusUpdate(Order $order, string $status, ?int $paymentId = null): bool
@@ -107,7 +109,7 @@ class CustomerOrderWabotNotificationService
         }
         $reference = $order->displayCustomerReference() ?: $order->order_id;
         $publicUrl = rtrim((string) config('services.wabot.progress_notifications.public_url'), '/');
-        $url = $publicUrl.route('public.orders.progress', ['order_id' => $reference], false);
+        $url = $this->links->shortProgressUrl($reference, $publicUrl);
         $name = preg_replace('/\\s+/u', ' ', trim((string) $order->customer_name)) ?: 'Pelanggan';
         $message = self::MESSAGES[$milestone];
         if ($milestone === 'COMPLETE' && $order->fulfilmentJob?->method === 'COURIER' && $order->fulfilmentJob->shipped_at) {

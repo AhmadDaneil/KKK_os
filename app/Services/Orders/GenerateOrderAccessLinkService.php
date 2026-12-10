@@ -12,7 +12,7 @@ class GenerateOrderAccessLinkService
     {
         abort_if($order->source === 'WABOT' && $order->booking_payment_status !== 'PAID', 404);
 
-        $plainToken = Str::random(64);
+        $plainToken = Str::random(40);
 
         DB::transaction(function () use ($order, $plainToken, $expiresInDays) {
             $order->accessTokens()->create([
