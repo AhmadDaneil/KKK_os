@@ -505,24 +505,36 @@ html[data-customer-theme="dark"] body.brand-order-royalicious .royalicious-order
 }
 
 html[data-customer-theme="dark"] body.brand-order-royalicious .royalicious-order-steps li {
-    color: #302a20 !important;
+    border-color: #58482b !important;
+    background: #29251f !important;
+    color: #f0e8d8 !important;
 }
 
-html[data-customer-theme="dark"] body.brand-order-royalicious .royalicious-form-card :is(legend, label:not(.choice-card)) {
-    color: #302a20 !important;
+html[data-customer-theme="dark"] body.brand-order-royalicious .royalicious-order-steps li span {
+    color: #f0e8d8 !important;
 }
 
-html[data-customer-theme="dark"] body.brand-order-royalicious .royalicious-form-card :is(.field-help, .privacy-note),
+html[data-customer-theme="dark"] body.brand-order-royalicious .royalicious-form-card {
+    border-color: #58482b !important;
+    background: #29251f !important;
+    color: #f0e8d8 !important;
+}
+
+html[data-customer-theme="dark"] body.brand-order-royalicious .royalicious-form-card :is(legend, label:not(.choice-card), .field-help, .privacy-note),
 html[data-customer-theme="dark"] body.brand-order-royalicious .royalicious-form-card > p:not(.field-help):not(.field-error) {
-    color: #6c6049 !important;
+    color: #f0e8d8 !important;
 }
 
 html[data-customer-theme="dark"] body.brand-order-royalicious .royalicious-form-card .field-error {
-    color: #a32626 !important;
+    color: #ffaaa4 !important;
 }
 
 html[data-customer-theme="dark"] body.brand-order-royalicious .royalicious-form-card .choice-card b {
-    color: #f4eddd !important;
+    color: #f0e8d8 !important;
+}
+
+html[data-customer-theme="dark"] body.brand-order-royalicious .royalicious-form-card .choice-card small {
+    color: #d1c4a7 !important;
 }
 
 html[data-customer-theme="dark"] body.brand-order-royalicious .royalicious-form-card .choice-card {
