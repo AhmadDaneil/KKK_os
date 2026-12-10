@@ -1427,6 +1427,14 @@ button {
     line-height: 1.15;
 }
 
+.master-preview-point-text {
+    line-height: 1;
+    transform: translate(-50%, 0);
+}
+
+.master-preview-point-text[data-master-align="left"] { transform: none; }
+.master-preview-point-text[data-master-align="right"] { transform: translate(-100%, 0); }
+
 .master-preview-text[data-master-align="left"] { text-align: left; }
 .master-preview-text[data-master-align="right"] { text-align: right; }
 .master-preview-text[data-master-align="center"] { text-align: center; }

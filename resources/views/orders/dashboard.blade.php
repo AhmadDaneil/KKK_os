@@ -1809,31 +1809,21 @@ document.addEventListener('DOMContentLoaded', function () {
             if (!overlay) return;
 
             overlay.replaceChildren();
-            const svgNamespace = 'http://www.w3.org/2000/svg';
             const designWidth = Number(metadata.width || 1);
             const designHeight = Number(metadata.height || 1);
-            const pointLayerSvg = document.createElementNS(svgNamespace, 'svg');
-
-            pointLayerSvg.classList.add('master-card-point-layers');
-            pointLayerSvg.setAttribute('viewBox', '0 0 ' + designWidth + ' ' + designHeight);
-            pointLayerSvg.setAttribute('preserveAspectRatio', 'none');
-            pointLayerSvg.setAttribute('aria-hidden', 'true');
-            pointLayerSvg.style.position = 'absolute';
-            pointLayerSvg.style.inset = '0';
-            pointLayerSvg.style.width = '100%';
-            pointLayerSvg.style.height = '100%';
-            pointLayerSvg.style.overflow = 'hidden';
-            overlay.appendChild(pointLayerSvg);
 
             (metadata.fields || []).forEach(function (field) {
                 const isParagraph = String(field.textType || '').includes('PARAGRAPH');
-                const element = isParagraph
-                    ? document.createElement('div')
-                    : document.createElementNS(svgNamespace, 'text');
+                const element = document.createElement('div');
                 const alignment = masterAlignment(field.alignment);
                 const fontSizePt = Number(field.fontSizePt || 0);
                 const resolution = Number(metadata.resolution || 300);
                 const fontSizePx = fontSizePt * resolution / 72;
+                const sourceHeight = Math.max(0, Number(field.bottom || 0) - Number(field.top || 0));
+                const isShortName = ['groom_display', 'bride_display'].includes(field.field);
+                const pointFontSizePx = sourceHeight > 0
+                    ? isShortName ? Math.max(fontSizePx, sourceHeight * 0.7) : sourceHeight * 1.1
+                    : fontSizePx;
                 const leadingPt = Number(field.leadingPt || 0);
                 const leadingRatio = fontSizePt > 0 ? leadingPt / fontSizePt : 0;
                 const baseFontCqw = fontSizePx / designWidth * 100;
@@ -1866,51 +1856,34 @@ document.addEventListener('DOMContentLoaded', function () {
                     return;
                 }
 
-                element.classList.add('master-card-point-text');
-                element.setAttribute('data-master-preview-field', field.field);
-                element.dataset.masterBaseFontPx = String(fontSizePx);
-                element.dataset.masterAvailableWidth = String(width);
-                element.setAttribute('x', String(Number(field.x)));
-                element.setAttribute('y', String(Number(field.y)));
-                element.setAttribute('text-anchor', alignment === 'left' ? 'start' : alignment === 'right' ? 'end' : 'middle');
-                element.setAttribute('dominant-baseline', 'alphabetic');
+                element.className = 'master-preview-text master-preview-point-text';
+                element.dataset.masterPreviewField = field.field;
+                element.dataset.masterBaseFontCqw = String(pointFontSizePx / designWidth * 100);
+                element.dataset.masterAlign = alignment;
+                element.style.left = (Number(field.x) / designWidth * 100) + '%';
+                element.style.top = (Number(field.top) / designHeight * 100) + '%';
+                element.style.width = (width / designWidth * 100) + '%';
+                element.style.fontSize = (pointFontSizePx / designWidth * 100) + 'cqw';
                 element.style.fontFamily = masterFontFamily(field.font);
-                element.style.fontSize = fontSizePx + 'px';
                 element.style.fontWeight = masterFontWeight(field.font);
                 element.style.fontStyle = String(field.font || '').toLowerCase().includes('italic') ? 'italic' : 'normal';
                 element.style.letterSpacing = (Number(field.tracking || 0) / 1000) + 'em';
-                element.style.fill = color;
-                pointLayerSvg.appendChild(element);
+                element.style.color = color;
+                overlay.appendChild(element);
             });
         }
 
         function fitMasterText(card) {
             if (!card || !card.clientWidth) return;
 
-            card.querySelectorAll('.master-card-point-text').forEach(function (element) {
-                const baseFontSize = Number(element.dataset.masterBaseFontPx || 0);
-                const availableWidth = Number(element.dataset.masterAvailableWidth || 0);
-                element.style.fontSize = baseFontSize + 'px';
-                element.removeAttribute('textLength');
-                element.removeAttribute('lengthAdjust');
-
-                if (!availableWidth || !element.getComputedTextLength) return;
-
-                let textWidth = element.getComputedTextLength();
-                if (textWidth > availableWidth) {
-                    element.style.fontSize = Math.max(5, baseFontSize * availableWidth / textWidth) + 'px';
-                    textWidth = element.getComputedTextLength();
-
-                    if (textWidth > availableWidth + 1) {
-                        element.setAttribute('textLength', String(availableWidth));
-                        element.setAttribute('lengthAdjust', 'spacingAndGlyphs');
-                    }
-                }
-            });
-
             card.querySelectorAll('.master-preview-text').forEach(function (element) {
                 const baseFontCqw = Number(element.dataset.masterBaseFontCqw || 0);
                 element.style.fontSize = baseFontCqw + 'cqw';
+
+                if (element.classList.contains('master-preview-point-text') && element.scrollWidth > element.clientWidth && element.clientWidth > 0) {
+                    const currentFontSize = parseFloat(window.getComputedStyle(element).fontSize);
+                    element.style.fontSize = Math.max(5, currentFontSize * element.clientWidth / element.scrollWidth) + 'px';
+                }
 
                 if (element.scrollHeight > element.clientHeight && element.clientHeight > 0) {
                     const currentFontSize = parseFloat(window.getComputedStyle(element).fontSize);
@@ -3413,6 +3386,9 @@ document.addEventListener('DOMContentLoaded', function () {
                     }
                 });
                 const fittedNames = names.filter(name => name.textContent.trim() && parseFloat(name.style.fontSize) > 0);
+                if (!fittedNames.length) {
+                    return;
+                }
                 const sharedSize = Math.min(...fittedNames.map(name => parseFloat(name.style.fontSize)));
                 fittedNames.forEach(function (name) {
                     name.style.setProperty('font-size', sharedSize + 'px', isCardFace || banner.dataset.designCode?.startsWith('CKD-') ? 'important' : '');
