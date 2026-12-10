@@ -505,11 +505,24 @@ html[data-customer-theme="dark"] body.brand-order-royalicious .royalicious-order
 }
 
 html[data-customer-theme="dark"] body.brand-order-royalicious .royalicious-order-steps li {
-    color: #f0e8d8 !important;
+    color: #302a20 !important;
 }
 
-html[data-customer-theme="dark"] body.brand-order-royalicious :is(.royalicious-form-card legend, .royalicious-form-card label, .royalicious-form-card .choice-card b) {
-    color: var(--royalicious-ink) !important;
+html[data-customer-theme="dark"] body.brand-order-royalicious .royalicious-form-card :is(legend, label:not(.choice-card)) {
+    color: #302a20 !important;
+}
+
+html[data-customer-theme="dark"] body.brand-order-royalicious .royalicious-form-card :is(.field-help, .privacy-note),
+html[data-customer-theme="dark"] body.brand-order-royalicious .royalicious-form-card > p:not(.field-help):not(.field-error) {
+    color: #6c6049 !important;
+}
+
+html[data-customer-theme="dark"] body.brand-order-royalicious .royalicious-form-card .field-error {
+    color: #a32626 !important;
+}
+
+html[data-customer-theme="dark"] body.brand-order-royalicious .royalicious-form-card .choice-card b {
+    color: #f4eddd !important;
 }
 
 html[data-customer-theme="dark"] body.brand-order-royalicious .royalicious-form-card .choice-card {
