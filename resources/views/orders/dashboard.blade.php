@@ -2969,17 +2969,20 @@ document.addEventListener('DOMContentLoaded', function () {
             if (!context) {
                 return;
             }
-            document.querySelectorAll('.live-product--banner, .wedding-card-front, .live-product--sticker, .live-product--arrow, .live-product--hanger, .live-product--banting').forEach(function (banner) {
+            document.querySelectorAll('.live-product--banner, .wedding-card-front, .wedding-card-back, .live-product--sticker, .live-product--arrow, .live-product--hanger, .live-product--banting').forEach(function (banner) {
                 if (banner.getBoundingClientRect().width === 0) {
                     return;
                 }
-                const names = [...banner.querySelectorAll('.desa-product-copy-couple > span, .desa-card-custom-couple > span')];
+                const isCardFace = banner.classList.contains('wedding-card-front')
+                    || banner.classList.contains('wedding-card-back');
+                const names = [...banner.querySelectorAll('.desa-product-copy-couple > span, .desa-card-custom-couple > span, .desa-back-custom-groom, .desa-back-custom-bride')];
                 names.forEach(function (name) {
                     name.style.removeProperty('font-size');
                     name.style.removeProperty('scale');
                     name.style.removeProperty('translate');
                     const style = getComputedStyle(name);
                     const isPortraitMaster = banner.dataset.fontDesignCode?.startsWith('CKP-');
+                    const isDesaMaster = banner.dataset.designCode?.startsWith('CKD-');
                     const availableWidth = (name.clientWidth
                         - parseFloat(style.paddingLeft || 0)
                         - parseFloat(style.paddingRight || 0)) * (isPortraitMaster ? 1.3 : 1);
@@ -2993,20 +2996,21 @@ document.addEventListener('DOMContentLoaded', function () {
                         && banner.classList.contains('has-live-customer-photo');
                     const fittedMaximumSize = isPhotoBunting
                         ? Math.min(maximumSize * 0.9, banner.getBoundingClientRect().width * 0.12)
-                        : maximumSize;
+                        : maximumSize * (isCardFace ? 1.35 : 1);
                     const heightRatio = banner.classList.contains('wedding-card-front') ? 0.10
                         : banner.classList.contains('live-product--arrow') ? 0.12
                         : banner.classList.contains('live-product--hanger') ? 0.24
                         : banner.classList.contains('live-product--sticker') ? 0.20 : 0.16;
-                    const isDesaMaster = banner.dataset.designCode?.startsWith('CKD-');
                     const sourceHeight = parseFloat(style.getPropertyValue('--psd-name-height'));
                     const maximumHeight = banner.getBoundingClientRect().height * (sourceHeight > 0 ? sourceHeight / 100 * (isPortraitMaster ? 1.35 : isDesaMaster ? 1.05 : 1) : stackedHeight > 0 ? stackedHeight / 100 : heightRatio);
                     const fittedMaximumHeight = isPhotoBunting
                         ? Math.min(maximumHeight, banner.getBoundingClientRect().height * 0.08)
-                        : maximumHeight;
+                        : isCardFace && sourceHeight > 0
+                            ? maximumHeight * 1.35
+                            : isCardFace ? Math.min(maximumHeight, name.clientHeight * 1.35) : maximumHeight;
                     // Portrait's exported artwork uses larger names than some
                     // of its PSD placeholder text boxes, especially CKP-001.
-                    const widthFitRatio = isPortraitMaster || isDesaMaster ? 0.98 : 0.88;
+                    const widthFitRatio = isCardFace ? 1 : isPortraitMaster || isDesaMaster ? 0.98 : 0.88;
                     let low = 0.1;
                     let high = fittedMaximumSize;
                     for (let step = 0; step < 16; step++) {
@@ -3025,7 +3029,7 @@ document.addEventListener('DOMContentLoaded', function () {
                             high = size;
                         }
                     }
-                    name.style.fontSize = Math.max(0.1, Math.floor(low * 10) / 10) + 'px';
+                    name.style.setProperty('font-size', Math.max(0.1, Math.floor(low * 10) / 10) + 'px', isCardFace ? 'important' : '');
                     const fittedStyle = getComputedStyle(name);
                     context.font = fittedStyle.fontStyle + ' ' + fittedStyle.fontWeight + ' ' + fittedStyle.fontSize + ' ' + fittedStyle.fontFamily;
                     const fittedMetrics = context.measureText(name.textContent.trim());
@@ -3044,7 +3048,7 @@ document.addEventListener('DOMContentLoaded', function () {
                 const fittedNames = names.filter(name => name.textContent.trim() && parseFloat(name.style.fontSize) > 0);
                 const sharedSize = Math.min(...fittedNames.map(name => parseFloat(name.style.fontSize)));
                 fittedNames.forEach(function (name) {
-                    name.style.fontSize = sharedSize + 'px';
+                    name.style.setProperty('font-size', sharedSize + 'px', isCardFace ? 'important' : '');
                     name.style.removeProperty('scale');
                     const style = getComputedStyle(name);
                     context.font = style.fontStyle + ' ' + style.fontWeight + ' ' + style.fontSize + ' ' + style.fontFamily;
