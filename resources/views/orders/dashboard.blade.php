@@ -1827,7 +1827,9 @@ document.addEventListener('DOMContentLoaded', function () {
 
             (metadata.fields || []).forEach(function (field) {
                 const isParagraph = String(field.textType || '').includes('PARAGRAPH');
-                const element = document.createElement(isParagraph ? 'div' : 'text');
+                const element = isParagraph
+                    ? document.createElement('div')
+                    : document.createElementNS(svgNamespace, 'text');
                 const alignment = masterAlignment(field.alignment);
                 const fontSizePt = Number(field.fontSizePt || 0);
                 const resolution = Number(metadata.resolution || 300);
