@@ -445,27 +445,82 @@ html[data-customer-theme="dark"] body.brand-order-royalicious {
 }
 
 html[data-customer-theme="dark"] body.brand-order-royalicious :is(.royalicious-order-hero, .royalicious-order-benefits article, .royalicious-order-steps li, .royalicious-form-card) {
-    border-color: var(--royalicious-line);
-    background-color: var(--royalicious-paper);
+    border-color: var(--royalicious-line) !important;
+    background-color: var(--royalicious-paper) !important;
 }
 
 html[data-customer-theme="dark"] body.brand-order-royalicious .royalicious-order-hero {
-    background: linear-gradient(112deg, #29251e, #332b1c 72%, #3d321e);
+    background: linear-gradient(112deg, #29251e 0%, #30291e 64%, #39301f 100%) !important;
 }
 
-html[data-customer-theme="dark"] body.brand-order-royalicious :is(.royalicious-order-hero-text, .royalicious-benefit-grid p, .royalicious-form-card legend, .royalicious-form-card label, .royalicious-form-card .choice-card b) {
-    color: var(--royalicious-muted);
+html[data-customer-theme="dark"] body.brand-order-royalicious .royalicious-order-hero-art {
+    inset: 0 0 0 54%;
+    background: linear-gradient(90deg, #29251e 0%, rgba(41,37,30,.88) 12%, rgba(41,37,30,.18) 48%, rgba(41,37,30,.04) 100%),
+        radial-gradient(ellipse at 76% 44%, rgba(255,255,255,.26), transparent 48%),
+        linear-gradient(135deg, #373022, #53452c);
+}
+
+html[data-customer-theme="dark"] body.brand-order-royalicious .royalicious-order-hero h1 {
+    max-width: 590px;
+    font-size: clamp(2.45rem, 4.1vw, 3.8rem);
+    color: #fff8e9 !important;
+}
+
+html[data-customer-theme="dark"] body.brand-order-royalicious .royalicious-order-eyebrow {
+    color: #e7c875 !important;
+}
+
+html[data-customer-theme="dark"] body.brand-order-royalicious .royalicious-order-hero-text {
+    max-width: 570px;
+    color: #e0d6c2 !important;
+}
+
+html[data-customer-theme="dark"] body.brand-order-royalicious .royalicious-benefit-grid article {
+    border-color: #58482b !important;
+    background: #29251f !important;
+}
+
+html[data-customer-theme="dark"] body.brand-order-royalicious .royalicious-icon-badge {
+    background: #3c321f !important;
+    color: #e0b95c !important;
+}
+
+html[data-customer-theme="dark"] body.brand-order-royalicious .royalicious-benefit-grid p {
+    color: #f0e8d8 !important;
+}
+
+html[data-customer-theme="dark"] body.brand-order-royalicious .royalicious-trust-pill {
+    border-color: #58482b !important;
+    background: #332b1d !important;
+    color: #ead9ad !important;
+}
+
+html[data-customer-theme="dark"] body.brand-order-royalicious .royalicious-trust-pill p {
+    color: #ead9ad !important;
+}
+
+html[data-customer-theme="dark"] body.brand-order-royalicious .royalicious-trust-pill svg,
+html[data-customer-theme="dark"] body.brand-order-royalicious .royalicious-order-steps svg {
+    color: #e0b95c !important;
+}
+
+html[data-customer-theme="dark"] body.brand-order-royalicious .royalicious-order-steps li {
+    color: #f0e8d8 !important;
+}
+
+html[data-customer-theme="dark"] body.brand-order-royalicious :is(.royalicious-form-card legend, .royalicious-form-card label, .royalicious-form-card .choice-card b) {
+    color: var(--royalicious-ink) !important;
 }
 
 html[data-customer-theme="dark"] body.brand-order-royalicious .royalicious-form-card .choice-card {
-    border-color: var(--royalicious-line);
-    background: #332b1e;
+    border-color: var(--royalicious-line) !important;
+    background: #332b1e !important;
 }
 
 html[data-customer-theme="dark"] body.brand-order-royalicious .royalicious-form-card :is(input:not([type=radio]), select) {
-    border-color: #8c7546;
-    background: #29251e;
-    color: var(--royalicious-ink);
+    border-color: #8c7546 !important;
+    background: #29251e !important;
+    color: var(--royalicious-ink) !important;
 }
 
 @media (max-width: 760px) {
