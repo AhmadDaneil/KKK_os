@@ -2975,6 +2975,8 @@ document.addEventListener('DOMContentLoaded', function () {
                 }
                 const isCardFace = banner.classList.contains('wedding-card-front')
                     || banner.classList.contains('wedding-card-back');
+                const cardNameScale = banner.classList.contains('wedding-card-front') ? 1.65
+                    : banner.classList.contains('wedding-card-back') ? 1.6 : 1;
                 const names = [...banner.querySelectorAll('.desa-product-copy-couple > span, .desa-card-custom-couple > span, .desa-back-custom-groom, .desa-back-custom-bride')];
                 names.forEach(function (name) {
                     name.style.removeProperty('font-size');
@@ -2996,7 +2998,7 @@ document.addEventListener('DOMContentLoaded', function () {
                         && banner.classList.contains('has-live-customer-photo');
                     const fittedMaximumSize = isPhotoBunting
                         ? Math.min(maximumSize * 0.9, banner.getBoundingClientRect().width * 0.12)
-                        : maximumSize * (isCardFace ? 1.35 : 1);
+                        : maximumSize * (isCardFace ? cardNameScale : 1);
                     const heightRatio = banner.classList.contains('wedding-card-front') ? 0.10
                         : banner.classList.contains('live-product--arrow') ? 0.12
                         : banner.classList.contains('live-product--hanger') ? 0.24
@@ -3006,11 +3008,13 @@ document.addEventListener('DOMContentLoaded', function () {
                     const fittedMaximumHeight = isPhotoBunting
                         ? Math.min(maximumHeight, banner.getBoundingClientRect().height * 0.08)
                         : isCardFace && sourceHeight > 0
-                            ? maximumHeight * 1.35
-                            : isCardFace ? Math.min(maximumHeight, name.clientHeight * 1.35) : maximumHeight;
+                            ? maximumHeight * cardNameScale
+                            : isCardFace ? Math.min(maximumHeight, name.clientHeight * cardNameScale) : maximumHeight;
                     // Portrait's exported artwork uses larger names than some
                     // of its PSD placeholder text boxes, especially CKP-001.
-                    const widthFitRatio = isCardFace ? 1 : isPortraitMaster || isDesaMaster ? 0.98 : 0.88;
+                    const widthFitRatio = isCardFace
+                        ? (banner.classList.contains('wedding-card-front') && name.textContent.trim().length <= 3 ? 1.15 : 1)
+                        : isPortraitMaster || isDesaMaster ? 0.98 : 0.88;
                     let low = 0.1;
                     let high = fittedMaximumSize;
                     for (let step = 0; step < 16; step++) {
