@@ -520,8 +520,20 @@ html[data-customer-theme="dark"] body.brand-order-royalicious .royalicious-form-
     color: #f0e8d8 !important;
 }
 
+html.brand-customer-page[data-customer-theme="dark"] body.brand-start-order.brand-order-royalicious form.public-form.royalicious-form-card {
+    border-color: #58482b !important;
+    background-color: #29251f !important;
+    background-image: none !important;
+    color: #f0e8d8 !important;
+}
+
 html[data-customer-theme="dark"] body.brand-order-royalicious .royalicious-form-card :is(legend, label:not(.choice-card), .field-help, .privacy-note),
 html[data-customer-theme="dark"] body.brand-order-royalicious .royalicious-form-card > p:not(.field-help):not(.field-error) {
+    color: #f0e8d8 !important;
+}
+
+html.brand-customer-page[data-customer-theme="dark"] body.brand-start-order.brand-order-royalicious form.public-form.royalicious-form-card :is(legend, label:not(.choice-card), .field-help, .privacy-note),
+html.brand-customer-page[data-customer-theme="dark"] body.brand-start-order.brand-order-royalicious form.public-form.royalicious-form-card > p:not(.field-error) {
     color: #f0e8d8 !important;
 }
 
