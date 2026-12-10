@@ -3050,6 +3050,9 @@ document.addEventListener('DOMContentLoaded', function () {
                     }
                 });
                 const fittedNames = names.filter(name => name.textContent.trim() && parseFloat(name.style.fontSize) > 0);
+                if (!fittedNames.length) {
+                    return;
+                }
                 const sharedSize = Math.min(...fittedNames.map(name => parseFloat(name.style.fontSize)));
                 fittedNames.forEach(function (name) {
                     name.style.setProperty('font-size', sharedSize + 'px', isCardFace ? 'important' : '');
