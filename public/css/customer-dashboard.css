@@ -1374,3 +1374,72 @@ button {
 @media (max-width: 440px) {
     .customer-add-on-item { grid-template-columns: 1fr; }
 }
+
+/* Exact MASTER artwork with dynamic text layers aligned from Photoshop metadata. */
+.wedding-card--master {
+    display: block;
+    padding: 0;
+    aspect-ratio: auto;
+    overflow: hidden;
+    border: 0;
+    background: transparent;
+    container-type: inline-size;
+    box-shadow: 0 5px 15px rgba(15, 23, 42, 0.12);
+    text-align: initial;
+}
+
+.wedding-card--master > .master-card-artwork {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.wedding-card--master > .master-card-overlays {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.wedding-card--master > :not(.master-card-artwork):not(.master-card-overlays) {
+    display: none !important;
+}
+
+.master-preview-text {
+    position: absolute;
+    display: block;
+    box-sizing: border-box;
+    overflow: visible;
+    margin: 0;
+    padding: 0;
+    white-space: nowrap;
+    line-height: 1.1;
+    text-transform: none;
+    transform: translate(-50%, -100%);
+    transform-origin: center bottom;
+}
+
+.master-preview-text[data-master-text-type="paragraph"] {
+    white-space: pre-line;
+    overflow-wrap: anywhere;
+    transform: none;
+    line-height: 1.15;
+}
+
+.master-preview-text[data-master-align="left"] { text-align: left; }
+.master-preview-text[data-master-align="right"] { text-align: right; }
+.master-preview-text[data-master-align="center"] { text-align: center; }
+.master-preview-text[data-master-fit="true"] { overflow: visible; }
+
+
+.wedding-card--master.wedding-card-front {
+    background: transparent;
+    color: inherit;
+}
+
+.wedding-card--master.wedding-card-front::before,
+.wedding-card--master.wedding-card-front::after {
+    display: none;
+    content: none;
+}

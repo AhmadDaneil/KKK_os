@@ -2,7 +2,7 @@
     $isFoldedCard = $order->package_count === 2 && $order->package_format === 'FOLDED';
 @endphp
 
-<section class="live-preview" aria-labelledby="live-preview-title" data-live-preview data-folded-card-preview="{{ $isFoldedCard ? 'true' : 'false' }}" data-preview-watermark="{{ $order->displayCustomerReference() ?: $order->order_id }}">
+<section class="live-preview" aria-labelledby="live-preview-title" data-live-preview data-folded-card-preview="{{ $isFoldedCard ? 'true' : 'false' }}" data-preview-watermark="{{ $order->displayCustomerReference() ?: $order->order_id }}" data-preview-master-base="{{ asset('images/card-previews') }}">
     <div class="live-preview-body" id="live-preview-panel" data-live-preview-body>
         <div class="live-preview-heading">
             <div>
@@ -62,9 +62,12 @@
             $previewTheme = array_key_exists($previewTheme, config('kingkadkahwin.design_codes', []))
                 ? strtolower($previewTheme)
                 : 'songket';
+            $designCode = strtoupper(trim((string) $packageSide->design?->design_code));
         @endphp
         <div class="card-preview-wrap @if (! $loop->first) is-hidden @endif" data-card-preview="{{ $packageSide->side }}">
-            <article class="wedding-card wedding-card-front" data-card-face="front" data-preview-artwork-slot="card-front" data-theme="{{ $previewTheme }}">
+            <article class="wedding-card wedding-card-front" data-card-face="front" data-preview-artwork-slot="card-front" data-preview-design-face="front" data-preview-design-code="{{ $designCode }}" data-theme="{{ $previewTheme }}">
+                <img class="master-card-artwork" data-preview-master-image alt="" hidden>
+                <div class="master-card-overlays" data-preview-master-overlays></div>
                 <img class="desa-card-artwork" data-desa-card-artwork alt="" hidden>
                 <img class="catalog-preview-photo" data-live-photo-preview="artwork" alt="Couple photo preview" hidden>
                 <div class="desa-card-name-overlay" data-desa-card-name-overlay hidden>
@@ -108,7 +111,9 @@
                 <div class="card-ornament ornament-bottom" aria-hidden="true"></div>
             </article>
 
-            <article class="wedding-card wedding-card-back is-hidden" data-card-face="back" data-preview-artwork-slot="card-back" data-back-reference-layout>
+            <article class="wedding-card wedding-card-back is-hidden" data-card-face="back" data-preview-artwork-slot="card-back" data-preview-design-face="back" data-preview-design-code="{{ $designCode }}" data-back-reference-layout>
+                <img class="master-card-artwork" data-preview-master-image alt="" hidden>
+                <div class="master-card-overlays" data-preview-master-overlays></div>
                 <img class="desa-card-back-artwork" data-desa-card-back-artwork alt="" hidden>
                 <div class="desa-card-back-live-names" data-desa-card-back-live-names hidden>
                     <div class="desa-card-back-generic-copy" data-desa-generic-copy>

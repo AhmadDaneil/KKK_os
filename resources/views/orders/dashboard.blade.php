@@ -1654,6 +1654,7 @@ document.addEventListener('DOMContentLoaded', function () {
         let activeSide = preview.querySelector('[data-card-preview]:not(.is-hidden)')?.dataset.cardPreview;
         let activeFace = 'front';
         let isFoldedCardPreview = preview.dataset.foldedCardPreview === 'true';
+        const masterPreviewMetadata = new Map();
         const locationQrDataUrls = new Map();
 
         function makeLocationQrDataUrl(rawUrl) {
@@ -1731,6 +1732,260 @@ document.addEventListener('DOMContentLoaded', function () {
             });
         }
 
+        function setMasterText(card, key, text) {
+            card.querySelectorAll('[data-master-preview-field="' + key + '"]').forEach(function (node) {
+                node.textContent = text;
+            });
+        }
+
+        function masterFontFamily(fontName) {
+            const font = String(fontName || '').toLowerCase();
+
+            if (font.includes('greatvibes')) return '"Great Vibes", cursive';
+            if (font.includes('montserrat')) return 'Montserrat, Arial, sans-serif';
+            if (font.includes('centurygothic')) return '"Century Gothic", Arial, sans-serif';
+            if (font.includes('constantia')) return 'Constantia, Georgia, serif';
+            if (font.includes('baskervville')) return 'Baskervville, Baskerville, Georgia, serif';
+            if (font.includes('baskoldface')) return '"Baskerville Old Face", Baskerville, Georgia, serif';
+            if (font.includes('baskerville')) return 'Baskerville, Georgia, serif';
+            if (font.includes('mongolianbaiti')) return '"Mongolian Baiti", serif';
+            if (font.includes('amalficoast')) return '"Amalfi Coast", cursive';
+            if (font.includes('berastagi')) return '"Berastagi DEMO", cursive';
+            if (font.includes('breathingpersonaluseonly')) return '"Breathing Personal Use Only", "Breathing", cursive';
+            if (font.includes('breathing')) return 'Breathing, cursive';
+            if (font.includes('belladonia')) return 'Belladonia, cursive';
+            if (font.includes('chopinscript')) return '"Chopin Script", cursive';
+            if (font.includes('heartway')) return 'Heartway, cursive';
+            if (font.includes('momshand')) return '"Moms Hand", cursive';
+            if (font.includes('santillanadaughter')) return '"Santillana Daughter", cursive';
+            if (font.includes('specialnight')) return '"Special Night Demo", cursive';
+            if (font.includes('myriadpro')) return '"Myriad Pro", Arial, sans-serif';
+
+            return 'Georgia, serif';
+        }
+
+        function masterFontWeight(fontName) {
+            const font = String(fontName || '').toLowerCase();
+
+            if (font.includes('black')) return '900';
+            if (font.includes('semibold') || font.includes('demibold')) return '600';
+            if (font.includes('bold')) return '700';
+            if (font.includes('medium')) return '500';
+            if (font.includes('light')) return '300';
+
+            return '400';
+        }
+
+        function masterAlignment(alignment) {
+            const value = String(alignment || '').toLowerCase();
+
+            if (value.includes('left')) return 'left';
+            if (value.includes('right')) return 'right';
+
+            return 'center';
+        }
+
+        function masterFieldWidth(field, metadata) {
+            const sourceWidth = Math.max(1, field.right - field.left);
+            const longNameFields = ['groom_name', 'bride_name', 'groom_display', 'bride_display', 'father_name', 'mother_name'];
+            const contactFields = ['contact_1_name', 'contact_1_phone', 'contact_2_name', 'contact_2_phone', 'contact_3_name', 'contact_3_phone'];
+
+            if (field.textType && field.textType.includes('PARAGRAPH')) {
+                const paragraphWidth = Number(field.boxWidth) * Number(metadata.resolution || 300) / 72;
+                return Math.min(metadata.width * 0.55, Math.max(sourceWidth, paragraphWidth || sourceWidth));
+            }
+
+            if (longNameFields.includes(field.field)) return metadata.width * 0.8;
+            if (field.field === 'event_date') return metadata.width * 0.72;
+            if (contactFields.includes(field.field)) return Math.min(metadata.width * 0.22, Math.max(sourceWidth * 1.5, metadata.width * 0.15));
+            if (field.field === 'meal_time' || field.field === 'bersanding_time') return Math.min(metadata.width * 0.42, Math.max(sourceWidth * 1.5, metadata.width * 0.24));
+
+            return Math.min(metadata.width * 0.7, Math.max(sourceWidth * 1.45, metadata.width * 0.18));
+        }
+
+        function renderMasterTextLayers(card, metadata) {
+            const overlay = card.querySelector('[data-preview-master-overlays]');
+            if (!overlay) return;
+
+            overlay.replaceChildren();
+            const svgNamespace = 'http://www.w3.org/2000/svg';
+            const designWidth = Number(metadata.width || 1);
+            const designHeight = Number(metadata.height || 1);
+            const pointLayerSvg = document.createElementNS(svgNamespace, 'svg');
+
+            pointLayerSvg.classList.add('master-card-point-layers');
+            pointLayerSvg.setAttribute('viewBox', '0 0 ' + designWidth + ' ' + designHeight);
+            pointLayerSvg.setAttribute('preserveAspectRatio', 'none');
+            pointLayerSvg.setAttribute('aria-hidden', 'true');
+            pointLayerSvg.style.position = 'absolute';
+            pointLayerSvg.style.inset = '0';
+            pointLayerSvg.style.width = '100%';
+            pointLayerSvg.style.height = '100%';
+            pointLayerSvg.style.overflow = 'hidden';
+            overlay.appendChild(pointLayerSvg);
+
+            (metadata.fields || []).forEach(function (field) {
+                const isParagraph = String(field.textType || '').includes('PARAGRAPH');
+                const element = document.createElement(isParagraph ? 'div' : 'text');
+                const alignment = masterAlignment(field.alignment);
+                const fontSizePt = Number(field.fontSizePt || 0);
+                const resolution = Number(metadata.resolution || 300);
+                const fontSizePx = fontSizePt * resolution / 72;
+                const leadingPt = Number(field.leadingPt || 0);
+                const leadingRatio = fontSizePt > 0 ? leadingPt / fontSizePt : 0;
+                const baseFontCqw = fontSizePx / designWidth * 100;
+                const width = masterFieldWidth(field, metadata);
+                const color = field.color
+                    ? 'rgb(' + [field.color.red, field.color.green, field.color.blue].map(function (channel) {
+                        return Math.max(0, Math.min(255, Math.round(Number(channel) || 0)));
+                    }).join(', ') + ')'
+                    : '#111111';
+
+                if (isParagraph) {
+                    element.className = 'master-preview-text';
+                    element.dataset.masterPreviewField = field.field;
+                    element.dataset.masterTextType = 'paragraph';
+                    element.dataset.masterAlign = alignment;
+                    element.dataset.masterBaseFontCqw = String(baseFontCqw);
+                    element.style.left = (Number(field.x) / designWidth * 100) + '%';
+                    element.style.top = (Number(field.y) / designHeight * 100) + '%';
+                    element.style.width = (width / designWidth * 100) + '%';
+                    element.style.fontSize = baseFontCqw + 'cqw';
+                    element.style.fontFamily = masterFontFamily(field.font);
+                    element.style.fontWeight = masterFontWeight(field.font);
+                    element.style.fontStyle = String(field.font || '').toLowerCase().includes('italic') ? 'italic' : 'normal';
+                    element.style.lineHeight = leadingRatio >= 0.8 && leadingRatio <= 2.5 ? String(leadingRatio) : '1.15';
+                    element.style.letterSpacing = (Number(field.tracking || 0) / 1000) + 'em';
+                    element.style.color = color;
+                    const remainingHeight = Math.max(48, designHeight - Number(field.y) - 24);
+                    element.style.maxHeight = (remainingHeight / Number(metadata.height || 1) * 100) + '%';
+                    overlay.appendChild(element);
+                    return;
+                }
+
+                element.classList.add('master-card-point-text');
+                element.setAttribute('data-master-preview-field', field.field);
+                element.dataset.masterBaseFontPx = String(fontSizePx);
+                element.dataset.masterAvailableWidth = String(width);
+                element.setAttribute('x', String(Number(field.x)));
+                element.setAttribute('y', String(Number(field.y)));
+                element.setAttribute('text-anchor', alignment === 'left' ? 'start' : alignment === 'right' ? 'end' : 'middle');
+                element.setAttribute('dominant-baseline', 'alphabetic');
+                element.style.fontFamily = masterFontFamily(field.font);
+                element.style.fontSize = fontSizePx + 'px';
+                element.style.fontWeight = masterFontWeight(field.font);
+                element.style.fontStyle = String(field.font || '').toLowerCase().includes('italic') ? 'italic' : 'normal';
+                element.style.letterSpacing = (Number(field.tracking || 0) / 1000) + 'em';
+                element.style.fill = color;
+                pointLayerSvg.appendChild(element);
+            });
+        }
+
+        function fitMasterText(card) {
+            if (!card || !card.clientWidth) return;
+
+            card.querySelectorAll('.master-card-point-text').forEach(function (element) {
+                const baseFontSize = Number(element.dataset.masterBaseFontPx || 0);
+                const availableWidth = Number(element.dataset.masterAvailableWidth || 0);
+                element.style.fontSize = baseFontSize + 'px';
+                element.removeAttribute('textLength');
+                element.removeAttribute('lengthAdjust');
+
+                if (!availableWidth || !element.getComputedTextLength) return;
+
+                let textWidth = element.getComputedTextLength();
+                if (textWidth > availableWidth) {
+                    element.style.fontSize = Math.max(5, baseFontSize * availableWidth / textWidth) + 'px';
+                    textWidth = element.getComputedTextLength();
+
+                    if (textWidth > availableWidth + 1) {
+                        element.setAttribute('textLength', String(availableWidth));
+                        element.setAttribute('lengthAdjust', 'spacingAndGlyphs');
+                    }
+                }
+            });
+
+            card.querySelectorAll('.master-preview-text').forEach(function (element) {
+                const baseFontCqw = Number(element.dataset.masterBaseFontCqw || 0);
+                element.style.fontSize = baseFontCqw + 'cqw';
+
+                if (element.scrollHeight > element.clientHeight && element.clientHeight > 0) {
+                    const currentFontSize = parseFloat(window.getComputedStyle(element).fontSize);
+                    element.style.fontSize = Math.max(5, currentFontSize * element.clientHeight / element.scrollHeight) + 'px';
+                }
+            });
+        }
+
+        function loadMasterPreview(card, code, face) {
+            const base = preview.dataset.previewMasterBase;
+            const key = code + '-' + face;
+            const requestKey = key;
+            const imageUrl = base + '/' + key + '.webp';
+            const metadataUrl = base + '/' + key + '.json';
+            const image = card.querySelector('[data-preview-master-image]');
+            const overlay = card.querySelector('[data-preview-master-overlays]');
+
+            card.dataset.previewRequestKey = requestKey;
+            if (!masterPreviewMetadata.has(key)) {
+                const request = fetch(metadataUrl).then(function (response) {
+                    if (!response.ok) throw new Error('MASTER preview metadata not found');
+                    return response.json();
+                });
+                masterPreviewMetadata.set(key, request);
+                request.catch(function () { masterPreviewMetadata.delete(key); });
+            }
+
+            const imageReady = new Promise(function (resolve, reject) {
+                const probe = new Image();
+                probe.onload = function () { resolve(imageUrl); };
+                probe.onerror = reject;
+                probe.src = imageUrl;
+            });
+
+            Promise.all([masterPreviewMetadata.get(key), imageReady]).then(function (results) {
+                if (card.dataset.previewRequestKey !== requestKey || card.dataset.previewDesignCode !== code) return;
+
+                image.src = results[1];
+                image.alt = 'Wedding card design ' + code + ', ' + face;
+                image.hidden = false;
+                renderMasterTextLayers(card, results[0]);
+                card.classList.add('wedding-card--master');
+                card.dataset.previewLoadedCode = requestKey;
+                syncPreviewScope(card.closest('[data-card-preview]'), card.closest('[data-card-preview]').dataset.cardPreview, true);
+                fitMasterText(card);
+            }).catch(function () {
+                if (card.dataset.previewRequestKey !== requestKey) return;
+
+                card.classList.remove('wedding-card--master');
+                image.hidden = true;
+                overlay.replaceChildren();
+                card.dataset.previewLoadedCode = '';
+            });
+        }
+
+        function syncMasterArtwork(scope, side) {
+            scope.querySelectorAll('[data-preview-design-face]').forEach(function (card) {
+                const control = field('sides[' + side + '][design][design_code]');
+                const code = String(control && control.value ? control.value : card.dataset.previewDesignCode || '').trim().toUpperCase();
+                const face = card.dataset.previewDesignFace;
+                const requestKey = code + '-' + face;
+                const image = card.querySelector('[data-preview-master-image]');
+
+                card.dataset.previewDesignCode = code;
+                if (!/^CK[A-Z]-\d{3}$/.test(code)) {
+                    card.dataset.previewRequestKey = '';
+                    card.dataset.previewLoadedCode = '';
+                    card.classList.remove('wedding-card--master');
+                    image.hidden = true;
+                    card.querySelector('[data-preview-master-overlays]').replaceChildren();
+                    return;
+                }
+
+                if (card.dataset.previewLoadedCode === requestKey || card.dataset.previewRequestKey === requestKey) return;
+                loadMasterPreview(card, code, face);
+            });
+        }
+
         function formatTime12Hour(raw) {
             const value = String(raw || '').trim();
             const match = value.match(/^(\d{1,2}):(\d{2})(?::\d{2})?$/);
@@ -1760,6 +2015,35 @@ document.addEventListener('DOMContentLoaded', function () {
                 month: 'long',
                 year: 'numeric'
             }).format(date);
+        }
+
+        function masterDateParts(raw) {
+            const monthNames = ['JANUARI', 'FEBRUARI', 'MAC', 'APRIL', 'MEI', 'JUN', 'JULAI', 'OGOS', 'SEPTEMBER', 'OKTOBER', 'NOVEMBER', 'DISEMBER'];
+            const date = raw ? new Date(raw + 'T00:00:00') : null;
+
+            if (!date || Number.isNaN(date.getTime())) {
+                return { full: 'TARIKH', day: 'TARIKH', monthYear: 'BULAN TAHUN' };
+            }
+
+            const day = String(date.getDate());
+            const month = monthNames[date.getMonth()];
+            const year = String(date.getFullYear());
+
+            return { full: day + ' ' + month + ' ' + year, day: day, monthYear: month + ' ' + year };
+        }
+
+        function formatMasterTime(raw) {
+            const time = String(raw || '').trim();
+            const match = time.match(/^(\d{1,2}):(\d{2})/);
+
+            if (!match || /\b(?:AM|PM)\b/i.test(time)) return time || '-';
+
+            const hour = Number(match[1]);
+            const minute = match[2];
+            const suffix = hour >= 12 ? 'PM' : 'AM';
+            const displayHour = hour % 12 || 12;
+
+            return displayHour + ':' + minute + ' ' + suffix;
         }
 
         function formatBackCardMonthYear(date) {
@@ -1934,7 +2218,7 @@ document.addEventListener('DOMContentLoaded', function () {
             }
         }
 
-        function syncPreviewScope(scope, side) {
+        function syncPreviewScope(scope, side, skipMasterArtwork) {
             if (!scope) {
                 return;
             }
@@ -1985,6 +2269,31 @@ document.addEventListener('DOMContentLoaded', function () {
                 setText(scope, 'contact_' + number + '_phone', value(contactPrefix + '[contact_phone]', '-'));
             }
 
+            const masterDate = masterDateParts(rawEventDate);
+            setMasterText(scope, 'groom_name', groomName);
+            setMasterText(scope, 'bride_name', brideName);
+            setMasterText(scope, 'groom_display', groomDisplay);
+            setMasterText(scope, 'bride_display', brideDisplay);
+            setMasterText(scope, 'father_name', value(prefix + '[parents][father_name]', 'NAMA BAPA'));
+            setMasterText(scope, 'mother_name', value(prefix + '[parents][mother_name]', 'NAMA IBU'));
+            setMasterText(scope, 'day_name', eventDay ? eventDay.toUpperCase() : 'HARI');
+            setMasterText(scope, 'event_date', masterDate.full);
+            setMasterText(scope, 'event_day', masterDate.day);
+            setMasterText(scope, 'month_year', masterDate.monthYear);
+            setMasterText(scope, 'hijri_date', value(prefix + '[event][hijri_date]', '').toUpperCase());
+            const masterMealStart = rawMealStart ? formatMasterTime(rawMealStart) : '';
+            const masterMealEnd = rawMealEnd ? formatMasterTime(rawMealEnd) : '';
+            setMasterText(scope, 'meal_time', masterMealStart && masterMealEnd ? masterMealStart + ' - ' + masterMealEnd : (masterMealStart || '-'));
+            const rawBersandingTime = value(prefix + '[event][bersanding_time]', '');
+            setMasterText(scope, 'bersanding_time', rawBersandingTime ? formatMasterTime(rawBersandingTime) : '-');
+            setMasterText(scope, 'full_address', value(prefix + '[event][full_address]', 'ALAMAT MAJLIS'));
+
+            for (let number = 1; number <= 3; number += 1) {
+                const contactPrefix = prefix + '[event][contacts][' + number + ']';
+                setMasterText(scope, 'contact_' + number + '_name', value(contactPrefix + '[contact_name]', 'NAMA ' + number));
+                setMasterText(scope, 'contact_' + number + '_phone', value(contactPrefix + '[contact_phone]', '-'));
+            }
+
             const theme = value(prefix + '[design][theme]', 'songket').toLowerCase();
             const designCode = value(prefix + '[design][design_code]', '');
             scope.querySelectorAll('[data-live-product-theme], .wedding-card-front').forEach(function (item) {
@@ -2020,6 +2329,11 @@ document.addEventListener('DOMContentLoaded', function () {
                     }) || '';
                 });
             });
+
+            if (!skipMasterArtwork) {
+                syncMasterArtwork(scope, side);
+            }
+            scope.querySelectorAll('[data-preview-design-face]').forEach(fitMasterText);
         }
 
         function syncCard(side) {
@@ -2046,6 +2360,9 @@ document.addEventListener('DOMContentLoaded', function () {
                     tab.dataset.previewFoldedSide === activeSide
                         && tab.dataset.previewFoldedFace === activeFace
                 );
+            });
+            window.requestAnimationFrame(function () {
+                preview.querySelectorAll('.wedding-card--master').forEach(fitMasterText);
             });
         }
 
@@ -2253,6 +2570,9 @@ document.addEventListener('DOMContentLoaded', function () {
 
         preview.querySelectorAll('[data-card-preview]').forEach(function (card) {
             syncCard(card.dataset.cardPreview);
+        });
+        window.addEventListener('resize', function () {
+            preview.querySelectorAll('.wedding-card--master').forEach(fitMasterText);
         });
         updatePackageFormatPreview();
         updatePortraitImageFields();
