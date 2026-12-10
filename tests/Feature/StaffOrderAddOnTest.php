@@ -173,7 +173,7 @@ class StaffOrderAddOnTest extends TestCase
         $this->actingAs($cs, 'staff');
         $this->add($order)->assertSessionHasNoErrors();
         config([
-            'app.url' => 'https://167.71.196.30', 'services.billplz.enabled' => true,
+            'app.url' => 'https://order.kingkadkahwin.com', 'services.billplz.enabled' => true,
             'services.billplz.secret_key' => 'test-secret', 'services.billplz.collection_id' => 'test-collection',
             'services.billplz.base_url' => 'https://www.billplz-sandbox.com/api',
         ]);

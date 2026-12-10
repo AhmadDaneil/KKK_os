@@ -31,6 +31,7 @@ use App\Http\Controllers\DevPackingJobController;
 use App\Http\Controllers\DevPrintJobController;
 use App\Http\Controllers\PublicCalendarController;
 use App\Http\Controllers\PublicOrderController;
+use App\Http\Controllers\ShortCustomerOrderLinkController;
 use App\Http\Controllers\Staff\StaffArtworkProofController;
 use App\Http\Controllers\Staff\StaffAuthController;
 use App\Http\Controllers\Staff\StaffBalancePaymentController;
@@ -116,6 +117,16 @@ Route::get('/semak-progress', [PublicOrderController::class, 'progress'])
 Route::post('/semak-progress', [PublicOrderController::class, 'lookupProgress'])
     ->middleware('throttle:10,1')
     ->name('public.orders.progress.lookup');
+
+Route::get('/p/{reference}', [ShortCustomerOrderLinkController::class, 'progress'])
+    ->where('reference', '[A-Za-z]{2,3}[0-9]{6}-[0-9]{3}')
+    ->middleware('throttle:60,1')
+    ->name('orders.short-progress');
+
+Route::get('/f/{token}', [ShortCustomerOrderLinkController::class, 'form'])
+    ->where('token', '[A-Za-z0-9]{40,64}')
+    ->middleware('throttle:30,1')
+    ->name('orders.short-form');
 
 Route::post('/order/{orderId}/balance-receipt', [CustomerBalanceReceiptController::class, 'store'])
     ->middleware('throttle:10,1')

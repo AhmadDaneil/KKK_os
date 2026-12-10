@@ -20,7 +20,7 @@ class BillplzBalancePaymentTest extends TestCase
     {
         parent::setUp();
 
-        config()->set('app.url', 'https://167.71.196.30');
+        config()->set('app.url', 'https://order.kingkadkahwin.com');
         config()->set('services.billplz.enabled', true);
         config()->set('services.billplz.secret_key', 'billplz-sandbox-secret');
         config()->set('services.billplz.base_url', 'https://www.billplz-sandbox.com/api');
@@ -44,8 +44,8 @@ class BillplzBalancePaymentTest extends TestCase
         Http::assertSent(fn (ClientRequest $request): bool => (int) $request->data()['amount'] === 25000
             && $request->data()['collection_id'] === 'sandbox-collection-001'
             && $request->data()['reference_1'] === $order->order_id);
-        Http::assertSent(fn (ClientRequest $request): bool => $request->data()['callback_url'] === 'https://167.71.196.30'.route('api.billplz.callback', [], false));
-        Http::assertSent(fn (ClientRequest $request): bool => $request->data()['redirect_url'] === 'https://167.71.196.30'.route('payments.balance.return', ['reference' => PaymentTransaction::query()
+        Http::assertSent(fn (ClientRequest $request): bool => $request->data()['callback_url'] === 'https://order.kingkadkahwin.com'.route('api.billplz.callback', [], false));
+        Http::assertSent(fn (ClientRequest $request): bool => $request->data()['redirect_url'] === 'https://order.kingkadkahwin.com'.route('payments.balance.return', ['reference' => PaymentTransaction::query()
             ->where('order_id', $order->id)
             ->where('payment_type', 'BALANCE')
             ->value('public_reference')], false));
@@ -79,7 +79,7 @@ class BillplzBalancePaymentTest extends TestCase
             ->firstOrFail();
 
         Http::assertSent(fn (ClientRequest $request): bool => (int) $request->data()['amount'] === 40000
-            && $request->data()['redirect_url'] === 'https://167.71.196.30'.route('payments.balance.return', [
+            && $request->data()['redirect_url'] === 'https://order.kingkadkahwin.com'.route('payments.balance.return', [
                 'reference' => $payment->public_reference,
             ], false));
 

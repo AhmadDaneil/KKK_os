@@ -167,7 +167,7 @@ class CustomerThankYouPageTest extends TestCase
         $this->establishCustomerSession($order);
 
         config()->set('services.billplz.enabled', true);
-        config()->set('app.url', 'https://167.71.196.30');
+        config()->set('app.url', 'https://order.kingkadkahwin.com');
         config()->set('services.billplz.secret_key', 'sandbox-secret');
         config()->set('services.billplz.base_url', 'https://www.billplz-sandbox.com/api');
         config()->set('services.billplz.collection_id', 'sandbox-collection');
