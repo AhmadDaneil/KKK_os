@@ -2983,7 +2983,9 @@ document.addEventListener('DOMContentLoaded', function () {
                 return;
             }
             document.querySelectorAll('.live-product--banner, .wedding-card-front, .wedding-card-back, .live-product--sticker, .live-product--arrow, .live-product--hanger, .live-product--banting').forEach(function (banner) {
-                if (banner.getBoundingClientRect().width === 0) {
+                if (banner.getBoundingClientRect().width === 0
+                    || banner.classList.contains('wedding-card-front')
+                    || banner.classList.contains('wedding-card-back')) {
                     return;
                 }
                 const isCardFace = banner.classList.contains('wedding-card-front')
