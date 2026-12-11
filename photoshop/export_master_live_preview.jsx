@@ -178,6 +178,27 @@ function saveText(file, contents) {
     file.close();
 }
 
+function findLayerByNormalizedName(container, expectedName) {
+    for (var index = 0; index < container.layers.length; index++) {
+        var layer = container.layers[index];
+        if (normalizedName(layer.name) === expectedName) {
+            return layer;
+        }
+        if (layer.typename === "LayerSet") {
+            var nestedLayer = findLayerByNormalizedName(layer, expectedName);
+            if (nestedLayer) {
+                return nestedLayer;
+            }
+        }
+    }
+    return null;
+}
+
+function qrLocationMetadata(document) {
+    var layer = findLayerByNormalizedName(document, "qrlocation");
+    return layer ? boundsInPixels(layer) : null;
+}
+
 function exportCard(sourceFile, designOnlyFile, code, theme, face) {
     var sourceDocument = null;
     var artworkDocument = null;
@@ -192,6 +213,10 @@ function exportCard(sourceFile, designOnlyFile, code, theme, face) {
             resolution: sourceDocument.resolution,
             fields: []
         };
+
+        if (face === "back") {
+            metadata.qr = qrLocationMetadata(sourceDocument);
+        }
 
         collectDynamicText(sourceDocument, metadata.fields);
         sourceDocument.close(SaveOptions.DONOTSAVECHANGES);

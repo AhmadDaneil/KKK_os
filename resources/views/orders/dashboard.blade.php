@@ -1675,7 +1675,7 @@ document.addEventListener('DOMContentLoaded', function () {
                 }
 
                 const qr = window.qrcode(0, 'M');
-                qr.addData(mapUrl, 'Byte');
+                qr.addData(parsedUrl.href, 'Byte');
                 qr.make();
 
                 const dataUrl = qr.createDataURL(4, 16);
@@ -1692,7 +1692,7 @@ document.addEventListener('DOMContentLoaded', function () {
         }
 
         function syncLocationQr(scope, mapUrl) {
-            const qrImages = scope.querySelectorAll('[data-preview-map-qr]');
+            const qrImages = scope.querySelectorAll('[data-preview-map-qr], [data-master-preview-map-qr]');
             if (!qrImages.length) {
                 return;
             }
@@ -1899,6 +1899,23 @@ document.addEventListener('DOMContentLoaded', function () {
                 const fontSize = Number(field.fontSizePt || 0) * resolution / 72 / designWidth * 100;
                 return Math.max(size, sourceSize, fontSize);
             }, 0);
+            const qrBounds = metadata.face === 'back' ? metadata.qr : null;
+            if (qrBounds) {
+                const qrWidth = Number(qrBounds.right) - Number(qrBounds.left);
+                const qrHeight = Number(qrBounds.bottom) - Number(qrBounds.top);
+                if (qrWidth > 0 && qrHeight > 0) {
+                    const qrImage = document.createElement('img');
+                    qrImage.className = 'master-preview-qr';
+                    qrImage.dataset.masterPreviewMapQr = '';
+                    qrImage.alt = 'QR code for the wedding venue Google Maps location';
+                    qrImage.hidden = true;
+                    qrImage.style.left = (Number(qrBounds.left) / designWidth * 100) + '%';
+                    qrImage.style.top = (Number(qrBounds.top) / designHeight * 100) + '%';
+                    qrImage.style.width = (qrWidth / designWidth * 100) + '%';
+                    qrImage.style.height = (qrHeight / designHeight * 100) + '%';
+                    overlay.appendChild(qrImage);
+                }
+            }
 
             (metadata.fields || []).forEach(function (field) {
                 const isParagraph = String(field.textType || '').includes('PARAGRAPH');

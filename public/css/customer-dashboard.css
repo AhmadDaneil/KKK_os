@@ -1402,6 +1402,20 @@ button {
     pointer-events: none;
 }
 
+.master-preview-qr {
+    position: absolute;
+    z-index: 1;
+    display: block;
+    max-width: none;
+    background: #fff;
+    object-fit: contain;
+    image-rendering: pixelated;
+}
+
+.master-preview-qr[hidden] {
+    display: none !important;
+}
+
 .wedding-card--master > :not(.master-card-artwork):not(.master-card-overlays):not([data-preview-zoom-trigger]) {
     display: none !important;
 }
