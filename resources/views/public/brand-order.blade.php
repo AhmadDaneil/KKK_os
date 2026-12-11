@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" class="brand-customer-page">
+<html lang="{{ $brand === 'royalicious' ? 'ms' : 'en' }}" class="brand-customer-page">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -8,22 +8,28 @@
     <link rel="stylesheet" href="{{ asset('css/customer-theme.css') }}?v={{ filemtime(public_path('css/customer-theme.css')) }}">
     <link rel="stylesheet" href="{{ asset('css/customer-service.css') }}?v={{ filemtime(public_path('css/customer-service.css')) }}">
     <link rel="stylesheet" href="{{ asset('css/customer-brand.css') }}?v={{ filemtime(public_path('css/customer-brand.css')) }}">
+    @if ($brand === 'royalicious')
+        <link rel="stylesheet" href="{{ asset('css/royalicious-order.css') }}?v={{ filemtime(public_path('css/royalicious-order.css')) }}">
+    @endif
 </head>
-<body class="utility-page brand-start-order">
-    <header class="site-header compact-header">
+<body class="utility-page brand-start-order{{ $brand === 'royalicious' ? ' brand-order-royalicious' : '' }}">
+    <header class="site-header compact-header{{ $brand === 'royalicious' ? ' royalicious-order-header' : '' }}">
         <a class="brand" href="{{ route('home', ['brand' => $brand]) }}">
             @if ($brand === 'royalicious')
-                <img class="royalicious-booking-logo" src="{{ asset('images/brands/royalicious-logo.png') }}" alt="Royalicious — A Gift to Remember" width="120" height="120">
+                <img class="brand-logo-image" src="{{ asset('images/brands/royalicious-logo.png') }}" alt="" width="62" height="62" decoding="async"><span><b>Royalicious</b></span>
             @else
                 <span><b>{{ $brandName }}</b><small>Beautiful cards, meaningful memories</small></span>
             @endif
         </a>
         <nav aria-label="Order page navigation">
-            <a class="header-link nav-progress" href="{{ route('home', ['brand' => $brand]) }}">← Back to home</a>
+            <a class="header-link nav-progress" href="{{ route('home', ['brand' => $brand]) }}">← {{ $brand === 'royalicious' ? 'Kembali ke laman utama' : 'Back to home' }}</a>
         </nav>
     </header>
 
-    <main class="form-page">
+    <main class="{{ $brand === 'royalicious' ? 'royalicious-order-page' : 'form-page' }}">
+        @if ($brand === 'royalicious')
+            @include('public.partials.royalicious-booking-intro')
+        @else
         <section class="form-intro">
             <p class="eyebrow">{{ $brandName }}</p>
             <h1>{{ $quantityStep ? 'Choose card quantity' : 'Place your order' }}</h1>
@@ -36,25 +42,26 @@
             </div>
             @endif
         </section>
+        @endif
 
-        <form class="public-form" method="POST" action="{{ route($quantityStep ? 'public.orders.brand-booking.checkout' : 'public.orders.brand-booking.store', ['brand' => $brand]) }}">
+        <form class="public-form{{ $brand === 'royalicious' ? ' royalicious-form-card' : '' }}" method="POST" action="{{ route($quantityStep ? 'public.orders.brand-booking.checkout' : 'public.orders.brand-booking.store', ['brand' => $brand]) }}">
             @csrf
-            <p class="field-help"><span class="required-marker" aria-hidden="true">*</span> Fields marked * must be completed.</p>
+            <p class="field-help"><span class="required-marker" aria-hidden="true">*</span> {{ $brand === 'royalicious' ? 'Medan bertanda * wajib diisi.' : 'Fields marked * must be completed.' }}</p>
             @if ($errors->any())
                 <div class="form-alert" role="alert">Please review the information below.</div>
             @endif
 
             @unless ($quantityStep)
             <fieldset>
-                <legend>Number of packages <span class="required-marker" aria-hidden="true">*</span></legend>
+                <legend>{{ $brand === 'royalicious' ? 'Bilangan pakej' : 'Number of packages' }} <span class="required-marker" aria-hidden="true">*</span></legend>
                 <div class="choice-grid">
                     <label class="choice-card">
                         <input type="radio" name="package_count" value="1" @checked(old('package_count', '1') == '1')>
-                        <span><b>One package</b><small>Choose one side</small></span>
+                        <span><b>{{ $brand === 'royalicious' ? 'Satu pakej' : 'One package' }}</b><small>{{ $brand === 'royalicious' ? 'Pilih satu pihak' : 'Choose one side' }}</small></span>
                     </label>
                     <label class="choice-card">
                         <input type="radio" name="package_count" value="2" @checked(old('package_count') == '2')>
-                        <span><b>Two packages</b><small>For both sides</small></span>
+                        <span><b>{{ $brand === 'royalicious' ? 'Dua pakej' : 'Two packages' }}</b><small>{{ $brand === 'royalicious' ? 'Untuk kedua-dua pihak' : 'For both sides' }}</small></span>
                     </label>
                 </div>
                 @error('package_count')<p class="field-error">{{ $message }}</p>@enderror
@@ -169,6 +176,9 @@
             @endunless
 
             @error('payment')<p class="field-error" role="alert">{{ $message }}</p>@enderror
+            @if ($brand === 'royalicious' && $isSandbox)
+                <div class="royalicious-sandbox-note" role="note"><strong>Persekitaran bayaran percubaan</strong><span>Bayaran pada halaman ini diproses melalui Billplz Sandbox.</span></div>
+            @endif
             <button class="button button-primary submit-button" type="submit" data-booking-submit>
                 @if ($quantityStep)
                     {{ $brand === 'royalicious' && $bookingDetails['payment_plan'] === 'FULL' ? 'Pay & Create Order →' : 'Continue to payment →' }}
