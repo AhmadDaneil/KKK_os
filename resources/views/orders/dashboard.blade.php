@@ -1889,6 +1889,7 @@ document.addEventListener('DOMContentLoaded', function () {
             const coupleNameFields = (metadata.fields || []).filter(function (field) {
                 return coupleNameFieldKeys.includes(field.field);
             });
+            const coupleNameSizeScale = designCode === 'CKC-004' && metadata.face === 'front' ? 0.72 : 1;
             const sharedCoupleNameSizeCqw = coupleNameFields.reduce(function (size, field) {
                 const mappedSize = masterCoupleNameFontSizeCqw(card, field.field);
                 if (mappedSize) return Math.max(size, mappedSize);
@@ -1898,7 +1899,7 @@ document.addEventListener('DOMContentLoaded', function () {
                 const sourceSize = sourceHeight > 0 ? sourceHeight * fallbackScale / designWidth * 100 : 0;
                 const fontSize = Number(field.fontSizePt || 0) * resolution / 72 / designWidth * 100;
                 return Math.max(size, sourceSize, fontSize);
-            }, 0);
+            }, 0) * coupleNameSizeScale;
             const qrBounds = metadata.face === 'back' ? metadata.qr : null;
             if (qrBounds) {
                 const qrWidth = Number(qrBounds.right) - Number(qrBounds.left);
