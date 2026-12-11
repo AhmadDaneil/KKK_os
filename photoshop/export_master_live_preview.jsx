@@ -1,9 +1,10 @@
 #target photoshop
 
-/* Export card artwork backgrounds and text coordinates from MASTER PSD files. */
+/* Export artwork from DESIGN ONLY and customer text positions from MASTER PSD files. */
 app.displayDialogs = DialogModes.NO;
 
 var MASTER_ROOT = new Folder("\\\\KINGAi\\KAD KAHWIN\\MASTER");
+var DESIGN_ONLY_ROOT = new Folder("\\\\KINGAi\\KAD KAHWIN\\CARD DESIGN ONLY (NO DETAILS)");
 var SCRIPT_FILE = new File($.fileName);
 var PROJECT_ROOT = SCRIPT_FILE.parent.parent;
 var OUTPUT_ROOT = new Folder(PROJECT_ROOT.fsName + "/public/images/card-previews");
@@ -177,26 +178,39 @@ function saveText(file, contents) {
     file.close();
 }
 
-function exportCard(sourceFile, code, theme, face) {
-    var document = null;
+function exportCard(sourceFile, designOnlyFile, code, theme, face) {
+    var sourceDocument = null;
+    var artworkDocument = null;
     try {
-        document = app.open(sourceFile);
+        sourceDocument = app.open(sourceFile);
         var metadata = {
             designCode: code,
             theme: theme,
             face: face,
-            width: document.width.as("px"),
-            height: document.height.as("px"),
-            resolution: document.resolution,
+            width: sourceDocument.width.as("px"),
+            height: sourceDocument.height.as("px"),
+            resolution: sourceDocument.resolution,
             fields: []
         };
 
-        collectDynamicText(document, metadata.fields);
-        if (document.mode !== DocumentMode.RGB) {
-            document.changeMode(ChangeMode.RGB);
+        collectDynamicText(sourceDocument, metadata.fields);
+        sourceDocument.close(SaveOptions.DONOTSAVECHANGES);
+        sourceDocument = null;
+
+        artworkDocument = app.open(designOnlyFile);
+        collectDynamicText(artworkDocument, []);
+        var artworkWidth = artworkDocument.width.as("px");
+        var artworkHeight = artworkDocument.height.as("px");
+        if (artworkWidth !== metadata.width || artworkHeight !== metadata.height) {
+            logFile.writeln("RESIZE TEMPLATE " + code + "-" + face + " from=" + artworkWidth + "x" + artworkHeight + " to=" + metadata.width + "x" + metadata.height);
+            artworkDocument.resizeImage(UnitValue(metadata.width, "px"), UnitValue(metadata.height, "px"), metadata.resolution, ResampleMethod.BICUBICSHARPER);
         }
-        if (document.width.as("px") > OUTPUT_WIDTH) {
-            document.resizeImage(UnitValue(OUTPUT_WIDTH, "px"), undefined, undefined, ResampleMethod.BICUBICSHARPER);
+
+        if (artworkDocument.mode !== DocumentMode.RGB) {
+            artworkDocument.changeMode(ChangeMode.RGB);
+        }
+        if (artworkDocument.width.as("px") > OUTPUT_WIDTH) {
+            artworkDocument.resizeImage(UnitValue(OUTPUT_WIDTH, "px"), undefined, undefined, ResampleMethod.BICUBICSHARPER);
         }
 
         var outputStem = code + "-" + face;
@@ -204,17 +218,24 @@ function exportCard(sourceFile, code, theme, face) {
         jpegOptions.quality = JPEG_QUALITY;
         jpegOptions.embedColorProfile = true;
         jpegOptions.formatOptions = FormatOptions.STANDARDBASELINE;
-        document.saveAs(new File(OUTPUT_ROOT.fsName + "/" + outputStem + ".jpg"), jpegOptions, true, Extension.LOWERCASE);
+        artworkDocument.saveAs(new File(OUTPUT_ROOT.fsName + "/" + outputStem + ".jpg"), jpegOptions, true, Extension.LOWERCASE);
         saveText(new File(OUTPUT_ROOT.fsName + "/" + outputStem + ".json"), jsonValue(metadata));
-        logFile.writeln("OK " + outputStem + " fields=" + metadata.fields.length);
+        logFile.writeln("OK " + outputStem + " fields=" + metadata.fields.length + " template=" + designOnlyFile.name);
     } catch (error) {
         logFile.writeln("FAIL " + code + " " + face + " | " + error.message + " | line " + error.line);
     } finally {
-        if (document) {
+        if (artworkDocument) {
             try {
-                document.close(SaveOptions.DONOTSAVECHANGES);
-            } catch (closeError) {
-                logFile.writeln("CLOSE FAIL " + code + " " + face + " | " + closeError.message);
+                artworkDocument.close(SaveOptions.DONOTSAVECHANGES);
+            } catch (artworkCloseError) {
+                logFile.writeln("ARTWORK CLOSE FAIL " + code + " " + face + " | " + artworkCloseError.message);
+            }
+        }
+        if (sourceDocument) {
+            try {
+                sourceDocument.close(SaveOptions.DONOTSAVECHANGES);
+            } catch (sourceCloseError) {
+                logFile.writeln("SOURCE CLOSE FAIL " + code + " " + face + " | " + sourceCloseError.message);
             }
         }
     }
@@ -248,8 +269,20 @@ for (var themeIndex = 0; themeIndex < themeFolders.length; themeIndex++) {
             continue;
         }
 
-        exportCard(front, code, themeFolder.name.toUpperCase(), "front");
-        exportCard(back, code, themeFolder.name.toUpperCase(), "back");
+        var designOnlyFolder = new Folder(DESIGN_ONLY_ROOT.fsName + "/" + themeFolder.name + "/" + designFolder.name);
+        var designOnlyFront = designOnlyFolder.exists ? fileWithName(designOnlyFolder, "KAD DEPAN.psd") : null;
+        var designOnlyBack = designOnlyFolder.exists ? fileWithName(designOnlyFolder, "KAD BELAKANG.psd") : null;
+        if (!designOnlyFront) {
+            logFile.writeln("FALLBACK MASTER TEMPLATE " + code + " front");
+            designOnlyFront = front;
+        }
+        if (!designOnlyBack) {
+            logFile.writeln("FALLBACK MASTER TEMPLATE " + code + " back");
+            designOnlyBack = back;
+        }
+
+        exportCard(front, designOnlyFront, code, themeFolder.name.toUpperCase(), "front");
+        exportCard(back, designOnlyBack, code, themeFolder.name.toUpperCase(), "back");
         exportedDesigns++;
         if (exportedDesigns % 10 === 0) {
             logFile.writeln("PROGRESS designs=" + exportedDesigns);
