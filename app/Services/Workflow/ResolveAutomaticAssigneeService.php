@@ -10,7 +10,7 @@ class ResolveAutomaticAssigneeService
 {
     public function designLead(): User
     {
-        return $this->activeStaff(User::DESIGNER_ROLES)
+        return $this->activeStaff(User::ROLE_DESIGNER)
             ->orderBy('id')
             ->first()
             ?? throw new RuntimeException('Please activate at least one designer to receive automatically assigned design jobs.');
@@ -18,7 +18,7 @@ class ResolveAutomaticAssigneeService
 
     public function correctionDesigner(?int $previousDesignerId): User
     {
-        $backupDesigner = $this->activeStaff(User::DESIGNER_ROLES)
+        $backupDesigner = $this->activeStaff(User::ROLE_DESIGNER)
             ->when($previousDesignerId, fn ($query) => $query->where('id', '!=', $previousDesignerId))
             ->orderBy('id')
             ->first();

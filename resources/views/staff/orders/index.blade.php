@@ -20,6 +20,7 @@
     $isDesignerStaff = auth()->user()->hasStaffRole(\App\Models\User::ROLE_DESIGNER);
     $isDesignerQueue = ! $isAdminPortal && $isDesignerStaff && $workstream === 'design';
     $isProductionStaff = auth()->user()->hasStaffRole(\App\Models\User::ROLE_PRODUCTION);
+    $canBulkComplete = ! $isAdminPortal && in_array(auth()->user()->role, [\App\Models\User::ROLE_DESIGNER, \App\Models\User::ROLE_PRODUCTION], true);
     $showWorkDuration = $isAdminPortal || $isDesignerStaff || $isProductionStaff;
     $attentionLabels = [
         'pending_payment' => 'Pending Payments',
@@ -125,6 +126,10 @@
                 <div class="staff-alert staff-alert-error">{{ $errors->first('photoshop') }}</div>
             @endif
 
+            @if ($errors->has('orders'))
+                <div class="staff-alert staff-alert-error">{{ $errors->first('orders') }}</div>
+            @endif
+
             <div class="staff-page-header">
                 <div>
                     <a
@@ -190,6 +195,15 @@
                 @endif
             </div>
 
+            @if ($canBulkComplete)
+                <form id="staff-bulk-complete-form" class="staff-bulk-complete" method="POST" action="{{ route('staff.orders.bulk-complete') }}" data-bulk-complete data-bulk-refresh="staff-order-list,staff-order-pagination,staff-order-count" data-bulk-label="{{ auth()->user()->role === \App\Models\User::ROLE_DESIGNER ? 'design' : 'production' }}">
+                    @csrf
+                    <span data-bulk-count>0 orders selected</span>
+                    <button class="staff-button staff-button-primary" type="submit">Mark as done</button>
+                    <span class="staff-bulk-message" data-bulk-message role="status" aria-live="polite"></span>
+                </form>
+            @endif
+
             <div id="staff-order-list" class="staff-order-list">
                 @forelse ($orders as $order)
                     @php
@@ -221,6 +235,15 @@
                         $durationDays = $durationStartedAt
                             ? intdiv(max(0, now()->getTimestamp() - $durationStartedAt->getTimestamp()), 86400)
                             : null;
+                        $bulkEligible = false;
+                        if ($canBulkComplete && ! $order->isAssignmentLocked()) {
+                            $bulkJobs = auth()->user()->role === \App\Models\User::ROLE_DESIGNER ? $order->designJobs : $order->printJobs;
+                            $bulkJobStatus = auth()->user()->role === \App\Models\User::ROLE_DESIGNER ? 'DESIGN_IN_PROGRESS' : 'PRINTING';
+                            $bulkDoneStatus = auth()->user()->role === \App\Models\User::ROLE_DESIGNER ? 'DESIGN_APPROVED' : 'PRINTED';
+                            $bulkEligible = $bulkJobs->count() === (int) $order->package_count
+                                && $bulkJobs->contains(fn ($job) => $job->status === $bulkJobStatus)
+                                && $bulkJobs->every(fn ($job) => $job->assigned_user_id === auth()->id() && in_array($job->status, [$bulkJobStatus, $bulkDoneStatus], true));
+                        }
                     @endphp
                     <article class="staff-order-card">
                         <div class="staff-order-primary">
@@ -265,6 +288,12 @@
                         </div>
 
                         <div class="staff-order-actions">
+                            @if ($bulkEligible)
+                                <label class="staff-bulk-select">
+                                    <input type="checkbox" name="order_ids[]" value="{{ $order->id }}" form="staff-bulk-complete-form" data-bulk-choice data-order-reference="{{ $order->displayCustomerReference() ?: $order->order_id }}">
+                                    <span>Select</span>
+                                </label>
+                            @endif
                             <a
                                 href="{{ route($ordersShowRoute, $order->order_id) }}"
                                 class="staff-order-open"
@@ -369,5 +398,8 @@
     </div>
     @include('staff.partials.logout-confirmation')
     <script src="{{ asset('js/live-search.js') }}?v={{ filemtime(public_path('js/live-search.js')) }}" defer></script>
+    @if ($canBulkComplete)
+        <script src="{{ asset('js/staff-bulk-complete.js') }}?v={{ filemtime(public_path('js/staff-bulk-complete.js')) }}" defer></script>
+    @endif
 </body>
 </html>

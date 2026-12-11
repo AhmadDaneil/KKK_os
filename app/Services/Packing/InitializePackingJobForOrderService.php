@@ -40,7 +40,7 @@ class InitializePackingJobForOrderService
             $operationManager = null;
 
             if ($order->packing_assigned_user_id === null) {
-                $operationManager = $this->assignees->soleActiveStaff(User::ROLE_OM);
+                $operationManager = $this->assignees->firstActiveStaff(User::ROLE_OM);
 
                 if ($operationManager) {
                     $order->update(['packing_assigned_user_id' => $operationManager->id]);
@@ -51,7 +51,7 @@ class InitializePackingJobForOrderService
                         'occurred_at' => now(),
                         'metadata' => [
                             'assigned_user_id' => $operationManager->id,
-                            'assignment_mode' => 'AUTOMATIC_SINGLE_ACTIVE_OM',
+                            'assignment_mode' => 'AUTOMATIC_PACKING_HANDOFF',
                         ],
                     ]);
                     $order->refresh();
@@ -96,7 +96,7 @@ class InitializePackingJobForOrderService
                     'occurred_at' => now(),
                     'metadata' => [
                         'assigned_user_id' => $operationManager->id,
-                        'assignment_mode' => 'AUTOMATIC_SINGLE_ACTIVE_OM',
+                        'assignment_mode' => 'AUTOMATIC_PACKING_HANDOFF',
                     ],
                 ]);
             }

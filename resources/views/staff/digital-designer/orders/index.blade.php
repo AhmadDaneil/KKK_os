@@ -41,6 +41,12 @@
 
             <main class="staff-main">
                 <section class="staff-section">
+                    @if (session('status'))
+                        <div class="staff-alert staff-alert-success">{{ session('status') }}</div>
+                    @endif
+                    @if ($errors->has('orders'))
+                        <div class="staff-alert staff-alert-error">{{ $errors->first('orders') }}</div>
+                    @endif
                     <div class="staff-section-title digital-designer-queue-heading">
                         <h2>Paid booking queue</h2>
                         @if ($orders->isNotEmpty())
@@ -49,7 +55,16 @@
                     </div>
                     <p class="digital-designer-note">Orders appear here after the booking deposit is paid. The separate Digital Designer CSV follows the Alive Card V1 format and reflects the information saved by the customer; fields not filled yet remain blank.</p>
 
-                    <div class="digital-designer-queue">
+                    @if (! $isAdminPortal)
+                        <form id="digital-bulk-complete-form" class="staff-bulk-complete" method="POST" action="{{ route('staff.digital-designer.orders.bulk-complete') }}" data-bulk-complete data-bulk-refresh="digital-designer-order-list,digital-designer-pagination" data-bulk-label="digital design">
+                            @csrf
+                            <span data-bulk-count>0 orders selected</span>
+                            <button class="staff-button staff-button-primary" type="submit">Mark as done</button>
+                            <span class="staff-bulk-message" data-bulk-message role="status" aria-live="polite"></span>
+                        </form>
+                    @endif
+
+                    <div id="digital-designer-order-list" class="digital-designer-queue">
                         @forelse ($orders as $order)
                             <article class="digital-designer-order">
                                 <div>
@@ -59,6 +74,12 @@
                                     <p>Order date: {{ $order->created_at?->timezone(config('app.display_timezone'))->format('d/m/Y, g:i A') ?: '-' }}</p>
                                 </div>
                                 <div class="digital-designer-order-actions">
+                                    @if (! $isAdminPortal)
+                                        <label class="staff-bulk-select">
+                                            <input type="checkbox" name="order_ids[]" value="{{ $order->id }}" form="digital-bulk-complete-form" data-bulk-choice data-order-reference="{{ $order->displayCustomerReference() ?: $order->order_id }}">
+                                            <span>Select</span>
+                                        </label>
+                                    @endif
                                     <a href="{{ route($orderShowRoute, $order->order_id) }}" class="staff-button">View Order</a>
                                     <a href="{{ route($orderCsvRoute, $order) }}" class="staff-button staff-button-primary">Download Digital Designer CSV</a>
                                 </div>
@@ -68,36 +89,41 @@
                         @endforelse
                     </div>
 
-                    @if ($orders->hasPages())
-                        <nav class="staff-pagination" aria-label="Digital Designer order pages">
-                            <p class="staff-pagination-summary">Showing {{ $orders->firstItem() }}–{{ $orders->lastItem() }} of {{ $orders->total() }} orders</p>
-                            <div class="staff-pagination-links">
-                                @if ($orders->onFirstPage())
-                                    <span class="staff-pagination-link is-disabled" aria-disabled="true">Previous</span>
-                                @else
-                                    <a href="{{ $orders->previousPageUrl() }}" class="staff-pagination-link" rel="prev">Previous</a>
-                                @endif
-
-                                @foreach ($orders->getUrlRange(1, $orders->lastPage()) as $page => $url)
-                                    @if ($page === $orders->currentPage())
-                                        <span class="staff-pagination-link is-current" aria-current="page">{{ $page }}</span>
+                    <div id="digital-designer-pagination">
+                        @if ($orders->hasPages())
+                            <nav class="staff-pagination" aria-label="Digital Designer order pages">
+                                <p class="staff-pagination-summary">Showing {{ $orders->firstItem() }}–{{ $orders->lastItem() }} of {{ $orders->total() }} orders</p>
+                                <div class="staff-pagination-links">
+                                    @if ($orders->onFirstPage())
+                                        <span class="staff-pagination-link is-disabled" aria-disabled="true">Previous</span>
                                     @else
-                                        <a href="{{ $url }}" class="staff-pagination-link">{{ $page }}</a>
+                                        <a href="{{ $orders->previousPageUrl() }}" class="staff-pagination-link" rel="prev">Previous</a>
                                     @endif
-                                @endforeach
 
-                                @if ($orders->hasMorePages())
-                                    <a href="{{ $orders->nextPageUrl() }}" class="staff-pagination-link" rel="next">Next</a>
-                                @else
-                                    <span class="staff-pagination-link is-disabled" aria-disabled="true">Next</span>
-                                @endif
-                            </div>
-                        </nav>
-                    @endif
+                                    @foreach ($orders->getUrlRange(1, $orders->lastPage()) as $page => $url)
+                                        @if ($page === $orders->currentPage())
+                                            <span class="staff-pagination-link is-current" aria-current="page">{{ $page }}</span>
+                                        @else
+                                            <a href="{{ $url }}" class="staff-pagination-link">{{ $page }}</a>
+                                        @endif
+                                    @endforeach
+
+                                    @if ($orders->hasMorePages())
+                                        <a href="{{ $orders->nextPageUrl() }}" class="staff-pagination-link" rel="next">Next</a>
+                                    @else
+                                        <span class="staff-pagination-link is-disabled" aria-disabled="true">Next</span>
+                                    @endif
+                                </div>
+                            </nav>
+                        @endif
+                    </div>
                 </section>
             </main>
         </div>
     </div>
     @include('staff.partials.logout-confirmation')
+    @if (! $isAdminPortal)
+        <script src="{{ asset('js/staff-bulk-complete.js') }}?v={{ filemtime(public_path('js/staff-bulk-complete.js')) }}" defer></script>
+    @endif
 </body>
 </html>

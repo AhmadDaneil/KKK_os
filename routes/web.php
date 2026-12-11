@@ -356,6 +356,9 @@ Route::middleware(['auth:staff', 'active.staff'])
         Route::get('/digital-designer/orders', [StaffDigitalDesignerController::class, 'index'])
             ->middleware('staff.role:'.User::ROLE_DIGITAL_DESIGNER)
             ->name('digital-designer.orders.index');
+        Route::post('/digital-designer/orders/bulk-complete', [StaffDigitalDesignerController::class, 'bulkComplete'])
+            ->middleware('staff.role:'.User::ROLE_DIGITAL_DESIGNER)
+            ->name('digital-designer.orders.bulk-complete');
         Route::get('/digital-designer/orders/page-csv', [StaffDigitalDesignerController::class, 'downloadPageCsv'])
             ->middleware('staff.role:'.User::ROLE_DIGITAL_DESIGNER)
             ->name('digital-designer.orders.page-csv');
@@ -365,6 +368,9 @@ Route::middleware(['auth:staff', 'active.staff'])
 
         Route::get('/orders', [StaffOrderController::class, 'index'])
             ->name('orders.index');
+        Route::post('/orders/bulk-complete', [StaffOrderController::class, 'bulkComplete'])
+            ->middleware('staff.role:'.User::ROLE_DESIGNER.','.User::ROLE_PRODUCTION)
+            ->name('orders.bulk-complete');
 
         Route::get('/orders/{orderId}', [StaffOrderController::class, 'show'])
             ->name('orders.show');

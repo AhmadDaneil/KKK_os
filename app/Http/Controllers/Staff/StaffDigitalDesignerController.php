@@ -4,19 +4,26 @@ namespace App\Http\Controllers\Staff;
 
 use App\Http\Controllers\Controller;
 use App\Models\Order;
+use App\Models\User;
+use App\Services\DigitalDesigner\AssignDigitalDesignerForOrderService;
 use App\Services\DigitalDesigner\GenerateDigitalDesignerCsvForOrderService;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Collection as EloquentCollection;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use Illuminate\View\View;
 use RuntimeException;
 use Symfony\Component\HttpFoundation\BinaryFileResponse;
+use Symfony\Component\HttpKernel\Exception\HttpExceptionInterface;
 
 class StaffDigitalDesignerController extends Controller
 {
+    public function __construct(private AssignDigitalDesignerForOrderService $assignments) {}
+
     public function index(): View
     {
         $orders = $this->paidOrdersQuery()
@@ -24,6 +31,59 @@ class StaffDigitalDesignerController extends Controller
             ->withQueryString();
 
         return view('staff.digital-designer.orders.index', compact('orders'));
+    }
+
+    public function bulkComplete(Request $request): RedirectResponse|JsonResponse
+    {
+        /** @var User $user */
+        $user = $request->user();
+        abort_unless($user->role === User::ROLE_DIGITAL_DESIGNER, 403);
+
+        $validated = $request->validate([
+            'order_ids' => ['required', 'array', 'min:1', 'max:30'],
+            'order_ids.*' => ['required', 'integer', 'distinct', 'exists:orders,id'],
+        ]);
+        $orderIds = collect($validated['order_ids'])->map(fn ($id): int => (int) $id)->sort()->values();
+
+        try {
+            DB::transaction(function () use ($orderIds, $user): void {
+                $orders = Order::query()->whereKey($orderIds->all())->orderBy('id')->lockForUpdate()->get();
+                abort_unless($orders->count() === $orderIds->count(), 404);
+
+                foreach ($orders as $order) {
+                    if ($order->digital_designer_assigned_user_id !== $user->id
+                        || $order->booking_payment_status !== 'PAID') {
+                        abort(404);
+                    }
+                    if ($order->isAssignmentLocked() || $order->digital_design_completed_at !== null) {
+                        throw new RuntimeException('A selected digital design task is no longer available. Refresh the list and try again.');
+                    }
+
+                    $order->update(['digital_design_completed_at' => now()]);
+                    $order->statusEvents()->create([
+                        'event_type' => 'DIGITAL_DESIGN_COMPLETED',
+                        'from_status' => $order->status,
+                        'to_status' => $order->status,
+                        'actor_user_id' => $user->id,
+                        'occurred_at' => now(),
+                    ]);
+                }
+            }, 3);
+        } catch (HttpExceptionInterface $exception) {
+            throw $exception;
+        } catch (RuntimeException $exception) {
+            if ($request->expectsJson()) {
+                return response()->json(['message' => $exception->getMessage()], 422);
+            }
+
+            return back()->withErrors(['orders' => $exception->getMessage()]);
+        }
+
+        $message = $orderIds->count().' digital '.($orderIds->count() === 1 ? 'order' : 'orders').' marked as done.';
+
+        return $request->expectsJson()
+            ? response()->json(['message' => $message, 'completed_order_ids' => $orderIds])
+            : back()->with('status', $message);
     }
 
     public function downloadPageCsv(
@@ -92,9 +152,15 @@ class StaffDigitalDesignerController extends Controller
 
     private function paidOrdersQuery(): Builder
     {
+        $this->assignments->assignPendingPaidOrders();
+
         return Order::query()
             ->where('booking_payment_status', 'PAID')
+            ->whereNull('digital_design_completed_at')
+            ->where('status', '!=', 'COMPLETED')
             ->whereNotIn('status', Order::TERMINAL_OPERATIONAL_STATUSES)
+            ->when(request()->routeIs('staff.digital-designer.*'), fn (Builder $query) => $query
+                ->where('digital_designer_assigned_user_id', auth('staff')->id()))
             ->latest('id');
     }
 }

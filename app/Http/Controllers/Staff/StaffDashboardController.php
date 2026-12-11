@@ -10,11 +10,12 @@ use App\Models\PackingJob;
 use App\Models\PrintJob;
 use App\Models\User;
 use App\Services\Dashboard\BuildAttentionPulseService;
+use App\Services\DigitalDesigner\AssignDigitalDesignerForOrderService;
 use Illuminate\View\View;
 
 class StaffDashboardController extends Controller
 {
-    public function index(BuildAttentionPulseService $attentionPulseBuilder): View
+    public function index(BuildAttentionPulseService $attentionPulseBuilder, AssignDigitalDesignerForOrderService $digitalAssignments): View
     {
         $user = auth()->user();
         $attention = [];
@@ -52,8 +53,12 @@ class StaffDashboardController extends Controller
         }
 
         if ($user->hasStaffRole(User::ROLE_DIGITAL_DESIGNER)) {
+            $digitalAssignments->assignPendingPaidOrders();
             $digitalDesignerQueue = Order::query()
                 ->where('booking_payment_status', 'PAID')
+                ->where('digital_designer_assigned_user_id', $user->id)
+                ->whereNull('digital_design_completed_at')
+                ->where('status', '!=', 'COMPLETED')
                 ->whereNotIn('status', Order::TERMINAL_OPERATIONAL_STATUSES)
                 ->count();
         }
