@@ -178,7 +178,7 @@
 
             @error('payment')<p class="field-error" role="alert">{{ $message }}</p>@enderror
             @if ($brand === 'royalicious' && $isSandbox)
-                <div class="royalicious-sandbox-note" role="note"><strong>Persekitaran bayaran percubaan</strong><span>Bayaran pada halaman ini diproses melalui Billplz Sandbox.</span></div>
+                <div class="royalicious-sandbox-note" role="note"><strong>Test payment environment</strong><span>Bayaran pada halaman ini diproses melalui Billplz Sandbox.</span></div>
             @endif
             <button class="button button-primary submit-button" type="submit" data-booking-submit>
                 @if ($quantityStep)

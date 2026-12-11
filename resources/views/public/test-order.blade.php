@@ -83,7 +83,7 @@
             </div>
 
             @error('payment')<p class="field-error" role="alert">{{ $message }}</p>@enderror
-            <div class="royalicious-sandbox-note" role="note"><strong>Persekitaran bayaran percubaan</strong><span>Bayaran pada halaman ini diproses melalui Billplz Sandbox.</span></div>
+            <div class="royalicious-sandbox-note" role="note"><strong>Test payment environment</strong><span>Bayaran pada halaman ini diproses melalui Billplz Sandbox.</span></div>
             <button class="button button-primary submit-button" type="submit">Create Test Order &amp; Open Sandbox →</button>
             <p class="privacy-note">Testing route is available only while Billplz Sandbox is enabled.</p>
         </form>
