@@ -3,8 +3,12 @@
 namespace App\Http\Controllers\Staff;
 
 use App\Http\Controllers\Controller;
+use App\Models\DesignJob;
 use App\Models\Order;
+use App\Models\PrintJob;
 use App\Models\User;
+use App\Services\Design\ApproveArtworkService;
+use App\Services\Design\MarkDesignReadyService;
 use App\Services\Design\ResumeDesignAfterCorrectionService;
 use App\Services\Design\StartDesignJobService;
 use App\Services\Design\SyncOrderDesignStatusService;
@@ -12,16 +16,23 @@ use App\Services\Orders\AddStaffOrderAddOnService;
 use App\Services\Orders\BuildCustomerProgressService;
 use App\Services\Orders\OrderAddOnCatalogService;
 use App\Services\Packing\BuildPackingChecklistService;
+use App\Services\Packing\InitializePackingJobForOrderService;
 use App\Services\Photoshop\GeneratePhotoshopCsvForOrdersService;
+use App\Services\Printing\InitializePrintJobsForOrderService;
+use App\Services\Printing\MarkPrintJobPrintedService;
+use App\Services\Printing\SyncOrderPrintStatusService;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use Illuminate\View\View;
+use RuntimeException;
 use Symfony\Component\HttpFoundation\BinaryFileResponse;
+use Symfony\Component\HttpKernel\Exception\HttpExceptionInterface;
 use Throwable;
 
 class StaffOrderController extends Controller
@@ -48,13 +59,13 @@ class StaffOrderController extends Controller
         if ($user->hasStaffRole(User::ROLE_DESIGNER)) {
             $query->with(['designJobs' => fn (HasMany $jobQuery) => $jobQuery
                 ->where('assigned_user_id', $user->id)
-                ->whereIn('status', ['READY_FOR_DESIGN', 'DESIGN_IN_PROGRESS', 'CORRECTION_REQUESTED'])
-                ->select(['id', 'order_id', 'status', 'assigned_at', 'started_at'])]);
+                ->whereIn('status', ['READY_FOR_DESIGN', 'DESIGN_IN_PROGRESS', 'CORRECTION_REQUESTED', 'DESIGN_APPROVED'])
+                ->select(['id', 'order_id', 'status', 'assigned_user_id', 'assigned_at', 'started_at'])]);
         } elseif ($user->hasStaffRole(User::ROLE_PRODUCTION)) {
             $query->with(['printJobs' => fn (HasMany $jobQuery) => $jobQuery
                 ->where('assigned_user_id', $user->id)
-                ->whereIn('status', ['READY_FOR_PRINT', 'PRINTING'])
-                ->select(['id', 'order_id', 'status', 'assigned_at', 'started_at'])]);
+                ->whereIn('status', ['WAITING_FOR_PAYMENT', 'READY_FOR_PRINT', 'PRINTING', 'PRINTED'])
+                ->select(['id', 'order_id', 'status', 'assigned_user_id', 'assigned_at', 'started_at'])]);
         }
 
         $perPage = 10;
@@ -79,6 +90,100 @@ class StaffOrderController extends Controller
                 ->orderBy('status')
                 ->pluck('status'),
         ]);
+    }
+
+    public function bulkComplete(
+        Request $request,
+        MarkDesignReadyService $markDesignReady,
+        ApproveArtworkService $approveArtwork,
+        SyncOrderDesignStatusService $syncDesign,
+        InitializePrintJobsForOrderService $initializePrintJobs,
+        SyncOrderPrintStatusService $syncPrinting,
+        MarkPrintJobPrintedService $markPrinted,
+        InitializePackingJobForOrderService $initializePacking,
+    ): RedirectResponse|JsonResponse {
+        /** @var User $user */
+        $user = $request->user();
+        abort_unless(in_array($user->role, [User::ROLE_DESIGNER, User::ROLE_PRODUCTION], true), 403);
+
+        $validated = $request->validate([
+            'order_ids' => ['required', 'array', 'min:1', 'max:30'],
+            'order_ids.*' => ['required', 'integer', 'distinct', 'exists:orders,id'],
+        ]);
+        $orderIds = collect($validated['order_ids'])->map(fn ($id): int => (int) $id)->sort()->values();
+
+        try {
+            DB::transaction(function () use ($orderIds, $user, $markDesignReady, $approveArtwork, $syncDesign, $initializePrintJobs, $syncPrinting, $markPrinted, $initializePacking): void {
+                $orders = Order::query()->whereKey($orderIds->all())->orderBy('id')->lockForUpdate()->get();
+                abort_unless($orders->count() === $orderIds->count(), 404);
+
+                foreach ($orders as $order) {
+                    if ($order->isAssignmentLocked()) {
+                        throw new RuntimeException('A selected order is already closed. Refresh the list and try again.');
+                    }
+
+                    if ($user->role === User::ROLE_DESIGNER) {
+                        $jobs = $order->designJobs()->orderBy('id')->lockForUpdate()->get();
+                        abort_unless($jobs->count() === (int) $order->package_count
+                            && $jobs->every(fn (DesignJob $job): bool => $job->assigned_user_id === $user->id), 404);
+                        if (! $jobs->contains(fn (DesignJob $job): bool => $job->status === 'DESIGN_IN_PROGRESS')
+                            || ! $jobs->every(fn (DesignJob $job): bool => in_array($job->status, ['DESIGN_IN_PROGRESS', 'DESIGN_APPROVED'], true))) {
+                            throw new RuntimeException('Each selected order needs design work in progress, with any other package already approved.');
+                        }
+
+                        foreach ($jobs as $job) {
+                            if ($job->status === 'DESIGN_APPROVED') {
+                                continue;
+                            }
+                            $markDesignReady->markReady($job, $user);
+                            $approveArtwork->approve($job->fresh(), $user);
+                        }
+                        $updatedOrder = $syncDesign->sync($order);
+                        if (in_array($updatedOrder->status, ['DESIGN_APPROVED', 'PAID'], true)) {
+                            $initializePrintJobs->initialize($updatedOrder);
+                            if ($updatedOrder->status === 'PAID') {
+                                $syncPrinting->sync($updatedOrder);
+                            }
+                        }
+
+                        continue;
+                    }
+
+                    $jobs = $order->printJobs()->orderBy('id')->lockForUpdate()->get();
+                    abort_unless($jobs->count() === (int) $order->package_count
+                        && $jobs->every(fn (PrintJob $job): bool => $job->assigned_user_id === $user->id), 404);
+                    if (! $jobs->contains(fn (PrintJob $job): bool => $job->status === 'PRINTING')
+                        || ! $jobs->every(fn (PrintJob $job): bool => in_array($job->status, ['PRINTING', 'PRINTED'], true))) {
+                        throw new RuntimeException('Each selected order needs production in progress, with any other package already printed.');
+                    }
+
+                    foreach ($jobs as $job) {
+                        if ($job->status === 'PRINTED') {
+                            continue;
+                        }
+                        $markPrinted->markPrinted($job, $user);
+                    }
+                    $updatedOrder = $syncPrinting->sync($order);
+                    if ($updatedOrder->status === 'PRINTED') {
+                        $initializePacking->initialize($updatedOrder);
+                    }
+                }
+            }, 3);
+        } catch (HttpExceptionInterface $exception) {
+            throw $exception;
+        } catch (RuntimeException $exception) {
+            if ($request->expectsJson()) {
+                return response()->json(['message' => $exception->getMessage()], 422);
+            }
+
+            return back()->withErrors(['orders' => $exception->getMessage()]);
+        }
+
+        $message = $orderIds->count().' '.($orderIds->count() === 1 ? 'order' : 'orders').' marked as done.';
+
+        return $request->expectsJson()
+            ? response()->json(['message' => $message, 'completed_order_ids' => $orderIds])
+            : back()->with('status', $message);
     }
 
     public function downloadDesignQueueCsv(
@@ -166,7 +271,7 @@ class StaffOrderController extends Controller
                 unlink($path);
             }
 
-            if ($exception instanceof \RuntimeException) {
+            if ($exception instanceof RuntimeException) {
                 return back()->withErrors([
                     'photoshop' => $exception->getMessage(),
                 ]);

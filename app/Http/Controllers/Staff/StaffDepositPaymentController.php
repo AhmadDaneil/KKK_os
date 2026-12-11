@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Staff;
 
 use App\Http\Controllers\Controller;
 use App\Models\PaymentTransaction;
+use App\Services\DigitalDesigner\AssignDigitalDesignerForOrderService;
 use App\Services\Orders\AdvancePaidConfirmedOrderToDesignService;
 use App\Services\Payments\SynchronizeOrderFinancialsService;
 use Illuminate\Http\RedirectResponse;
@@ -26,7 +27,7 @@ class StaffDepositPaymentController extends Controller
         ]);
     }
 
-    public function approve(Request $request, PaymentTransaction $payment, AdvancePaidConfirmedOrderToDesignService $designReadiness, SynchronizeOrderFinancialsService $financials): RedirectResponse
+    public function approve(Request $request, PaymentTransaction $payment, AdvancePaidConfirmedOrderToDesignService $designReadiness, SynchronizeOrderFinancialsService $financials, AssignDigitalDesignerForOrderService $assignDigitalDesigner): RedirectResponse
     {
         $this->authorizePaymentReview($request);
         $this->ensureDeposit($payment);
@@ -38,7 +39,7 @@ class StaffDepositPaymentController extends Controller
             'amount.decimal' => 'The payment amount may have up to two decimal places.',
         ]);
 
-        DB::transaction(function () use ($request, $payment, $designReadiness, $financials, $validated) {
+        DB::transaction(function () use ($request, $payment, $designReadiness, $financials, $assignDigitalDesigner, $validated) {
             $payment->refresh()->load('order');
             abort_unless($payment->status === 'PENDING' && $payment->order->status === 'DETAILS_CONFIRMED', 422);
             $metadata = $payment->metadata ?? [];
@@ -50,6 +51,7 @@ class StaffDepositPaymentController extends Controller
 
             $order = $payment->order;
             $order->update(['booking_payment_status' => 'PAID']);
+            $assignDigitalDesigner->assign($order);
             $financials->synchronize($order);
             $designReadiness->advance(
                 $order,

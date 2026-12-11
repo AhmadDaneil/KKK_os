@@ -6,6 +6,7 @@ use App\Jobs\SendWabotBookingConfirmation;
 use App\Models\Order;
 use App\Models\PaymentTransaction;
 use App\Models\WabotMessageLog;
+use App\Services\DigitalDesigner\AssignDigitalDesignerForOrderService;
 use App\Services\Orders\ActivateCustomerDashboardService;
 use App\Services\Orders\AdvancePaidConfirmedOrderToDesignService;
 use App\Services\Orders\BuildFinalReviewService;
@@ -32,6 +33,7 @@ class HandlePaymentCallbackService
         private AdvancePaidConfirmedOrderToDesignService $designReadiness,
         private InitializePrintJobsForOrderService $initializePrintJobs,
         private SyncOrderPrintStatusService $syncPrintStatus,
+        private AssignDigitalDesignerForOrderService $assignDigitalDesigner,
     ) {}
 
     public function handle(array $verified): PaymentTransaction
@@ -116,6 +118,7 @@ class HandlePaymentCallbackService
                         'booking_payment_status' => 'PAID',
                         'wabot_active_booking_key' => null,
                     ]);
+                    $this->assignDigitalDesigner->assign($order);
                     $this->dashboard->activate($order, $payment);
                     $this->financials->synchronize($order);
 

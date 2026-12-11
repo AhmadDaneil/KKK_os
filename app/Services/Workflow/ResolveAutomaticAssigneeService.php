@@ -10,7 +10,7 @@ class ResolveAutomaticAssigneeService
 {
     public function designLead(): User
     {
-        return $this->activeStaff(User::DESIGNER_ROLES)
+        return $this->activeStaff(User::ROLE_DESIGNER)
             ->orderByDesc('is_design_lead')
             ->orderBy('id')
             ->first()
@@ -19,7 +19,7 @@ class ResolveAutomaticAssigneeService
 
     public function correctionDesigner(?int $previousDesignerId): User
     {
-        $backupDesigner = $this->activeStaff(User::DESIGNER_ROLES)
+        $backupDesigner = $this->activeStaff(User::ROLE_DESIGNER)
             ->when($previousDesignerId, fn ($query) => $query->where('id', '!=', $previousDesignerId))
             ->orderBy('is_design_lead')
             ->orderBy('id')
@@ -35,6 +35,11 @@ class ResolveAutomaticAssigneeService
             ->orderBy('id')
             ->first()
             ?? throw new RuntimeException('Please activate a production staff member to receive automatically assigned print jobs.');
+    }
+
+    public function firstActiveStaff(string|array $roles): ?User
+    {
+        return $this->activeStaff($roles)->orderBy('id')->first();
     }
 
     private function activeStaff(string|array $roles): Builder
