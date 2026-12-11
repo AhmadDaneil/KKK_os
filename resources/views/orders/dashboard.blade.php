@@ -1838,7 +1838,7 @@ document.addEventListener('DOMContentLoaded', function () {
             const sharedShortNameSizePx = shortNameFields.reduce(function (size, field) {
                 const fontSizePx = Number(field.fontSizePt || 0) * resolution / 72;
                 const sourceHeight = Math.max(0, Number(field.bottom || 0) - Number(field.top || 0));
-                return Math.max(size, sourceHeight > 0 ? sourceHeight : fontSizePx);
+                return Math.max(size, sourceHeight > 0 ? sourceHeight * 0.55 : fontSizePx);
             }, 0);
 
             (metadata.fields || []).forEach(function (field) {
