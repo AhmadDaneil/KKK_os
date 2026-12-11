@@ -1675,7 +1675,7 @@ document.addEventListener('DOMContentLoaded', function () {
                 }
 
                 const qr = window.qrcode(0, 'M');
-                qr.addData(mapUrl, 'Byte');
+                qr.addData(parsedUrl.href, 'Byte');
                 qr.make();
 
                 const dataUrl = qr.createDataURL(4, 16);
@@ -1692,7 +1692,7 @@ document.addEventListener('DOMContentLoaded', function () {
         }
 
         function syncLocationQr(scope, mapUrl) {
-            const qrImages = scope.querySelectorAll('[data-preview-map-qr]');
+            const qrImages = scope.querySelectorAll('[data-preview-map-qr], [data-master-preview-map-qr]');
             if (!qrImages.length) {
                 return;
             }
@@ -1824,6 +1824,55 @@ document.addEventListener('DOMContentLoaded', function () {
             return Math.min(metadata.width * 0.7, Math.max(sourceWidth * 1.45, metadata.width * 0.18));
         }
 
+        let masterCoupleNameFontSizes = null;
+
+        function getMasterCoupleNameFontSizes() {
+            if (masterCoupleNameFontSizes) return masterCoupleNameFontSizes;
+
+            masterCoupleNameFontSizes = new Map();
+            const visitRules = function (rules) {
+                Array.from(rules || []).forEach(function (rule) {
+                    if (rule.cssRules) {
+                        visitRules(rule.cssRules);
+                        return;
+                    }
+
+                    if (!rule.selectorText || !rule.style) return;
+                    const sizeMatch = rule.style.getPropertyValue('font-size').match(/([0-9.]+)cqw/);
+                    if (!sizeMatch) return;
+
+                    rule.selectorText.split(',').forEach(function (selector) {
+                        const fieldMatch = selector.trim().match(/^(.+?)\s+\[data-preview-field=["']?([a-z_]+)["']?\]$/);
+                        if (!fieldMatch) return;
+
+                        const cardSelector = fieldMatch[1].trim();
+                        const faceMatch = cardSelector.match(/\.wedding-card-(front|back)/);
+                        const codeMatch = cardSelector.match(/\[data-(?:font-)?design-code=["']([A-Z0-9-]+)["']\]/);
+                        if (!faceMatch || !codeMatch) return;
+
+                        const key = faceMatch[1] + ':' + codeMatch[1] + ':' + fieldMatch[2];
+                        masterCoupleNameFontSizes.set(key, Number(sizeMatch[1]));
+                    });
+                });
+            };
+
+            Array.from(document.styleSheets).forEach(function (styleSheet) {
+                try {
+                    visitRules(styleSheet.cssRules);
+                } catch (error) {
+                    // Cross-origin stylesheets do not expose their rules.
+                }
+            });
+
+            return masterCoupleNameFontSizes;
+        }
+
+        function masterCoupleNameFontSizeCqw(card, fieldName) {
+            const face = card.classList.contains('wedding-card-front') ? 'front' : 'back';
+            const code = String(card.dataset.previewDesignCode || card.dataset.designCode || '').trim().toUpperCase();
+            return getMasterCoupleNameFontSizes().get(face + ':' + code + ':' + fieldName) || null;
+        }
+
         function renderMasterTextLayers(card, metadata) {
             const overlay = card.querySelector('[data-preview-master-overlays]');
             if (!overlay) return;
@@ -1832,14 +1881,42 @@ document.addEventListener('DOMContentLoaded', function () {
             const designWidth = Number(metadata.width || 1);
             const designHeight = Number(metadata.height || 1);
             const resolution = Number(metadata.resolution || 300);
-            const shortNameFields = (metadata.fields || []).filter(function (field) {
-                return ['groom_display', 'bride_display'].includes(field.field);
+            const designCode = String(metadata.designCode || card.dataset.previewDesignCode || '').trim().toUpperCase();
+            card.dataset.previewDesignCode = designCode;
+            card.dataset.fontDesignCode = designCode;
+            card.dataset.designCode = designCode;
+            const coupleNameFieldKeys = ['groom_display', 'bride_display', 'groom_name', 'bride_name'];
+            const coupleNameFields = (metadata.fields || []).filter(function (field) {
+                return coupleNameFieldKeys.includes(field.field);
             });
-            const sharedShortNameSizePx = shortNameFields.reduce(function (size, field) {
-                const fontSizePx = Number(field.fontSizePt || 0) * resolution / 72;
+            const coupleNameSizeScale = designCode === 'CKC-004' && metadata.face === 'front' ? 0.72 : 1;
+            const sharedCoupleNameSizeCqw = coupleNameFields.reduce(function (size, field) {
+                const mappedSize = masterCoupleNameFontSizeCqw(card, field.field);
+                if (mappedSize) return Math.max(size, mappedSize);
+
                 const sourceHeight = Math.max(0, Number(field.bottom || 0) - Number(field.top || 0));
-                return Math.max(size, sourceHeight > 0 ? sourceHeight * 0.55 : fontSizePx);
-            }, 0);
+                const fallbackScale = field.field.endsWith('_display') ? 0.9 : 1.326;
+                const sourceSize = sourceHeight > 0 ? sourceHeight * fallbackScale / designWidth * 100 : 0;
+                const fontSize = Number(field.fontSizePt || 0) * resolution / 72 / designWidth * 100;
+                return Math.max(size, sourceSize, fontSize);
+            }, 0) * coupleNameSizeScale;
+            const qrBounds = metadata.face === 'back' ? metadata.qr : null;
+            if (qrBounds) {
+                const qrWidth = Number(qrBounds.right) - Number(qrBounds.left);
+                const qrHeight = Number(qrBounds.bottom) - Number(qrBounds.top);
+                if (qrWidth > 0 && qrHeight > 0) {
+                    const qrImage = document.createElement('img');
+                    qrImage.className = 'master-preview-qr';
+                    qrImage.dataset.masterPreviewMapQr = '';
+                    qrImage.alt = 'QR code for the wedding venue Google Maps location';
+                    qrImage.hidden = true;
+                    qrImage.style.left = (Number(qrBounds.left) / designWidth * 100) + '%';
+                    qrImage.style.top = (Number(qrBounds.top) / designHeight * 100) + '%';
+                    qrImage.style.width = (qrWidth / designWidth * 100) + '%';
+                    qrImage.style.height = (qrHeight / designHeight * 100) + '%';
+                    overlay.appendChild(qrImage);
+                }
+            }
 
             (metadata.fields || []).forEach(function (field) {
                 const isParagraph = String(field.textType || '').includes('PARAGRAPH');
@@ -1848,10 +1925,10 @@ document.addEventListener('DOMContentLoaded', function () {
                 const fontSizePt = Number(field.fontSizePt || 0);
                 const fontSizePx = fontSizePt * resolution / 72;
                 const sourceHeight = Math.max(0, Number(field.bottom || 0) - Number(field.top || 0));
-                const isShortName = ['groom_display', 'bride_display'].includes(field.field);
-                const pointFontSizePx = isShortName ? sharedShortNameSizePx : sourceHeight > 0
-                    ? sourceHeight * 1.1
-                    : fontSizePx;
+                const isCoupleName = coupleNameFieldKeys.includes(field.field);
+                const pointFontSizeCqw = isCoupleName ? sharedCoupleNameSizeCqw : (sourceHeight > 0
+                    ? sourceHeight * 1.1 / designWidth * 100
+                    : fontSizePx / designWidth * 100);
                 const leadingPt = Number(field.leadingPt || 0);
                 const leadingRatio = fontSizePt > 0 ? leadingPt / fontSizePt : 0;
                 const baseFontCqw = fontSizePx / designWidth * 100;
@@ -1886,7 +1963,8 @@ document.addEventListener('DOMContentLoaded', function () {
 
                 element.className = 'master-preview-text master-preview-point-text';
                 element.dataset.masterPreviewField = field.field;
-                element.dataset.masterBaseFontCqw = String(pointFontSizePx / designWidth * 100);
+                if (isCoupleName) element.dataset.previewField = field.field;
+                element.dataset.masterBaseFontCqw = String(pointFontSizeCqw);
                 element.dataset.masterAlign = alignment;
                 element.dataset.masterSourceTop = String(Number(field.top || 0));
                 element.dataset.masterSourceLeft = String(Number(field.left || 0));
@@ -1894,7 +1972,7 @@ document.addEventListener('DOMContentLoaded', function () {
                 element.style.left = (Number(field.x) / designWidth * 100) + '%';
                 element.style.top = (Number(field.top) / designHeight * 100) + '%';
                 element.style.width = (width / designWidth * 100) + '%';
-                element.style.fontSize = (pointFontSizePx / designWidth * 100) + 'cqw';
+                element.style.fontSize = pointFontSizeCqw + 'cqw';
                 element.style.fontFamily = masterFontFamily(field.font);
                 element.style.fontWeight = masterFontWeight(field.font);
                 element.style.fontStyle = String(field.font || '').toLowerCase().includes('italic') ? 'italic' : 'normal';
@@ -1911,7 +1989,7 @@ document.addEventListener('DOMContentLoaded', function () {
                 const baseFontCqw = Number(element.dataset.masterBaseFontCqw || 0);
                 element.style.fontSize = baseFontCqw + 'cqw';
 
-                if (['groom_display', 'bride_display'].includes(element.dataset.masterPreviewField)) return;
+                if (['groom_display', 'bride_display', 'groom_name', 'bride_name'].includes(element.dataset.masterPreviewField)) return;
 
                 if (element.classList.contains('master-preview-point-text') && element.scrollWidth > element.clientWidth && element.clientWidth > 0) {
                     const currentFontSize = parseFloat(window.getComputedStyle(element).fontSize);
@@ -1924,18 +2002,21 @@ document.addEventListener('DOMContentLoaded', function () {
                 }
             });
 
-            const shortNames = Array.from(card.querySelectorAll(
-                '.master-preview-point-text[data-master-preview-field="groom_display"], .master-preview-point-text[data-master-preview-field="bride_display"]'
-            ));
-            if (shortNames.length !== 2) return;
+            [
+                ['groom_display', 'bride_display'],
+                ['groom_name', 'bride_name'],
+            ].forEach(function (fields) {
+                const names = Array.from(card.querySelectorAll(fields.map(function (field) {
+                    return '.master-preview-point-text[data-master-preview-field="' + field + '"]';
+                }).join(', ')));
+                if (names.length !== 2) return;
 
-            const baseSize = parseFloat(window.getComputedStyle(shortNames[0]).fontSize);
-            const widthRatio = Math.min(1, ...shortNames.map(function (name) {
-                return name.clientWidth > 0 ? name.clientWidth / Math.max(name.scrollWidth, name.clientWidth) : 1;
-            }));
-            const fittedSize = Math.max(5, baseSize * widthRatio);
-            shortNames.forEach(function (name) {
-                name.style.fontSize = fittedSize + 'px';
+                const sharedSizeCqw = Math.max.apply(null, names.map(function (name) {
+                    return Number(name.dataset.masterBaseFontCqw || 0);
+                }));
+                names.forEach(function (name) {
+                    name.style.fontSize = sharedSizeCqw + 'cqw';
+                });
             });
         }
 
@@ -1950,7 +2031,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
             card.dataset.previewRequestKey = requestKey;
             if (!masterPreviewMetadata.has(key)) {
-                const request = fetch(metadataUrl).then(function (response) {
+                const request = fetch(metadataUrl, { cache: 'no-cache' }).then(function (response) {
                     if (!response.ok) throw new Error('MASTER preview metadata not found');
                     return response.json();
                 });
