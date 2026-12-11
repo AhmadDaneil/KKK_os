@@ -2030,7 +2030,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
             card.dataset.previewRequestKey = requestKey;
             if (!masterPreviewMetadata.has(key)) {
-                const request = fetch(metadataUrl).then(function (response) {
+                const request = fetch(metadataUrl, { cache: 'no-cache' }).then(function (response) {
                     if (!response.ok) throw new Error('MASTER preview metadata not found');
                     return response.json();
                 });
