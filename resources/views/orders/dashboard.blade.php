@@ -1738,6 +1738,26 @@ document.addEventListener('DOMContentLoaded', function () {
             });
         }
 
+        function setMasterCoupleOrder(card, fields, firstName, secondName) {
+            const names = fields.map(function (field) {
+                return card.querySelector('[data-master-preview-field="' + field + '"]');
+            }).filter(Boolean);
+
+            if (names.length !== 2) return;
+
+            names.sort(function (first, second) {
+                const topDifference = Number(first.dataset.masterSourceTop) - Number(second.dataset.masterSourceTop);
+                const sameRow = Math.abs(topDifference) < Math.max(
+                    Number(first.dataset.masterSourceHeight), Number(second.dataset.masterSourceHeight)
+                ) * 0.5;
+                return sameRow
+                    ? Number(first.dataset.masterSourceLeft) - Number(second.dataset.masterSourceLeft)
+                    : topDifference;
+            });
+            names[0].textContent = firstName;
+            names[1].textContent = secondName;
+        }
+
         function masterFontFamily(fontName) {
             const font = String(fontName || '').toLowerCase().replace(/[^a-z0-9]/g, '');
 
@@ -1811,18 +1831,26 @@ document.addEventListener('DOMContentLoaded', function () {
             overlay.replaceChildren();
             const designWidth = Number(metadata.width || 1);
             const designHeight = Number(metadata.height || 1);
+            const resolution = Number(metadata.resolution || 300);
+            const shortNameFields = (metadata.fields || []).filter(function (field) {
+                return ['groom_display', 'bride_display'].includes(field.field);
+            });
+            const sharedShortNameSizePx = shortNameFields.reduce(function (size, field) {
+                const fontSizePx = Number(field.fontSizePt || 0) * resolution / 72;
+                const sourceHeight = Math.max(0, Number(field.bottom || 0) - Number(field.top || 0));
+                return Math.max(size, sourceHeight > 0 ? sourceHeight : fontSizePx);
+            }, 0);
 
             (metadata.fields || []).forEach(function (field) {
                 const isParagraph = String(field.textType || '').includes('PARAGRAPH');
                 const element = document.createElement('div');
                 const alignment = masterAlignment(field.alignment);
                 const fontSizePt = Number(field.fontSizePt || 0);
-                const resolution = Number(metadata.resolution || 300);
                 const fontSizePx = fontSizePt * resolution / 72;
                 const sourceHeight = Math.max(0, Number(field.bottom || 0) - Number(field.top || 0));
                 const isShortName = ['groom_display', 'bride_display'].includes(field.field);
-                const pointFontSizePx = sourceHeight > 0
-                    ? isShortName ? Math.max(fontSizePx, sourceHeight * 0.7) : sourceHeight * 1.1
+                const pointFontSizePx = isShortName ? sharedShortNameSizePx : sourceHeight > 0
+                    ? sourceHeight * 1.1
                     : fontSizePx;
                 const leadingPt = Number(field.leadingPt || 0);
                 const leadingRatio = fontSizePt > 0 ? leadingPt / fontSizePt : 0;
@@ -1860,6 +1888,9 @@ document.addEventListener('DOMContentLoaded', function () {
                 element.dataset.masterPreviewField = field.field;
                 element.dataset.masterBaseFontCqw = String(pointFontSizePx / designWidth * 100);
                 element.dataset.masterAlign = alignment;
+                element.dataset.masterSourceTop = String(Number(field.top || 0));
+                element.dataset.masterSourceLeft = String(Number(field.left || 0));
+                element.dataset.masterSourceHeight = String(sourceHeight);
                 element.style.left = (Number(field.x) / designWidth * 100) + '%';
                 element.style.top = (Number(field.top) / designHeight * 100) + '%';
                 element.style.width = (width / designWidth * 100) + '%';
@@ -1880,6 +1911,8 @@ document.addEventListener('DOMContentLoaded', function () {
                 const baseFontCqw = Number(element.dataset.masterBaseFontCqw || 0);
                 element.style.fontSize = baseFontCqw + 'cqw';
 
+                if (['groom_display', 'bride_display'].includes(element.dataset.masterPreviewField)) return;
+
                 if (element.classList.contains('master-preview-point-text') && element.scrollWidth > element.clientWidth && element.clientWidth > 0) {
                     const currentFontSize = parseFloat(window.getComputedStyle(element).fontSize);
                     element.style.fontSize = Math.max(5, currentFontSize * element.clientWidth / element.scrollWidth) + 'px';
@@ -1889,6 +1922,20 @@ document.addEventListener('DOMContentLoaded', function () {
                     const currentFontSize = parseFloat(window.getComputedStyle(element).fontSize);
                     element.style.fontSize = Math.max(5, currentFontSize * element.clientHeight / element.scrollHeight) + 'px';
                 }
+            });
+
+            const shortNames = Array.from(card.querySelectorAll(
+                '.master-preview-point-text[data-master-preview-field="groom_display"], .master-preview-point-text[data-master-preview-field="bride_display"]'
+            ));
+            if (shortNames.length !== 2) return;
+
+            const baseSize = parseFloat(window.getComputedStyle(shortNames[0]).fontSize);
+            const widthRatio = Math.min(1, ...shortNames.map(function (name) {
+                return name.clientWidth > 0 ? name.clientWidth / Math.max(name.scrollWidth, name.clientWidth) : 1;
+            }));
+            const fittedSize = Math.max(5, baseSize * widthRatio);
+            shortNames.forEach(function (name) {
+                name.style.fontSize = fittedSize + 'px';
             });
         }
 
@@ -2211,6 +2258,7 @@ document.addEventListener('DOMContentLoaded', function () {
             const brideName = value('couple[bride_name]', 'BRIDE NAME');
             const groomDisplay = value('couple[groom_abbreviation]', groomName);
             const brideDisplay = value('couple[bride_abbreviation]', brideName);
+            const hostIsGroom = side === 'LELAKI';
 
             setText(scope, 'groom_name', groomName);
             setText(scope, 'bride_name', brideName);
@@ -2257,6 +2305,14 @@ document.addEventListener('DOMContentLoaded', function () {
             setMasterText(scope, 'bride_name', brideName);
             setMasterText(scope, 'groom_display', groomDisplay);
             setMasterText(scope, 'bride_display', brideDisplay);
+            scope.querySelectorAll('[data-preview-design-face="front"]').forEach(function (card) {
+                setMasterCoupleOrder(card, ['groom_display', 'bride_display'],
+                    hostIsGroom ? groomDisplay : brideDisplay, hostIsGroom ? brideDisplay : groomDisplay);
+            });
+            scope.querySelectorAll('[data-preview-design-face="back"]').forEach(function (card) {
+                setMasterCoupleOrder(card, ['groom_name', 'bride_name'],
+                    hostIsGroom ? groomName : brideName, hostIsGroom ? brideName : groomName);
+            });
             setMasterText(scope, 'father_name', value(prefix + '[parents][father_name]', 'NAMA BAPA'));
             setMasterText(scope, 'mother_name', value(prefix + '[parents][mother_name]', 'NAMA IBU'));
             setMasterText(scope, 'day_name', eventDay ? eventDay.toUpperCase() : 'HARI');

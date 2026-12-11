@@ -1,5 +1,14 @@
 /* Reuse the front card typeface across matching item text for each design code. */
 /* Item font size, tracking, and uploaded-photo positioning stay item-specific. */
+.live-product[data-font-design-code][data-preview-artwork-slot="wooden-hanger"] {
+    --customer-preview-groom-font-family: "PSD WeddingNightRegular", cursive;
+    --customer-preview-bride-font-family: "PSD WeddingNightRegular", cursive;
+    --customer-preview-groom-font-weight: 400;
+    --customer-preview-bride-font-weight: 400;
+    --customer-preview-groom-font-style: normal;
+    --customer-preview-bride-font-style: normal;
+}
+
 .live-product[data-font-design-code="CKA-001"] {
     --customer-preview-groom-font-family: "PSD BerastagiDEMO-Regular", cursive;
     --customer-preview-groom-font-weight: 400;
