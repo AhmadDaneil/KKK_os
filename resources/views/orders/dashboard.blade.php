@@ -1933,6 +1933,19 @@ document.addEventListener('DOMContentLoaded', function () {
             setText(scope, 'bride_name', brideName);
             setText(scope, 'groom_display', groomDisplay);
             setText(scope, 'bride_display', brideDisplay);
+            const hostIsGroom = side === 'LELAKI';
+            scope.querySelectorAll('.wedding-card-front .desa-card-generic-copy, .wedding-card-front .desa-card-custom-couple, .wedding-card-back .desa-card-back-generic-copy').forEach(function (couple) {
+                const names = couple.querySelectorAll('[data-preview-field="groom_display"], [data-preview-field="bride_display"]');
+                if (names.length !== 2) return;
+                names[0].textContent = hostIsGroom ? groomDisplay : brideDisplay;
+                names[1].textContent = hostIsGroom ? brideDisplay : groomDisplay;
+            });
+            scope.querySelectorAll('.wedding-card-back .desa-card-back-custom-copy').forEach(function (couple) {
+                const names = couple.querySelectorAll('[data-preview-field="groom_name"], [data-preview-field="bride_name"]');
+                if (names.length !== 2) return;
+                names[0].textContent = hostIsGroom ? groomName : brideName;
+                names[1].textContent = hostIsGroom ? brideName : groomName;
+            });
             const cardTitle = value(prefix + '[design][card_title]', 'MAJLIS PERKAHWINAN');
             setText(scope, 'card_title', designCardTitle(cardTitle));
             setText(scope, 'card_title_jawi', designCardTitle(cardTitle));
