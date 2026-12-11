@@ -1670,7 +1670,7 @@ document.addEventListener('DOMContentLoaded', function () {
                 }
 
                 const qr = window.qrcode(0, 'M');
-                qr.addData(mapUrl, 'Byte');
+                qr.addData(parsedUrl.href, 'Byte');
                 qr.make();
 
                 const dataUrl = qr.createDataURL(4, 16);
