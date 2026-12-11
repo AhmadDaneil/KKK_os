@@ -962,3 +962,34 @@ html[data-customer-theme="dark"] body.brand-order-royalicious .royalicious-form-
         padding: 8px 10px;
     }
 }
+
+@media (max-width: 360px) {
+    body.brand-order-royalicious .royalicious-order-hero h1 {
+        max-width: 84%;
+        font-size: 1.45rem;
+    }
+
+    body.brand-order-royalicious .royalicious-order-hero-text {
+        max-width: 90%;
+        font-size: .68rem;
+        line-height: 1.25;
+    }
+
+    body.brand-order-royalicious .royalicious-order-benefits h2,
+    body.brand-order-royalicious .royalicious-order-steps h2 {
+        font-size: 1.12rem;
+    }
+
+    body.brand-order-royalicious .royalicious-benefit-grid p {
+        font-size: .55rem;
+        line-height: 1.14;
+    }
+
+    body.brand-order-royalicious .royalicious-trust-pill p {
+        font-size: .54rem;
+    }
+
+    body.brand-order-royalicious .royalicious-order-steps li {
+        min-height: 37px;
+    }
+}
