@@ -1901,7 +1901,8 @@ document.addEventListener('DOMContentLoaded', function () {
                 return coupleNameFieldKeys.includes(field.field);
             });
             const coupleNameSizeScale = designCode === 'CKC-004' && metadata.face === 'front' ? 0.72 : 1;
-            const sharedCoupleNameSizeCqw = coupleNameFields.reduce(function (size, field) {
+            const portraitNameSizeOverrideCqw = designCode === 'CKP-003' && metadata.face === 'front' ? 5.25 : null;
+            const sharedCoupleNameSizeCqw = portraitNameSizeOverrideCqw ?? coupleNameFields.reduce(function (size, field) {
                 const mappedSize = masterCoupleNameFontSizeCqw(card, field.field);
                 if (mappedSize) return Math.max(size, mappedSize);
 
