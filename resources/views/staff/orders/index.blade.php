@@ -212,8 +212,13 @@
             @if ($canBulkComplete)
                 <form id="staff-bulk-complete-form" class="staff-bulk-complete" method="POST" action="{{ route('staff.orders.bulk-complete') }}" data-bulk-complete data-bulk-refresh="staff-order-list,staff-order-pagination,staff-order-count" data-bulk-label="{{ auth()->user()->role === \App\Models\User::ROLE_DESIGNER ? 'design' : 'production' }}">
                     @csrf
+                    <label class="staff-bulk-select staff-bulk-select-all">
+                        <input type="checkbox" data-bulk-select-all aria-label="Select all available orders on this page">
+                        <span>Select all available</span>
+                    </label>
                     <span data-bulk-count>0 orders selected</span>
-                    <button class="staff-button staff-button-primary" type="submit">Mark as done</button>
+                    <span class="staff-bulk-help">Only orders with active work can be selected.</span>
+                    <button class="staff-button staff-button-primary" type="submit" disabled>Mark as done</button>
                     <span class="staff-bulk-message" data-bulk-message role="status" aria-live="polite"></span>
                 </form>
             @endif
@@ -302,11 +307,18 @@
                         </div>
 
                         <div class="staff-order-actions">
-                            @if ($bulkEligible)
-                                <label class="staff-bulk-select">
-                                    <input type="checkbox" name="order_ids[]" value="{{ $order->id }}" form="staff-bulk-complete-form" data-bulk-choice data-order-reference="{{ $order->displayCustomerReference() ?: $order->order_id }}">
-                                    <span>Select</span>
-                                </label>
+                            @if ($canBulkComplete)
+                                @if ($bulkEligible)
+                                    <label class="staff-bulk-select">
+                                        <input type="checkbox" name="order_ids[]" value="{{ $order->id }}" form="staff-bulk-complete-form" data-bulk-choice data-order-reference="{{ $order->displayCustomerReference() ?: $order->order_id }}" aria-label="Select order {{ $order->displayCustomerReference() ?: $order->order_id }}">
+                                        <span>Select</span>
+                                    </label>
+                                @else
+                                    <label class="staff-bulk-select is-unavailable" title="Bulk completion only applies to work currently in progress">
+                                        <input type="checkbox" disabled data-bulk-unavailable aria-label="This order is not available for bulk completion">
+                                        <span>Not in progress</span>
+                                    </label>
+                                @endif
                             @endif
                             <a
                                 href="{{ route($ordersShowRoute, $order->order_id) }}"

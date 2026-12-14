@@ -28,7 +28,9 @@ class StaffBulkOrderCompletionTest extends TestCase
             ->get(route('staff.orders.index', ['workstream' => 'design']))
             ->assertOk()
             ->assertSee('Select')
-            ->assertSee('Mark as done');
+            ->assertSee('Mark as done')
+            ->assertSee('data-bulk-choice', false)
+            ->assertSee('data-bulk-select-all', false);
 
         $this->postJson(route('staff.orders.bulk-complete'), [
             'order_ids' => [$first->id, $second->id],
@@ -54,7 +56,9 @@ class StaffBulkOrderCompletionTest extends TestCase
             ->get(route('staff.orders.index', ['workstream' => 'printing']))
             ->assertOk()
             ->assertSee('Select')
-            ->assertSee('Mark as done');
+            ->assertSee('Mark as done')
+            ->assertSee('data-bulk-choice', false)
+            ->assertSee('data-bulk-select-all', false);
 
         $this->postJson(route('staff.orders.bulk-complete'), [
             'order_ids' => [$first->id, $second->id],
@@ -66,6 +70,38 @@ class StaffBulkOrderCompletionTest extends TestCase
             $this->assertSame($firstOm->id, $order->fresh()->packing_assigned_user_id);
             $this->assertSame($firstOm->id, $order->packingJob()->sole()->assigned_user_id);
         }
+    }
+
+    public function test_designer_sees_why_bulk_selection_is_unavailable_before_design_starts(): void
+    {
+        $designer = $this->staff(User::ROLE_DESIGNER);
+        $order = $this->orderWithJob($designer, 'DESIGN_IN_PROGRESS');
+        $order->designJobs()->update(['status' => 'READY_FOR_DESIGN']);
+        $order->update(['status' => 'READY_FOR_DESIGN']);
+
+        $this->actingAs($designer, 'staff')
+            ->get(route('staff.orders.index', ['workstream' => 'design']))
+            ->assertSee('data-bulk-select-all', false)
+            ->assertSee('type="checkbox" disabled data-bulk-unavailable', false)
+            ->assertSee('Not in progress')
+            ->assertSee('Only orders with active work can be selected.')
+            ->assertDontSee('data-bulk-choice', false);
+    }
+
+    public function test_production_staff_sees_why_bulk_selection_is_unavailable_before_printing_starts(): void
+    {
+        $production = $this->staff(User::ROLE_PRODUCTION);
+        $order = $this->orderWithJob($production, 'PRINTING');
+        $order->printJobs()->update(['status' => 'READY_FOR_PRINT']);
+        $order->update(['status' => 'READY_FOR_PRINT']);
+
+        $this->actingAs($production, 'staff')
+            ->get(route('staff.orders.index', ['workstream' => 'printing']))
+            ->assertSee('data-bulk-select-all', false)
+            ->assertSee('type="checkbox" disabled data-bulk-unavailable', false)
+            ->assertSee('Not in progress')
+            ->assertSee('Only orders with active work can be selected.')
+            ->assertDontSee('data-bulk-choice', false);
     }
 
     public function test_invalid_selection_rolls_back_all_selected_orders(): void

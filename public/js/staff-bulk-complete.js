@@ -3,14 +3,35 @@ document.addEventListener('DOMContentLoaded', function () {
         const count = form.querySelector('[data-bulk-count]');
         const message = form.querySelector('[data-bulk-message]');
         const submit = form.querySelector('button[type="submit"]');
+        const selectAll = form.querySelector('[data-bulk-select-all]');
         const choices = function () {
             return Array.from(document.querySelectorAll('[data-bulk-choice]'))
-                .filter(function (choice) { return choice.form === form; });
+                .filter(function (choice) { return choice.form === form && !choice.disabled; });
         };
         const updateCount = function () {
-            const selectedCount = choices().filter(function (choice) { return choice.checked; }).length;
+            const availableChoices = choices();
+            const selectedChoices = availableChoices.filter(function (choice) { return choice.checked; });
+            const selectedCount = selectedChoices.length;
+
             count.textContent = selectedCount + (selectedCount === 1 ? ' order selected' : ' orders selected');
+            submit.disabled = selectedCount === 0;
+
+            if (selectAll) {
+                selectAll.disabled = availableChoices.length === 0;
+                selectAll.checked = availableChoices.length > 0 && selectedCount === availableChoices.length;
+                selectAll.indeterminate = selectedCount > 0 && selectedCount < availableChoices.length;
+            }
         };
+
+        if (selectAll) {
+            selectAll.addEventListener('change', function () {
+                choices().forEach(function (choice) {
+                    choice.checked = selectAll.checked;
+                });
+                message.textContent = '';
+                updateCount();
+            });
+        }
 
         document.addEventListener('change', function (event) {
             if (event.target.matches('[data-bulk-choice]') && event.target.form === form) {
@@ -69,9 +90,15 @@ document.addEventListener('DOMContentLoaded', function () {
             } catch (error) {
                 message.textContent = error.message || 'Please try again.';
             } finally {
-                submit.disabled = false;
+                submit.disabled = choices().filter(function (choice) { return choice.checked; }).length === 0;
             }
         });
+
+        const listId = form.dataset.bulkRefresh.split(',')[0];
+        const orderList = document.getElementById(listId);
+        if (orderList) {
+            new MutationObserver(updateCount).observe(orderList, { childList: true, subtree: true });
+        }
 
         updateCount();
     });

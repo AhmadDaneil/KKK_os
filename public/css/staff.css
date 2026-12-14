@@ -1959,3 +1959,35 @@ body.staff-nav-open {
         transition: none;
     }
 }
+
+/* Bulk order selection states */
+.staff-bulk-select {
+    min-height: 44px;
+    padding: 10px 12px;
+}
+
+.staff-bulk-select input {
+    width: 18px;
+    height: 18px;
+    min-height: 18px;
+}
+
+.staff-bulk-select.is-unavailable {
+    color: var(--staff-muted);
+    background: #f5f6f5;
+    cursor: not-allowed;
+}
+
+.staff-bulk-select.is-unavailable input {
+    cursor: not-allowed;
+}
+
+.staff-bulk-complete button:disabled {
+    cursor: not-allowed;
+    opacity: .55;
+}
+
+.staff-bulk-help {
+    color: var(--staff-muted);
+    font-size: 12px;
+}
