@@ -167,7 +167,7 @@
             } else if (bounds) {
                 const style = bounds[4];
                 const printedTitle = bounds[5];
-                if (printedTitle === 'perkahwinan' && selectedTitle === 'MAJLIS PERKAHWINAN') return;
+                if (slot !== 'card-front' && printedTitle === 'perkahwinan' && selectedTitle === 'MAJLIS PERKAHWINAN') return;
                 const original = item.querySelector('[data-preview-field="card_title_malay"]');
                 const computed = original ? getComputedStyle(original) : getComputedStyle(item);
                 const mask = document.createElement('div');
