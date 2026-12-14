@@ -2355,6 +2355,7 @@ document.addEventListener('DOMContentLoaded', function () {
             const groomDisplay = value('couple[groom_abbreviation]', groomName);
             const brideDisplay = value('couple[bride_abbreviation]', brideName);
             const hostIsGroom = side === 'LELAKI';
+            const theme = value(prefix + '[design][theme]', 'songket').toLowerCase();
 
             setText(scope, 'groom_name', groomName);
             setText(scope, 'bride_name', brideName);
@@ -2402,10 +2403,13 @@ document.addEventListener('DOMContentLoaded', function () {
             setMasterText(scope, 'bride_name', brideName);
             setMasterText(scope, 'groom_display', groomDisplay);
             setMasterText(scope, 'bride_display', brideDisplay);
-            scope.querySelectorAll('[data-preview-design-face="front"]').forEach(function (card) {
-                setMasterCoupleOrder(card, ['groom_display', 'bride_display'],
-                    hostIsGroom ? groomDisplay : brideDisplay, hostIsGroom ? brideDisplay : groomDisplay);
-            });
+            // Portrait PSD fields keep each short name at its role-specific anchor.
+            if (theme !== 'portrait') {
+                scope.querySelectorAll('[data-preview-design-face="front"]').forEach(function (card) {
+                    setMasterCoupleOrder(card, ['groom_display', 'bride_display'],
+                        hostIsGroom ? groomDisplay : brideDisplay, hostIsGroom ? brideDisplay : groomDisplay);
+                });
+            }
             scope.querySelectorAll('[data-preview-design-face="back"]').forEach(function (card) {
                 setMasterCoupleOrder(card, ['groom_name', 'bride_name'],
                     hostIsGroom ? groomName : brideName, hostIsGroom ? brideName : groomName);
@@ -2430,7 +2434,6 @@ document.addEventListener('DOMContentLoaded', function () {
                 setMasterText(scope, 'contact_' + number + '_phone', value(contactPrefix + '[contact_phone]', '-'));
             }
 
-            const theme = value(prefix + '[design][theme]', 'songket').toLowerCase();
             const designCode = value(prefix + '[design][design_code]', '');
             scope.querySelectorAll('[data-live-product-theme], .wedding-card-front').forEach(function (item) {
                 item.setAttribute('data-theme', theme);

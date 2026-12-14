@@ -1416,7 +1416,8 @@ button {
     display: none !important;
 }
 
-.wedding-card--master > :not(.master-card-artwork):not(.master-card-overlays):not([data-preview-zoom-trigger]) {
+/* Portrait master cards show the customer photo through their design-specific mask. */
+.wedding-card--master > :not(.master-card-artwork):not(.master-card-overlays):not(.catalog-preview-photo):not([data-preview-zoom-trigger]) {
     display: none !important;
 }
 
