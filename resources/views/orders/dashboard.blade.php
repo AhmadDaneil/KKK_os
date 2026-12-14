@@ -2382,6 +2382,7 @@ document.addEventListener('DOMContentLoaded', function () {
             }
 
             const masterDate = masterDateParts(rawEventDate);
+            setMasterText(scope, 'card_title_malay', designCardTitle(cardTitle));
             setMasterText(scope, 'groom_name', groomName);
             setMasterText(scope, 'bride_name', brideName);
             setMasterText(scope, 'groom_display', groomDisplay);
