@@ -88,9 +88,24 @@
     <link rel="stylesheet" href="{{ asset('css/dashboard-compact.css') }}?v={{ filemtime(public_path('css/dashboard-compact.css')) }}">
     <link rel="stylesheet" href="{{ asset('css/operations-theme.css') }}?v={{ filemtime(public_path('css/operations-theme.css')) }}">
     <link rel="stylesheet" href="{{ asset('css/printing-day-progress.css') }}?v={{ filemtime(public_path('css/printing-day-progress.css')) }}">
+    @if ($isAdminPortal)
+        <link rel="stylesheet" href="{{ asset('css/admin.css') }}?v={{ filemtime(public_path('css/admin.css')) }}">
+    @endif
     @include('staff.partials.theme-init')
 </head>
 <body @class(['admin-operations-mode' => auth()->user()->isAdmin()])>
+    @if ($isAdminPortal)
+        <div class="admin-shell admin-operations-shell" data-admin-shell>
+            @include('admin.partials.sidebar')
+            @include('admin.partials.nav-backdrop')
+            <div class="admin-workspace">
+                @include('admin.partials.topbar', [
+                    'adminHeading' => $displayOrderIdentifier,
+                    'adminKicker' => __('ui.admin_operations').' · '.__('ui.order_detail'),
+                    'adminLogoutRoute' => 'admin.logout',
+                ])
+                <main class="staff-main admin-main admin-operations-main">
+    @else
     <div class="staff-app-shell">
         @include('staff.partials.sidebar')
         <div class="staff-workspace">
@@ -103,6 +118,7 @@
             </header>
 
         <main class="staff-main">
+    @endif
             @if (session('status'))
     <div class="staff-alert staff-alert-success">
         {{ session('status') }}
@@ -1439,6 +1455,9 @@
         </main>
         </div>
     </div>
+    @if ($isAdminPortal)
+        <script src="{{ asset('js/admin-navigation.js') }}?v={{ filemtime(public_path('js/admin-navigation.js')) }}" defer></script>
+    @endif
 <script>
     document.addEventListener('DOMContentLoaded', function () {
         document.querySelectorAll('[data-proof-preview-select]').forEach(function (select) {

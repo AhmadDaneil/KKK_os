@@ -99,9 +99,24 @@
     <link rel="stylesheet" href="{{ asset('css/staff.css') }}?v={{ filemtime(public_path('css/staff.css')) }}">
     <link rel="stylesheet" href="{{ asset('css/dashboard-compact.css') }}?v={{ filemtime(public_path('css/dashboard-compact.css')) }}">
     <link rel="stylesheet" href="{{ asset('css/operations-theme.css') }}?v={{ filemtime(public_path('css/operations-theme.css')) }}">
+    @if ($isAdminPortal)
+        <link rel="stylesheet" href="{{ asset('css/admin.css') }}?v={{ filemtime(public_path('css/admin.css')) }}">
+    @endif
     @include('staff.partials.theme-init')
 </head>
 <body @class(['admin-operations-mode' => auth()->user()->isAdmin()])>
+    @if ($isAdminPortal)
+        <div class="admin-shell admin-operations-shell" data-admin-shell>
+            @include('admin.partials.sidebar')
+            @include('admin.partials.nav-backdrop')
+            <div class="admin-workspace">
+                @include('admin.partials.topbar', [
+                    'adminHeading' => $pageLabel,
+                    'adminKicker' => 'Admin Operations',
+                    'adminLogoutRoute' => 'admin.logout',
+                ])
+                <main class="staff-main admin-main admin-operations-main">
+    @else
     <div class="staff-app-shell">
         @include('staff.partials.sidebar')
         <div class="staff-workspace">
@@ -114,6 +129,7 @@
             </header>
 
         <main class="staff-main">
+    @endif
             @if (session('status'))
                 <div class="staff-alert staff-alert-success">{{ session('status') }}</div>
             @endif
@@ -386,6 +402,9 @@
         </main>
         </div>
     </div>
+    @if ($isAdminPortal)
+        <script src="{{ asset('js/admin-navigation.js') }}?v={{ filemtime(public_path('js/admin-navigation.js')) }}" defer></script>
+    @endif
     @include('staff.partials.logout-confirmation')
     <script src="{{ asset('js/live-search.js') }}?v={{ filemtime(public_path('js/live-search.js')) }}" defer></script>
     @if ($canBulkComplete)
