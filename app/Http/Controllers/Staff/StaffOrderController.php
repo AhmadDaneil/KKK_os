@@ -18,6 +18,7 @@ use App\Services\Packing\InitializePackingJobForOrderService;
 use App\Services\Photoshop\GeneratePhotoshopCsvForOrdersService;
 use App\Services\Printing\InitializePrintJobsForOrderService;
 use App\Services\Printing\MarkPrintJobPrintedService;
+use App\Services\Printing\StartPrintingService;
 use App\Services\Printing\SyncOrderPrintStatusService;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -106,6 +107,91 @@ class StaffOrderController extends Controller
                 ->orderBy('status')
                 ->pluck('status'),
         ]);
+    }
+
+    public function bulkStart(
+        Request $request,
+        StartDesignJobService $startDesign,
+        ResumeDesignAfterCorrectionService $resumeDesign,
+        SyncOrderDesignStatusService $syncDesign,
+        StartPrintingService $startPrinting,
+        SyncOrderPrintStatusService $syncPrinting,
+    ): JsonResponse|RedirectResponse {
+        /** @var User $user */
+        $user = $request->user();
+        abort_unless(in_array($user->role, [User::ROLE_DESIGNER, User::ROLE_PRODUCTION], true), 403);
+
+        $validated = $request->validate([
+            'order_ids' => ['required', 'array', 'min:1', 'max:30'],
+            'order_ids.*' => ['required', 'integer', 'distinct', 'exists:orders,id'],
+        ]);
+        $orderIds = collect($validated['order_ids'])->map(fn ($id): int => (int) $id)->sort()->values();
+
+        try {
+            DB::transaction(function () use ($orderIds, $user, $startDesign, $resumeDesign, $syncDesign, $startPrinting, $syncPrinting): void {
+                $orders = Order::query()->whereKey($orderIds->all())->orderBy('id')->lockForUpdate()->get();
+                abort_unless($orders->count() === $orderIds->count(), 404);
+
+                foreach ($orders as $order) {
+                    if ($order->isAssignmentLocked()) {
+                        throw new RuntimeException('A selected order is already closed. Refresh the list and try again.');
+                    }
+
+                    if ($user->role === User::ROLE_DESIGNER) {
+                        $jobs = $order->designJobs()->orderBy('id')->lockForUpdate()->get();
+                        abort_unless($jobs->count() === (int) $order->package_count
+                            && $jobs->every(fn (DesignJob $job): bool => $job->assigned_user_id === $user->id), 404);
+                        if (! $jobs->contains(fn (DesignJob $job): bool => in_array($job->status, ['READY_FOR_DESIGN', 'CORRECTION_REQUESTED'], true))
+                            || ! $jobs->every(fn (DesignJob $job): bool => in_array($job->status, ['READY_FOR_DESIGN', 'CORRECTION_REQUESTED', 'DESIGN_IN_PROGRESS', 'DESIGN_APPROVED'], true))) {
+                            throw new RuntimeException('Each selected order needs assigned design work ready to start.');
+                        }
+
+                        foreach ($jobs as $job) {
+                            if ($job->status === 'READY_FOR_DESIGN') {
+                                $startDesign->start($job, $user);
+                            } elseif ($job->status === 'CORRECTION_REQUESTED') {
+                                $resumeDesign->resume($job, $user);
+                            }
+                        }
+
+                        $syncDesign->sync($order);
+
+                        continue;
+                    }
+
+                    $jobs = $order->printJobs()->orderBy('id')->lockForUpdate()->get();
+                    abort_unless($jobs->count() === (int) $order->package_count
+                        && $jobs->every(fn (PrintJob $job): bool => $job->assigned_user_id === $user->id), 404);
+                    if (! $jobs->contains(fn (PrintJob $job): bool => $job->status === 'READY_FOR_PRINT')
+                        || ! $jobs->every(fn (PrintJob $job): bool => in_array($job->status, ['READY_FOR_PRINT', 'PRINTING', 'PRINTED'], true))) {
+                        throw new RuntimeException('Each selected order needs assigned production work ready to start.');
+                    }
+
+                    foreach ($jobs as $job) {
+                        if ($job->status === 'READY_FOR_PRINT') {
+                            $startPrinting->start($job, $user);
+                        }
+                    }
+
+                    $syncPrinting->sync($order);
+                }
+            }, 3);
+        } catch (HttpExceptionInterface $exception) {
+            throw $exception;
+        } catch (RuntimeException $exception) {
+            if ($request->expectsJson()) {
+                return response()->json(['message' => $exception->getMessage()], 422);
+            }
+
+            return back()->withErrors(['orders' => $exception->getMessage()]);
+        }
+
+        $work = $user->role === User::ROLE_DESIGNER ? 'Design' : 'Printing';
+        $message = $work.' started for '.$orderIds->count().' selected '.($orderIds->count() === 1 ? 'order' : 'orders').'.';
+
+        return $request->expectsJson()
+            ? response()->json(['message' => $message, 'started_order_ids' => $orderIds])
+            : back()->with('status', $message);
     }
 
     public function bulkComplete(

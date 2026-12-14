@@ -2,8 +2,9 @@ document.addEventListener('DOMContentLoaded', function () {
     document.querySelectorAll('form[data-bulk-complete]').forEach(function (form) {
         const count = form.querySelector('[data-bulk-count]');
         const message = form.querySelector('[data-bulk-message]');
-        const submit = form.querySelector('button[type="submit"]');
+        const submitButtons = Array.from(form.querySelectorAll('button[type="submit"]'));
         const selectAll = form.querySelector('[data-bulk-select-all]');
+        let isSubmitting = false;
         const choices = function () {
             return Array.from(document.querySelectorAll('[data-bulk-choice]'))
                 .filter(function (choice) { return choice.form === form && !choice.disabled; });
@@ -14,7 +15,13 @@ document.addEventListener('DOMContentLoaded', function () {
             const selectedCount = selectedChoices.length;
 
             count.textContent = selectedCount + (selectedCount === 1 ? ' order selected' : ' orders selected');
-            submit.disabled = selectedCount === 0;
+            submitButtons.forEach(function (button) {
+                const action = button.dataset.bulkAction || 'complete';
+                const canApply = action === 'start'
+                    ? selectedChoices.every(function (choice) { return choice.dataset.bulkCanStart === 'true'; })
+                    : selectedChoices.every(function (choice) { return choice.dataset.bulkCanComplete !== 'false'; });
+                button.disabled = isSubmitting || selectedCount === 0 || !canApply;
+            });
 
             if (selectAll) {
                 selectAll.disabled = availableChoices.length === 0;
@@ -42,6 +49,8 @@ document.addEventListener('DOMContentLoaded', function () {
 
         form.addEventListener('submit', async function (event) {
             event.preventDefault();
+            const submitter = event.submitter;
+            const action = submitter?.dataset.bulkAction || 'complete';
             const selected = choices().filter(function (choice) { return choice.checked; });
             if (selected.length === 0) {
                 message.textContent = 'Select at least one order first.';
@@ -50,15 +59,21 @@ document.addEventListener('DOMContentLoaded', function () {
 
             const references = selected.map(function (choice) { return choice.dataset.orderReference; }).join(', ');
             const work = form.dataset.bulkLabel || 'work';
-            if (!window.confirm('Mark ' + work + ' as done for ' + selected.length + ' selected ' + (selected.length === 1 ? 'order' : 'orders') + '?\n\n' + references)) {
+            const isStarting = action === 'start';
+            const actionWork = isStarting ? (form.dataset.bulkStartLabel || work) : work;
+            const prompt = isStarting
+                ? 'Start ' + actionWork + ' for ' + selected.length + ' selected ' + (selected.length === 1 ? 'order' : 'orders') + '?'
+                : 'Mark ' + work + ' as done for ' + selected.length + ' selected ' + (selected.length === 1 ? 'order' : 'orders') + '?';
+            if (!window.confirm(prompt + '\n\n' + references)) {
                 return;
             }
 
-            submit.disabled = true;
-            message.textContent = 'Updating selected orders…';
+            isSubmitting = true;
+            submitButtons.forEach(function (button) { button.disabled = true; });
+            message.textContent = isStarting ? 'Starting selected work…' : 'Updating selected orders…';
 
             try {
-                const response = await fetch(form.action, {
+                const response = await fetch(submitter?.formAction || form.action, {
                     method: 'POST',
                     body: new FormData(form),
                     credentials: 'same-origin',
@@ -90,7 +105,8 @@ document.addEventListener('DOMContentLoaded', function () {
             } catch (error) {
                 message.textContent = error.message || 'Please try again.';
             } finally {
-                submit.disabled = choices().filter(function (choice) { return choice.checked; }).length === 0;
+                isSubmitting = false;
+                updateCount();
             }
         });
 

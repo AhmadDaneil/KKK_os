@@ -371,6 +371,9 @@ Route::middleware(['auth:staff', 'active.staff'])
         Route::post('/orders/bulk-complete', [StaffOrderController::class, 'bulkComplete'])
             ->middleware('staff.role:'.User::ROLE_DESIGNER.','.User::ROLE_PRODUCTION)
             ->name('orders.bulk-complete');
+        Route::post('/orders/bulk-start', [StaffOrderController::class, 'bulkStart'])
+            ->middleware('staff.role:'.User::ROLE_DESIGNER.','.User::ROLE_PRODUCTION)
+            ->name('orders.bulk-start');
 
         Route::get('/orders/{orderId}', [StaffOrderController::class, 'show'])
             ->name('orders.show');

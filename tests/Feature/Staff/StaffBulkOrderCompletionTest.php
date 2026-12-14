@@ -72,7 +72,84 @@ class StaffBulkOrderCompletionTest extends TestCase
         }
     }
 
-    public function test_designer_sees_why_bulk_selection_is_unavailable_before_design_starts(): void
+    public function test_designer_can_start_selected_design_and_correction_work(): void
+    {
+        $designer = $this->staff(User::ROLE_DESIGNER);
+        $readyOrder = $this->orderWithJob($designer, 'DESIGN_IN_PROGRESS');
+        $readyOrder->designJobs()->update(['status' => 'READY_FOR_DESIGN']);
+        $readyOrder->update(['status' => 'READY_FOR_DESIGN']);
+        $correctionOrder = $this->orderWithJob($designer, 'DESIGN_IN_PROGRESS');
+        $correctionOrder->designJobs()->update(['status' => 'CORRECTION_REQUESTED']);
+        $correctionOrder->update(['status' => 'CORRECTION_REQUESTED']);
+
+        $this->actingAs($designer, 'staff')
+            ->get(route('staff.orders.index', ['workstream' => 'design']))
+            ->assertOk()
+            ->assertSee('Start Design')
+            ->assertSee('data-bulk-can-start="true"', false);
+
+        $this->postJson(route('staff.orders.bulk-start'), [
+            'order_ids' => [$readyOrder->id, $correctionOrder->id],
+        ])->assertOk()->assertJsonCount(2, 'started_order_ids');
+
+        foreach ([$readyOrder, $correctionOrder] as $order) {
+            $this->assertSame('DESIGN_IN_PROGRESS', $order->fresh()->status);
+            $this->assertSame('DESIGN_IN_PROGRESS', $order->designJobs()->sole()->status);
+        }
+        $this->assertNotNull($readyOrder->designJobs()->sole()->started_at);
+        $this->assertSame(1, $readyOrder->designJobs()->sole()->events()->where('event_type', 'DESIGN_STARTED')->count());
+        $this->assertSame(1, $correctionOrder->designJobs()->sole()->events()->where('event_type', 'CORRECTION_WORK_STARTED')->count());
+    }
+
+    public function test_production_can_start_printing_for_selected_orders(): void
+    {
+        $production = $this->staff(User::ROLE_PRODUCTION);
+        $first = $this->orderWithJob($production, 'PRINTING');
+        $second = $this->orderWithJob($production, 'PRINTING');
+        foreach ([$first, $second] as $order) {
+            $order->printJobs()->update(['status' => 'READY_FOR_PRINT', 'started_at' => null]);
+            $order->update(['status' => 'READY_FOR_PRINT']);
+        }
+
+        $this->actingAs($production, 'staff')
+            ->get(route('staff.orders.index', ['workstream' => 'printing']))
+            ->assertOk()
+            ->assertSee('Start Printing')
+            ->assertSee('data-bulk-can-start="true"', false);
+
+        $this->postJson(route('staff.orders.bulk-start'), [
+            'order_ids' => [$first->id, $second->id],
+        ])->assertOk()->assertJsonCount(2, 'started_order_ids');
+
+        foreach ([$first, $second] as $order) {
+            $this->assertSame('PRINTING', $order->fresh()->status);
+            $this->assertSame('PRINTING', $order->printJobs()->sole()->status);
+            $this->assertNotNull($order->printJobs()->sole()->started_at);
+            $this->assertSame(1, $order->printJobs()->sole()->events()->where('event_type', 'PRINTING_STARTED')->count());
+        }
+    }
+
+    public function test_bulk_start_rolls_back_when_one_selected_order_is_not_assigned_to_the_user(): void
+    {
+        $designer = $this->staff(User::ROLE_DESIGNER);
+        $otherDesigner = $this->staff(User::ROLE_DESIGNER);
+        $owned = $this->orderWithJob($designer, 'DESIGN_IN_PROGRESS');
+        $notOwned = $this->orderWithJob($otherDesigner, 'DESIGN_IN_PROGRESS');
+        foreach ([$owned, $notOwned] as $order) {
+            $order->designJobs()->update(['status' => 'READY_FOR_DESIGN']);
+            $order->update(['status' => 'READY_FOR_DESIGN']);
+        }
+
+        $this->actingAs($designer, 'staff')
+            ->postJson(route('staff.orders.bulk-start'), [
+                'order_ids' => [$owned->id, $notOwned->id],
+            ])->assertNotFound();
+
+        $this->assertSame('READY_FOR_DESIGN', $owned->designJobs()->sole()->status);
+        $this->assertSame(0, $owned->designJobs()->sole()->events()->where('event_type', 'DESIGN_STARTED')->count());
+    }
+
+    public function test_designer_can_select_assigned_design_work_before_it_starts(): void
     {
         $designer = $this->staff(User::ROLE_DESIGNER);
         $order = $this->orderWithJob($designer, 'DESIGN_IN_PROGRESS');
@@ -82,13 +159,13 @@ class StaffBulkOrderCompletionTest extends TestCase
         $this->actingAs($designer, 'staff')
             ->get(route('staff.orders.index', ['workstream' => 'design']))
             ->assertSee('data-bulk-select-all', false)
-            ->assertSee('type="checkbox" disabled data-bulk-unavailable', false)
-            ->assertSee('Not in progress')
-            ->assertSee('Only orders with active work can be selected.')
-            ->assertDontSee('data-bulk-choice', false);
+            ->assertSee('Start Design')
+            ->assertSee('data-bulk-choice', false)
+            ->assertSee('data-bulk-can-start="true"', false)
+            ->assertDontSee('data-bulk-unavailable', false);
     }
 
-    public function test_production_staff_sees_why_bulk_selection_is_unavailable_before_printing_starts(): void
+    public function test_production_staff_can_select_assigned_printing_work_before_it_starts(): void
     {
         $production = $this->staff(User::ROLE_PRODUCTION);
         $order = $this->orderWithJob($production, 'PRINTING');
@@ -98,10 +175,10 @@ class StaffBulkOrderCompletionTest extends TestCase
         $this->actingAs($production, 'staff')
             ->get(route('staff.orders.index', ['workstream' => 'printing']))
             ->assertSee('data-bulk-select-all', false)
-            ->assertSee('type="checkbox" disabled data-bulk-unavailable', false)
-            ->assertSee('Not in progress')
-            ->assertSee('Only orders with active work can be selected.')
-            ->assertDontSee('data-bulk-choice', false);
+            ->assertSee('Start Printing')
+            ->assertSee('data-bulk-choice', false)
+            ->assertSee('data-bulk-can-start="true"', false)
+            ->assertDontSee('data-bulk-unavailable', false);
     }
 
     public function test_invalid_selection_rolls_back_all_selected_orders(): void

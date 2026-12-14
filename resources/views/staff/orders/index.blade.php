@@ -210,15 +210,16 @@
             </div>
 
             @if ($canBulkComplete)
-                <form id="staff-bulk-complete-form" class="staff-bulk-complete" method="POST" action="{{ route('staff.orders.bulk-complete') }}" data-bulk-complete data-bulk-refresh="staff-order-list,staff-order-pagination,staff-order-count" data-bulk-label="{{ auth()->user()->role === \App\Models\User::ROLE_DESIGNER ? 'design' : 'production' }}">
+                <form id="staff-bulk-complete-form" class="staff-bulk-complete" method="POST" action="{{ route('staff.orders.bulk-complete') }}" data-bulk-complete data-bulk-refresh="staff-order-list,staff-order-pagination,staff-order-count" data-bulk-label="{{ auth()->user()->role === \App\Models\User::ROLE_DESIGNER ? 'design' : 'production' }}" data-bulk-start-label="{{ auth()->user()->role === \App\Models\User::ROLE_DESIGNER ? 'design' : 'printing' }}">
                     @csrf
                     <label class="staff-bulk-select staff-bulk-select-all">
                         <input type="checkbox" data-bulk-select-all aria-label="Select all available orders on this page">
                         <span>Select all available</span>
                     </label>
                     <span data-bulk-count>0 orders selected</span>
-                    <span class="staff-bulk-help">Only orders with active work can be selected.</span>
-                    <button class="staff-button staff-button-primary" type="submit" disabled>Mark as done</button>
+                    <span class="staff-bulk-help">Select assigned orders with work ready to start or finish.</span>
+                    <button class="staff-button staff-button-primary" type="submit" formaction="{{ route('staff.orders.bulk-start') }}" data-bulk-action="start" disabled>{{ auth()->user()->role === \App\Models\User::ROLE_DESIGNER ? 'Start Design' : 'Start Printing' }}</button>
+                    <button class="staff-button staff-button-primary" type="submit" data-bulk-action="complete" disabled>Mark as done</button>
                     <span class="staff-bulk-message" data-bulk-message role="status" aria-live="polite"></span>
                 </form>
             @endif
@@ -255,13 +256,26 @@
                             ? intdiv(max(0, now()->getTimestamp() - $durationStartedAt->getTimestamp()), 86400)
                             : null;
                         $bulkEligible = false;
+                        $bulkCanStart = false;
+                        $bulkCanComplete = false;
                         if ($canBulkComplete && ! $order->isAssignmentLocked()) {
                             $bulkJobs = auth()->user()->role === \App\Models\User::ROLE_DESIGNER ? $order->designJobs : $order->printJobs;
-                            $bulkJobStatus = auth()->user()->role === \App\Models\User::ROLE_DESIGNER ? 'DESIGN_IN_PROGRESS' : 'PRINTING';
-                            $bulkDoneStatus = auth()->user()->role === \App\Models\User::ROLE_DESIGNER ? 'DESIGN_APPROVED' : 'PRINTED';
-                            $bulkEligible = $bulkJobs->count() === (int) $order->package_count
-                                && $bulkJobs->contains(fn ($job) => $job->status === $bulkJobStatus)
-                                && $bulkJobs->every(fn ($job) => $job->assigned_user_id === auth()->id() && in_array($job->status, [$bulkJobStatus, $bulkDoneStatus], true));
+                            $isDesigner = auth()->user()->role === \App\Models\User::ROLE_DESIGNER;
+                            $startStatuses = $isDesigner
+                                ? ['READY_FOR_DESIGN', 'CORRECTION_REQUESTED', 'DESIGN_IN_PROGRESS', 'DESIGN_APPROVED']
+                                : ['READY_FOR_PRINT', 'PRINTING', 'PRINTED'];
+                            $startableStatuses = $isDesigner ? ['READY_FOR_DESIGN', 'CORRECTION_REQUESTED'] : ['READY_FOR_PRINT'];
+                            $activeStatus = $isDesigner ? 'DESIGN_IN_PROGRESS' : 'PRINTING';
+                            $doneStatus = $isDesigner ? 'DESIGN_APPROVED' : 'PRINTED';
+                            $hasAssignedPackages = $bulkJobs->count() === (int) $order->package_count
+                                && $bulkJobs->every(fn ($job) => $job->assigned_user_id === auth()->id());
+                            $bulkCanStart = $hasAssignedPackages
+                                && $bulkJobs->contains(fn ($job) => in_array($job->status, $startableStatuses, true))
+                                && $bulkJobs->every(fn ($job) => in_array($job->status, $startStatuses, true));
+                            $bulkCanComplete = $hasAssignedPackages
+                                && $bulkJobs->contains(fn ($job) => $job->status === $activeStatus)
+                                && $bulkJobs->every(fn ($job) => in_array($job->status, [$activeStatus, $doneStatus], true));
+                            $bulkEligible = $bulkCanStart || $bulkCanComplete;
                         }
                     @endphp
                     <article class="staff-order-card">
@@ -310,7 +324,7 @@
                             @if ($canBulkComplete)
                                 @if ($bulkEligible)
                                     <label class="staff-bulk-select">
-                                        <input type="checkbox" name="order_ids[]" value="{{ $order->id }}" form="staff-bulk-complete-form" data-bulk-choice data-order-reference="{{ $order->displayCustomerReference() ?: $order->order_id }}" aria-label="Select order {{ $order->displayCustomerReference() ?: $order->order_id }}">
+                                        <input type="checkbox" name="order_ids[]" value="{{ $order->id }}" form="staff-bulk-complete-form" data-bulk-choice data-bulk-can-start="{{ $bulkCanStart ? 'true' : 'false' }}" data-bulk-can-complete="{{ $bulkCanComplete ? 'true' : 'false' }}" data-order-reference="{{ $order->displayCustomerReference() ?: $order->order_id }}" aria-label="Select order {{ $order->displayCustomerReference() ?: $order->order_id }}">
                                         <span>Select</span>
                                     </label>
                                 @else
