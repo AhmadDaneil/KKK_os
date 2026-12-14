@@ -34,6 +34,35 @@ def layer(index: int, name: str, font: str = "", flags: int = 0, section=None) -
 
 
 class PsdPreviewFontAuditTest(unittest.TestCase):
+    def test_first_nostalgia_bunting_uses_its_hidden_variable_text_geometry(self):
+        product = {"width": 1200, "height": 2400, "selected": {}, "layers": [{
+            "name": "Walimatul Urus", "index": 4, "fonts": {"HandBoys": 13},
+            "rect": [351, 392, 438, 817], "groups": [], "effective_visible": False,
+            "runs": [{"text": "Walimatul Urus", "pixel_size": 77.55718425034458, "tracking": -30}],
+        }, {
+            "name": "hari", "index": 6, "fonts": {"MomsHand": 5},
+            "rect": [895, 522, 942, 683], "groups": [], "effective_visible": False,
+            "runs": [{"text": "SABTU", "pixel_size": 77.55224068047353}],
+        }]}
+
+        css, _, report = builder.build({"CKN-001": {"items": {"banting": product}}})
+
+        title = next(field for field in report if field["field"] == "card_title_malay")
+        self.assertEqual([351, 392, 438, 817], title["rect"])
+        self.assertEqual("PSD HandBoys", title["family"])
+        self.assertIn("font-size: 6.4630987cqw !important", css)
+
+    def test_hidden_text_on_other_buntings_does_not_replace_visible_design(self):
+        product = {"width": 1200, "height": 2400, "selected": {}, "layers": [{
+            "name": "Walimatul Urus", "index": 4, "fonts": {"HandBoys": 13},
+            "rect": [351, 392, 438, 817], "groups": [], "effective_visible": False,
+            "runs": [{"text": "Walimatul Urus", "pixel_size": 77}],
+        }]}
+
+        _, _, report = builder.build({"CKN-002": {"items": {"banting": product}}})
+
+        self.assertEqual([], report)
+
     def test_portrait_names_keep_master_boxes_with_uploaded_photo(self):
         def name(rect):
             return {"font": "ChopinScript", "layer": 1, "groups": [], "rect": rect,

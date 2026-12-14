@@ -1777,6 +1777,7 @@ document.addEventListener('DOMContentLoaded', function () {
             if (font.includes('chopinscript')) return '"PSD ChopinScript", cursive';
             if (font.includes('heartway')) return 'Heartway, "PSD Belladonia", cursive';
             if (font.includes('momshand')) return '"PSD MomsHand", cursive';
+            if (font.includes('handboys')) return '"PSD HandBoys", cursive';
             if (font.includes('santillanadaughter')) return '"PSD SantillanaDaughter-Regular", cursive';
             if (font.includes('specialnight')) return '"PSD SpecialNightDemoRegular", cursive';
             if (font.includes('myriadprobold')) return '"PSD MyriadPro-Bold", Arial, sans-serif';

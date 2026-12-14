@@ -171,6 +171,38 @@ function collectDynamicText(container, result) {
     }
 }
 
+function collectNostalgiaTitle(container, result) {
+    for (var index = 0; index < container.layers.length; index++) {
+        var layer = container.layers[index];
+        if (!layer.visible) {
+            continue;
+        }
+        if (layer.typename === "LayerSet") {
+            collectNostalgiaTitle(layer, result);
+            continue;
+        }
+        var key = normalizedName(layer.name);
+        if (layer.kind !== LayerKind.TEXT || (key !== "walimatulurus" && key !== "majlisperkahwinan")) {
+            continue;
+        }
+        // CKN-003's JPG reference uses the later HandBoys title layer.
+        // Keep one dynamic title when a master contains alternate copies.
+        var existingIndex = -1;
+        for (var fieldIndex = 0; fieldIndex < result.length; fieldIndex++) {
+            if (result[fieldIndex].field === "card_title_malay") {
+                existingIndex = fieldIndex;
+            }
+        }
+        var title = textLayerMetadata(layer, "card_title_malay");
+        if (existingIndex < 0) {
+            result.push(title);
+        } else {
+            result[existingIndex] = title;
+        }
+        layer.visible = false;
+    }
+}
+
 function saveText(file, contents) {
     file.encoding = "UTF8";
     file.open("w");
@@ -219,11 +251,17 @@ function exportCard(sourceFile, designOnlyFile, code, theme, face) {
         }
 
         collectDynamicText(sourceDocument, metadata.fields);
+        if (/^CKN-/.test(code) && face === "front") {
+            collectNostalgiaTitle(sourceDocument, metadata.fields);
+        }
         sourceDocument.close(SaveOptions.DONOTSAVECHANGES);
         sourceDocument = null;
 
         artworkDocument = app.open(designOnlyFile);
         collectDynamicText(artworkDocument, []);
+        if (/^CKN-/.test(code) && face === "front") {
+            collectNostalgiaTitle(artworkDocument, []);
+        }
         var artworkWidth = artworkDocument.width.as("px");
         var artworkHeight = artworkDocument.height.as("px");
         if (artworkWidth !== metadata.width || artworkHeight !== metadata.height) {
