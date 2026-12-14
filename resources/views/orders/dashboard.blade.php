@@ -1963,7 +1963,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
                 element.className = 'master-preview-text master-preview-point-text';
                 element.dataset.masterPreviewField = field.field;
-                if (isCoupleName) element.dataset.previewField = field.field;
+                if (isCoupleName || field.field === 'card_title_malay') element.dataset.previewField = field.field;
                 element.dataset.masterBaseFontCqw = String(pointFontSizeCqw);
                 element.dataset.masterAlign = alignment;
                 element.dataset.masterSourceTop = String(Number(field.top || 0));
