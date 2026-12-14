@@ -106,16 +106,14 @@
                 ])
                 <main class="staff-main admin-main admin-operations-main">
     @else
-    <div class="staff-app-shell">
+    <div class="staff-app-shell" data-staff-shell>
         @include('staff.partials.sidebar')
         <div class="staff-workspace">
-            <header class="staff-topbar">
-                <div><p class="staff-kicker">{{ auth()->user()->isAdmin() ? __('ui.admin_operations') : __('ui.staff_operations') }} · {{ __('ui.order_detail') }}</p><h1>{{ $displayOrderIdentifier }}</h1></div>
-                <div class="staff-topbar-actions">
-                    @include('staff.partials.theme-toggle')
-                    <form class="js-logout-form staff-logout-profile" method="POST" action="{{ route($logoutRoute) }}">@csrf<button type="submit"><span class="staff-topbar-avatar" aria-hidden="true"></span><span>{{ __('ui.logout') }}</span></button></form>
-                </div>
-            </header>
+            @include('staff.partials.topbar', [
+                    'staffKicker' => (auth()->user()->isAdmin() ? __('ui.admin_operations') : __('ui.staff_operations')).' · '.__('ui.order_detail'),
+                    'staffHeading' => $displayOrderIdentifier,
+                    'staffLogoutRoute' => $logoutRoute,
+                ])
 
         <main class="staff-main">
     @endif
@@ -1458,9 +1456,7 @@
         </main>
         </div>
     </div>
-    @if ($isAdminPortal)
-        <script src="{{ asset('js/admin-navigation.js') }}?v={{ filemtime(public_path('js/admin-navigation.js')) }}" defer></script>
-    @endif
+    <script src="{{ asset('js/admin-navigation.js') }}?v={{ filemtime(public_path('js/admin-navigation.js')) }}" defer></script>
 <script>
     document.addEventListener('DOMContentLoaded', function () {
         document.querySelectorAll('[data-proof-preview-select]').forEach(function (select) {

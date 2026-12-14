@@ -18,10 +18,13 @@
 @endphp
 
 <aside class="staff-sidebar" id="staff-sidebar">
-    <a href="{{ $staffUser->isAdmin() ? route('admin.dashboard') : route('staff.dashboard') }}" class="staff-sidebar-brand">
-        <img class="staff-brand-logo" src="{{ asset('images/landing/kingkadkahwin-logo.png') }}" alt="" width="44" height="44" decoding="async">
-        <span><strong>KKK OS</strong><small>{{ $staffUser->isAdmin() ? __('ui.operations') : __('ui.staff_operations') }}</small></span>
-    </a>
+    <div class="staff-sidebar-header">
+        <a href="{{ $staffUser->isAdmin() ? route('admin.dashboard') : route('staff.dashboard') }}" class="staff-sidebar-brand">
+            <img class="staff-brand-logo" src="{{ asset('images/landing/kingkadkahwin-logo.png') }}" alt="" width="44" height="44" decoding="async">
+            <span><strong>KKK OS</strong><small>{{ $staffUser->isAdmin() ? __('ui.operations') : __('ui.staff_operations') }}</small></span>
+        </a>
+        <button class="staff-sidebar-close" type="button" aria-label="Close navigation" data-staff-nav-close>×</button>
+    </div>
 
     <nav class="staff-nav" aria-label="Staff navigation">
         @if ($isAdminPortal)
@@ -92,3 +95,4 @@
         </div>
     @endunless
 </aside>
+<button class="staff-nav-backdrop" type="button" aria-label="Close navigation" aria-hidden="true" tabindex="-1" data-staff-nav-backdrop></button>

@@ -43,16 +43,14 @@
                 ])
                 <main class="staff-main admin-main admin-operations-main">
     @else
-    <div class="staff-app-shell">
+    <div class="staff-app-shell" data-staff-shell>
         @include('staff.partials.sidebar')
         <div class="staff-workspace">
-            <header class="staff-topbar">
-                <div><p class="staff-kicker">{{ $isAdminPortal ? 'Admin Operations' : 'Digital Designer' }}</p><h1>Motion Video &amp; Alive Card Premium</h1></div>
-                <div class="staff-topbar-actions">
-                    @include('staff.partials.theme-toggle')
-                    <form class="js-logout-form staff-logout-profile" method="POST" action="{{ route($logoutRoute) }}">@csrf<button type="submit"><span class="staff-topbar-avatar" aria-hidden="true"></span><span>{{ __('ui.logout') }}</span></button></form>
-                </div>
-            </header>
+            @include('staff.partials.topbar', [
+                    'staffKicker' => 'Digital Designer',
+                    'staffHeading' => 'Motion Video & Alive Card Premium',
+                    'staffLogoutRoute' => $logoutRoute,
+                ])
 
             <main class="staff-main">
     @endif
@@ -137,9 +135,7 @@
             </main>
         </div>
     </div>
-    @if ($isAdminPortal)
-        <script src="{{ asset('js/admin-navigation.js') }}?v={{ filemtime(public_path('js/admin-navigation.js')) }}" defer></script>
-    @endif
+    <script src="{{ asset('js/admin-navigation.js') }}?v={{ filemtime(public_path('js/admin-navigation.js')) }}" defer></script>
     @include('staff.partials.logout-confirmation')
     @if (! $isAdminPortal)
         <script src="{{ asset('js/staff-bulk-complete.js') }}?v={{ filemtime(public_path('js/staff-bulk-complete.js')) }}" defer></script>

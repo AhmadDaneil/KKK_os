@@ -104,7 +104,7 @@ body {
 
 .staff-nav-link {
     display: flex;
-    min-height: 42px;
+    min-height: 44px;
     padding: 8px 10px;
     align-items: center;
     gap: 10px;
@@ -1657,3 +1657,305 @@ a.staff-pagination-link:hover {
 .staff-bulk-select { display:inline-flex; align-items:center; gap:7px; cursor:pointer; padding:8px 11px; border:1px solid var(--staff-border,#d8cba9); border-radius:9px; background:var(--staff-surface,#fff); font-size:13px; font-weight:700; white-space:nowrap; }
 .staff-bulk-select:has(input:checked) { border-color:#886321; background:#f8ebc8; }
 .staff-bulk-select input { margin:0; accent-color:#886321; }
+
+/* Responsive staff navigation and shared logout control */
+.staff-app-shell {
+    min-height: 100vh;
+    overflow-x: clip;
+}
+
+.staff-sidebar-header {
+    display: flex;
+    min-width: 0;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.staff-sidebar-brand {
+    min-width: 0;
+    flex: 1 1 auto;
+}
+
+.staff-sidebar-close {
+    display: none;
+    width: 40px;
+    height: 40px;
+    flex: 0 0 auto;
+    place-items: center;
+    border: 1px solid rgba(255, 255, 255, .2);
+    border-radius: 9px;
+    color: #fff;
+    background: transparent;
+    font: inherit;
+    font-size: 25px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.staff-nav-backdrop {
+    position: fixed;
+    z-index: 49;
+    inset: 0;
+    display: block;
+    padding: 0;
+    border: 0;
+    background: rgba(0, 0, 0, .5);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 180ms ease, visibility 180ms ease;
+}
+
+.staff-topbar-heading {
+    display: flex;
+    min-width: 0;
+    flex: 1 1 auto;
+    align-items: center;
+    gap: 12px;
+}
+
+.staff-topbar-copy {
+    min-width: 0;
+}
+
+.staff-topbar-copy h1 {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.staff-menu-toggle {
+    display: none;
+    width: 42px;
+    height: 42px;
+    flex: 0 0 auto;
+    place-items: center;
+    border: 1px solid #d6bf83;
+    border-radius: 9px;
+    color: #604a1d;
+    background: #fffdf8;
+    cursor: pointer;
+}
+
+.staff-menu-toggle svg {
+    width: 21px;
+    height: 21px;
+    fill: none;
+    stroke: currentColor;
+    stroke-linecap: round;
+    stroke-width: 2;
+}
+
+.staff-topbar-actions {
+    min-width: 0;
+    flex: 0 0 auto;
+}
+
+.staff-topbar-actions .operations-theme-toggle,
+.staff-logout-profile button {
+    min-height: 44px;
+}
+
+.staff-logout-profile button {
+    min-width: 44px;
+    padding: 5px 8px;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    border: 1px solid #d6bf83;
+    border-radius: 10px;
+    color: #604a1d;
+    background: #fffdf8;
+}
+
+.staff-logout-profile button:hover {
+    background: #f7eaca;
+}
+
+.staff-topbar-logout-icon {
+    display: inline-grid;
+    width: 28px;
+    height: 28px;
+    flex: 0 0 auto;
+    place-items: center;
+    border: 2px solid #d0b573;
+    border-radius: 50%;
+    color: #fff;
+    background: #9a7126;
+}
+
+.staff-topbar-logout-icon svg {
+    display: block;
+    width: 16px;
+    height: 16px;
+    fill: none;
+    stroke: currentColor;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 1.8;
+}
+
+.admin-operations-mode .staff-logout-profile button {
+    border-color: #d6bf83;
+    color: #604a1d;
+    background: #fffdf8;
+}
+
+.admin-operations-mode .staff-logout-profile button:hover {
+    background: #f7eaca;
+}
+
+body.staff-nav-open {
+    overflow: hidden;
+}
+
+@media (max-width: 1023px) {
+    .staff-sidebar {
+        position: fixed;
+        z-index: 51;
+        inset: 0 auto 0 0;
+        width: min(310px, calc(100vw - 48px));
+        height: 100vh;
+        height: 100dvh;
+        min-height: 0;
+        padding: 18px 16px 16px;
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        transform: translateX(-100%);
+        transition: transform 220ms ease;
+    }
+
+    .staff-app-shell.is-nav-open .staff-sidebar {
+        transform: translateX(0);
+    }
+
+    .staff-app-shell.is-nav-open .staff-nav-backdrop {
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+    }
+
+    .staff-sidebar-header {
+        align-items: flex-start;
+    }
+
+    .staff-sidebar-brand {
+        padding: 2px 4px 18px;
+    }
+
+    .staff-sidebar-close {
+        display: grid;
+    }
+
+    .staff-nav {
+        display: grid;
+        min-height: 0;
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .staff-nav-section {
+        min-width: 0;
+    }
+
+    .staff-nav-section h2 {
+        margin: 12px 8px 7px;
+    }
+
+    .staff-nav-link {
+        min-height: 44px;
+        padding: 8px 9px;
+    }
+
+    .staff-sidebar-user {
+        display: flex;
+    }
+
+    .staff-workspace {
+        min-width: 0;
+        margin-left: 0;
+    }
+
+    .staff-topbar {
+        position: sticky;
+        top: 0;
+        z-index: 40;
+        min-height: 64px;
+        padding: 9px clamp(12px, 3vw, 24px);
+        gap: 8px;
+    }
+
+    .staff-topbar-heading {
+        gap: 8px;
+    }
+
+    .staff-menu-toggle {
+        display: grid;
+    }
+
+    .staff-topbar .staff-kicker {
+        display: none;
+    }
+
+    .staff-topbar h1 {
+        max-width: 100%;
+        margin: 0;
+        font-size: clamp(15px, 4vw, 20px);
+        letter-spacing: -.02em;
+    }
+
+    .staff-topbar-actions {
+        gap: 6px;
+    }
+
+    .staff-workspace .staff-main {
+        width: min(100% - 24px, 1180px);
+        min-width: 0;
+        margin-inline: auto;
+    }
+
+    .staff-dashboard-main {
+        padding-top: 16px;
+    }
+}
+
+@media (max-width: 560px) {
+    .staff-topbar {
+        padding-inline: 10px;
+    }
+
+    .staff-topbar-actions {
+        gap: 4px;
+    }
+
+    .staff-topbar-actions .operations-theme-toggle {
+        min-width: 40px;
+        min-height: 44px;
+        padding-inline: 7px;
+    }
+
+    .staff-logout-profile button {
+        min-height: 44px;
+        padding-inline: 6px;
+        gap: 3px;
+        font-size: 10px;
+    }
+
+    .staff-topbar-logout-icon {
+        width: 24px;
+        height: 24px;
+    }
+
+    .staff-topbar-logout-icon svg {
+        width: 14px;
+        height: 14px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .staff-sidebar,
+    .staff-nav-backdrop {
+        transition: none;
+    }
+}

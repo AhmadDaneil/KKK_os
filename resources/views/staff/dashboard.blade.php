@@ -25,17 +25,14 @@
     @include('staff.partials.theme-init')
 </head>
 <body @class(['admin-operations-mode' => auth()->user()->isAdmin()])>
-    <div class="staff-app-shell">
+    <div class="staff-app-shell" data-staff-shell>
         @include('staff.partials.sidebar')
 
         <div class="staff-workspace">
-            <header class="staff-topbar">
-                <div><p class="staff-kicker">{{ $dashboardUser->isAdmin() ? __('ui.operations') : ($roleLabels[$dashboardUser->role] ?? 'Staff') }}</p><h1>{{ __('ui.staff_dashboard') }}</h1></div>
-                <div class="staff-topbar-actions">
-                    @include('staff.partials.theme-toggle')
-                    <form class="js-logout-form staff-logout-profile" method="POST" action="{{ route('staff.logout') }}">@csrf<button type="submit"><span class="staff-topbar-avatar" aria-hidden="true"></span><span>{{ __('ui.logout') }}</span></button></form>
-                </div>
-            </header>
+            @include('staff.partials.topbar', [
+                    'staffKicker' => $dashboardUser->isAdmin() ? __('ui.operations') : ($roleLabels[$dashboardUser->role] ?? 'Staff'),
+                    'staffHeading' => __('ui.staff_dashboard'),
+                ])
 
             <main class="staff-main staff-dashboard-main">
                 <section class="staff-hero">
@@ -136,6 +133,7 @@
             </main>
         </div>
     </div>
+    <script src="{{ asset('js/admin-navigation.js') }}?v={{ filemtime(public_path('js/admin-navigation.js')) }}" defer></script>
     @include('staff.partials.logout-confirmation')
 </body>
 </html>
