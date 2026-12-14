@@ -1709,7 +1709,11 @@ html[data-customer-theme="dark"] .wedding-card-back .card-social-logo {
     width: var(--preview-photo-width, var(--preview-default-photo-width, 100%));
     height: var(--preview-photo-height, var(--preview-default-photo-height, 100%));
     object-fit: cover;
+    -webkit-mask-image: var(--preview-photo-mask, none);
+    -webkit-mask-size: 100% 100%;
+    -webkit-mask-repeat: no-repeat;
     mask-image: var(--preview-photo-mask, none);
+    mask-mode: alpha;
     mask-size: 100% 100%;
     mask-repeat: no-repeat;
 }
