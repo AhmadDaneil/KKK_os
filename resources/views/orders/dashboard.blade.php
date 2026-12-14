@@ -1786,6 +1786,16 @@ document.addEventListener('DOMContentLoaded', function () {
             return 'Georgia, serif';
         }
 
+        function masterTitleFontFamily(fontName) {
+            const font = String(fontName || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+
+            if (font.includes('agencyfb')) return '"PSD AgencyFB-Reg", Arial, sans-serif';
+            if (font.includes('allustdemo')) return '"PSD AllustDEMO-Regular", cursive';
+            if (font.includes('palatinolinotype')) return '"PSD PalatinoLinotype-Roman", serif';
+
+            return masterFontFamily(fontName);
+        }
+
         function masterFontWeight(fontName) {
             const font = String(fontName || '').toLowerCase();
 
@@ -1950,7 +1960,9 @@ document.addEventListener('DOMContentLoaded', function () {
                     element.style.top = (Number(field.y) / designHeight * 100) + '%';
                     element.style.width = (width / designWidth * 100) + '%';
                     element.style.fontSize = baseFontCqw + 'cqw';
-                    element.style.fontFamily = masterFontFamily(field.font);
+                    element.style.fontFamily = field.field === 'card_title_malay'
+                        ? masterTitleFontFamily(field.font)
+                        : masterFontFamily(field.font);
                     element.style.fontWeight = masterFontWeight(field.font);
                     element.style.fontStyle = String(field.font || '').toLowerCase().includes('italic') ? 'italic' : 'normal';
                     element.style.lineHeight = leadingRatio >= 0.8 && leadingRatio <= 2.5 ? String(leadingRatio) : '1.15';
@@ -1974,7 +1986,9 @@ document.addEventListener('DOMContentLoaded', function () {
                 element.style.top = (Number(field.top) / designHeight * 100) + '%';
                 element.style.width = (width / designWidth * 100) + '%';
                 element.style.fontSize = pointFontSizeCqw + 'cqw';
-                element.style.fontFamily = masterFontFamily(field.font);
+                element.style.fontFamily = field.field === 'card_title_malay'
+                    ? masterTitleFontFamily(field.font)
+                    : masterFontFamily(field.font);
                 element.style.fontWeight = masterFontWeight(field.font);
                 element.style.fontStyle = String(field.font || '').toLowerCase().includes('italic') ? 'italic' : 'normal';
                 element.style.letterSpacing = (Number(field.tracking || 0) / 1000) + 'em';

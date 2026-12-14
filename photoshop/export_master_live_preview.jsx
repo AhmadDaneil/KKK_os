@@ -171,14 +171,14 @@ function collectDynamicText(container, result) {
     }
 }
 
-function collectNostalgiaTitle(container, result) {
+function collectWeddingTitle(container, result) {
     for (var index = 0; index < container.layers.length; index++) {
         var layer = container.layers[index];
         if (!layer.visible) {
             continue;
         }
         if (layer.typename === "LayerSet") {
-            collectNostalgiaTitle(layer, result);
+            collectWeddingTitle(layer, result);
             continue;
         }
         var key = normalizedName(layer.name);
@@ -201,6 +201,36 @@ function collectNostalgiaTitle(container, result) {
         }
         layer.visible = false;
     }
+}
+
+function appendCkm014TitleFallback(code, result) {
+    if (code !== "CKM-014") {
+        return;
+    }
+    for (var index = 0; index < result.length; index++) {
+        if (result[index].field === "card_title_malay") {
+            return;
+        }
+    }
+    result.push({
+        field: "card_title_malay",
+        layer: "Walimatul Urus (dynamic title position)",
+        left: 394,
+        top: 190,
+        right: 806,
+        bottom: 270,
+        x: 600,
+        y: 270,
+        boxWidth: null,
+        boxHeight: null,
+        font: "AgencyFB-Reg",
+        fontSizePt: 21,
+        tracking: 0,
+        leadingPt: null,
+        alignment: "Justification.CENTER",
+        textType: "TextType.POINTTEXT",
+        color: { red: 26.02294921875, green: 24.0774536132812, blue: 22.3965454101562 }
+    });
 }
 
 function saveText(file, contents) {
@@ -251,16 +281,17 @@ function exportCard(sourceFile, designOnlyFile, code, theme, face) {
         }
 
         collectDynamicText(sourceDocument, metadata.fields);
-        if (/^CKN-/.test(code) && face === "front") {
-            collectNostalgiaTitle(sourceDocument, metadata.fields);
+        if (String(theme).toUpperCase() !== "AKIKAH" && face === "front") {
+            collectWeddingTitle(sourceDocument, metadata.fields);
+            appendCkm014TitleFallback(code, metadata.fields);
         }
         sourceDocument.close(SaveOptions.DONOTSAVECHANGES);
         sourceDocument = null;
 
         artworkDocument = app.open(designOnlyFile);
         collectDynamicText(artworkDocument, []);
-        if (/^CKN-/.test(code) && face === "front") {
-            collectNostalgiaTitle(artworkDocument, []);
+        if (String(theme).toUpperCase() !== "AKIKAH" && face === "front") {
+            collectWeddingTitle(artworkDocument, []);
         }
         var artworkWidth = artworkDocument.width.as("px");
         var artworkHeight = artworkDocument.height.as("px");
