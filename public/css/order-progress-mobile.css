@@ -212,6 +212,12 @@ html[data-customer-theme="dark"] body.brand-order-progress .mobile-payment-bar >
     color: #f4e5be;
 }
 
+@media (min-width: 768px) {
+    body.brand-order-progress .progress-site-header nav {
+        margin-left: auto;
+    }
+}
+
 @media (max-width: 767px) {
     body.brand-order-progress {
         overflow-x: hidden;
