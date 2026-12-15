@@ -248,15 +248,6 @@
             </form>
         </section>
 
-        @if (! $depositConfirmed || $balanceAfterDeposit > 0)
-            <aside class="summary-sticky-action" aria-label="Payment and order action">
-                <div class="summary-sticky-copy">
-                    <span>{{ ! $depositConfirmed ? 'Deposit due now' : 'Balance after deposit' }}</span>
-                    <strong>{{ $money(! $depositConfirmed ? $review['pricing']['deposit_amount'] : $balanceAfterDeposit) }}</strong>
-                </div>
-                <a href="{{ ! $depositConfirmed ? '#deposit-payment-panel' : '#order-confirmation' }}">{{ ! $depositConfirmed ? 'Pay deposit' : 'Continue' }} <span aria-hidden="true">→</span></a>
-            </aside>
-        @endif
     </main>
 
     <dialog id="final-confirmation-dialog" class="summary-confirmation-dialog" aria-labelledby="final-confirmation-dialog-title">

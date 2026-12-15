@@ -7,7 +7,7 @@
 
     .order-summary-page {
         width: calc(100% - 2rem);
-        margin: 1rem auto 6.5rem;
+        margin: 1rem auto 1rem;
     }
 
     .summary-status { display: none; }
@@ -195,33 +195,11 @@
     .summary-confirmation-dialog { max-height: calc(100dvh - 2rem); overflow-y: auto; }
     .summary-confirmation-dialog h2 { font-size: 1.2rem; }
 
-    .summary-sticky-action {
-        position: fixed;
-        z-index: 90;
-        right: 0;
-        bottom: 0;
-        left: 0;
-        display: grid;
-        grid-template-columns: minmax(0, 1fr) minmax(112px, auto);
-        align-items: center;
-        gap: .6rem;
-        padding: .7rem .75rem calc(.7rem + env(safe-area-inset-bottom));
-        border-top: 1px solid #ddcfad;
-        background: #fffdf8;
-        box-shadow: 0 -8px 28px #24343a1a;
-    }
-
-    .summary-sticky-copy { display: grid; min-width: 0; gap: .1rem; }
-    .summary-sticky-copy span { color: #75664b; font-size: .75rem; font-weight: 700; }
-    .summary-sticky-copy strong { color: #4f3d1b; font-size: 1rem; font-variant-numeric: tabular-nums; }
-    .summary-sticky-action a { display: flex; min-height: 48px; align-items: center; justify-content: center; padding: .55rem .7rem; border-radius: 8px; color: #fff; background: #29434b; font-size: .9rem; font-weight: 800; text-align: center; text-decoration: none; }
-
     html[data-customer-theme="dark"] body.brand-customer-flow .summary-status-card,
     html[data-customer-theme="dark"] body.brand-customer-flow .summary-document,
     html[data-customer-theme="dark"] body.brand-customer-flow .summary-accordion,
     html[data-customer-theme="dark"] body.brand-customer-flow .summary-lines tr,
-    html[data-customer-theme="dark"] body.brand-customer-flow .summary-payment-details,
-    html[data-customer-theme="dark"] body.brand-customer-flow .summary-sticky-action {
+    html[data-customer-theme="dark"] body.brand-customer-flow .summary-payment-details {
         border-color: #4b554d;
         color: #f2eee5;
         background: #202722;
@@ -229,8 +207,7 @@
 
     html[data-customer-theme="dark"] body.brand-customer-flow .summary-accordion > summary,
     html[data-customer-theme="dark"] body.brand-customer-flow .summary-status-primary > span:first-child,
-    html[data-customer-theme="dark"] body.brand-customer-flow .summary-status-payment > span:first-child,
-    html[data-customer-theme="dark"] body.brand-customer-flow .summary-sticky-copy span { color: #d8c79d; }
+    html[data-customer-theme="dark"] body.brand-customer-flow .summary-status-payment > span:first-child { color: #d8c79d; }
 
     html[data-customer-theme="dark"] body.brand-customer-flow .summary-copy-button,
     html[data-customer-theme="dark"] body.brand-customer-flow .summary-dashboard-link {
@@ -239,16 +216,12 @@
         background: #2b332d;
     }
 
-    html[data-customer-theme="dark"] body.brand-customer-flow .summary-sticky-copy strong { color: #f4e5be; }
 }
 
 @media (min-width: 768px) {
     .summary-accordion > summary { display: none; }
-    .summary-sticky-action { display: none; }
 }
 
 @media (max-width: 360px) {
-    .summary-sticky-action { grid-template-columns: minmax(0, 1fr) 112px; gap: .45rem; padding-inline: .6rem; }
-    .summary-sticky-action a { padding-inline: .45rem; font-size: .85rem; }
     .summary-order-reference { font-size: .95rem; }
 }
