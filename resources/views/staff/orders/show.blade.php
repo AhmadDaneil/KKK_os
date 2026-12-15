@@ -7,6 +7,7 @@
     $displayCustomerReference = $order->displayCustomerReference();
     $displayOrderIdentifier = $displayCustomerReference ?: $order->order_id;
     $displayOrderIdentifierLabel = $displayCustomerReference ? 'Customer Reference' : 'Order ID';
+    $ordersReturnQuery = array_filter(request()->only(['workstream', 'search', 'status', 'attention', 'page']), 'is_scalar');
     $customerWhatsappNumber = preg_replace('/\D+/', '', (string) $order->customer_phone);
     if (str_starts_with($customerWhatsappNumber, '0')) {
         $customerWhatsappNumber = '6'.$customerWhatsappNumber;
@@ -136,7 +137,7 @@
 @endif
             <div class="staff-page-header">
                 <div>
-                    <a href="{{ route($ordersIndexRoute) }}" class="staff-button staff-button-small staff-back-link">
+                    <a href="{{ route($ordersIndexRoute, $ordersReturnQuery) }}" class="staff-button staff-button-small staff-back-link">
                         &larr; Back
                     </a>
 

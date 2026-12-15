@@ -22,6 +22,7 @@
     $isProductionStaff = auth()->user()->hasStaffRole(\App\Models\User::ROLE_PRODUCTION);
     $canBulkComplete = ! $isAdminPortal && in_array(auth()->user()->role, [\App\Models\User::ROLE_DESIGNER, \App\Models\User::ROLE_PRODUCTION], true);
     $showWorkDuration = $isAdminPortal || $isDesignerStaff || $isProductionStaff;
+    $ordersReturnQuery = array_filter(request()->only(['workstream', 'search', 'status', 'attention', 'page']), 'is_scalar');
     $attentionLabels = [
         'pending_payment' => 'Pending Payments',
         'pending_orders' => 'Pending Orders',
@@ -335,7 +336,7 @@
                                 @endif
                             @endif
                             <a
-                                href="{{ route($ordersShowRoute, $order->order_id) }}"
+                                href="{{ route($ordersShowRoute, array_merge(['orderId' => $order->order_id], $ordersReturnQuery)) }}"
                                 class="staff-order-open"
                             >
                                 Open &rarr;
