@@ -887,14 +887,14 @@
 
 @if ($isEditable)
     <div class="form-actions">
-        <button type="submit">{{ $needsSinglePackageSide ? 'Continue to event details' : 'Save Draft' }}</button>
+        <button type="submit" @disabled($isAdminPreview ?? false)>{{ $needsSinglePackageSide ? 'Continue to event details' : 'Save Draft' }}</button>
 
         <span id="autosave-status" class="autosave-status" data-state="saved" role="status" aria-live="polite">
             <span class="autosave-indicator" aria-hidden="true"></span>
-            <span id="autosave-message">All changes saved</span>
+            <span id="autosave-message">{{ ($isAdminPreview ?? false) ? 'Preview only — changes are not saved' : 'All changes saved' }}</span>
         </span>
 
-        @unless ($needsSinglePackageSide)
+        @unless ($needsSinglePackageSide || ($isAdminPreview ?? false))
             <a
                 id="review-order-link"
                 href="{{ route('orders.review.show', ['orderId' => $order->order_id]) }}"
@@ -1360,6 +1360,9 @@ document.addEventListener('DOMContentLoaded', function () {
     document.addEventListener('DOMContentLoaded', function () {
         const form = document.getElementById('customer-order-form');
         const reviewLink = document.getElementById('review-order-link');
+        if (@json($isAdminPreview ?? false)) {
+            return;
+        }
         const status = document.getElementById('autosave-status');
 
         if (!form || !status) {

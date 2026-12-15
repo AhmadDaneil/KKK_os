@@ -20,6 +20,8 @@
         <a href="{{ route('admin.invoices.index') }}" @class(['is-active' => request()->routeIs('admin.invoices.*')])><span>IN</span>Sales Invoice</a>
         <a href="{{ route('admin.staff.index') }}" @class(['is-active' => request()->routeIs('admin.staff.*')])><span>ST</span>{{ __('ui.staff_access') }}</a>
 
+        <a href="{{ route('admin.customer-form-preview') }}" @class(['is-active' => request()->routeIs('admin.customer-form-preview*')])><span>FP</span>Customer Form Preview</a>
+
         <p>{{ __('ui.operations') }}</p>
         <a href="{{ route('admin.orders.index') }}" @class(['is-active' => $isAdminOrderPage && ! $activeWorkstream && ! request()->query('attention')])><span>OR</span>{{ __('ui.all_orders') }}</a>
         <a href="{{ route('admin.orders.index', ['workstream' => 'design']) }}" @class(['is-active' => $activeWorkstream === 'design'])><span>DE</span>{{ __('ui.design_queue') }}</a>

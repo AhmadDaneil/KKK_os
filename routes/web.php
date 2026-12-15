@@ -5,6 +5,7 @@ use App\Http\Controllers\Admin\AdminDashboardController;
 use App\Http\Controllers\Admin\AdminInvoiceController;
 use App\Http\Controllers\Admin\AdminPasswordResetController;
 use App\Http\Controllers\Admin\AdminStaffController;
+use App\Http\Controllers\Admin\CustomerFormPreviewController;
 use App\Http\Controllers\BalancePaymentReturnController;
 use App\Http\Controllers\BookingPaymentReturnController;
 use App\Http\Controllers\BrandBookingController;
@@ -165,6 +166,8 @@ Route::middleware(['auth:admin', 'active.staff', 'staff.role:ADMIN'])
     ->name('admin.')
     ->group(function () {
         Route::get('/', [AdminDashboardController::class, 'index'])->name('dashboard');
+        Route::get('/customer-form-preview', [CustomerFormPreviewController::class, 'show'])->name('customer-form-preview');
+        Route::get('/customer-form-preview/document', [CustomerFormPreviewController::class, 'document'])->name('customer-form-preview.document');
         Route::get('/invoices', [AdminInvoiceController::class, 'index'])->name('invoices.index');
         Route::post('/logout', [AdminAuthController::class, 'destroy'])->name('logout');
 
