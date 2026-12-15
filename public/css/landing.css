@@ -455,3 +455,22 @@ body.brand-landing .mobile-nav {
 
 
 }
+/* Spacing between animated promotions on narrow mobile screens. */
+@keyframes landing-promo-drift-spaced {
+    from { transform: translate3d(170%, 0, 0); }
+    to { transform: translate3d(-170%, 0, 0); }
+}
+
+@media (max-width: 450px) {
+    body.brand-landing .hero-art .card-runner {
+        animation-name: landing-promo-drift-spaced;
+    }
+}
+
+@media (max-width: 450px) and (prefers-reduced-motion: reduce) {
+    body.brand-landing .hero-art .card-runner {
+        animation: none;
+        transform: none;
+        will-change: auto;
+    }
+}
