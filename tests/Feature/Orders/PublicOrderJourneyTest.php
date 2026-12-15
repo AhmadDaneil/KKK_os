@@ -56,6 +56,25 @@ class PublicOrderJourneyTest extends TestCase
             ->assertDontSee('Complete Order Details');
     }
 
+    public function test_landing_page_shows_book_now_and_routes_to_whatsapp_for_live_billplz(): void
+    {
+        config()->set('services.billplz.base_url', 'https://www.billplz.com/api');
+
+        $this->get(route('home'))
+            ->assertOk()
+            ->assertSee('<span>Book Now</span>', false)
+            ->assertSee('href="'.route('public.orders.create').'"', false)
+            ->assertDontSee('href="'.route('public.orders.test.create').'"', false);
+    }
+
+    public function test_landing_page_keeps_sandbox_book_now_link(): void
+    {
+        $this->get(route('home'))
+            ->assertOk()
+            ->assertSee('<span>Book Now</span>', false)
+            ->assertSee('href="'.route('public.orders.test.create').'"', false);
+    }
+
     public function test_landing_page_displays_all_four_animated_card_examples(): void
     {
         $this->get(route('home'))
