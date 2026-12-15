@@ -17,6 +17,8 @@
         <a class="brand" href="{{ route('home', ['brand' => $brand]) }}">
             @if ($brand === 'royalicious')
                 <img class="brand-logo-image" src="{{ asset('images/brands/royalicious-logo.png') }}" alt="" width="62" height="62" decoding="async">
+            @elseif ($brand === 'kingkadkahwin')
+                <img class="brand-logo-image" src="{{ asset('images/landing/kingkadkahwin-logo.png') }}" alt="" width="62" height="62" decoding="async">
             @endif
             <span><b>{{ $brandName }}</b>@unless ($brand === 'royalicious')<small>Beautiful cards, meaningful memories</small>@endunless</span>
         </a>
