@@ -193,7 +193,7 @@
             <button class="button button-primary submit-button" type="submit" data-booking-submit>
                 @if ($quantityStep)
                     {{ $brand === 'royalicious' ? 'Pay Deposit & Create Order →' : 'Continue to payment →' }}
-                @elseif ($brand === 'royalicious')
+                @elseif (in_array($brand, ['royalicious', 'kingkadkahwin'], true))
                     Pay Deposit & Create Order →
                 @else
                     Continue →

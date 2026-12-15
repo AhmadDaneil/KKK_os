@@ -141,7 +141,7 @@ class BrandBookingTest extends TestCase
             ->assertOk()
             ->assertSeeInOrder([
                 'Number of packages', 'Card package', 'Package side',
-                'Customer name', 'Email', 'Phone number', 'Continue →',
+                'Customer name', 'Email', 'Phone number', 'Pay Deposit & Create Order →',
             ])
             ->assertDontSee('<select id="test-payment-plan"', false)
             ->assertDontSee('Card quantity');
