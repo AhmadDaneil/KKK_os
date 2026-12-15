@@ -56,23 +56,29 @@ class PublicOrderJourneyTest extends TestCase
             ->assertDontSee('Complete Order Details');
     }
 
-    public function test_landing_page_shows_book_now_and_routes_to_whatsapp_for_live_billplz(): void
+    public function test_kingkadkahwin_domain_routes_book_now_to_its_booking_form(): void
     {
         config()->set('services.billplz.base_url', 'https://www.billplz.com/api');
+        $bookingUrl = 'https://order.kingkadkahwin.com/tempahan/kingkadkahwin';
 
-        $this->get(route('home'))
+        $this->get('https://order.kingkadkahwin.com/')
             ->assertOk()
             ->assertSee('<span>Book Now</span>', false)
-            ->assertSee('href="'.route('public.orders.create').'"', false)
-            ->assertDontSee('href="'.route('public.orders.test.create').'"', false);
+            ->assertSee('href="'.$bookingUrl.'"', false);
+
+        $this->get($bookingUrl)
+            ->assertOk()
+            ->assertSee('KKK');
     }
 
-    public function test_landing_page_keeps_sandbox_book_now_link(): void
+    public function test_kingkadkahwin_domain_keeps_its_booking_form_in_sandbox(): void
     {
-        $this->get(route('home'))
+        $bookingUrl = 'https://order.kingkadkahwin.com/tempahan/kingkadkahwin';
+
+        $this->get('https://order.kingkadkahwin.com/')
             ->assertOk()
             ->assertSee('<span>Book Now</span>', false)
-            ->assertSee('href="'.route('public.orders.test.create').'"', false);
+            ->assertSee('href="'.$bookingUrl.'"', false);
     }
 
     public function test_landing_page_displays_all_four_animated_card_examples(): void

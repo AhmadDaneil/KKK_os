@@ -57,6 +57,9 @@ class BrandBookingTest extends TestCase
         ])->assertRedirect('https://www.billplz-sandbox.com/bills/brand-booking-bill');
         $order = Order::query()->sole();
         $this->assertSame($brand, $order->wabot_channel);
+        if ($brand === 'kingkadkahwin') {
+            $this->assertStringStartsWith('KKK-', $order->order_id);
+        }
         $this->assertSame($number, $order->serving_phone_number);
         $this->assertSame('WABOT', $order->source);
         $this->assertSame('DEPOSIT', $order->payment_plan);

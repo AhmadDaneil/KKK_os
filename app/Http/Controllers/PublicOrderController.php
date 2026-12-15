@@ -19,7 +19,13 @@ class PublicOrderController extends Controller
 {
     public function landing(Request $request, CustomerOrderSessionAccessService $sessionAccess): Response
     {
-        $brand = $request->query('brand', $request->session()->get('customer_booking_brand'));
+        $brand = $request->query('brand');
+        if ($brand === null) {
+            $brand = strtolower($request->getHost()) === 'order.kingkadkahwin.com'
+                ? 'kingkadkahwin'
+                : $request->session()->get('customer_booking_brand');
+        }
+
         if ($brand !== null) {
             abort_unless(is_string($brand) && array_key_exists($brand, config('kingkadkahwin.booking.whatsapp_channels', [])), 404);
             $request->session()->put('customer_booking_brand', $brand);
