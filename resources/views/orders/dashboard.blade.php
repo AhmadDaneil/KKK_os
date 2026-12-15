@@ -20,9 +20,35 @@
     <link rel="stylesheet" href="{{ asset('css/customer-songket-font-overrides.css') }}?v={{ filemtime(public_path('css/customer-songket-font-overrides.css')) }}">
     <link rel="stylesheet" href="{{ asset('css/customer-uploaded-photo-font.css') }}?v={{ filemtime(public_path('css/customer-uploaded-photo-font.css')) }}">
     <link rel="stylesheet" href="{{ asset('css/customer-desa-quality-overrides.css') }}?v={{ filemtime(public_path('css/customer-desa-quality-overrides.css')) }}">
+    <link rel="stylesheet" href="{{ asset('css/order-dashboard-mobile.css') }}?v={{ filemtime(public_path('css/order-dashboard-mobile.css')) }}">
 </head>
 <body class="brand-order-dashboard">
+@php
+    $dashboardReference = $order->displayCustomerReference() ?: $order->order_id;
+    $mobileBalanceDue = $order->invoice?->balance_due ?? $order->pricingSnapshot?->outstanding_amount;
+    $mobileBalanceDue = $mobileBalanceDue === null ? 0.0 : max(0, (float) $mobileBalanceDue);
+    $mobileProofNeedsReview = preg_match('/proof|revision/i', (string) ($progress['label'] ?? '')) === 1;
+    $showMobileDashboardAction = $mobileBalanceDue > 0 || $mobileProofNeedsReview;
+@endphp
 <main>
+    <section class="mobile-order-status" aria-label="Order status" data-copy-scope>
+        <div class="mobile-order-status-primary">
+            <span>Current order status</span>
+            <strong>{{ $progress['label'] }}</strong>
+            <span>{{ $progress['percentage'] }}% complete</span>
+        </div>
+        <div class="mobile-order-status-reference">
+            <span>{{ $order->displayCustomerReference() ? 'Customer Reference' : 'Order ID' }}</span>
+            <div>
+                <strong>{{ $dashboardReference }}</strong>
+                <button type="button" class="mobile-order-status-copy" data-copy-order-id="{{ $dashboardReference }}">Copy ID</button>
+            </div>
+            <span class="mobile-copy-feedback" data-copy-feedback role="status" aria-live="polite"></span>
+        </div>
+        <div class="mobile-order-progress-track" role="progressbar" aria-label="{{ __('ui.order_progress') }}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{ $progress['percentage'] }}">
+            <span style="width: {{ $progress['percentage'] }}%"></span>
+        </div>
+    </section>
 <header class="order-summary">
     <div class="order-summary-heading">
         <div>
@@ -47,7 +73,9 @@
         </div>
     </div>
 
-    <div class="order-summary-grid">
+    <details class="dashboard-mobile-accordion" data-mobile-collapse open>
+        <summary>Customer and order details</summary>
+        <div class="order-summary-grid">
         <div>
             <span class="summary-label">{{ $order->displayCustomerReference() ? 'Customer Reference' : 'Order ID' }}</span>
             <strong>{{ $order->displayCustomerReference() ?: $order->order_id }}</strong>
@@ -81,7 +109,8 @@
                 <strong>{{ $order->customer_email }}</strong>
             </div>
         @endif
-    </div>
+        </div>
+    </details>
 
     <section class="progress-panel" data-progress-tone="{{ $progress['tone'] }}">
         <div class="progress-heading">
@@ -161,13 +190,15 @@
             ->sum(fn ($payment) => (float) $payment->amount);
         $hasFinalOrderTotal = $order->pricingSnapshot !== null;
     @endphp
-    <section class="deposit-status-card" aria-label="Financial summary">
+    <details class="dashboard-mobile-accordion" data-mobile-collapse open>
+        <summary>Payments, totals and history</summary>
+        <section class="deposit-status-card" aria-label="Financial summary">
         <div><span>{{ $order->displayCustomerReference() ? 'Customer Reference' : 'Order ID' }}</span><strong>{{ $order->displayCustomerReference() ?: $order->order_id }}</strong></div>
         <div><span>Booking Paid</span><strong>RM {{ number_format($bookingPaidAmount, 2) }}</strong></div>
         @if ($hasFinalOrderTotal)
             <div><span>Order Total</span><strong>RM {{ number_format((float) $order->pricingSnapshot->total_amount, 2) }}</strong></div>
             <div><span>Total Payments</span><strong>RM {{ number_format((float) ($order->invoice?->amount_paid ?? $paidPayments->sum(fn ($payment) => (float) $payment->amount)), 2) }}</strong></div>
-            <div><span>Balance Due</span><strong>RM {{ number_format((float) ($order->invoice?->balance_due ?? $order->pricingSnapshot->outstanding_amount), 2) }}</strong></div>
+            <div class="dashboard-balance-row"><span>Balance Due</span><strong class="dashboard-balance-value">RM {{ number_format($mobileBalanceDue, 2) }} <span class="dashboard-balance-badge" data-balance-state="{{ $mobileBalanceDue > 0 ? 'due' : 'paid' }}">{{ $mobileBalanceDue > 0 ? 'Due' : 'Paid' }}</span></strong></div>
         @else
             <div><span>Order Total</span><strong>Pending / To Be Calculated</strong></div>
             <div><span>Balance</span><strong>Pending / To Be Calculated</strong></div>
@@ -180,7 +211,8 @@
                 @endforeach
             </ul>
         @endif
-    </section>
+        </section>
+    </details>
 @endif
 
 @php
@@ -287,7 +319,7 @@
         </div>
     @endif
 
-    <section class="customer-view-switcher" aria-label="Choose view">
+    <section id="customer-view-switcher" class="customer-view-switcher" aria-label="Choose view" data-customer-mobile-default="{{ $order->status === 'DETAILS_INCOMPLETE' ? 'form' : 'preview' }}">
         <button type="button" class="customer-view-switcher-button is-active" data-customer-view-button="form" aria-pressed="true">
             Order Form
         </button>
@@ -874,9 +906,28 @@
         </form>
     </section>
 
-    <section data-customer-view-panel="preview" hidden>
+    <section id="customer-design-proofs" data-customer-view-panel="preview" hidden>
         @include('orders.partials.card-preview')
     </section>
+
+    @if ($showMobileDashboardAction)
+        <aside class="dashboard-mobile-action" aria-label="Order action">
+            <div class="dashboard-mobile-action-copy">
+                @if ($mobileBalanceDue > 0)
+                    <span>Outstanding balance</span>
+                    <strong>RM {{ number_format($mobileBalanceDue, 2) }}</strong>
+                @else
+                    <span>Design update</span>
+                    <strong>A proof or revision is ready</strong>
+                @endif
+            </div>
+            @if ($mobileBalanceDue > 0)
+                <a href="{{ route('public.orders.progress', ['order_id' => $dashboardReference]) }}#balance-payment">View payment details</a>
+            @else
+                <button type="button" data-open-customer-preview>Review design</button>
+            @endif
+        </aside>
+    @endif
 </main>
 <script type="application/json" id="valid-package-quantity-pairs">@json($validQuantityPairs)</script>
 <script>
@@ -1642,10 +1693,10 @@ document.addEventListener('DOMContentLoaded', function () {
         }
 
         viewButtons.forEach(function (button) {
-            button.addEventListener('click', function () {
+            button.addEventListener('click', function (event) {
                 showCustomerView(button.dataset.customerViewButton);
 
-                if (button.dataset.customerViewButton === 'preview') {
+                if (button.dataset.customerViewButton === 'preview' && event.isTrusted) {
                     preview.scrollIntoView({ behavior: 'smooth', block: 'start' });
                 }
             });
@@ -3651,6 +3702,7 @@ document.addEventListener('DOMContentLoaded', function () {
         updateAllPhotoPreviews();
     });
 </script>
+<script src="{{ asset('js/customer-order-mobile.js') }}?v={{ filemtime(public_path('js/customer-order-mobile.js')) }}" defer></script>
 @include('public.partials.customer-service')
 @include('public.partials.theme-toggle')
 </body>
