@@ -80,15 +80,11 @@ class SaveOrderDraftService
                         'groom_name' => $this->cleanString(
                             Arr::get($data, 'couple.groom_name')
                         ),
-                        'groom_abbreviation' => $this->cleanString(
-                            Arr::get($data, 'couple.groom_abbreviation')
-                        ),
+                        'groom_abbreviation' => $this->normalizeShortName(Arr::get($data, 'couple.groom_abbreviation')),
                         'bride_name' => $this->cleanString(
                             Arr::get($data, 'couple.bride_name')
                         ),
-                        'bride_abbreviation' => $this->cleanString(
-                            Arr::get($data, 'couple.bride_abbreviation')
-                        ),
+                        'bride_abbreviation' => $this->normalizeShortName(Arr::get($data, 'couple.bride_abbreviation')),
                     ]);
                 }
 
@@ -105,15 +101,11 @@ class SaveOrderDraftService
                         'groom_name' => $this->cleanString(
                             Arr::get($data, 'second_couple.groom_name')
                         ),
-                        'groom_abbreviation' => $this->cleanString(
-                            Arr::get($data, 'second_couple.groom_abbreviation')
-                        ),
+                        'groom_abbreviation' => $this->normalizeShortName(Arr::get($data, 'second_couple.groom_abbreviation')),
                         'bride_name' => $this->cleanString(
                             Arr::get($data, 'second_couple.bride_name')
                         ),
-                        'bride_abbreviation' => $this->cleanString(
-                            Arr::get($data, 'second_couple.bride_abbreviation')
-                        ),
+                        'bride_abbreviation' => $this->normalizeShortName(Arr::get($data, 'second_couple.bride_abbreviation')),
                     ]);
                 }
 
@@ -614,6 +606,18 @@ class SaveOrderDraftService
         }
 
         return $storedPath;
+    }
+
+    private function normalizeShortName(mixed $value): ?string
+    {
+        $value = $this->cleanString($value);
+
+        if ($value === null) {
+            return null;
+        }
+
+        return mb_strtoupper(mb_substr($value, 0, 1, 'UTF-8'), 'UTF-8')
+            .mb_strtolower(mb_substr($value, 1, null, 'UTF-8'), 'UTF-8');
     }
 
     private function cleanString(mixed $value): ?string

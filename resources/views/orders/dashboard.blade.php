@@ -1360,47 +1360,50 @@ document.addEventListener('DOMContentLoaded', function () {
     document.addEventListener('DOMContentLoaded', function () {
         const form = document.getElementById('customer-order-form');
         const reviewLink = document.getElementById('review-order-link');
-        if (@json($isAdminPreview ?? false)) {
-            return;
-        }
         const status = document.getElementById('autosave-status');
-
-        if (!form || !status) {
+        if (!form) {
             return;
         }
 
         form.querySelectorAll('[name$="[groom_abbreviation]"], [name$="[bride_abbreviation]"]').forEach(function (input) {
-            function uppercaseInitial() {
+            function formatShortName(value) {
+                return value.replace(/^(\s*)(\S)([\s\S]*)$/u, function (_, whitespace, initial, remainder) {
+                    return whitespace + initial.toUpperCase() + remainder.toLowerCase();
+                });
+            }
+
+            function normalizeShortName() {
+                const originalValue = input.value;
+                const formattedValue = formatShortName(originalValue);
+
+                if (originalValue === formattedValue) {
+                    return;
+                }
+
                 const selectionStart = input.selectionStart;
                 const selectionEnd = input.selectionEnd;
-                const initialMatch = input.value.match(/^(\s*)(\S)/u);
-
-                if (!initialMatch) {
-                    return;
-                }
-
-                const initialEnd = initialMatch[0].length;
-                const formattedValue = initialMatch[1] + initialMatch[2].toUpperCase() + input.value.slice(initialEnd);
-
-                if (input.value === formattedValue) {
-                    return;
-                }
-
-                const positionChange = formattedValue.length - input.value.length;
                 input.value = formattedValue;
 
                 if (selectionStart !== null && selectionEnd !== null) {
                     input.setSelectionRange(
-                        selectionStart >= initialEnd ? selectionStart + positionChange : selectionStart,
-                        selectionEnd >= initialEnd ? selectionEnd + positionChange : selectionEnd,
+                        formatShortName(originalValue.slice(0, selectionStart)).length,
+                        formatShortName(originalValue.slice(0, selectionEnd)).length,
                     );
                 }
             }
 
-            uppercaseInitial();
-            input.addEventListener('input', uppercaseInitial);
+            normalizeShortName();
+            input.addEventListener('input', function (event) {
+                if (!event.isComposing) {
+                    normalizeShortName();
+                }
+            });
+            input.addEventListener('compositionend', normalizeShortName);
         });
 
+        if (@json($isAdminPreview ?? false) || !status) {
+            return;
+        }
         let autosaveTimer;
         let saveQueue = Promise.resolve();
         let draftRevision = 0;
