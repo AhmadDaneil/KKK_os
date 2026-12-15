@@ -1537,3 +1537,7 @@ body.brand-order-kingkadkahwin .royalicious-order-page {
         min-height: 52px;
     }
 }
+
+body.brand-order-kingkadkahwin .royalicious-form-card .submit-button {
+    margin-top: 24px;
+}
