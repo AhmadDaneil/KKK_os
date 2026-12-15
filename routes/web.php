@@ -168,6 +168,7 @@ Route::middleware(['auth:admin', 'active.staff', 'staff.role:ADMIN'])
         Route::get('/', [AdminDashboardController::class, 'index'])->name('dashboard');
         Route::get('/customer-form-preview', [CustomerFormPreviewController::class, 'show'])->name('customer-form-preview');
         Route::get('/customer-form-preview/document', [CustomerFormPreviewController::class, 'document'])->name('customer-form-preview.document');
+        Route::get('/customer-form-preview/summary', [CustomerFormPreviewController::class, 'summary'])->name('customer-form-preview.summary');
         Route::get('/invoices', [AdminInvoiceController::class, 'index'])->name('invoices.index');
         Route::post('/logout', [AdminAuthController::class, 'destroy'])->name('logout');
 

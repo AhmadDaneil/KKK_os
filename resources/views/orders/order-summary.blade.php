@@ -50,6 +50,9 @@
 <body class="brand-customer-flow customer-order-design">
     @include('public.partials.customer-order-header')
     <main class="order-summary-page">
+        @if ($isAdminPreview ?? false)
+            <p class="summary-alert" role="status">Admin preview · Sample data only. Payments and confirmation are disabled.</p>
+        @endif
         <p class="summary-eyebrow">Please check your package and payment details</p>
         <section class="summary-document" aria-labelledby="order-summary-title">
             <header class="summary-header">
@@ -80,7 +83,9 @@
                     <strong class="summary-payment-badge" data-payment-state="{{ strtolower(str_replace(' ', '-', $paymentStatus)) }}">{{ $paymentStatus }}</strong>
                 </div>
                 <span data-copy-feedback role="status" aria-live="polite"></span>
-                <a class="summary-dashboard-link" href="{{ route('orders.dashboard', ['orderId' => $order->order_id]) }}">Open order dashboard</a>
+                @unless ($isAdminPreview ?? false)
+                    <a class="summary-dashboard-link" href="{{ route('orders.dashboard', ['orderId' => $order->order_id]) }}">Open order dashboard</a>
+                @endunless
             </div>
             <div class="summary-status"><strong>Customer Reference:</strong> {{ $reference }} <span aria-hidden="true">|</span> <strong>Status:</strong> {{ $paymentStatus }}</div>
 
@@ -218,13 +223,13 @@
                     <form method="POST" action="{{ route('orders.booking-payment.store', ['orderId' => $order->order_id]) }}">
                         @csrf
                         <input type="hidden" name="payment_method" value="BILLPLZ">
-                        <button type="submit" class="summary-primary-button">Continue to Payment {{ $money($review['pricing']['deposit_amount']) }} · Online Banking</button>
+                        <button type="submit" class="summary-primary-button" @disabled($isAdminPreview ?? false)>Continue to Payment {{ $money($review['pricing']['deposit_amount']) }} · Online Banking</button>
                     </form>
                     @if (config('services.billplz.duitnow_qr_enabled'))
                         <form method="POST" action="{{ route('orders.booking-payment.store', ['orderId' => $order->order_id]) }}">
                             @csrf
                             <input type="hidden" name="payment_method" value="DUITNOW_QR">
-                            <button type="submit" class="summary-primary-button">Continue to Payment {{ $money($review['pricing']['deposit_amount']) }} · DuitNow QR</button>
+                            <button type="submit" class="summary-primary-button" @disabled($isAdminPreview ?? false)>Continue to Payment {{ $money($review['pricing']['deposit_amount']) }} · DuitNow QR</button>
                         </form>
                     @endif
                 </div>
@@ -244,8 +249,10 @@
                 <input type="hidden" name="responsibility_acknowledged" value="{{ ($confirmationAcknowledgements['responsibility_acknowledged'] ?? false) ? '1' : '0' }}">
                 <input type="hidden" name="post_confirmation_liability_acknowledged" value="{{ ($confirmationAcknowledgements['post_confirmation_liability_acknowledged'] ?? false) ? '1' : '0' }}">
                 <div class="summary-actions">
-                    <a href="{{ route('orders.dashboard', ['orderId' => $order->order_id]) }}">Back &amp; Edit Details</a>
-                    <button id="final-confirmation-submit" type="submit" class="summary-primary-button" @disabled(! $hasConfirmedAcknowledgements || ! $depositConfirmed)>Confirm Order Details</button>
+                    @unless ($isAdminPreview ?? false)
+                        <a href="{{ route('orders.dashboard', ['orderId' => $order->order_id]) }}">Back &amp; Edit Details</a>
+                    @endunless
+                    <button id="final-confirmation-submit" type="submit" class="summary-primary-button" @disabled(($isAdminPreview ?? false) || ! $hasConfirmedAcknowledgements || ! $depositConfirmed)>Confirm Order Details</button>
                 </div>
             </form>
         </section>

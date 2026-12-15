@@ -11,18 +11,34 @@ use App\Models\OrderEvent;
 use App\Models\OrderFulfilment;
 use App\Models\OrderPackageSide;
 use App\Models\OrderParent;
+use App\Services\Invoices\BuildInvoiceLineItemsService;
 use App\Services\Orders\BuildCustomerProgressService;
+use App\Services\Orders\BuildFinalReviewService;
+use App\Services\Orders\BuildOrderPricingService;
 use App\Services\Orders\BuildTestOrderQuantityOptionsService;
 use App\Services\Orders\OrderAddOnCatalogService;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
+use Illuminate\Support\Collection;
+use Illuminate\Validation\ValidationException;
 
 class CustomerFormPreviewController extends Controller
 {
+    private const PREVIEW_HEADERS = [
+        'Cache-Control' => 'private, no-store',
+        'Content-Security-Policy' => "sandbox allow-scripts allow-same-origin; form-action 'none'; object-src 'none'; frame-ancestors 'self'",
+        'X-Robots-Tag' => 'noindex, nofollow',
+        'X-Content-Type-Options' => 'nosniff',
+        'Referrer-Policy' => 'no-referrer',
+    ];
+
     public function show(Request $request): View
     {
-        return view('admin.customer-form-preview', $this->selection($request));
+        return view('admin.customer-form-preview', $this->selection($request) + [
+            'preview' => $request->query('view') === 'summary' ? 'summary' : 'form',
+            'payment' => $request->query('payment') === 'pending' ? 'pending' : 'paid',
+        ]);
     }
 
     public function document(
@@ -31,6 +47,55 @@ class CustomerFormPreviewController extends Controller
         BuildTestOrderQuantityOptionsService $quantityOptions,
         OrderAddOnCatalogService $addOns,
     ): Response {
+        [$order, $quantities, $pairs] = $this->sampleData($request, $quantityOptions);
+
+        return response()->view('orders.dashboard', [
+            'order' => $order,
+            'progress' => $progress->build($order),
+            'quantityOptions' => $quantities,
+            'validQuantityPairs' => $pairs,
+            'customerAddOnOptions' => $addOns->options(),
+            'selectedAddOns' => collect(),
+            'confirmationAcknowledgements' => [],
+            'isAdminPreview' => true,
+        ])->withHeaders(self::PREVIEW_HEADERS);
+    }
+
+    public function summary(
+        Request $request,
+        BuildTestOrderQuantityOptionsService $quantityOptions,
+        BuildOrderPricingService $pricing,
+        BuildFinalReviewService $review,
+        BuildInvoiceLineItemsService $lineItems,
+    ): Response {
+        [$order] = $this->sampleData($request, $quantityOptions);
+        $order->created_at = now();
+        $order->booking_payment_status = $request->query('payment') === 'pending' ? 'PENDING' : 'PAID';
+        $order->setRelation('items', collect());
+
+        try {
+            $quote = $pricing->quote($order);
+        } catch (ValidationException) {
+            return response()->view('admin.customer-form-preview-unavailable', [], 422)
+                ->withHeaders(self::PREVIEW_HEADERS);
+        }
+
+        return response()->view('orders.order-summary', [
+            'order' => $order,
+            'review' => $review->buildFromQuote($order, $quote),
+            'lineItems' => $lineItems->buildFromQuote($order, $quote),
+            'depositPaid' => $order->booking_payment_status === 'PAID' ? (float) $quote['deposit_amount'] : 0.0,
+            'confirmationAcknowledgements' => [
+                'responsibility_acknowledged' => true,
+                'post_confirmation_liability_acknowledged' => true,
+            ],
+            'isAdminPreview' => true,
+        ])->withHeaders(self::PREVIEW_HEADERS);
+    }
+
+    /** @return array{Order, Collection, array} */
+    private function sampleData(Request $request, BuildTestOrderQuantityOptionsService $quantityOptions): array
+    {
         $selection = $this->selection($request);
         $order = new Order([
             'order_id' => 'ADMIN-FORM-PREVIEW',
@@ -108,27 +173,16 @@ class CustomerFormPreviewController extends Controller
                 'LELAKI' => $pair['groom'],
                 'PEREMPUAN' => $pair['bride'],
             ])->all();
-        $samplePair = $pairs[0] ?? [];
+        $samplePair = $selection['packages'] === 1
+            ? [$selection['side'] => $catalog['single'][0]['quantity'] ?? null]
+            : ($pairs[0] ?? []);
         foreach ($order->packageSides as $package) {
             $package->card_quantity = $samplePair[$package->side] ?? null;
         }
 
-        return response()->view('orders.dashboard', [
-            'order' => $order,
-            'progress' => $progress->build($order),
-            'quantityOptions' => $quantities,
-            'validQuantityPairs' => $pairs,
-            'customerAddOnOptions' => $addOns->options(),
-            'selectedAddOns' => collect(),
-            'confirmationAcknowledgements' => [],
-            'isAdminPreview' => true,
-        ])->withHeaders([
-            'Cache-Control' => 'private, no-store',
-            'Content-Security-Policy' => "sandbox allow-scripts allow-same-origin; form-action 'none'; object-src 'none'; frame-ancestors 'self'",
-            'X-Robots-Tag' => 'noindex, nofollow',
-            'X-Content-Type-Options' => 'nosniff',
-            'Referrer-Policy' => 'no-referrer',
-        ]);
+        $order->card_quantity = (int) $order->packageSides->sum('card_quantity');
+
+        return [$order, $quantities, $pairs];
     }
 
     /** @return array{packages: int, side: string, package: string} */
