@@ -1,0 +1,695 @@
+body.brand-order-progress {
+    overflow-x: hidden;
+}
+
+body.brand-order-progress .progress-site-header {
+    align-items: center;
+}
+
+body.brand-order-progress .progress-header-tools {
+    display: flex;
+    flex: 0 0 auto;
+    align-items: center;
+}
+
+body.brand-order-progress .progress-header-tools .customer-theme-toggle {
+    position: static;
+    right: auto;
+    bottom: auto;
+    width: 44px;
+    height: 44px;
+    flex: 0 0 44px;
+}
+
+body.brand-order-progress .progress-search-content,
+body.brand-order-progress .progress-card-reference {
+    min-width: 0;
+}
+
+body.brand-order-progress .progress-search-toggle[hidden],
+body.brand-order-progress .progress-search-content[hidden],
+body.brand-order-progress .progress-lookup-clear[hidden],
+body.brand-order-progress .progress-copy-status[hidden],
+body.brand-order-progress .mobile-payment-bar[hidden] {
+    display: none !important;
+}
+
+body.brand-order-progress .progress-reference,
+body.brand-order-progress .progress-completion strong,
+body.brand-order-progress .balance-payment-heading > strong,
+body.brand-order-progress .balance-transfer-reference strong,
+body.brand-order-progress .mobile-payment-bar strong {
+    font-variant-numeric: tabular-nums;
+}
+
+body.brand-order-progress .progress-reference {
+    overflow-wrap: anywhere;
+}
+
+body.brand-order-progress .progress-copy-reference {
+    min-height: 44px;
+    padding: .45rem .7rem;
+    border: 1px solid var(--brand-line, #d9c89e);
+    border-radius: 8px;
+    color: var(--brand-green, #294c3a);
+    background: var(--brand-surface, #fffdf8);
+    font: inherit;
+    font-size: .8rem;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+body.brand-order-progress .progress-copy-reference:focus-visible,
+body.brand-order-progress .progress-search-toggle:focus-visible,
+body.brand-order-progress .progress-lookup-clear:focus-visible,
+body.brand-order-progress .mobile-payment-bar a:focus-visible {
+    outline: 3px solid rgba(185, 133, 44, .5);
+    outline-offset: 2px;
+}
+
+body.brand-order-progress .progress-copy-status {
+    margin-top: .25rem;
+    color: var(--brand-muted, #64716a);
+    font-size: .8rem;
+}
+
+body.brand-order-progress .balance-transfer-reference {
+    display: flex;
+    min-width: 0;
+    align-items: center;
+    justify-content: space-between;
+    gap: .75rem;
+    padding: .7rem .8rem;
+    border: 1px solid var(--brand-line, #d9c89e);
+    border-radius: 9px;
+    background: var(--brand-surface, #fffdf8);
+}
+
+body.brand-order-progress .balance-transfer-reference div {
+    display: grid;
+    min-width: 0;
+    gap: .2rem;
+}
+
+body.brand-order-progress .balance-transfer-reference small {
+    color: var(--brand-muted, #64716a);
+    font-size: .65rem;
+    font-weight: 850;
+    letter-spacing: .07em;
+}
+
+body.brand-order-progress .balance-transfer-reference strong {
+    overflow-wrap: anywhere;
+}
+
+body.brand-order-progress .payment-method-main {
+    display: flex;
+    width: 100%;
+    align-items: center;
+    gap: .7rem;
+}
+
+body.brand-order-progress .payment-method-icon {
+    display: grid;
+    width: 1.5rem;
+    height: 1.5rem;
+    flex: 0 0 1.5rem;
+    place-items: center;
+    border: 1px solid currentColor;
+    border-radius: 6px;
+    font-size: 1rem;
+    line-height: 1;
+}
+
+body.brand-order-progress .payment-method-main > span:last-child {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+body.brand-order-progress .payment-method-actions button small {
+    display: block;
+    margin: .2rem 0 0 2.2rem;
+    color: rgba(255, 255, 255, .82);
+    font-size: .72rem;
+    font-weight: 500;
+    line-height: 1.35;
+    text-align: left;
+}
+
+body.brand-order-progress .mobile-payment-bar {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: .75rem;
+    padding: .65rem 1rem calc(.65rem + env(safe-area-inset-bottom));
+    border-top: 1px solid #ddcfad;
+    background: #fffdf8;
+    box-shadow: 0 -8px 28px rgba(36, 52, 58, .12);
+}
+
+body.brand-order-progress .mobile-payment-bar > div {
+    display: grid;
+    min-width: 0;
+    gap: .1rem;
+}
+
+body.brand-order-progress .mobile-payment-bar > div span {
+    color: #75664b;
+    font-size: .72rem;
+    font-weight: 750;
+}
+
+body.brand-order-progress .mobile-payment-bar > div strong {
+    color: #4f3d1b;
+    font-size: 1rem;
+}
+
+body.brand-order-progress .mobile-payment-bar a {
+    display: flex;
+    min-width: 112px;
+    min-height: 48px;
+    align-items: center;
+    justify-content: center;
+    gap: .35rem;
+    padding: .55rem .8rem;
+    border-radius: 9px;
+    color: #fff;
+    background: #29434b;
+    font-size: .9rem;
+    font-weight: 850;
+    text-align: center;
+    text-decoration: none;
+}
+
+html[data-customer-theme="dark"] body.brand-order-progress .progress-copy-reference,
+html[data-customer-theme="dark"] body.brand-order-progress .balance-transfer-reference {
+    border-color: #506255;
+    color: #f4e5be;
+    background: #202d26;
+}
+
+html[data-customer-theme="dark"] body.brand-order-progress .progress-copy-status,
+html[data-customer-theme="dark"] body.brand-order-progress .balance-transfer-reference small {
+    color: #d2c5a5;
+}
+
+html[data-customer-theme="dark"] body.brand-order-progress .progress-search-toggle {
+    color: #f4f1e8;
+}
+
+html[data-customer-theme="dark"] body.brand-order-progress .progress-search-toggle small,
+html[data-customer-theme="dark"] body.brand-order-progress .progress-search-change {
+    color: #d8c79d;
+}
+
+html[data-customer-theme="dark"] body.brand-order-progress .order-lifecycle-list li.is-current {
+    border-color: #8a7547;
+    background: #2b332d;
+    box-shadow: none;
+}
+
+html[data-customer-theme="dark"] body.brand-order-progress .mobile-payment-bar {
+    border-color: #4b554d;
+    background: #202722;
+}
+
+html[data-customer-theme="dark"] body.brand-order-progress .mobile-payment-bar > div span {
+    color: #d8c79d;
+}
+
+html[data-customer-theme="dark"] body.brand-order-progress .mobile-payment-bar > div strong {
+    color: #f4e5be;
+}
+
+@media (max-width: 767px) {
+    body.brand-order-progress .progress-site-header {
+        display: grid;
+        width: calc(100% - 2rem);
+        margin: 0 auto;
+        padding: .75rem 0;
+        grid-template-columns: minmax(0, 1fr) auto;
+        grid-template-areas: "brand theme" "nav nav";
+        gap: .65rem .75rem;
+    }
+
+    body.brand-order-progress .progress-site-header > .brand {
+        min-width: 0;
+        grid-area: brand;
+        gap: .65rem;
+    }
+
+    body.brand-order-progress .progress-site-header .brand-logo-image {
+        width: 44px;
+        height: 44px;
+        flex-basis: 44px;
+    }
+
+    body.brand-order-progress .progress-site-header .brand > span {
+        min-width: 0;
+    }
+
+    body.brand-order-progress .progress-site-header .brand b {
+        font-size: .95rem;
+    }
+
+    body.brand-order-progress .progress-site-header .brand small {
+        display: block;
+        overflow: hidden;
+        font-size: .62rem;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    body.brand-order-progress .progress-header-tools {
+        grid-area: theme;
+    }
+
+    body.brand-order-progress .progress-site-header nav {
+        display: grid;
+        width: 100%;
+        grid-area: nav;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: .6rem;
+    }
+
+    body.brand-order-progress .progress-site-header .header-link {
+        display: flex;
+        min-height: 44px;
+        align-items: center;
+        justify-content: center;
+        padding: .5rem .65rem;
+        font-size: .82rem;
+        text-align: center;
+    }
+
+    body.brand-order-progress .progress-page {
+        width: calc(100% - 2rem);
+        max-width: 820px;
+        min-height: 0;
+        margin: .25rem auto 1rem;
+        padding-top: 0;
+    }
+
+    body.brand-order-progress .progress-search {
+        margin: 0 0 .85rem;
+        padding: 1rem;
+        border-radius: 12px;
+        text-align: left;
+    }
+
+    body.brand-order-progress .progress-search[data-has-order="true"] {
+        padding: 0;
+        overflow: hidden;
+    }
+
+    body.brand-order-progress .progress-search-toggle:not([hidden]) {
+        display: flex;
+        width: 100%;
+        min-height: 58px;
+        align-items: center;
+        justify-content: space-between;
+        gap: .75rem;
+        padding: .7rem .9rem;
+        border: 0;
+        color: #29434b;
+        background: transparent;
+        font: inherit;
+        text-align: left;
+        cursor: pointer;
+    }
+
+    body.brand-order-progress .progress-search-toggle > span:first-child {
+        display: grid;
+        min-width: 0;
+        gap: .15rem;
+    }
+
+    body.brand-order-progress .progress-search-toggle small {
+        color: #806536;
+        font-size: .62rem;
+        font-weight: 850;
+        letter-spacing: .08em;
+    }
+
+    body.brand-order-progress .progress-search-toggle strong {
+        overflow-wrap: anywhere;
+        font-size: .9rem;
+    }
+
+    body.brand-order-progress .progress-search-change {
+        display: flex;
+        flex: 0 0 auto;
+        align-items: center;
+        gap: .25rem;
+        color: #806536;
+        font-size: .8rem;
+        font-weight: 800;
+    }
+
+    body.brand-order-progress .progress-search-content {
+        padding: 1rem;
+    }
+
+    body.brand-order-progress .progress-search h1 {
+        font-size: clamp(1.9rem, 8vw, 2.5rem);
+        line-height: 1.08;
+    }
+
+    body.brand-order-progress .progress-search > .progress-search-content > p:not(.eyebrow) {
+        margin: .55rem 0 0;
+        font-size: .9rem;
+        line-height: 1.5;
+    }
+
+    body.brand-order-progress .progress-search form {
+        margin: 1rem 0 0;
+    }
+
+    body.brand-order-progress .progress-lookup-fields {
+        grid-template-columns: minmax(0, 1fr);
+        gap: .75rem;
+    }
+
+    body.brand-order-progress .progress-lookup-field {
+        min-width: 0;
+    }
+
+    body.brand-order-progress .progress-lookup-fields label {
+        min-height: 0;
+        margin-bottom: .4rem;
+        font-size: .82rem;
+    }
+
+    body.brand-order-progress .progress-lookup-input {
+        position: relative;
+    }
+
+    body.brand-order-progress .progress-lookup-input input {
+        min-height: 52px;
+        padding-right: 3rem;
+        font-size: 1rem;
+        text-transform: uppercase;
+    }
+
+    body.brand-order-progress .progress-lookup-clear {
+        position: absolute;
+        top: 50%;
+        right: .45rem;
+        display: grid;
+        width: 44px;
+        height: 44px;
+        place-items: center;
+        border: 0;
+        border-radius: 50%;
+        color: #574516;
+        background: #f4ecd9;
+        font-size: 1.45rem;
+        line-height: 1;
+        transform: translateY(-50%);
+        cursor: pointer;
+    }
+
+    body.brand-order-progress .progress-lookup-fields > .button {
+        width: 100%;
+        min-height: 52px;
+        margin: 0;
+    }
+
+    body.brand-order-progress .progress-search .field-error {
+        overflow-wrap: anywhere;
+    }
+
+    body.brand-order-progress .public-progress-card {
+        display: flex;
+        margin-top: .85rem;
+        padding: 1rem;
+        flex-direction: column;
+        gap: .75rem;
+        border-radius: 12px;
+    }
+
+    body.brand-order-progress .payment-success-message { order: 0; margin: 0; }
+    body.brand-order-progress .progress-card-heading { order: 1; align-items: flex-start; gap: .75rem; }
+    body.brand-order-progress .public-progress-track { order: 2; height: 8px; margin: 0; }
+    body.brand-order-progress .progress-status-copy { order: 3; }
+    body.brand-order-progress .deposit-public-status { order: 4; margin: 0; }
+    body.brand-order-progress .balance-payment-card { order: 5; margin: 0; padding: .9rem; }
+    body.brand-order-progress .balance-payment-notice { order: 6; margin: 0; }
+    body.brand-order-progress .order-lifecycle { order: 7; margin: .15rem 0 0; padding-top: .85rem; }
+    body.brand-order-progress .tracking-card { order: 8; margin: 0; }
+
+    body.brand-order-progress .progress-card-heading > div:first-child {
+        min-width: 0;
+    }
+
+    body.brand-order-progress .progress-card-heading small {
+        font-size: .64rem;
+    }
+
+    body.brand-order-progress .progress-reference {
+        margin: .25rem 0 .35rem;
+        font-size: 1.05rem;
+        line-height: 1.3;
+    }
+
+    body.brand-order-progress .progress-completion {
+        display: grid;
+        flex: 0 0 auto;
+        justify-items: end;
+        gap: .1rem;
+    }
+
+    body.brand-order-progress .progress-completion strong {
+        font-size: 1.8rem;
+        line-height: 1;
+    }
+
+    body.brand-order-progress .progress-completion small {
+        color: var(--brand-muted, #64716a);
+        font-size: .7rem;
+    }
+
+    body.brand-order-progress .progress-status-copy h3 {
+        margin: 0;
+        font-size: 1.2rem;
+        line-height: 1.25;
+    }
+
+    body.brand-order-progress .progress-status-copy p {
+        margin: .3rem 0 0;
+        font-size: .88rem;
+        line-height: 1.45;
+    }
+
+    body.brand-order-progress .balance-payment-heading {
+        align-items: flex-start;
+        gap: .5rem;
+    }
+
+    body.brand-order-progress .balance-payment-heading h4 {
+        font-size: 1.18rem;
+        line-height: 1.25;
+    }
+
+    body.brand-order-progress .balance-payment-heading > strong {
+        flex: 0 0 auto;
+        padding: .4rem .55rem;
+        font-size: .9rem;
+    }
+
+    body.brand-order-progress .balance-payment-card,
+    body.brand-order-progress .balance-payment-notice,
+    body.brand-order-progress .balance-status-message,
+    body.brand-order-progress .tracking-card {
+        min-width: 0;
+        overflow-wrap: anywhere;
+    }
+
+    body.brand-order-progress .balance-payment-notice {
+        display: grid;
+        gap: .75rem;
+        padding: .9rem;
+    }
+
+    body.brand-order-progress .balance-payment-notice > div:first-child strong {
+        font-size: .92rem;
+        line-height: 1.35;
+    }
+
+    body.brand-order-progress .balance-payment-notice > div:first-child span {
+        font-size: .82rem;
+    }
+
+    body.brand-order-progress .balance-transfer-reference {
+        gap: .45rem;
+        padding: .6rem;
+    }
+
+    body.brand-order-progress .balance-transfer-reference small {
+        font-size: .58rem;
+    }
+
+    body.brand-order-progress .balance-transfer-reference .progress-copy-reference {
+        flex: 0 0 auto;
+        padding-inline: .55rem;
+        font-size: .72rem;
+    }
+
+    body.brand-order-progress .payment-method-actions {
+        gap: .65rem;
+        margin: 0;
+    }
+
+    body.brand-order-progress .payment-method-actions button {
+        display: grid;
+        min-height: 60px;
+        align-content: center;
+        justify-items: start;
+        gap: .2rem;
+        padding: .7rem .8rem;
+        white-space: normal;
+        text-align: left;
+    }
+
+    body.brand-order-progress .payment-method-main {
+        font-size: .9rem;
+        line-height: 1.25;
+        text-align: left;
+    }
+
+    body.brand-order-progress .payment-method-actions button small {
+        margin-left: 2.2rem;
+        font-size: .68rem;
+    }
+
+    body.brand-order-progress .order-lifecycle {
+        border-top-color: var(--brand-line, #e1d3b4);
+    }
+
+    body.brand-order-progress .order-lifecycle-heading {
+        align-items: flex-start;
+        gap: .3rem;
+    }
+
+    body.brand-order-progress .order-lifecycle-heading h4 {
+        font-size: 1.2rem;
+    }
+
+    body.brand-order-progress .order-lifecycle-list {
+        display: grid;
+        margin: .85rem 0 0;
+        padding: 0;
+        grid-auto-columns: unset;
+        grid-auto-flow: row;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 0;
+        overflow: visible;
+    }
+
+    body.brand-order-progress .order-lifecycle-list li {
+        display: grid;
+        min-width: 0;
+        padding: .45rem .5rem 1rem 0;
+        grid-template-columns: 36px minmax(0, 1fr);
+        align-content: start;
+        align-items: start;
+        column-gap: .7rem;
+        row-gap: .12rem;
+        border: 1px solid transparent;
+        border-radius: 10px;
+        text-align: left;
+        overflow-wrap: anywhere;
+    }
+
+    body.brand-order-progress .order-lifecycle-list li:not(:last-child)::after {
+        top: 40px;
+        right: auto;
+        bottom: -1px;
+        left: 17px;
+        width: 2px;
+        height: auto;
+    }
+
+    body.brand-order-progress .order-lifecycle-marker {
+        width: 34px;
+        height: 34px;
+        margin: 0;
+        grid-row: 1 / span 2;
+    }
+
+    body.brand-order-progress .order-lifecycle-list strong {
+        min-width: 0;
+        font-size: .9rem;
+        line-height: 1.3;
+        overflow-wrap: anywhere;
+    }
+
+    body.brand-order-progress .order-lifecycle-list small {
+        min-width: 0;
+        margin-top: .1rem;
+        font-size: .78rem;
+        line-height: 1.4;
+        overflow-wrap: anywhere;
+    }
+
+    body.brand-order-progress .order-lifecycle-list li.is-current {
+        border-color: #c7ad75;
+        background: #fff9e9;
+        box-shadow: 0 0 0 3px rgba(185, 133, 44, .08);
+    }
+
+    body.brand-order-progress #balance-payment,
+    body.brand-order-progress #balance-payment-actions {
+        scroll-margin-top: 1rem;
+    }
+
+    body.brand-order-progress.has-mobile-payment-bar .progress-page {
+        padding-bottom: calc(5.25rem + env(safe-area-inset-bottom));
+    }
+
+    body.brand-order-progress.is-mobile-payment-bar-visible .customer-service-button {
+        bottom: calc(5.7rem + env(safe-area-inset-bottom));
+    }
+
+    body.brand-order-progress .mobile-payment-bar {
+        position: fixed;
+        z-index: 1100;
+        right: 0;
+        bottom: 0;
+        left: 0;
+    }
+}
+
+@media (max-width: 360px) {
+    body.brand-order-progress .progress-site-header,
+    body.brand-order-progress .progress-page {
+        width: calc(100% - 1.5rem);
+    }
+
+    body.brand-order-progress .progress-search,
+    body.brand-order-progress .public-progress-card {
+        padding: .8rem;
+    }
+
+    body.brand-order-progress .progress-search[data-has-order="true"] {
+        padding: 0;
+    }
+
+    body.brand-order-progress .mobile-payment-bar {
+        gap: .45rem;
+        padding-right: .65rem;
+        padding-left: .65rem;
+    }
+
+    body.brand-order-progress .mobile-payment-bar a {
+        min-width: 104px;
+        padding-inline: .55rem;
+        font-size: .84rem;
+    }
+}
+
+@media (min-width: 768px) {
+    body.brand-order-progress .mobile-payment-bar {
+        display: none !important;
+    }
+}

@@ -1,3 +1,12 @@
+@php
+    $hasMobileBalanceAction = isset($progress)
+        && ($canPayAdditionalBalance ?? false)
+        && config('services.billplz.enabled')
+        && isset($balanceBillplzAmount)
+        && (float) $balanceBillplzAmount > 0
+        && ($balance['status'] ?? null) !== 'PAID'
+        && !(($balance['status'] ?? null) === 'PENDING' && ($balance['provider'] ?? null) !== 'BILLPLZ');
+@endphp
 <!doctype html>
 <html lang="en" class="brand-customer-page">
 <head>
@@ -10,37 +19,58 @@
     <link rel="stylesheet" href="{{ asset('css/customer-service.css') }}?v={{ filemtime(public_path('css/customer-service.css')) }}">
     <link rel="stylesheet" href="{{ asset('css/customer-brand.css') }}?v={{ filemtime(public_path('css/customer-brand.css')) }}">
     <link rel="stylesheet" href="{{ asset('css/printing-day-progress.css') }}?v={{ filemtime(public_path('css/printing-day-progress.css')) }}">
+    <link rel="stylesheet" href="{{ asset('css/order-progress-mobile.css') }}?v={{ filemtime(public_path('css/order-progress-mobile.css')) }}">
 </head>
-<body class="utility-page brand-order-progress">
-    <header class="site-header compact-header">
+<body class="utility-page brand-order-progress @if ($hasMobileBalanceAction) has-mobile-payment-bar @endif">
+    <header class="site-header compact-header progress-site-header">
         <a class="brand" href="{{ route('home') }}"><img class="brand-logo-image" src="{{ asset('images/landing/kingkadkahwin-logo.png') }}" alt="" width="62" height="62" decoding="async"><span><b>KingKadKahwin</b><small>Beautiful cards, meaningful memories</small></span></a>
         <nav aria-label="Order tracking navigation">
             <a class="header-link nav-progress" href="{{ route('home') }}">← Back</a>
             <a class="header-link nav-progress" href="{{ route('public.orders.test.create') }}">Book Now</a>
         </nav>
+        <div class="progress-header-tools">
+            @include('public.partials.theme-toggle')
+        </div>
     </header>
     <main class="progress-page">
-        <section class="progress-search">
-            <p class="eyebrow">Your order status</p>
-            <h1>Track your order</h1>
-            <p>Enter the customer reference or order ID you received when placing your order.</p>
-            <form method="POST" action="{{ route('public.orders.progress.lookup') }}">
-                @csrf
-                <div class="progress-lookup-fields">
-                    <div>
-                        <label for="order_id">Customer Reference or Order ID</label>
-                        <input id="order_id" name="order_id" value="{{ old('order_id', $customerReference ?? $orderId ?? '') }}" placeholder="Example: KKK260917-001" autocomplete="off" required>
+        <section class="progress-search" data-progress-search @if (isset($progress)) data-has-order="true" @else data-has-order="false" @endif>
+            <button class="progress-search-toggle" type="button" data-progress-search-toggle aria-controls="progress-search-content" aria-expanded="true" hidden>
+                <span><small>TRACKING</small><strong>Tracking: {{ $customerReference ?: ($orderId ?? '') }}</strong></span>
+                <span class="progress-search-change">Change <span aria-hidden="true">⌄</span></span>
+            </button>
+            <div class="progress-search-content" id="progress-search-content">
+                <p class="eyebrow">Your order status</p>
+                <h1>Track your order</h1>
+                <p>Enter the customer reference or order ID you received when placing your order.</p>
+                <form method="POST" action="{{ route('public.orders.progress.lookup') }}">
+                    @csrf
+                    <div class="progress-lookup-fields">
+                        <div class="progress-lookup-field">
+                            <label for="order_id">Customer Reference or Order ID</label>
+                            <div class="progress-lookup-input">
+                                <input id="order_id" name="order_id" type="text" value="{{ old('order_id', $customerReference ?? $orderId ?? '') }}" placeholder="Example: KKK260917-001" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" required>
+                                <button class="progress-lookup-clear" type="button" data-clear-order-id aria-label="Clear order reference" hidden>×</button>
+                            </div>
+                        </div>
+                        <button class="button button-primary" type="submit">Track Order</button>
                     </div>
-                    <button class="button button-primary" type="submit">Track Order</button>
-                </div>
-                @error('order_id')<p class="field-error" role="alert">{{ $message }}</p>@enderror
-            </form>
+                    @error('order_id')<p class="field-error" role="alert">{{ $message }}</p>@enderror
+                </form>
+            </div>
         </section>
 
         @isset($progress)
             <section class="public-progress-card" data-progress-tone="{{ $progress['tone'] }}">
                 @if (session('balance_success'))<div class="payment-success-message">{{ session('balance_success') }}</div>@endif
-                <div class="progress-card-heading"><div><small>{{ $customerReference ? 'CUSTOMER REFERENCE' : 'ORDER ID' }}</small><h2>{{ $customerReference ?: $orderId }}</h2></div><strong>{{ $progress['percentage'] }}%</strong></div>
+                <div class="progress-card-heading">
+                    <div class="progress-card-reference">
+                        <small>{{ $customerReference ? 'CUSTOMER REFERENCE' : 'ORDER ID' }}</small>
+                        <h2 class="progress-reference tabular-nums">{{ $customerReference ?: $orderId }}</h2>
+                        <button class="progress-copy-reference" type="button" data-copy-order-reference data-copy-value="{{ $orderId }}" data-copy-success="Order ID copied." aria-describedby="order-reference-copy-status">Copy order ID</button>
+                        <span id="order-reference-copy-status" class="progress-copy-status" role="status" aria-live="polite" hidden></span>
+                    </div>
+                    <div class="progress-completion"><strong class="tabular-nums">{{ $progress['percentage'] }}%</strong><small>complete</small></div>
+                </div>
                 <div class="public-progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{ $progress['percentage'] }}"><span style="width: {{ $progress['percentage'] }}%"></span></div>
                 <section class="order-lifecycle" aria-labelledby="order-lifecycle-title">
                     <div class="order-lifecycle-heading">
@@ -63,8 +93,10 @@
                     @endif
                 </section>
                 @if (($orderStatus ?? null) !== 'DESIGN_APPROVED')
-                    <h3>{{ $progress['label'] }}</h3>
-                    <p>{{ $progress['message'] }}</p>
+                    <div class="progress-status-copy">
+                        <h3>{{ $progress['label'] }}</h3>
+                        <p>{{ $progress['message'] }}</p>
+                    </div>
                 @endif
                 @if ($deposit)
                     <div class="deposit-public-status" data-status="{{ strtolower($deposit['status']) }}">
@@ -77,7 +109,7 @@
                     <section id="balance-payment" class="balance-payment-card" data-status="{{ strtolower($balance['status'] ?? 'new') }}">
                         <div class="balance-payment-heading">
                             <div><small>REMAINING BALANCE</small><h4>{{ ($balance['status'] ?? null) === 'PAID' ? 'Balance paid' : 'Order balance due' }}</h4></div>
-                            @if ((float) ($balanceAmount ?? 0) > 0)<strong>RM {{ number_format((float) $balanceAmount, 2) }}</strong>@endif
+                            @if ((float) ($balanceAmount ?? 0) > 0)<strong class="tabular-nums">RM {{ number_format((float) $balanceAmount, 2) }}</strong>@endif
                         </div>
 
                         @if (($balance['status'] ?? null) === 'PENDING')
@@ -98,7 +130,7 @@
                     </section>
                 @endif
                 @if (($canPayAdditionalBalance ?? false) && ($balance['status'] ?? null) !== 'PAID')
-                    <div class="balance-payment-notice">
+                    <div id="balance-payment-actions" class="balance-payment-notice" data-balance-payment-actions>
                         @if (($balance['status'] ?? null) === 'PENDING' && ($balance['provider'] ?? null) !== 'BILLPLZ')
                             <div>
                                 <strong>Balance payment pending</strong>
@@ -110,17 +142,28 @@
                                 <span>Please pay the current remaining balance, including any added items, to continue your order.</span>
                             </div>
                             @if (config('services.billplz.enabled') && $balanceBillplzAmount !== null && (float) $balanceBillplzAmount > 0)
+                                <div class="balance-transfer-reference">
+                                    <div><small>ONLINE TRANSFER REFERENCE</small><strong class="tabular-nums">{{ $orderId }}</strong></div>
+                                    <button class="progress-copy-reference" type="button" data-copy-order-reference data-copy-value="{{ $orderId }}" data-copy-success="Order reference copied." aria-describedby="payment-reference-copy-status">Copy reference</button>
+                                </div>
+                                <span id="payment-reference-copy-status" class="progress-copy-status" role="status" aria-live="polite" hidden></span>
                                 <div class="payment-method-actions">
                                     <form method="POST" action="{{ $balancePaymentUrl }}">
                                         @csrf
                                         <input type="hidden" name="payment_method" value="BILLPLZ">
-                                        <button class="button button-primary button-online-transfer" type="submit">Pay remaining balance · RM {{ number_format((float) $balanceBillplzAmount, 2) }} · Online Transfer</button>
+                                        <button class="button button-primary button-online-transfer" type="submit">
+                                            <span class="payment-method-main"><span class="payment-method-icon" aria-hidden="true">↗</span><span>Pay RM {{ number_format((float) $balanceBillplzAmount, 2) }} · Online Transfer</span></span>
+                                            <small>Secure Billplz online banking checkout</small>
+                                        </button>
                                     </form>
                                     @if (config('services.billplz.duitnow_qr_enabled'))
                                         <form method="POST" action="{{ $balancePaymentUrl }}">
                                             @csrf
                                             <input type="hidden" name="payment_method" value="DUITNOW_QR">
-                                            <button class="button button-primary" type="submit">Pay remaining balance · RM {{ number_format((float) $balanceBillplzAmount, 2) }} · DuitNow QR</button>
+                                            <button class="button button-primary button-duitnow-qr" type="submit">
+                                                <span class="payment-method-main"><span class="payment-method-icon" aria-hidden="true">▦</span><span>Pay RM {{ number_format((float) $balanceBillplzAmount, 2) }} · DuitNow QR</span></span>
+                                                <small>QR opens in Billplz; save it there to pay on this phone</small>
+                                            </button>
                                         </form>
                                     @endif
                                 </div>
@@ -149,10 +192,16 @@
                 @endif
             </section>
         @endisset
+        @if ($hasMobileBalanceAction)
+            <aside class="mobile-payment-bar" data-mobile-payment-bar aria-label="Remaining balance payment" hidden>
+                <div><span>Balance due</span><strong class="tabular-nums">RM {{ number_format((float) $balanceBillplzAmount, 2) }}</strong></div>
+                <a href="#balance-payment-actions">Pay now <span aria-hidden="true">↓</span></a>
+            </aside>
+        @endif
     </main>
     @include('public.partials.customer-service')
-    @include('public.partials.theme-toggle')
     @include('partials.malay-validation')
     <script src="{{ asset('js/copy-tracking-number.js') }}?v={{ filemtime(public_path('js/copy-tracking-number.js')) }}" defer></script>
+    <script src="{{ asset('js/order-progress-mobile.js') }}?v={{ filemtime(public_path('js/order-progress-mobile.js')) }}" defer></script>
 </body>
 </html>
