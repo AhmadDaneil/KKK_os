@@ -142,7 +142,7 @@ nav a:active { transform:translateY(0) scale(.98); }
 .brand-logo-image{display:block;width:62px;height:62px;flex:0 0 62px;border:1px solid #b9852c;border-radius:12px;background:#111;box-shadow:0 5px 14px rgba(63,47,17,.16);object-fit:cover}
 .footer-brand .brand-logo-image{width:52px;height:52px;flex-basis:52px;border-radius:10px}
 @media(max-width:560px){.site-header .brand-logo-image{width:50px;height:50px;flex-basis:50px}}
-/* Responsive customer landing page layout. */
+/* Responsive landing layout with animated promotions preserved. */
 body.brand-landing {
     overflow-x: clip;
 }
@@ -238,47 +238,7 @@ body.brand-landing .mobile-nav {
     }
 
     body.brand-landing .hero-art {
-        display: grid;
-        min-height: 0;
-        padding: clamp(16px, 2.6vw, 26px);
-        overflow: visible;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        align-items: start;
-        gap: clamp(12px, 2.4vw, 24px);
-        perspective: none;
-    }
-
-    body.brand-landing .hero-art::before,
-    body.brand-landing .hero-art::after {
-        display: none;
-    }
-
-    body.brand-landing .hero-art .card-runner {
-        position: relative;
-        inset: auto;
-        display: flex;
-        width: 100%;
-        min-width: 0;
-        min-height: 0;
-        align-items: flex-start;
-        justify-content: center;
-        animation: none;
-        transform: none;
-        transform-style: flat;
-        will-change: auto;
-    }
-
-    body.brand-landing .hero-art .sample-card {
-        position: relative;
-        inset: auto;
-        display: block;
-        width: min(100%, 360px);
-        height: auto;
-        max-width: 100%;
-        margin: 0 auto;
-        transform: none;
-        transform-style: flat;
-        backface-visibility: visible;
+        min-height: clamp(500px, 72vw, 560px);
     }
 
     body.brand-landing .feature-strip {
@@ -306,7 +266,7 @@ body.brand-landing .mobile-nav {
 
 @media (min-width: 641px) and (max-width: 850px) {
     body.brand-landing .hero-art .sample-card {
-        width: min(100%, 285px);
+        width: clamp(200px, 34vw, 265px);
     }
 }
 
@@ -370,12 +330,11 @@ body.brand-landing .mobile-nav {
     }
 
     body.brand-landing .hero-art {
-        grid-template-columns: minmax(0, 1fr);
-        gap: 16px;
+        min-height: clamp(410px, 108vw, 460px);
     }
 
     body.brand-landing .hero-art .sample-card {
-        width: min(100%, 360px);
+        width: clamp(178px, 57vw, 220px);
     }
 
     body.brand-landing .feature-strip,
@@ -494,7 +453,5 @@ body.brand-landing .mobile-nav {
         padding: 0 9px;
     }
 
-    body.brand-landing .hero-art {
-        padding-inline: 8px;
-    }
+
 }
