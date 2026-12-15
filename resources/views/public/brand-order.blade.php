@@ -85,7 +85,7 @@
                 @error('side')<p class="field-error">{{ $message }}</p>@enderror
             </fieldset>
 
-            @unless ($brand === 'royalicious')
+            @unless (in_array($brand, ['royalicious', 'kingkadkahwin'], true))
                 <fieldset>
                     <label for="test-payment-plan">Payment</label>
                     <select id="test-payment-plan" name="payment_plan" required>

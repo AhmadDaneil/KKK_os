@@ -39,7 +39,7 @@ class BrandBookingController extends Controller
         $this->channel($brand);
         $this->ensureCheckoutEnabled();
 
-        if ($brand === 'royalicious') {
+        if (in_array($brand, ['royalicious', 'kingkadkahwin'], true)) {
             $request->merge(['payment_plan' => 'DEPOSIT']);
         }
 
@@ -52,7 +52,7 @@ class BrandBookingController extends Controller
             'customer_email' => ['required', 'email', 'max:255'],
             'customer_phone' => ['required', 'string', 'regex:/^01\\d{8,9}$/'],
         ]);
-        if ($brand === 'royalicious' && $validated['payment_plan'] === 'DEPOSIT') {
+        if (in_array($brand, ['royalicious', 'kingkadkahwin'], true) && $validated['payment_plan'] === 'DEPOSIT') {
             $validated['customer_name'] = trim($validated['customer_name']);
             $validated['customer_email'] = strtolower(trim($validated['customer_email']));
             $validated['customer_phone'] = $phones->normalize($validated['customer_phone']);
