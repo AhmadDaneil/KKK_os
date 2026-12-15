@@ -212,6 +212,10 @@ html[data-customer-theme="dark"] body.brand-order-progress .mobile-payment-bar >
     color: #f4e5be;
 }
 
+html[data-customer-theme="dark"] body.brand-order-progress .payment-method-actions :is(.button-online-transfer, .button-duitnow-qr) :is(span, small) {
+    color: #302817 !important;
+}
+
 @media (min-width: 768px) {
     body.brand-order-progress .progress-site-header nav {
         margin-left: auto;
