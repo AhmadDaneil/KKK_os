@@ -993,3 +993,487 @@ html[data-customer-theme="dark"] body.brand-order-royalicious .royalicious-form-
         min-height: 37px;
     }
 }
+
+
+/* Royalicious test-order mobile ergonomics */
+body.brand-order-royalicious .royalicious-order-header-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+@media (max-width: 767px) {
+    html.brand-customer-page,
+    body.brand-start-order.utility-page.brand-order-royalicious {
+        overflow-x: clip;
+    }
+
+    body.brand-order-royalicious .royalicious-order-header {
+        display: flex;
+        width: calc(100% - 24px);
+        min-height: 68px;
+        padding: 8px 0;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: nowrap;
+        gap: 8px;
+    }
+
+    body.brand-order-royalicious .royalicious-order-header .brand {
+        min-width: 0;
+        flex: 0 1 auto;
+        gap: 7px;
+    }
+
+    body.brand-order-royalicious .royalicious-order-header .brand-logo-image {
+        width: 42px;
+        height: 42px;
+        flex: 0 0 42px;
+    }
+
+    body.brand-order-royalicious .royalicious-order-header .brand b {
+        font-size: .9rem;
+        white-space: nowrap;
+    }
+
+    body.brand-order-royalicious .royalicious-order-header-actions {
+        min-width: 0;
+        flex: 0 1 auto;
+        gap: 8px;
+    }
+
+    body.brand-order-royalicious .royalicious-order-header-actions nav {
+        width: auto;
+        min-width: 0;
+        margin: 0;
+        flex: 0 1 auto;
+    }
+
+    body.brand-order-royalicious .royalicious-order-header .header-link {
+        display: flex;
+        width: clamp(118px, 36vw, 148px);
+        min-height: 44px;
+        padding: 6px 8px;
+        align-items: center;
+        justify-content: center;
+        font-size: .69rem;
+        line-height: 1.18;
+        text-align: center;
+        white-space: normal;
+    }
+
+    body.brand-order-royalicious .royalicious-order-header-actions .customer-theme-toggle {
+        position: static;
+        right: auto;
+        bottom: auto;
+        z-index: auto;
+        display: grid;
+        width: 44px;
+        min-width: 44px;
+        height: 44px;
+        min-height: 44px;
+        margin: 0;
+        flex: 0 0 44px;
+        transform: none;
+    }
+
+    body.brand-order-royalicious .royalicious-order-header-actions .customer-theme-toggle:hover {
+        transform: none;
+    }
+
+    body.brand-order-royalicious .royalicious-order-page {
+        width: calc(100% - 28px);
+        margin: 4px auto 0;
+        padding-bottom: calc(154px + env(safe-area-inset-bottom, 0px));
+    }
+
+    body.brand-order-royalicious .royalicious-order-hero {
+        min-height: 0;
+        padding: 22px 17px;
+        border-radius: 18px;
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    body.brand-order-royalicious .royalicious-order-hero-copy {
+        width: 100%;
+        max-width: none;
+    }
+
+    body.brand-order-royalicious .royalicious-order-eyebrow {
+        margin-bottom: 11px;
+        gap: 8px;
+        font-size: .62rem;
+        letter-spacing: .13em;
+    }
+
+    body.brand-order-royalicious .royalicious-order-eyebrow::after {
+        width: 34px;
+    }
+
+    body.brand-order-royalicious .royalicious-order-hero h1 {
+        max-width: 76%;
+        font-size: clamp(1.8rem, 7.5vw, 2.55rem);
+        line-height: 1.08;
+    }
+
+    body.brand-order-royalicious .royalicious-order-hero-text {
+        max-width: 77%;
+        margin-top: 12px;
+        font-size: clamp(.9rem, 3.6vw, 1rem);
+        line-height: 1.5;
+    }
+
+    body.brand-order-royalicious .royalicious-order-hero-art {
+        inset: 0 0 0 43%;
+        opacity: .38;
+    }
+
+    body.brand-order-royalicious .royalicious-order-card {
+        right: -5%;
+        width: clamp(108px, 32vw, 148px);
+        border-width: 4px;
+    }
+
+    body.brand-order-royalicious .royalicious-order-card-label {
+        font-size: clamp(1.1rem, 5vw, 1.5rem);
+    }
+
+    body.brand-order-royalicious .royalicious-order-benefits {
+        width: 100%;
+        margin: 28px auto 0;
+    }
+
+    body.brand-order-royalicious .royalicious-order-benefits h2,
+    body.brand-order-royalicious .royalicious-order-steps h2 {
+        margin-bottom: 14px;
+        font-size: clamp(1.35rem, 5.5vw, 1.65rem);
+        line-height: 1.2;
+        text-align: left;
+    }
+
+    body.brand-order-royalicious .royalicious-benefit-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    body.brand-order-royalicious .royalicious-benefit-grid article {
+        min-width: 0;
+        min-height: 92px;
+        padding: 10px;
+        border: 1px solid rgba(226, 212, 183, .72);
+        border-radius: 13px;
+        align-items: flex-start;
+        gap: 8px;
+        background: rgba(255, 253, 249, .78);
+    }
+
+    body.brand-order-royalicious .royalicious-icon-badge {
+        width: 34px;
+        height: 34px;
+        flex: 0 0 34px;
+        border-radius: 10px;
+    }
+
+    body.brand-order-royalicious .royalicious-icon-badge svg {
+        width: 19px;
+        height: 19px;
+    }
+
+    body.brand-order-royalicious .royalicious-benefit-grid p {
+        min-width: 0;
+        font-size: .78rem;
+        line-height: 1.38;
+        overflow-wrap: anywhere;
+    }
+
+    body.brand-order-royalicious .royalicious-trust-pill {
+        min-height: 52px;
+        margin-top: 12px;
+        padding: 10px 13px;
+        border-radius: 14px;
+        gap: 9px;
+    }
+
+    body.brand-order-royalicious .royalicious-trust-pill p {
+        font-size: .78rem;
+        line-height: 1.4;
+        text-align: left;
+    }
+
+    body.brand-order-royalicious .royalicious-order-steps {
+        margin: 28px auto 20px;
+    }
+
+    body.brand-order-royalicious .royalicious-order-steps h2 {
+        text-align: center;
+    }
+
+    body.brand-order-royalicious .royalicious-order-steps ol {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 8px;
+    }
+
+    body.brand-order-royalicious .royalicious-order-steps li {
+        min-width: 0;
+        min-height: 68px;
+        padding: 8px 5px;
+        flex-direction: column;
+        gap: 5px;
+        font-size: .68rem;
+        line-height: 1.2;
+        text-align: center;
+    }
+
+    body.brand-order-royalicious .royalicious-order-steps li:not(:last-child)::after {
+        display: none;
+    }
+
+    body.brand-order-royalicious .royalicious-order-steps svg {
+        width: 20px;
+        height: 20px;
+        flex-basis: 20px;
+    }
+
+    body.brand-order-royalicious .royalicious-form-card {
+        width: 100%;
+        padding: 20px 16px;
+        border-radius: 17px;
+    }
+
+    body.brand-order-royalicious .royalicious-form-card .field-help {
+        line-height: 1.45;
+    }
+
+    body.brand-order-royalicious .royalicious-form-card fieldset {
+        min-width: 0;
+        margin-bottom: 18px;
+    }
+
+    body.brand-order-royalicious .royalicious-form-card legend,
+    body.brand-order-royalicious .royalicious-form-card label:not(.choice-card) {
+        font-size: .9rem;
+    }
+
+    body.brand-order-royalicious .royalicious-form-card .choice-grid,
+    body.brand-order-royalicious .royalicious-side-options {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    body.brand-order-royalicious .royalicious-form-card .choice-card,
+    body.brand-order-royalicious .royalicious-form-card .royalicious-side-card {
+        min-width: 0;
+        min-height: 60px;
+        padding: 10px 9px;
+        align-items: center;
+        gap: 8px;
+        overflow-wrap: anywhere;
+    }
+
+    body.brand-order-royalicious .royalicious-form-card .choice-card input {
+        width: 18px;
+        height: 18px;
+        min-width: 18px;
+        margin: 0;
+        flex: 0 0 18px;
+    }
+
+    body.brand-order-royalicious .royalicious-form-card .choice-card b {
+        font-size: .84rem;
+        line-height: 1.25;
+    }
+
+    body.brand-order-royalicious .royalicious-form-card .choice-card small {
+        margin-top: 4px;
+        font-size: .72rem;
+        line-height: 1.3;
+    }
+
+    body.brand-order-royalicious .royalicious-form-card :is(input:not([type=radio]), select) {
+        width: 100%;
+        min-width: 0;
+        min-height: 52px;
+        padding-inline: 13px;
+        font-size: 1rem;
+    }
+
+    body.brand-order-royalicious .royalicious-form-card .two-columns {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 0;
+    }
+
+    body.brand-order-royalicious .royalicious-form-card .two-columns > div {
+        min-width: 0;
+    }
+
+    body.brand-order-royalicious .royalicious-form-card .submit-button {
+        min-height: 52px;
+        margin: 0;
+        padding: 12px 16px;
+        font-size: .88rem;
+        line-height: 1.3;
+        white-space: normal;
+    }
+
+    body.brand-order-royalicious .royalicious-sticky-actions {
+        position: fixed;
+        z-index: 90;
+        inset-inline: 0;
+        bottom: 0;
+        display: flex;
+        padding: 10px 14px calc(10px + env(safe-area-inset-bottom, 0px));
+        border-top: 1px solid var(--royalicious-line);
+        flex-direction: column;
+        align-items: center;
+        gap: 8px;
+        background: rgba(255, 253, 249, .97);
+        box-shadow: 0 -8px 28px rgba(48, 42, 32, .12);
+        backdrop-filter: blur(12px);
+    }
+
+    body.brand-order-royalicious .royalicious-sticky-actions > * {
+        width: min(760px, 100%);
+        max-width: 760px;
+    }
+
+    body.brand-order-royalicious .royalicious-sticky-actions .royalicious-sandbox-note {
+        margin: 0;
+        padding: 8px 11px;
+        border-radius: 10px;
+        gap: 2px;
+        font-size: .74rem;
+        line-height: 1.35;
+    }
+
+    body.brand-order-royalicious .royalicious-sticky-actions .royalicious-sandbox-note strong {
+        font-size: .78rem;
+    }
+
+    body.brand-order-royalicious .royalicious-sticky-actions .submit-button {
+        width: min(760px, 100%);
+    }
+
+    body.brand-order-royalicious .royalicious-form-card :is(fieldset, input, select, button) {
+        scroll-margin-bottom: 170px;
+    }
+}
+
+@media (max-width: 390px) {
+    body.brand-order-royalicious .royalicious-order-header {
+        width: calc(100% - 22px);
+    }
+
+    body.brand-order-royalicious .royalicious-order-header .brand {
+        gap: 6px;
+    }
+
+    body.brand-order-royalicious .royalicious-order-header .brand b {
+        font-size: .84rem;
+    }
+
+    body.brand-order-royalicious .royalicious-order-header-actions {
+        gap: 6px;
+    }
+
+    body.brand-order-royalicious .royalicious-order-header .header-link {
+        width: clamp(112px, 35vw, 136px);
+        padding-inline: 6px;
+        font-size: .66rem;
+    }
+
+    body.brand-order-royalicious .royalicious-order-page {
+        width: calc(100% - 24px);
+    }
+
+    body.brand-order-royalicious .royalicious-order-hero {
+        padding-inline: 14px;
+    }
+
+    body.brand-order-royalicious .royalicious-order-hero h1 {
+        max-width: 78%;
+        font-size: clamp(1.72rem, 7.2vw, 1.9rem);
+    }
+
+    body.brand-order-royalicious .royalicious-order-hero-text {
+        max-width: 78%;
+        font-size: .9rem;
+    }
+
+    body.brand-order-royalicious .royalicious-benefit-grid {
+        gap: 8px;
+    }
+
+    body.brand-order-royalicious .royalicious-benefit-grid article {
+        padding: 8px;
+        gap: 7px;
+    }
+
+    body.brand-order-royalicious .royalicious-benefit-grid p {
+        font-size: .74rem;
+    }
+
+    body.brand-order-royalicious .royalicious-form-card {
+        padding-inline: 13px;
+    }
+
+    body.brand-order-royalicious .royalicious-form-card .choice-grid,
+    body.brand-order-royalicious .royalicious-side-options {
+        gap: 10px;
+    }
+
+    body.brand-order-royalicious .royalicious-form-card .choice-card,
+    body.brand-order-royalicious .royalicious-form-card .royalicious-side-card {
+        padding-inline: 7px;
+        gap: 6px;
+    }
+
+    body.brand-order-royalicious .royalicious-form-card .choice-card b {
+        font-size: .78rem;
+    }
+
+    body.brand-order-royalicious .royalicious-form-card .choice-card small {
+        font-size: .68rem;
+    }
+}
+
+html[data-customer-theme="dark"] body.brand-order-royalicious .royalicious-form-card .royalicious-side-card {
+    border-color: var(--royalicious-line) !important;
+    background: #332b1e !important;
+    color: #f0e8d8 !important;
+}
+
+html[data-customer-theme="dark"] body.brand-order-royalicious .royalicious-form-card .royalicious-side-card:has(input:checked) {
+    border-color: #e0b95c !important;
+    background: #42371f !important;
+}
+
+html[data-customer-theme="dark"] body.brand-order-royalicious .royalicious-sticky-actions {
+    border-color: #58482b;
+    background: rgba(41, 37, 30, .97);
+    box-shadow: 0 -8px 28px rgba(0, 0, 0, .3);
+}
+
+html[data-customer-theme="dark"] body.brand-order-royalicious .royalicious-sticky-actions .royalicious-sandbox-note {
+    border-color: #725e32;
+    background: #332b1d;
+    color: #ead9ad;
+}
+
+@media (min-width: 768px) {
+    body.brand-order-royalicious .royalicious-sticky-actions {
+        display: contents;
+    }
+
+    body.brand-order-royalicious .royalicious-form-card .royalicious-side-options {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    body.brand-order-royalicious .royalicious-form-card .royalicious-side-card {
+        min-height: 64px;
+        padding: 12px;
+        align-items: center;
+    }
+}

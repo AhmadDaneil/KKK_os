@@ -8,7 +8,7 @@
         <span class="royalicious-silk-ribbon royalicious-silk-ribbon-back"></span>
         <span class="royalicious-silk-ribbon royalicious-silk-ribbon-front"></span>
         <div class="royalicious-order-card">
-            <img src="{{ asset('images/landing/card-garden-purple.png') }}" alt="" decoding="async">
+            <img src="{{ asset('images/landing/card-garden-purple.png') }}" alt="" width="853" height="1280" decoding="async" fetchpriority="high">
             <span class="royalicious-order-card-label">Kad<br>Kahwin</span>
         </div>
         <span class="royalicious-order-card-glow"></span>
