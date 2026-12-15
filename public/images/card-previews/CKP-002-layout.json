@@ -1,0 +1,3368 @@
+{
+  "designCode": "CKP-002",
+  "items": {
+    "card-front": {
+      "width": 1200,
+      "height": 1800,
+      "resolution": 300.0,
+      "fields": [
+        {
+          "field": "bride_display",
+          "layer": "singkatanperempuan",
+          "bounds": {
+            "px": {
+              "left": 663,
+              "top": 169,
+              "right": 1029,
+              "bottom": 353,
+              "width": 366,
+              "height": 184
+            },
+            "percent": {
+              "left": 55.25,
+              "top": 9.38888888888889,
+              "right": 85.75,
+              "bottom": 19.61111111111111,
+              "width": 30.5,
+              "height": 10.222222222222221
+            }
+          },
+          "transform": [
+            1.1475848984997736,
+            -9.334856795674468e-16,
+            6.40575432119316e-17,
+            1.1475848984997623,
+            659.6722556894488,
+            249.07544959936695
+          ],
+          "shapeType": 0,
+          "style": {
+            "fontPostScript": "SantillanaDaughter-Regular",
+            "fontSizePxBeforeTransform": 119.81684,
+            "fontSizePx": 137.49999616996226,
+            "fontSizePt": 32.99999908079094,
+            "tracking": 0,
+            "letterSpacingEm": 0.0,
+            "horizontalScale": 1.0,
+            "verticalScale": 1.0,
+            "autoLeading": true,
+            "leadingPx": 232.2987254939159,
+            "autoLeadingRatio": 1.2,
+            "lineHeightPx": 164.9999954039547,
+            "baselineShift": 0.0,
+            "fauxBold": false,
+            "fauxItalic": false,
+            "fill": {
+              "model": 1,
+              "values": [
+                1.0,
+                0.47842,
+                0.07452,
+                0.07452
+              ],
+              "hex": "#7a1313",
+              "alpha": 1.0
+            }
+          },
+          "alignment": "left"
+        },
+        {
+          "field": "event_date",
+          "layer": "tarikh",
+          "bounds": {
+            "px": {
+              "left": 461,
+              "top": 359,
+              "right": 739,
+              "bottom": 387,
+              "width": 278,
+              "height": 28
+            },
+            "percent": {
+              "left": 38.416666666666664,
+              "top": 19.944444444444443,
+              "right": 61.583333333333336,
+              "bottom": 21.5,
+              "width": 23.166666666666668,
+              "height": 1.5555555555555556
+            }
+          },
+          "transform": [
+            0.5862879372662626,
+            0.0,
+            0.0,
+            0.586287937266263,
+            600.7447750793208,
+            381.1876457217687
+          ],
+          "shapeType": 0,
+          "style": {
+            "fontPostScript": "Montserrat-Regular",
+            "fontSizePxBeforeTransform": 50.0,
+            "fontSizePx": 29.314396863313153,
+            "fontSizePt": 7.035455247195157,
+            "tracking": 0,
+            "letterSpacingEm": 0.0,
+            "horizontalScale": 1.0,
+            "verticalScale": 1.0,
+            "autoLeading": true,
+            "leadingPx": 118.67874941318604,
+            "autoLeadingRatio": 1.2,
+            "lineHeightPx": 35.17727623597578,
+            "baselineShift": 0.0,
+            "fauxBold": false,
+            "fauxItalic": false,
+            "fill": {
+              "model": 1,
+              "values": [
+                1.0,
+                0.52289,
+                0.18106,
+                0.17975
+              ],
+              "hex": "#852e2e",
+              "alpha": 1.0
+            }
+          },
+          "alignment": "center"
+        },
+        {
+          "field": "day_name_malay",
+          "layer": "hari",
+          "bounds": {
+            "px": {
+              "left": 554,
+              "top": 330,
+              "right": 654,
+              "bottom": 352,
+              "width": 100,
+              "height": 22
+            },
+            "percent": {
+              "left": 46.166666666666664,
+              "top": 18.333333333333332,
+              "right": 54.5,
+              "bottom": 19.555555555555557,
+              "width": 8.333333333333334,
+              "height": 1.2222222222222223
+            }
+          },
+          "transform": [
+            0.5862879372662626,
+            0.0,
+            0.0,
+            0.586287937266263,
+            604.8487906401847,
+            350.97726441931945
+          ],
+          "shapeType": 0,
+          "style": {
+            "fontPostScript": "Montserrat-SemiBold",
+            "fontSizePxBeforeTransform": 50.0,
+            "fontSizePx": 29.314396863313153,
+            "fontSizePt": 7.035455247195157,
+            "tracking": 0,
+            "letterSpacingEm": 0.0,
+            "horizontalScale": 1.0,
+            "verticalScale": 1.0,
+            "autoLeading": true,
+            "leadingPx": 118.67874941318604,
+            "autoLeadingRatio": 1.2,
+            "lineHeightPx": 35.17727623597578,
+            "baselineShift": 0.0,
+            "fauxBold": false,
+            "fauxItalic": false,
+            "fill": {
+              "model": 1,
+              "values": [
+                1.0,
+                0.52289,
+                0.18106,
+                0.17975
+              ],
+              "hex": "#852e2e",
+              "alpha": 1.0
+            }
+          },
+          "alignment": "center"
+        },
+        {
+          "field": "groom_display",
+          "layer": "singkatanlelaki",
+          "bounds": {
+            "px": {
+              "left": 265,
+              "top": 154,
+              "right": 542,
+              "bottom": 344,
+              "width": 277,
+              "height": 190
+            },
+            "percent": {
+              "left": 22.083333333333332,
+              "top": 8.555555555555555,
+              "right": 45.166666666666664,
+              "bottom": 19.11111111111111,
+              "width": 23.083333333333332,
+              "height": 10.555555555555555
+            }
+          },
+          "transform": [
+            0.935850398669795,
+            -2.4426758102880075e-16,
+            5.223864258850352e-17,
+            0.9358503986697887,
+            510.96393514820284,
+            234.21076456579704
+          ],
+          "shapeType": 0,
+          "style": {
+            "fontPostScript": "SantillanaDaughter-Regular",
+            "fontSizePxBeforeTransform": 146.9252,
+            "fontSizePx": 137.50000699463843,
+            "fontSizePt": 33.00000167871322,
+            "tracking": 0,
+            "letterSpacingEm": 0.0,
+            "horizontalScale": 1.0,
+            "verticalScale": 1.0,
+            "autoLeading": true,
+            "leadingPx": 189.43858110033332,
+            "autoLeadingRatio": 1.2,
+            "lineHeightPx": 165.0000083935661,
+            "baselineShift": 0.0,
+            "fauxBold": false,
+            "fauxItalic": false,
+            "fill": {
+              "model": 1,
+              "values": [
+                1.0,
+                0.47842,
+                0.07452,
+                0.07452
+              ],
+              "hex": "#7a1313",
+              "alpha": 1.0
+            }
+          },
+          "alignment": "right"
+        },
+        {
+          "field": "card_title_malay",
+          "layer": "Walimatul Urus",
+          "bounds": {
+            "px": {
+              "left": 463,
+              "top": 101,
+              "right": 738,
+              "bottom": 129,
+              "width": 275,
+              "height": 28
+            },
+            "percent": {
+              "left": 38.583333333333336,
+              "top": 5.611111111111111,
+              "right": 61.5,
+              "bottom": 7.166666666666667,
+              "width": 22.916666666666668,
+              "height": 1.5555555555555556
+            }
+          },
+          "transform": [
+            0.692754645068941,
+            -1.8081682888416688e-16,
+            3.866917442864795e-17,
+            0.6927546450689365,
+            600.4940935182567,
+            128.0682613439671
+          ],
+          "shapeType": 0,
+          "style": {
+            "fontPostScript": "PalatinoLinotype-Roman",
+            "fontSizePxBeforeTransform": 53.42735,
+            "fontSizePx": 37.01204488622384,
+            "fontSizePt": 8.882890772693722,
+            "tracking": 0,
+            "letterSpacingEm": 0.0,
+            "horizontalScale": 1.0,
+            "verticalScale": 1.0,
+            "autoLeading": true,
+            "leadingPx": 140.2301662734344,
+            "autoLeadingRatio": 1.2,
+            "lineHeightPx": 44.41445386346861,
+            "baselineShift": 0.0,
+            "fauxBold": true,
+            "fauxItalic": false,
+            "fill": {
+              "model": 1,
+              "values": [
+                1.0,
+                0.47842,
+                0.07452,
+                0.07452
+              ],
+              "hex": "#7a1313",
+              "alpha": 1.0
+            }
+          },
+          "alignment": "center"
+        }
+      ],
+      "photoLayers": [
+        {
+          "layer": "Mask",
+          "role": "photo-mask",
+          "bounds": {
+            "px": {
+              "left": 61,
+              "top": 293,
+              "right": 1360,
+              "bottom": 1997,
+              "width": 1299,
+              "height": 1704
+            },
+            "percent": {
+              "left": 5.083333333333333,
+              "top": 16.27777777777778,
+              "right": 113.33333333333333,
+              "bottom": 110.94444444444444,
+              "width": 108.25,
+              "height": 94.66666666666667
+            }
+          }
+        },
+        {
+          "layer": "gambar",
+          "role": "photo",
+          "bounds": {
+            "px": {
+              "left": 61,
+              "top": -205,
+              "right": 1266,
+              "bottom": 1800,
+              "width": 1205,
+              "height": 2005
+            },
+            "percent": {
+              "left": 5.083333333333333,
+              "top": -11.38888888888889,
+              "right": 105.5,
+              "bottom": 100.0,
+              "width": 100.41666666666667,
+              "height": 111.38888888888889
+            }
+          }
+        }
+      ],
+      "qr": null
+    },
+    "card-back": {
+      "width": 1200,
+      "height": 1800,
+      "resolution": 300.0,
+      "fields": [
+        {
+          "field": "full_address",
+          "layer": "alamat",
+          "bounds": {
+            "px": {
+              "left": 568,
+              "top": 1380,
+              "right": 976,
+              "bottom": 1476,
+              "width": 408,
+              "height": 96
+            },
+            "percent": {
+              "left": 47.333333333333336,
+              "top": 76.66666666666667,
+              "right": 81.33333333333333,
+              "bottom": 82.0,
+              "width": 34.0,
+              "height": 5.333333333333333
+            }
+          },
+          "transform": [
+            1.0,
+            0.0,
+            0.0,
+            1.0,
+            506.633130962706,
+            1379.7493835644125
+          ],
+          "shapeType": 1,
+          "style": {
+            "fontPostScript": "CenturyGothic",
+            "fontSizePxBeforeTransform": 33.33333,
+            "fontSizePx": 33.33333,
+            "fontSizePt": 7.999999199999999,
+            "tracking": 0,
+            "letterSpacingEm": 0.0,
+            "horizontalScale": 1,
+            "verticalScale": 1,
+            "autoLeading": false,
+            "leadingPx": 35.74546,
+            "autoLeadingRatio": 1.2,
+            "lineHeightPx": 35.74546,
+            "baselineShift": 0,
+            "fauxBold": false,
+            "fauxItalic": false,
+            "fill": {
+              "model": 2,
+              "values": [
+                1.0,
+                0.74301,
+                0.6748,
+                0.6629,
+                0.85849
+              ],
+              "hex": "#0a0d0e",
+              "alpha": 1.0
+            }
+          },
+          "alignment": "center"
+        },
+        {
+          "field": "contact_3_phone",
+          "layer": "notel3",
+          "bounds": {
+            "px": {
+              "left": 858,
+              "top": 1116,
+              "right": 1019,
+              "bottom": 1138,
+              "width": 161,
+              "height": 22
+            },
+            "percent": {
+              "left": 71.5,
+              "top": 62.0,
+              "right": 84.91666666666667,
+              "bottom": 63.22222222222222,
+              "width": 13.416666666666666,
+              "height": 1.2222222222222223
+            }
+          },
+          "transform": [
+            0.8058323671308544,
+            6.435464083443519e-17,
+            6.095135092318741e-18,
+            0.8988192242986945,
+            938.6531119945205,
+            1136.8909281780843
+          ],
+          "shapeType": 0,
+          "style": {
+            "fontPostScript": "CenturyGothic",
+            "fontSizePxBeforeTransform": 31.89797,
+            "fontSizePx": 28.67050865210303,
+            "fontSizePt": 6.880922076504727,
+            "tracking": 0,
+            "letterSpacingEm": 0.0,
+            "horizontalScale": 1.0,
+            "verticalScale": 1.0,
+            "autoLeading": true,
+            "leadingPx": 0.0,
+            "autoLeadingRatio": 1.2,
+            "lineHeightPx": 34.404610382523636,
+            "baselineShift": 0.0,
+            "fauxBold": true,
+            "fauxItalic": false,
+            "fill": {
+              "model": 2,
+              "values": [
+                1.0,
+                0.74979,
+                0.67831,
+                0.67029,
+                0.89969
+              ],
+              "hex": "#050708",
+              "alpha": 1.0
+            }
+          },
+          "alignment": "center"
+        },
+        {
+          "field": "contact_3_name",
+          "layer": "nama3",
+          "bounds": {
+            "px": {
+              "left": 899,
+              "top": 1081,
+              "right": 979,
+              "bottom": 1103,
+              "width": 80,
+              "height": 22
+            },
+            "percent": {
+              "left": 74.91666666666667,
+              "top": 60.05555555555556,
+              "right": 81.58333333333333,
+              "bottom": 61.27777777777778,
+              "width": 6.666666666666667,
+              "height": 1.2222222222222223
+            }
+          },
+          "transform": [
+            0.8058323671308544,
+            6.435464083443519e-17,
+            6.095135092318741e-18,
+            0.8988192242986945,
+            938.6531119945205,
+            1101.8909281780843
+          ],
+          "shapeType": 0,
+          "style": {
+            "fontPostScript": "CenturyGothic-Bold",
+            "fontSizePxBeforeTransform": 31.89797,
+            "fontSizePx": 28.67050865210303,
+            "fontSizePt": 6.880922076504727,
+            "tracking": 0,
+            "letterSpacingEm": 0.0,
+            "horizontalScale": 1.0,
+            "verticalScale": 1.0,
+            "autoLeading": true,
+            "leadingPx": 0.0,
+            "autoLeadingRatio": 1.2,
+            "lineHeightPx": 34.404610382523636,
+            "baselineShift": 0.0,
+            "fauxBold": true,
+            "fauxItalic": false,
+            "fill": {
+              "model": 2,
+              "values": [
+                1.0,
+                0.74979,
+                0.67831,
+                0.67029,
+                0.89969
+              ],
+              "hex": "#050708",
+              "alpha": 1.0
+            }
+          },
+          "alignment": "center"
+        },
+        {
+          "field": "contact_2_phone",
+          "layer": "notel2",
+          "bounds": {
+            "px": {
+              "left": 856,
+              "top": 1046,
+              "right": 1017,
+              "bottom": 1068,
+              "width": 161,
+              "height": 22
+            },
+            "percent": {
+              "left": 71.33333333333333,
+              "top": 58.111111111111114,
+              "right": 84.75,
+              "bottom": 59.333333333333336,
+              "width": 13.416666666666666,
+              "height": 1.2222222222222223
+            }
+          },
+          "transform": [
+            0.8058323671308544,
+            6.435464083443519e-17,
+            6.095135092318741e-18,
+            0.8988192242986945,
+            936.6531119945205,
+            1066.8909281780843
+          ],
+          "shapeType": 0,
+          "style": {
+            "fontPostScript": "CenturyGothic",
+            "fontSizePxBeforeTransform": 31.89797,
+            "fontSizePx": 28.67050865210303,
+            "fontSizePt": 6.880922076504727,
+            "tracking": 0,
+            "letterSpacingEm": 0.0,
+            "horizontalScale": 1.0,
+            "verticalScale": 1.0,
+            "autoLeading": true,
+            "leadingPx": 0.0,
+            "autoLeadingRatio": 1.2,
+            "lineHeightPx": 34.404610382523636,
+            "baselineShift": 0.0,
+            "fauxBold": true,
+            "fauxItalic": false,
+            "fill": {
+              "model": 2,
+              "values": [
+                1.0,
+                0.74979,
+                0.67831,
+                0.67029,
+                0.89969
+              ],
+              "hex": "#050708",
+              "alpha": 1.0
+            }
+          },
+          "alignment": "center"
+        },
+        {
+          "field": "contact_2_name",
+          "layer": "nama2",
+          "bounds": {
+            "px": {
+              "left": 897,
+              "top": 1012,
+              "right": 977,
+              "bottom": 1034,
+              "width": 80,
+              "height": 22
+            },
+            "percent": {
+              "left": 74.75,
+              "top": 56.22222222222222,
+              "right": 81.41666666666667,
+              "bottom": 57.44444444444444,
+              "width": 6.666666666666667,
+              "height": 1.2222222222222223
+            }
+          },
+          "transform": [
+            0.8058323671308544,
+            6.435464083443519e-17,
+            6.095135092318741e-18,
+            0.8988192242986945,
+            936.6531119945205,
+            1032.8909281780843
+          ],
+          "shapeType": 0,
+          "style": {
+            "fontPostScript": "CenturyGothic-Bold",
+            "fontSizePxBeforeTransform": 31.89797,
+            "fontSizePx": 28.67050865210303,
+            "fontSizePt": 6.880922076504727,
+            "tracking": 0,
+            "letterSpacingEm": 0.0,
+            "horizontalScale": 1.0,
+            "verticalScale": 1.0,
+            "autoLeading": true,
+            "leadingPx": 0.0,
+            "autoLeadingRatio": 1.2,
+            "lineHeightPx": 34.404610382523636,
+            "baselineShift": 0.0,
+            "fauxBold": true,
+            "fauxItalic": false,
+            "fill": {
+              "model": 2,
+              "values": [
+                1.0,
+                0.74979,
+                0.67831,
+                0.67029,
+                0.89969
+              ],
+              "hex": "#050708",
+              "alpha": 1.0
+            }
+          },
+          "alignment": "center"
+        },
+        {
+          "field": "contact_1_phone",
+          "layer": "notel1",
+          "bounds": {
+            "px": {
+              "left": 856,
+              "top": 977,
+              "right": 1017,
+              "bottom": 999,
+              "width": 161,
+              "height": 22
+            },
+            "percent": {
+              "left": 71.33333333333333,
+              "top": 54.27777777777778,
+              "right": 84.75,
+              "bottom": 55.5,
+              "width": 13.416666666666666,
+              "height": 1.2222222222222223
+            }
+          },
+          "transform": [
+            0.8058323671308544,
+            6.435464083443519e-17,
+            6.095135092318741e-18,
+            0.8988192242986945,
+            936.6531119945205,
+            997.8909281780843
+          ],
+          "shapeType": 0,
+          "style": {
+            "fontPostScript": "CenturyGothic",
+            "fontSizePxBeforeTransform": 31.89797,
+            "fontSizePx": 28.67050865210303,
+            "fontSizePt": 6.880922076504727,
+            "tracking": 0,
+            "letterSpacingEm": 0.0,
+            "horizontalScale": 1.0,
+            "verticalScale": 1.0,
+            "autoLeading": true,
+            "leadingPx": 0.0,
+            "autoLeadingRatio": 1.2,
+            "lineHeightPx": 34.404610382523636,
+            "baselineShift": 0.0,
+            "fauxBold": true,
+            "fauxItalic": false,
+            "fill": {
+              "model": 2,
+              "values": [
+                1.0,
+                0.74979,
+                0.67831,
+                0.67029,
+                0.89969
+              ],
+              "hex": "#050708",
+              "alpha": 1.0
+            }
+          },
+          "alignment": "center"
+        },
+        {
+          "field": "contact_1_name",
+          "layer": "nama1",
+          "bounds": {
+            "px": {
+              "left": 897,
+              "top": 943,
+              "right": 973,
+              "bottom": 965,
+              "width": 76,
+              "height": 22
+            },
+            "percent": {
+              "left": 74.75,
+              "top": 52.388888888888886,
+              "right": 81.08333333333333,
+              "bottom": 53.611111111111114,
+              "width": 6.333333333333333,
+              "height": 1.2222222222222223
+            }
+          },
+          "transform": [
+            0.8058323671308544,
+            6.435464083443519e-17,
+            6.095135092318741e-18,
+            0.8988192242986945,
+            936.6531119945205,
+            963.8909281780843
+          ],
+          "shapeType": 0,
+          "style": {
+            "fontPostScript": "CenturyGothic-Bold",
+            "fontSizePxBeforeTransform": 31.89797,
+            "fontSizePx": 28.67050865210303,
+            "fontSizePt": 6.880922076504727,
+            "tracking": 0,
+            "letterSpacingEm": 0.0,
+            "horizontalScale": 1.0,
+            "verticalScale": 1.0,
+            "autoLeading": true,
+            "leadingPx": 0.0,
+            "autoLeadingRatio": 1.2,
+            "lineHeightPx": 34.404610382523636,
+            "baselineShift": 0.0,
+            "fauxBold": true,
+            "fauxItalic": false,
+            "fill": {
+              "model": 2,
+              "values": [
+                1.0,
+                0.74979,
+                0.67831,
+                0.67029,
+                0.89969
+              ],
+              "hex": "#050708",
+              "alpha": 1.0
+            }
+          },
+          "alignment": "center"
+        },
+        {
+          "field": "bersanding_time",
+          "layer": "masabersanding",
+          "bounds": {
+            "px": {
+              "left": 526,
+              "top": 1121,
+              "right": 643,
+              "bottom": 1139,
+              "width": 117,
+              "height": 18
+            },
+            "percent": {
+              "left": 43.833333333333336,
+              "top": 62.27777777777778,
+              "right": 53.583333333333336,
+              "bottom": 63.27777777777778,
+              "width": 9.75,
+              "height": 1.0
+            }
+          },
+          "transform": [
+            0.8500394227287266,
+            6.0942713312764e-17,
+            6.429507335099258e-18,
+            0.8511660013356207,
+            583.4292997323537,
+            1138.5287829521244
+          ],
+          "shapeType": 0,
+          "style": {
+            "fontPostScript": "CenturyGothic",
+            "fontSizePxBeforeTransform": 28.80469,
+            "fontSizePx": 24.51757280701214,
+            "fontSizePt": 5.884217473682913,
+            "tracking": 100,
+            "letterSpacingEm": 0.1,
+            "horizontalScale": 1.0,
+            "verticalScale": 1.0,
+            "autoLeading": true,
+            "leadingPx": 0.0,
+            "autoLeadingRatio": 1.2,
+            "lineHeightPx": 29.421087368414568,
+            "baselineShift": 0.0,
+            "fauxBold": false,
+            "fauxItalic": false,
+            "fill": {
+              "model": 2,
+              "values": [
+                1.0,
+                0.74979,
+                0.67831,
+                0.67029,
+                0.89969
+              ],
+              "hex": "#050708",
+              "alpha": 1.0
+            }
+          },
+          "alignment": "center"
+        },
+        {
+          "field": "meal_time",
+          "layer": "masajamuanmakan",
+          "bounds": {
+            "px": {
+              "left": 451,
+              "top": 1051,
+              "right": 718,
+              "bottom": 1069,
+              "width": 267,
+              "height": 18
+            },
+            "percent": {
+              "left": 37.583333333333336,
+              "top": 58.388888888888886,
+              "right": 59.833333333333336,
+              "bottom": 59.388888888888886,
+              "width": 22.25,
+              "height": 1.0
+            }
+          },
+          "transform": [
+            0.8500394227287266,
+            6.0942713312764e-17,
+            6.429507335099258e-18,
+            0.8511660013356207,
+            583.4292997323537,
+            1069.193548412868
+          ],
+          "shapeType": 0,
+          "style": {
+            "fontPostScript": "CenturyGothic",
+            "fontSizePxBeforeTransform": 28.80469,
+            "fontSizePx": 24.51757280701214,
+            "fontSizePt": 5.884217473682913,
+            "tracking": 120,
+            "letterSpacingEm": 0.12,
+            "horizontalScale": 1.0,
+            "verticalScale": 1.0,
+            "autoLeading": true,
+            "leadingPx": 0.0,
+            "autoLeadingRatio": 1.2,
+            "lineHeightPx": 29.421087368414568,
+            "baselineShift": 0.0,
+            "fauxBold": false,
+            "fauxItalic": false,
+            "fill": {
+              "model": 2,
+              "values": [
+                1.0,
+                0.74979,
+                0.67831,
+                0.67029,
+                0.89969
+              ],
+              "hex": "#050708",
+              "alpha": 1.0
+            }
+          },
+          "alignment": "center"
+        },
+        {
+          "field": "hijri_date",
+          "layer": "bulanislam",
+          "bounds": {
+            "px": {
+              "left": 181,
+              "top": 1119,
+              "right": 329,
+              "bottom": 1131,
+              "width": 148,
+              "height": 12
+            },
+            "percent": {
+              "left": 15.083333333333334,
+              "top": 62.166666666666664,
+              "right": 27.416666666666668,
+              "bottom": 62.833333333333336,
+              "width": 12.333333333333334,
+              "height": 0.6666666666666666
+            }
+          },
+          "transform": [
+            0.6010372278671309,
+            4.309075378012746e-17,
+            4.621683131952993e-18,
+            0.6118384109136434,
+            255.38636888520512,
+            1130.0230214808043
+          ],
+          "shapeType": 0,
+          "style": {
+            "fontPostScript": "CenturyGothic",
+            "fontSizePxBeforeTransform": 24.01606,
+            "fontSizePx": 14.693947986806716,
+            "fontSizePt": 3.5265475168336113,
+            "tracking": 100,
+            "letterSpacingEm": 0.1,
+            "horizontalScale": 1.0,
+            "verticalScale": 1.0,
+            "autoLeading": true,
+            "leadingPx": 0.0,
+            "autoLeadingRatio": 1.2,
+            "lineHeightPx": 17.63273758416806,
+            "baselineShift": 0.0,
+            "fauxBold": true,
+            "fauxItalic": false,
+            "fill": {
+              "model": 2,
+              "values": [
+                1.0,
+                0.74979,
+                0.67831,
+                0.67029,
+                0.89969
+              ],
+              "hex": "#050708",
+              "alpha": 1.0
+            }
+          },
+          "alignment": "center"
+        },
+        {
+          "field": "month_year",
+          "layer": "bulan",
+          "bounds": {
+            "px": {
+              "left": 180,
+              "top": 1086,
+              "right": 332,
+              "bottom": 1109,
+              "width": 152,
+              "height": 23
+            },
+            "percent": {
+              "left": 15.0,
+              "top": 60.333333333333336,
+              "right": 27.666666666666668,
+              "bottom": 61.611111111111114,
+              "width": 12.666666666666666,
+              "height": 1.2777777777777777
+            }
+          },
+          "transform": [
+            0.8037005028392376,
+            5.762049150217673e-17,
+            6.18006486935179e-18,
+            0.8181437283887455,
+            256.0789322336685,
+            1108.3485561685038
+          ],
+          "shapeType": 0,
+          "style": {
+            "fontPostScript": "CenturyGothic",
+            "fontSizePxBeforeTransform": 37.77974,
+            "fontSizePx": 30.90925734115742,
+            "fontSizePt": 7.41822176187778,
+            "tracking": 100,
+            "letterSpacingEm": 0.1,
+            "horizontalScale": 1.0,
+            "verticalScale": 1.0,
+            "autoLeading": true,
+            "leadingPx": 0.0,
+            "autoLeadingRatio": 1.2,
+            "lineHeightPx": 37.091108809388906,
+            "baselineShift": 0.0,
+            "fauxBold": true,
+            "fauxItalic": false,
+            "fill": {
+              "model": 2,
+              "values": [
+                1.0,
+                0.74979,
+                0.67831,
+                0.67029,
+                0.89969
+              ],
+              "hex": "#050708",
+              "alpha": 1.0
+            }
+          },
+          "alignment": "center"
+        },
+        {
+          "field": "event_day",
+          "layer": "tarikhhari",
+          "bounds": {
+            "px": {
+              "left": 189,
+              "top": 941,
+              "right": 326,
+              "bottom": 1076,
+              "width": 137,
+              "height": 135
+            },
+            "percent": {
+              "left": 15.75,
+              "top": 52.27777777777778,
+              "right": 27.166666666666668,
+              "bottom": 59.77777777777778,
+              "width": 11.416666666666666,
+              "height": 7.5
+            }
+          },
+          "transform": [
+            4.6017273493178505,
+            3.299161698791942e-16,
+            3.5066537453440656e-17,
+            4.642259960104708,
+            277.22701354229207,
+            1072.1494012266312
+          ],
+          "shapeType": 0,
+          "style": {
+            "fontPostScript": "CenturyGothic",
+            "fontSizePxBeforeTransform": 38.09293,
+            "fontSizePx": 176.83728370207143,
+            "fontSizePt": 42.440948088497144,
+            "tracking": -100,
+            "letterSpacingEm": -0.1,
+            "horizontalScale": 1.0,
+            "verticalScale": 1.0,
+            "autoLeading": true,
+            "leadingPx": 0.0,
+            "autoLeadingRatio": 1.2,
+            "lineHeightPx": 212.2047404424857,
+            "baselineShift": 0.0,
+            "fauxBold": true,
+            "fauxItalic": false,
+            "fill": {
+              "model": 2,
+              "values": [
+                1.0,
+                0.74979,
+                0.67831,
+                0.67029,
+                0.89969
+              ],
+              "hex": "#050708",
+              "alpha": 1.0
+            }
+          },
+          "alignment": "center"
+        },
+        {
+          "field": "day_name_malay",
+          "layer": "hari",
+          "bounds": {
+            "px": {
+              "left": 171,
+              "top": 888,
+              "right": 338,
+              "bottom": 932,
+              "width": 167,
+              "height": 44
+            },
+            "percent": {
+              "left": 14.25,
+              "top": 49.333333333333336,
+              "right": 28.166666666666668,
+              "bottom": 51.77777777777778,
+              "width": 13.916666666666666,
+              "height": 2.4444444444444446
+            }
+          },
+          "transform": [
+            1.4058760819528988,
+            1.0079285821908262e-16,
+            1.0742809784487876e-17,
+            1.422179643135995,
+            257.23608784258647,
+            929.6793500933553
+          ],
+          "shapeType": 0,
+          "style": {
+            "fontPostScript": "CenturyGothic",
+            "fontSizePxBeforeTransform": 40.38979,
+            "fontSizePx": 57.441537128537774,
+            "fontSizePt": 13.785968910849066,
+            "tracking": 0,
+            "letterSpacingEm": 0.0,
+            "horizontalScale": 1.0,
+            "verticalScale": 1.0,
+            "autoLeading": true,
+            "leadingPx": 0.0,
+            "autoLeadingRatio": 1.2,
+            "lineHeightPx": 68.92984455424532,
+            "baselineShift": 0.0,
+            "fauxBold": true,
+            "fauxItalic": false,
+            "fill": {
+              "model": 2,
+              "values": [
+                1.0,
+                0.74979,
+                0.67831,
+                0.67029,
+                0.89969
+              ],
+              "hex": "#050708",
+              "alpha": 1.0
+            }
+          },
+          "alignment": "center"
+        },
+        {
+          "field": "bride_name",
+          "layer": "namapengantinperempuan",
+          "bounds": {
+            "px": {
+              "left": 417,
+              "top": 736,
+              "right": 787,
+              "bottom": 766,
+              "width": 370,
+              "height": 30
+            },
+            "percent": {
+              "left": 34.75,
+              "top": 40.888888888888886,
+              "right": 65.58333333333333,
+              "bottom": 42.55555555555556,
+              "width": 30.833333333333332,
+              "height": 1.6666666666666667
+            }
+          },
+          "transform": [
+            1.2946031723026523,
+            0.0,
+            0.0,
+            1.2939839786150773,
+            601.6209085718617,
+            764.25453754958
+          ],
+          "shapeType": 0,
+          "style": {
+            "fontPostScript": "Constantia",
+            "fontSizePxBeforeTransform": 30.74429,
+            "fontSizePx": 39.782618693895735,
+            "fontSizePt": 9.547828486534977,
+            "tracking": 0,
+            "letterSpacingEm": 0.0,
+            "horizontalScale": 1,
+            "verticalScale": 1,
+            "autoLeading": false,
+            "leadingPx": 35.40899166569613,
+            "autoLeadingRatio": 1.2,
+            "lineHeightPx": 35.40899166569613,
+            "baselineShift": 0,
+            "fauxBold": true,
+            "fauxItalic": false,
+            "fill": {
+              "model": 2,
+              "values": [
+                1.0,
+                0.74301,
+                0.6748,
+                0.6629,
+                0.85849
+              ],
+              "hex": "#0a0d0e",
+              "alpha": 1.0
+            }
+          },
+          "alignment": "center"
+        },
+        {
+          "field": "groom_name",
+          "layer": "namapengantinlelaki",
+          "bounds": {
+            "px": {
+              "left": 416,
+              "top": 633,
+              "right": 786,
+              "bottom": 663,
+              "width": 370,
+              "height": 30
+            },
+            "percent": {
+              "left": 34.666666666666664,
+              "top": 35.166666666666664,
+              "right": 65.5,
+              "bottom": 36.833333333333336,
+              "width": 30.833333333333332,
+              "height": 1.6666666666666667
+            }
+          },
+          "transform": [
+            1.2946031723026523,
+            0.0,
+            0.0,
+            1.2939839786150773,
+            600.6209085718617,
+            661.25453754958
+          ],
+          "shapeType": 0,
+          "style": {
+            "fontPostScript": "Constantia",
+            "fontSizePxBeforeTransform": 30.74429,
+            "fontSizePx": 39.782618693895735,
+            "fontSizePt": 9.547828486534977,
+            "tracking": 0,
+            "letterSpacingEm": 0.0,
+            "horizontalScale": 1,
+            "verticalScale": 1,
+            "autoLeading": false,
+            "leadingPx": 35.40899166569613,
+            "autoLeadingRatio": 1.2,
+            "lineHeightPx": 35.40899166569613,
+            "baselineShift": 0,
+            "fauxBold": true,
+            "fauxItalic": false,
+            "fill": {
+              "model": 2,
+              "values": [
+                1.0,
+                0.74301,
+                0.6748,
+                0.6629,
+                0.85849
+              ],
+              "hex": "#0a0d0e",
+              "alpha": 1.0
+            }
+          },
+          "alignment": "center"
+        },
+        {
+          "field": "mother_name",
+          "layer": "namaibu",
+          "bounds": {
+            "px": {
+              "left": 500,
+              "top": 372,
+              "right": 703,
+              "bottom": 400,
+              "width": 203,
+              "height": 28
+            },
+            "percent": {
+              "left": 41.666666666666664,
+              "top": 20.666666666666668,
+              "right": 58.583333333333336,
+              "bottom": 22.22222222222222,
+              "width": 16.916666666666668,
+              "height": 1.5555555555555556
+            }
+          },
+          "transform": [
+            0.684888917460272,
+            0.0,
+            0.0,
+            0.6880108313221371,
+            601.5037386413485,
+            398.2740762485735
+          ],
+          "shapeType": 0,
+          "style": {
+            "fontPostScript": "Constantia",
+            "fontSizePxBeforeTransform": 54.50496,
+            "fontSizePx": 37.50000284077983,
+            "fontSizePt": 9.000000681787158,
+            "tracking": 50,
+            "letterSpacingEm": 0.05,
+            "horizontalScale": 1,
+            "verticalScale": 1,
+            "autoLeading": false,
+            "leadingPx": 31.533827475561846,
+            "autoLeadingRatio": 1.2,
+            "lineHeightPx": 31.533827475561846,
+            "baselineShift": 0,
+            "fauxBold": true,
+            "fauxItalic": false,
+            "fill": {
+              "model": 2,
+              "values": [
+                1.0,
+                0.74921,
+                0.6792,
+                0.66959,
+                0.89719
+              ],
+              "hex": "#050708",
+              "alpha": 1.0
+            }
+          },
+          "alignment": "center"
+        },
+        {
+          "field": "father_name",
+          "layer": "namaayah",
+          "bounds": {
+            "px": {
+              "left": 481,
+              "top": 268,
+              "right": 717,
+              "bottom": 295,
+              "width": 236,
+              "height": 27
+            },
+            "percent": {
+              "left": 40.083333333333336,
+              "top": 14.88888888888889,
+              "right": 59.75,
+              "bottom": 16.38888888888889,
+              "width": 19.666666666666668,
+              "height": 1.5
+            }
+          },
+          "transform": [
+            0.684888917460272,
+            0.0,
+            0.0,
+            0.6880108313221371,
+            598.1835124334732,
+            294.3283357709862
+          ],
+          "shapeType": 0,
+          "style": {
+            "fontPostScript": "Constantia",
+            "fontSizePxBeforeTransform": 54.50496,
+            "fontSizePx": 37.50000284077983,
+            "fontSizePt": 9.000000681787158,
+            "tracking": 50,
+            "letterSpacingEm": 0.05,
+            "horizontalScale": 1,
+            "verticalScale": 1,
+            "autoLeading": false,
+            "leadingPx": 31.533827475561846,
+            "autoLeadingRatio": 1.2,
+            "lineHeightPx": 31.533827475561846,
+            "baselineShift": 0,
+            "fauxBold": true,
+            "fauxItalic": false,
+            "fill": {
+              "model": 2,
+              "values": [
+                1.0,
+                0.74921,
+                0.6792,
+                0.66959,
+                0.89719
+              ],
+              "hex": "#050708",
+              "alpha": 1.0
+            }
+          },
+          "alignment": "center"
+        }
+      ],
+      "photoLayers": [],
+      "qr": {
+        "left": 182,
+        "top": 1190,
+        "right": 504,
+        "bottom": 1509,
+        "width": 322,
+        "height": 319
+      }
+    },
+    "banner": {
+      "width": 5400,
+      "height": 2700,
+      "resolution": 300.0,
+      "fields": [
+        {
+          "field": "event_date",
+          "layer": "tarikh",
+          "bounds": {
+            "px": {
+              "left": 3290,
+              "top": 1981,
+              "right": 4399,
+              "bottom": 2091,
+              "width": 1109,
+              "height": 110
+            },
+            "percent": {
+              "left": 60.925925925925924,
+              "top": 73.37037037037037,
+              "right": 81.46296296296296,
+              "bottom": 77.44444444444444,
+              "width": 20.537037037037038,
+              "height": 4.074074074074074
+            }
+          },
+          "transform": [
+            2.336876184493582,
+            0.0,
+            0.0,
+            2.33687618449358,
+            3845.6962810112245,
+            2068.4383846639066
+          ],
+          "shapeType": 0,
+          "style": {
+            "fontPostScript": "Montserrat-Regular",
+            "fontSizePxBeforeTransform": 50.0,
+            "fontSizePx": 116.843809224679,
+            "fontSizePt": 28.042514213922964,
+            "tracking": 0,
+            "letterSpacingEm": 0.0,
+            "horizontalScale": 1.0,
+            "verticalScale": 1.0,
+            "autoLeading": true,
+            "leadingPx": 473.0398247699285,
+            "autoLeadingRatio": 1.2,
+            "lineHeightPx": 140.2125710696148,
+            "baselineShift": 0.0,
+            "fauxBold": false,
+            "fauxItalic": false,
+            "fill": {
+              "model": 2,
+              "values": [
+                1.0,
+                0.30191,
+                0.99619,
+                0.98749,
+                0.39789
+              ],
+              "hex": "#7a1416",
+              "alpha": 1.0
+            }
+          },
+          "alignment": "center"
+        },
+        {
+          "field": "day_name_malay",
+          "layer": "hari",
+          "bounds": {
+            "px": {
+              "left": 3661,
+              "top": 1885,
+              "right": 4057,
+              "bottom": 1970,
+              "width": 396,
+              "height": 85
+            },
+            "percent": {
+              "left": 67.79629629629629,
+              "top": 69.81481481481481,
+              "right": 75.12962962962963,
+              "bottom": 72.96296296296296,
+              "width": 7.333333333333333,
+              "height": 3.1481481481481484
+            }
+          },
+          "transform": [
+            2.336876184493582,
+            0.0,
+            0.0,
+            2.33687618449358,
+            3862.0544143026787,
+            1967.9527087306826
+          ],
+          "shapeType": 0,
+          "style": {
+            "fontPostScript": "Montserrat-SemiBold",
+            "fontSizePxBeforeTransform": 50.0,
+            "fontSizePx": 116.843809224679,
+            "fontSizePt": 28.042514213922964,
+            "tracking": 0,
+            "letterSpacingEm": 0.0,
+            "horizontalScale": 1.0,
+            "verticalScale": 1.0,
+            "autoLeading": true,
+            "leadingPx": 473.0398247699285,
+            "autoLeadingRatio": 1.2,
+            "lineHeightPx": 140.2125710696148,
+            "baselineShift": 0.0,
+            "fauxBold": false,
+            "fauxItalic": false,
+            "fill": {
+              "model": 2,
+              "values": [
+                1.0,
+                0.30191,
+                0.99619,
+                0.98749,
+                0.39789
+              ],
+              "hex": "#7a1416",
+              "alpha": 1.0
+            }
+          },
+          "alignment": "center"
+        },
+        {
+          "field": "bride_display",
+          "layer": "singkatanperempuan",
+          "bounds": {
+            "px": {
+              "left": 4078,
+              "top": 1038,
+              "right": 5339,
+              "bottom": 1673,
+              "width": 1261,
+              "height": 635
+            },
+            "percent": {
+              "left": 75.51851851851852,
+              "top": 38.44444444444444,
+              "right": 98.87037037037037,
+              "bottom": 61.96296296296296,
+              "width": 23.35185185185185,
+              "height": 23.51851851851852
+            }
+          },
+          "transform": [
+            3.9619370623483463,
+            -3.2227781281233277e-15,
+            2.211530971748689e-16,
+            3.9619370623483072,
+            4066.700252555166,
+            1314.3626095736681
+          ],
+          "shapeType": 0,
+          "style": {
+            "fontPostScript": "SantillanaDaughter-Regular",
+            "fontSizePxBeforeTransform": 119.81684,
+            "fontSizePx": 474.70677908945714,
+            "fontSizePt": 113.92962698146972,
+            "tracking": 0,
+            "letterSpacingEm": 0.0,
+            "horizontalScale": 1.0,
+            "verticalScale": 1.0,
+            "autoLeading": true,
+            "leadingPx": 801.9911479087938,
+            "autoLeadingRatio": 1.2,
+            "lineHeightPx": 569.6481349073485,
+            "baselineShift": 0.0,
+            "fauxBold": false,
+            "fauxItalic": false,
+            "fill": {
+              "model": 2,
+              "values": [
+                1.0,
+                0.30191,
+                0.99619,
+                0.98749,
+                0.39789
+              ],
+              "hex": "#7a1416",
+              "alpha": 1.0
+            }
+          },
+          "alignment": "left"
+        },
+        {
+          "field": "groom_display",
+          "layer": "singkatanlelaki",
+          "bounds": {
+            "px": {
+              "left": 2702,
+              "top": 953,
+              "right": 3657,
+              "bottom": 1608,
+              "width": 955,
+              "height": 655
+            },
+            "percent": {
+              "left": 50.03703703703704,
+              "top": 35.2962962962963,
+              "right": 67.72222222222223,
+              "bottom": 59.55555555555556,
+              "width": 17.685185185185187,
+              "height": 24.25925925925926
+            }
+          },
+          "transform": [
+            3.2309421151763855,
+            -8.433125807714473e-16,
+            1.8034937060319088e-16,
+            3.2309421151763638,
+            3549.3969246456427,
+            1227.7815120276264
+          ],
+          "shapeType": 0,
+          "style": {
+            "fontPostScript": "SantillanaDaughter-Regular",
+            "fontSizePxBeforeTransform": 146.9252,
+            "fontSizePx": 474.70681646071023,
+            "fontSizePt": 113.92963595057044,
+            "tracking": 0,
+            "letterSpacingEm": 0.0,
+            "horizontalScale": 1.0,
+            "verticalScale": 1.0,
+            "autoLeading": true,
+            "leadingPx": 654.0202267224603,
+            "autoLeadingRatio": 1.2,
+            "lineHeightPx": 569.6481797528522,
+            "baselineShift": 0.0,
+            "fauxBold": false,
+            "fauxItalic": false,
+            "fill": {
+              "model": 2,
+              "values": [
+                1.0,
+                0.30191,
+                0.99619,
+                0.98749,
+                0.39789
+              ],
+              "hex": "#7a1416",
+              "alpha": 1.0
+            }
+          },
+          "alignment": "right"
+        },
+        {
+          "field": "banner_title",
+          "layer": "Ke Majlis Perkahwinan",
+          "bounds": {
+            "px": {
+              "left": 3018,
+              "top": 567,
+              "right": 4875,
+              "bottom": 642,
+              "width": 1857,
+              "height": 75
+            },
+            "percent": {
+              "left": 55.888888888888886,
+              "top": 21.0,
+              "right": 90.27777777777777,
+              "bottom": 23.77777777777778,
+              "width": 34.388888888888886,
+              "height": 2.7777777777777777
+            }
+          },
+          "transform": [
+            1.2295014098125185,
+            0.0,
+            0.0,
+            1.2295014098125183,
+            3947.5613669440763,
+            639.1144065185263
+          ],
+          "shapeType": 0,
+          "style": {
+            "fontPostScript": "TimesNewRomanPSMT",
+            "fontSizePxBeforeTransform": 84.11507,
+            "fontSizePx": 103.41959715147867,
+            "fontSizePt": 24.82070331635488,
+            "tracking": 200,
+            "letterSpacingEm": 0.2,
+            "horizontalScale": 1.0,
+            "verticalScale": 1.0,
+            "autoLeading": false,
+            "leadingPx": 128.3829511558045,
+            "autoLeadingRatio": 1.2,
+            "lineHeightPx": 128.3829511558045,
+            "baselineShift": 0.0,
+            "fauxBold": true,
+            "fauxItalic": false,
+            "fill": {
+              "model": 2,
+              "values": [
+                1.0,
+                0.2196,
+                0.4588,
+                0.61179,
+                0.09409
+              ],
+              "hex": "#b88665",
+              "alpha": 1.0
+            }
+          },
+          "alignment": "center"
+        }
+      ],
+      "photoLayers": [
+        {
+          "layer": "Mask",
+          "role": "photo-mask",
+          "bounds": {
+            "px": {
+              "left": -4,
+              "top": -273,
+              "right": 2667,
+              "bottom": 3255,
+              "width": 2671,
+              "height": 3528
+            },
+            "percent": {
+              "left": -0.07407407407407407,
+              "top": -10.11111111111111,
+              "right": 49.388888888888886,
+              "bottom": 120.55555555555556,
+              "width": 49.46296296296296,
+              "height": 130.66666666666666
+            }
+          }
+        },
+        {
+          "layer": "gambar",
+          "role": "photo",
+          "bounds": {
+            "px": {
+              "left": -62,
+              "top": -1479,
+              "right": 2726,
+              "bottom": 3160,
+              "width": 2788,
+              "height": 4639
+            },
+            "percent": {
+              "left": -1.1481481481481481,
+              "top": -54.77777777777778,
+              "right": 50.48148148148148,
+              "bottom": 117.03703703703704,
+              "width": 51.629629629629626,
+              "height": 171.8148148148148
+            }
+          }
+        }
+      ],
+      "qr": null
+    },
+    "bunting": {
+      "width": 1200,
+      "height": 2400,
+      "resolution": 300.0,
+      "fields": [
+        {
+          "field": "bride_display",
+          "layer": "singkatanperempuan",
+          "bounds": {
+            "px": {
+              "left": 713,
+              "top": 213,
+              "right": 1207,
+              "bottom": 462,
+              "width": 494,
+              "height": 249
+            },
+            "percent": {
+              "left": 59.416666666666664,
+              "top": 8.875,
+              "right": 100.58333333333333,
+              "bottom": 19.25,
+              "width": 41.166666666666664,
+              "height": 10.375
+            }
+          },
+          "transform": [
+            1.5507141285855892,
+            -1.2614050899675944e-15,
+            8.655998996769983e-17,
+            1.550714128585574,
+            708.344164659514,
+            321.2082734777363
+          ],
+          "shapeType": 0,
+          "style": {
+            "fontPostScript": "SantillanaDaughter-Regular",
+            "fontSizePxBeforeTransform": 119.81684,
+            "fontSizePx": 185.80166663047714,
+            "fontSizePt": 44.59239999131451,
+            "tracking": 0,
+            "letterSpacingEm": 0.0,
+            "horizontalScale": 1.0,
+            "verticalScale": 1.0,
+            "autoLeading": true,
+            "leadingPx": 313.90175676480624,
+            "autoLeadingRatio": 1.2,
+            "lineHeightPx": 222.96199995657255,
+            "baselineShift": 0.0,
+            "fauxBold": false,
+            "fauxItalic": false,
+            "fill": {
+              "model": 1,
+              "values": [
+                1.0,
+                0.47842,
+                0.07452,
+                0.07452
+              ],
+              "hex": "#7a1313",
+              "alpha": 1.0
+            }
+          },
+          "alignment": "left"
+        },
+        {
+          "field": "event_date",
+          "layer": "tarikh",
+          "bounds": {
+            "px": {
+              "left": 414,
+              "top": 474,
+              "right": 790,
+              "bottom": 512,
+              "width": 376,
+              "height": 38
+            },
+            "percent": {
+              "left": 34.5,
+              "top": 19.75,
+              "right": 65.83333333333333,
+              "bottom": 21.333333333333332,
+              "width": 31.333333333333332,
+              "height": 1.5833333333333333
+            }
+          },
+          "transform": [
+            0.7922420283907861,
+            0.0,
+            0.0,
+            0.7922420283907866,
+            602.8472985584258,
+            504.02691756417846
+          ],
+          "shapeType": 0,
+          "style": {
+            "fontPostScript": "Montserrat-Regular",
+            "fontSizePxBeforeTransform": 50.0,
+            "fontSizePx": 39.61210141953933,
+            "fontSizePt": 9.506904340689438,
+            "tracking": 0,
+            "letterSpacingEm": 0.0,
+            "horizontalScale": 1.0,
+            "verticalScale": 1.0,
+            "autoLeading": true,
+            "leadingPx": 160.3688003549766,
+            "autoLeadingRatio": 1.2,
+            "lineHeightPx": 47.53452170344719,
+            "baselineShift": 0.0,
+            "fauxBold": false,
+            "fauxItalic": false,
+            "fill": {
+              "model": 1,
+              "values": [
+                1.0,
+                0.52289,
+                0.18106,
+                0.17975
+              ],
+              "hex": "#852e2e",
+              "alpha": 1.0
+            }
+          },
+          "alignment": "center"
+        },
+        {
+          "field": "day_name_malay",
+          "layer": "hari",
+          "bounds": {
+            "px": {
+              "left": 540,
+              "top": 435,
+              "right": 675,
+              "bottom": 464,
+              "width": 135,
+              "height": 29
+            },
+            "percent": {
+              "left": 45.0,
+              "top": 18.125,
+              "right": 56.25,
+              "bottom": 19.333333333333332,
+              "width": 11.25,
+              "height": 1.2083333333333333
+            }
+          },
+          "transform": [
+            0.7922420283907861,
+            0.0,
+            0.0,
+            0.7922420283907866,
+            608.3929927571614,
+            463.2040859140675
+          ],
+          "shapeType": 0,
+          "style": {
+            "fontPostScript": "Montserrat-SemiBold",
+            "fontSizePxBeforeTransform": 50.0,
+            "fontSizePx": 39.61210141953933,
+            "fontSizePt": 9.506904340689438,
+            "tracking": 0,
+            "letterSpacingEm": 0.0,
+            "horizontalScale": 1.0,
+            "verticalScale": 1.0,
+            "autoLeading": true,
+            "leadingPx": 160.3688003549766,
+            "autoLeadingRatio": 1.2,
+            "lineHeightPx": 47.53452170344719,
+            "baselineShift": 0.0,
+            "fauxBold": false,
+            "fauxItalic": false,
+            "fill": {
+              "model": 1,
+              "values": [
+                1.0,
+                0.52289,
+                0.18106,
+                0.17975
+              ],
+              "hex": "#852e2e",
+              "alpha": 1.0
+            }
+          },
+          "alignment": "center"
+        },
+        {
+          "field": "groom_display",
+          "layer": "singkatanlelaki",
+          "bounds": {
+            "px": {
+              "left": 112,
+              "top": 190,
+              "right": 486,
+              "bottom": 447,
+              "width": 374,
+              "height": 257
+            },
+            "percent": {
+              "left": 9.333333333333334,
+              "top": 7.916666666666667,
+              "right": 40.5,
+              "bottom": 18.625,
+              "width": 31.166666666666668,
+              "height": 10.708333333333334
+            }
+          },
+          "transform": [
+            1.2646004991499056,
+            -3.3007509035015527e-16,
+            7.058928818776302e-17,
+            1.264600499149897,
+            443.9561845571085,
+            298.36542482947516
+          ],
+          "shapeType": 0,
+          "style": {
+            "fontPostScript": "SantillanaDaughter-Regular",
+            "fontSizePxBeforeTransform": 146.9252,
+            "fontSizePx": 185.80168125769842,
+            "fontSizePt": 44.59240350184762,
+            "tracking": 0,
+            "letterSpacingEm": 0.0,
+            "horizontalScale": 1.0,
+            "verticalScale": 1.0,
+            "autoLeading": true,
+            "leadingPx": 255.98549143991875,
+            "autoLeadingRatio": 1.2,
+            "lineHeightPx": 222.9620175092381,
+            "baselineShift": 0.0,
+            "fauxBold": false,
+            "fauxItalic": false,
+            "fill": {
+              "model": 1,
+              "values": [
+                1.0,
+                0.47842,
+                0.07452,
+                0.07452
+              ],
+              "hex": "#7a1313",
+              "alpha": 1.0
+            }
+          },
+          "alignment": "right"
+        },
+        {
+          "field": "card_title_malay",
+          "layer": "Walimatul Urus",
+          "bounds": {
+            "px": {
+              "left": 416,
+              "top": 126,
+              "right": 787,
+              "bottom": 164,
+              "width": 371,
+              "height": 38
+            },
+            "percent": {
+              "left": 34.666666666666664,
+              "top": 5.25,
+              "right": 65.58333333333333,
+              "bottom": 6.833333333333333,
+              "width": 30.916666666666668,
+              "height": 1.5833333333333333
+            }
+          },
+          "transform": [
+            0.9361088814919726,
+            -2.443350479805706e-16,
+            5.225307095417201e-17,
+            0.9361088814919665,
+            602.5085563537958,
+            161.99051913590063
+          ],
+          "shapeType": 0,
+          "style": {
+            "fontPostScript": "PalatinoLinotype-Roman",
+            "fontSizePxBeforeTransform": 53.42735,
+            "fontSizePx": 50.01381684957981,
+            "fontSizePt": 12.003316043899154,
+            "tracking": 0,
+            "letterSpacingEm": 0.0,
+            "horizontalScale": 1.0,
+            "verticalScale": 1.0,
+            "autoLeading": true,
+            "leadingPx": 189.49090422712982,
+            "autoLeadingRatio": 1.2,
+            "lineHeightPx": 60.01658021949577,
+            "baselineShift": 0.0,
+            "fauxBold": true,
+            "fauxItalic": false,
+            "fill": {
+              "model": 2,
+              "values": [
+                1.0,
+                0.30191,
+                0.99619,
+                0.9874,
+                0.39789
+              ],
+              "hex": "#7a1416",
+              "alpha": 1.0
+            }
+          },
+          "alignment": "center"
+        }
+      ],
+      "photoLayers": [
+        {
+          "layer": "Mask",
+          "role": "photo-mask",
+          "bounds": {
+            "px": {
+              "left": -413,
+              "top": 466,
+              "right": 1517,
+              "bottom": 2618,
+              "width": 1930,
+              "height": 2152
+            },
+            "percent": {
+              "left": -34.416666666666664,
+              "top": 19.416666666666668,
+              "right": 126.41666666666667,
+              "bottom": 109.08333333333333,
+              "width": 160.83333333333334,
+              "height": 89.66666666666667
+            }
+          }
+        },
+        {
+          "layer": "gambar",
+          "role": "photo",
+          "bounds": {
+            "px": {
+              "left": -14,
+              "top": 343,
+              "right": 1209,
+              "bottom": 2378,
+              "width": 1223,
+              "height": 2035
+            },
+            "percent": {
+              "left": -1.1666666666666667,
+              "top": 14.291666666666666,
+              "right": 100.75,
+              "bottom": 99.08333333333333,
+              "width": 101.91666666666667,
+              "height": 84.79166666666667
+            }
+          }
+        }
+      ],
+      "qr": null
+    },
+    "arrow-left": {
+      "width": 2480,
+      "height": 3508,
+      "resolution": 300.0,
+      "fields": [
+        {
+          "field": "bride_display",
+          "layer": "singkatanperempuan",
+          "bounds": {
+            "px": {
+              "left": 1286,
+              "top": 223,
+              "right": 1920,
+              "bottom": 542,
+              "width": 634,
+              "height": 319
+            },
+            "percent": {
+              "left": 51.854838709677416,
+              "top": 6.356898517673888,
+              "right": 77.41935483870968,
+              "bottom": 15.450399087799315,
+              "width": 25.56451612903226,
+              "height": 9.093500570125428
+            }
+          },
+          "transform": [
+            1.9855222176258125,
+            -1.6150931918324306e-15,
+            1.1083073280250281e-16,
+            1.9855222176257925,
+            1280.701265797576,
+            361.9639461258025
+          ],
+          "shapeType": 0,
+          "style": {
+            "fontPostScript": "SantillanaDaughter-Regular",
+            "fontSizePxBeforeTransform": 119.81684,
+            "fontSizePx": 237.89899786571476,
+            "fontSizePt": 57.09575948777154,
+            "tracking": 0,
+            "letterSpacingEm": 0.0,
+            "horizontalScale": 1.0,
+            "verticalScale": 1.0,
+            "autoLeading": true,
+            "leadingPx": 401.91734938068345,
+            "autoLeadingRatio": 1.2,
+            "lineHeightPx": 285.4787974388577,
+            "baselineShift": 0.0,
+            "fauxBold": false,
+            "fauxItalic": false,
+            "fill": {
+              "model": 1,
+              "values": [
+                1.0,
+                0.47842,
+                0.07452,
+                0.07452
+              ],
+              "hex": "#7a1313",
+              "alpha": 1.0
+            }
+          },
+          "alignment": "left"
+        },
+        {
+          "field": "event_date",
+          "layer": "tarikh",
+          "bounds": {
+            "px": {
+              "left": 935,
+              "top": 558,
+              "right": 1418,
+              "bottom": 606,
+              "width": 483,
+              "height": 48
+            },
+            "percent": {
+              "left": 37.70161290322581,
+              "top": 15.906499429874572,
+              "right": 57.17741935483871,
+              "bottom": 17.27480045610034,
+              "width": 19.475806451612904,
+              "height": 1.3683010262257698
+            }
+          },
+          "transform": [
+            1.0143804845201199,
+            0.0,
+            0.0,
+            1.0143804845201205,
+            1176.7474353148586,
+            596.0807601609488
+          ],
+          "shapeType": 0,
+          "style": {
+            "fontPostScript": "Montserrat-Regular",
+            "fontSizePxBeforeTransform": 50.0,
+            "fontSizePx": 50.71902422600603,
+            "fontSizePt": 12.172565814241446,
+            "tracking": 0,
+            "letterSpacingEm": 0.0,
+            "horizontalScale": 1.0,
+            "verticalScale": 1.0,
+            "autoLeading": true,
+            "leadingPx": 205.3349551985009,
+            "autoLeadingRatio": 1.2,
+            "lineHeightPx": 60.86282907120723,
+            "baselineShift": 0.0,
+            "fauxBold": false,
+            "fauxItalic": false,
+            "fill": {
+              "model": 1,
+              "values": [
+                1.0,
+                0.52289,
+                0.18106,
+                0.17975
+              ],
+              "hex": "#852e2e",
+              "alpha": 1.0
+            }
+          },
+          "alignment": "center"
+        },
+        {
+          "field": "day_name_malay",
+          "layer": "hari",
+          "bounds": {
+            "px": {
+              "left": 1096,
+              "top": 508,
+              "right": 1269,
+              "bottom": 545,
+              "width": 173,
+              "height": 37
+            },
+            "percent": {
+              "left": 44.193548387096776,
+              "top": 14.481185860889395,
+              "right": 51.16935483870968,
+              "bottom": 15.535917901938426,
+              "width": 6.975806451612903,
+              "height": 1.0547320410490308
+            }
+          },
+          "transform": [
+            1.0143804845201199,
+            0.0,
+            0.0,
+            1.0143804845201205,
+            1183.8480987064995,
+            543.8115264359528
+          ],
+          "shapeType": 0,
+          "style": {
+            "fontPostScript": "Montserrat-SemiBold",
+            "fontSizePxBeforeTransform": 50.0,
+            "fontSizePx": 50.71902422600603,
+            "fontSizePt": 12.172565814241446,
+            "tracking": 0,
+            "letterSpacingEm": 0.0,
+            "horizontalScale": 1.0,
+            "verticalScale": 1.0,
+            "autoLeading": true,
+            "leadingPx": 205.3349551985009,
+            "autoLeadingRatio": 1.2,
+            "lineHeightPx": 60.86282907120723,
+            "baselineShift": 0.0,
+            "fauxBold": false,
+            "fauxItalic": false,
+            "fill": {
+              "model": 1,
+              "values": [
+                1.0,
+                0.52289,
+                0.18106,
+                0.17975
+              ],
+              "hex": "#852e2e",
+              "alpha": 1.0
+            }
+          },
+          "alignment": "center"
+        },
+        {
+          "field": "groom_display",
+          "layer": "singkatanlelaki",
+          "bounds": {
+            "px": {
+              "left": 602,
+              "top": 208,
+              "right": 1082,
+              "bottom": 537,
+              "width": 480,
+              "height": 329
+            },
+            "percent": {
+              "left": 24.274193548387096,
+              "top": 5.929304446978335,
+              "right": 43.62903225806452,
+              "bottom": 15.307867730900798,
+              "width": 19.35483870967742,
+              "height": 9.378563283922462
+            }
+          },
+          "transform": [
+            1.619184568707723,
+            -4.22625558956406e-16,
+            9.038197140244799e-17,
+            1.619184568707712,
+            1027.9515577289196,
+            346.5945730782364
+          ],
+          "shapeType": 0,
+          "style": {
+            "fontPostScript": "SantillanaDaughter-Regular",
+            "fontSizePxBeforeTransform": 146.9252,
+            "fontSizePx": 237.8990165942943,
+            "fontSizePt": 57.095763982630636,
+            "tracking": 0,
+            "letterSpacingEm": 0.0,
+            "horizontalScale": 1.0,
+            "verticalScale": 1.0,
+            "autoLeading": true,
+            "leadingPx": 327.7618171360899,
+            "autoLeadingRatio": 1.2,
+            "lineHeightPx": 285.47881991315313,
+            "baselineShift": 0.0,
+            "fauxBold": false,
+            "fauxItalic": false,
+            "fill": {
+              "model": 1,
+              "values": [
+                1.0,
+                0.47842,
+                0.07452,
+                0.07452
+              ],
+              "hex": "#7a1313",
+              "alpha": 1.0
+            }
+          },
+          "alignment": "right"
+        },
+        {
+          "field": "card_title_malay",
+          "layer": "Walimatul Urus",
+          "bounds": {
+            "px": {
+              "left": 938,
+              "top": 112,
+              "right": 1413,
+              "bottom": 160,
+              "width": 475,
+              "height": 48
+            },
+            "percent": {
+              "left": 37.82258064516129,
+              "top": 3.192702394526796,
+              "right": 56.975806451612904,
+              "bottom": 4.561003420752566,
+              "width": 19.153225806451612,
+              "height": 1.3683010262257698
+            }
+          },
+          "transform": [
+            1.1985864757771014,
+            -3.128446806327757e-16,
+            6.690442255357335e-17,
+            1.1985864757770934,
+            1176.3137124507007,
+            158.14003607952955
+          ],
+          "shapeType": 0,
+          "style": {
+            "fontPostScript": "PalatinoLinotype-Roman",
+            "fontSizePxBeforeTransform": 53.42735,
+            "fontSizePx": 64.03729914660929,
+            "fontSizePt": 15.368951795186227,
+            "tracking": 0,
+            "letterSpacingEm": 0.0,
+            "horizontalScale": 1.0,
+            "verticalScale": 1.0,
+            "autoLeading": true,
+            "leadingPx": 242.62266877270235,
+            "autoLeadingRatio": 1.2,
+            "lineHeightPx": 76.84475897593114,
+            "baselineShift": 0.0,
+            "fauxBold": true,
+            "fauxItalic": false,
+            "fill": {
+              "model": 2,
+              "values": [
+                1.0,
+                0.30191,
+                0.99619,
+                0.9874,
+                0.39789
+              ],
+              "hex": "#7a1416",
+              "alpha": 1.0
+            }
+          },
+          "alignment": "center"
+        }
+      ],
+      "photoLayers": [
+        {
+          "layer": "Mask",
+          "role": "photo-mask",
+          "bounds": {
+            "px": {
+              "left": -295,
+              "top": 590,
+              "right": 2643,
+              "bottom": 4198,
+              "width": 2938,
+              "height": 3608
+            },
+            "percent": {
+              "left": -11.89516129032258,
+              "top": 16.818700114025084,
+              "right": 106.5725806451613,
+              "bottom": 119.66932725199544,
+              "width": 118.46774193548387,
+              "height": 102.85062713797035
+            }
+          }
+        },
+        {
+          "layer": "gambar",
+          "role": "photo",
+          "bounds": {
+            "px": {
+              "left": -29,
+              "top": -316,
+              "right": 2488,
+              "bottom": 4161,
+              "width": 2517,
+              "height": 4477
+            },
+            "percent": {
+              "left": -1.1693548387096775,
+              "top": -9.007981755986316,
+              "right": 100.3225806451613,
+              "bottom": 118.6145952109464,
+              "width": 101.49193548387096,
+              "height": 127.62257696693273
+            }
+          }
+        },
+        {
+          "layer": "gambar",
+          "role": "photo",
+          "bounds": {
+            "px": {
+              "left": -35,
+              "top": -539,
+              "right": 2480,
+              "bottom": 3646,
+              "width": 2515,
+              "height": 4185
+            },
+            "percent": {
+              "left": -1.4112903225806452,
+              "top": -15.364880273660205,
+              "right": 100.0,
+              "bottom": 103.93386545039908,
+              "width": 101.41129032258064,
+              "height": 119.29874572405929
+            }
+          }
+        }
+      ],
+      "qr": null
+    },
+    "arrow-right": {
+      "width": 2480,
+      "height": 3508,
+      "resolution": 300.0,
+      "fields": [
+        {
+          "field": "bride_display",
+          "layer": "singkatanperempuan",
+          "bounds": {
+            "px": {
+              "left": 1325,
+              "top": 224,
+              "right": 1959,
+              "bottom": 543,
+              "width": 634,
+              "height": 319
+            },
+            "percent": {
+              "left": 53.42741935483871,
+              "top": 6.385404789053592,
+              "right": 78.99193548387096,
+              "bottom": 15.47890535917902,
+              "width": 25.56451612903226,
+              "height": 9.093500570125428
+            }
+          },
+          "transform": [
+            1.9855222176258125,
+            -1.6150931918324306e-15,
+            1.1083073280250281e-16,
+            1.9855222176257925,
+            1319.701265797576,
+            362.9639461258025
+          ],
+          "shapeType": 0,
+          "style": {
+            "fontPostScript": "SantillanaDaughter-Regular",
+            "fontSizePxBeforeTransform": 119.81684,
+            "fontSizePx": 237.89899786571476,
+            "fontSizePt": 57.09575948777154,
+            "tracking": 0,
+            "letterSpacingEm": 0.0,
+            "horizontalScale": 1.0,
+            "verticalScale": 1.0,
+            "autoLeading": true,
+            "leadingPx": 401.91734938068345,
+            "autoLeadingRatio": 1.2,
+            "lineHeightPx": 285.4787974388577,
+            "baselineShift": 0.0,
+            "fauxBold": false,
+            "fauxItalic": false,
+            "fill": {
+              "model": 1,
+              "values": [
+                1.0,
+                0.47842,
+                0.07452,
+                0.07452
+              ],
+              "hex": "#7a1313",
+              "alpha": 1.0
+            }
+          },
+          "alignment": "left"
+        },
+        {
+          "field": "event_date",
+          "layer": "tarikh",
+          "bounds": {
+            "px": {
+              "left": 935,
+              "top": 558,
+              "right": 1418,
+              "bottom": 606,
+              "width": 483,
+              "height": 48
+            },
+            "percent": {
+              "left": 37.70161290322581,
+              "top": 15.906499429874572,
+              "right": 57.17741935483871,
+              "bottom": 17.27480045610034,
+              "width": 19.475806451612904,
+              "height": 1.3683010262257698
+            }
+          },
+          "transform": [
+            1.0143804845201199,
+            0.0,
+            0.0,
+            1.0143804845201205,
+            1176.7474353148586,
+            596.0807601609488
+          ],
+          "shapeType": 0,
+          "style": {
+            "fontPostScript": "Montserrat-Regular",
+            "fontSizePxBeforeTransform": 50.0,
+            "fontSizePx": 50.71902422600603,
+            "fontSizePt": 12.172565814241446,
+            "tracking": 0,
+            "letterSpacingEm": 0.0,
+            "horizontalScale": 1.0,
+            "verticalScale": 1.0,
+            "autoLeading": true,
+            "leadingPx": 205.3349551985009,
+            "autoLeadingRatio": 1.2,
+            "lineHeightPx": 60.86282907120723,
+            "baselineShift": 0.0,
+            "fauxBold": false,
+            "fauxItalic": false,
+            "fill": {
+              "model": 1,
+              "values": [
+                1.0,
+                0.52289,
+                0.18106,
+                0.17975
+              ],
+              "hex": "#852e2e",
+              "alpha": 1.0
+            }
+          },
+          "alignment": "center"
+        },
+        {
+          "field": "day_name_malay",
+          "layer": "hari",
+          "bounds": {
+            "px": {
+              "left": 1096,
+              "top": 508,
+              "right": 1269,
+              "bottom": 545,
+              "width": 173,
+              "height": 37
+            },
+            "percent": {
+              "left": 44.193548387096776,
+              "top": 14.481185860889395,
+              "right": 51.16935483870968,
+              "bottom": 15.535917901938426,
+              "width": 6.975806451612903,
+              "height": 1.0547320410490308
+            }
+          },
+          "transform": [
+            1.0143804845201199,
+            0.0,
+            0.0,
+            1.0143804845201205,
+            1183.8480987064995,
+            543.8115264359528
+          ],
+          "shapeType": 0,
+          "style": {
+            "fontPostScript": "Montserrat-SemiBold",
+            "fontSizePxBeforeTransform": 50.0,
+            "fontSizePx": 50.71902422600603,
+            "fontSizePt": 12.172565814241446,
+            "tracking": 0,
+            "letterSpacingEm": 0.0,
+            "horizontalScale": 1.0,
+            "verticalScale": 1.0,
+            "autoLeading": true,
+            "leadingPx": 205.3349551985009,
+            "autoLeadingRatio": 1.2,
+            "lineHeightPx": 60.86282907120723,
+            "baselineShift": 0.0,
+            "fauxBold": false,
+            "fauxItalic": false,
+            "fill": {
+              "model": 1,
+              "values": [
+                1.0,
+                0.52289,
+                0.18106,
+                0.17975
+              ],
+              "hex": "#852e2e",
+              "alpha": 1.0
+            }
+          },
+          "alignment": "center"
+        },
+        {
+          "field": "groom_display",
+          "layer": "singkatanlelaki",
+          "bounds": {
+            "px": {
+              "left": 567,
+              "top": 206,
+              "right": 1047,
+              "bottom": 535,
+              "width": 480,
+              "height": 329
+            },
+            "percent": {
+              "left": 22.862903225806452,
+              "top": 5.872291904218928,
+              "right": 42.21774193548387,
+              "bottom": 15.250855188141392,
+              "width": 19.35483870967742,
+              "height": 9.378563283922462
+            }
+          },
+          "transform": [
+            1.619184568707723,
+            -4.22625558956406e-16,
+            9.038197140244799e-17,
+            1.619184568707712,
+            992.9515577289196,
+            344.5945730782364
+          ],
+          "shapeType": 0,
+          "style": {
+            "fontPostScript": "SantillanaDaughter-Regular",
+            "fontSizePxBeforeTransform": 146.9252,
+            "fontSizePx": 237.8990165942943,
+            "fontSizePt": 57.095763982630636,
+            "tracking": 0,
+            "letterSpacingEm": 0.0,
+            "horizontalScale": 1.0,
+            "verticalScale": 1.0,
+            "autoLeading": true,
+            "leadingPx": 327.7618171360899,
+            "autoLeadingRatio": 1.2,
+            "lineHeightPx": 285.47881991315313,
+            "baselineShift": 0.0,
+            "fauxBold": false,
+            "fauxItalic": false,
+            "fill": {
+              "model": 1,
+              "values": [
+                1.0,
+                0.47842,
+                0.07452,
+                0.07452
+              ],
+              "hex": "#7a1313",
+              "alpha": 1.0
+            }
+          },
+          "alignment": "right"
+        },
+        {
+          "field": "card_title_malay",
+          "layer": "Walimatul Urus",
+          "bounds": {
+            "px": {
+              "left": 938,
+              "top": 112,
+              "right": 1413,
+              "bottom": 160,
+              "width": 475,
+              "height": 48
+            },
+            "percent": {
+              "left": 37.82258064516129,
+              "top": 3.192702394526796,
+              "right": 56.975806451612904,
+              "bottom": 4.561003420752566,
+              "width": 19.153225806451612,
+              "height": 1.3683010262257698
+            }
+          },
+          "transform": [
+            1.1985864757771014,
+            -3.128446806327757e-16,
+            6.690442255357335e-17,
+            1.1985864757770934,
+            1176.3137124507007,
+            158.14003607952955
+          ],
+          "shapeType": 0,
+          "style": {
+            "fontPostScript": "PalatinoLinotype-Roman",
+            "fontSizePxBeforeTransform": 53.42735,
+            "fontSizePx": 64.03729914660929,
+            "fontSizePt": 15.368951795186227,
+            "tracking": 0,
+            "letterSpacingEm": 0.0,
+            "horizontalScale": 1.0,
+            "verticalScale": 1.0,
+            "autoLeading": true,
+            "leadingPx": 242.62266877270235,
+            "autoLeadingRatio": 1.2,
+            "lineHeightPx": 76.84475897593114,
+            "baselineShift": 0.0,
+            "fauxBold": true,
+            "fauxItalic": false,
+            "fill": {
+              "model": 2,
+              "values": [
+                1.0,
+                0.30191,
+                0.99619,
+                0.9874,
+                0.39789
+              ],
+              "hex": "#7a1416",
+              "alpha": 1.0
+            }
+          },
+          "alignment": "center"
+        }
+      ],
+      "photoLayers": [
+        {
+          "layer": "Mask",
+          "role": "photo-mask",
+          "bounds": {
+            "px": {
+              "left": -295,
+              "top": 590,
+              "right": 2643,
+              "bottom": 4198,
+              "width": 2938,
+              "height": 3608
+            },
+            "percent": {
+              "left": -11.89516129032258,
+              "top": 16.818700114025084,
+              "right": 106.5725806451613,
+              "bottom": 119.66932725199544,
+              "width": 118.46774193548387,
+              "height": 102.85062713797035
+            }
+          }
+        },
+        {
+          "layer": "gambar",
+          "role": "photo",
+          "bounds": {
+            "px": {
+              "left": -29,
+              "top": -316,
+              "right": 2488,
+              "bottom": 4161,
+              "width": 2517,
+              "height": 4477
+            },
+            "percent": {
+              "left": -1.1693548387096775,
+              "top": -9.007981755986316,
+              "right": 100.3225806451613,
+              "bottom": 118.6145952109464,
+              "width": 101.49193548387096,
+              "height": 127.62257696693273
+            }
+          }
+        },
+        {
+          "layer": "gambar",
+          "role": "photo",
+          "bounds": {
+            "px": {
+              "left": -35,
+              "top": -539,
+              "right": 2480,
+              "bottom": 3646,
+              "width": 2515,
+              "height": 4185
+            },
+            "percent": {
+              "left": -1.4112903225806452,
+              "top": -15.364880273660205,
+              "right": 100.0,
+              "bottom": 103.93386545039908,
+              "width": 101.41129032258064,
+              "height": 119.29874572405929
+            }
+          }
+        }
+      ],
+      "qr": null
+    },
+    "sticker": {
+      "width": 354,
+      "height": 354,
+      "resolution": 300.0,
+      "fields": [
+        {
+          "field": "bride_display",
+          "layer": "singkatanperempuan",
+          "bounds": {
+            "px": {
+              "left": 197,
+              "top": 67,
+              "right": 316,
+              "bottom": 126,
+              "width": 119,
+              "height": 59
+            },
+            "percent": {
+              "left": 55.64971751412429,
+              "top": 18.926553672316384,
+              "right": 89.26553672316385,
+              "bottom": 35.59322033898305,
+              "width": 33.61581920903955,
+              "height": 16.666666666666668
+            }
+          },
+          "transform": [
+            0.3722224439866484,
+            -3.0277874998997386e-16,
+            2.077724734901626e-17,
+            0.37222244398664495,
+            196.2761880622403,
+            92.46195828935959
+          ],
+          "shapeType": 0,
+          "style": {
+            "fontPostScript": "SantillanaDaughter-Regular",
+            "fontSizePxBeforeTransform": 119.81684,
+            "fontSizePx": 44.5985170155568,
+            "fontSizePt": 10.703644083733632,
+            "tracking": 0,
+            "letterSpacingEm": 0.0,
+            "horizontalScale": 1.0,
+            "verticalScale": 1.0,
+            "autoLeading": true,
+            "leadingPx": 75.34675600155262,
+            "autoLeadingRatio": 1.2,
+            "lineHeightPx": 53.51822041866816,
+            "baselineShift": 0.0,
+            "fauxBold": false,
+            "fauxItalic": false,
+            "fill": {
+              "model": 1,
+              "values": [
+                1.0,
+                0.47842,
+                0.07452,
+                0.07452
+              ],
+              "hex": "#7a1313",
+              "alpha": 1.0
+            }
+          },
+          "alignment": "left"
+        },
+        {
+          "field": "groom_display",
+          "layer": "singkatanlelaki",
+          "bounds": {
+            "px": {
+              "left": 66,
+              "top": 60,
+              "right": 155,
+              "bottom": 122,
+              "width": 89,
+              "height": 62
+            },
+            "percent": {
+              "left": 18.64406779661017,
+              "top": 16.949152542372882,
+              "right": 43.78531073446328,
+              "bottom": 34.463276836158194,
+              "width": 25.141242937853107,
+              "height": 17.51412429378531
+            }
+          },
+          "transform": [
+            0.30354575339405193,
+            -7.922888852590183e-17,
+            1.6943753129077653e-17,
+            0.30354575339405,
+            145.2619736274815,
+            86.01879088458924
+          ],
+          "shapeType": 0,
+          "style": {
+            "fontPostScript": "SantillanaDaughter-Regular",
+            "fontSizePxBeforeTransform": 146.9252,
+            "fontSizePx": 44.59852052657147,
+            "fontSizePt": 10.703644926377153,
+            "tracking": 0,
+            "letterSpacingEm": 0.0,
+            "horizontalScale": 1.0,
+            "verticalScale": 1.0,
+            "autoLeading": true,
+            "leadingPx": 61.444945585037175,
+            "autoLeadingRatio": 1.2,
+            "lineHeightPx": 53.518224631885765,
+            "baselineShift": 0.0,
+            "fauxBold": false,
+            "fauxItalic": false,
+            "fill": {
+              "model": 1,
+              "values": [
+                1.0,
+                0.47842,
+                0.07452,
+                0.07452
+              ],
+              "hex": "#7a1313",
+              "alpha": 1.0
+            }
+          },
+          "alignment": "right"
+        },
+        {
+          "field": "event_date",
+          "layer": "tarikh",
+          "bounds": {
+            "px": {
+              "left": 117,
+              "top": 124,
+              "right": 238,
+              "bottom": 134,
+              "width": 121,
+              "height": 10
+            },
+            "percent": {
+              "left": 33.05084745762712,
+              "top": 35.02824858757062,
+              "right": 67.2316384180791,
+              "bottom": 37.85310734463277,
+              "width": 34.18079096045198,
+              "height": 2.824858757062147
+            }
+          },
+          "transform": [
+            0.22836516255716013,
+            0.0,
+            0.0,
+            0.2283651625571601,
+            177.74108370113768,
+            132.9419151643717
+          ],
+          "shapeType": 0,
+          "style": {
+            "fontPostScript": "Montserrat-Bold",
+            "fontSizePxBeforeTransform": 50.0,
+            "fontSizePx": 11.418258127858005,
+            "fontSizePt": 2.7403819506859213,
+            "tracking": 0,
+            "letterSpacingEm": 0.0,
+            "horizontalScale": 1.0,
+            "verticalScale": 1.0,
+            "autoLeading": true,
+            "leadingPx": 46.22658966547058,
+            "autoLeadingRatio": 1.2,
+            "lineHeightPx": 13.701909753429605,
+            "baselineShift": 0.0,
+            "fauxBold": false,
+            "fauxItalic": false,
+            "fill": {
+              "model": 2,
+              "values": [
+                1.0,
+                0.30191,
+                0.99619,
+                0.98749,
+                0.39789
+              ],
+              "hex": "#7a1416",
+              "alpha": 1.0
+            }
+          },
+          "alignment": "center"
+        },
+        {
+          "field": "day_name_malay",
+          "layer": "hari",
+          "bounds": {
+            "px": {
+              "left": 159,
+              "top": 111,
+              "right": 199,
+              "bottom": 121,
+              "width": 40,
+              "height": 10
+            },
+            "percent": {
+              "left": 44.91525423728814,
+              "top": 31.35593220338983,
+              "right": 56.21468926553672,
+              "bottom": 34.18079096045198,
+              "width": 11.299435028248588,
+              "height": 2.824858757062147
+            }
+          },
+          "transform": [
+            0.22836516255716013,
+            0.0,
+            0.0,
+            0.2283651625571601,
+            179.33963983903774,
+            120.32858703483964
+          ],
+          "shapeType": 0,
+          "style": {
+            "fontPostScript": "Montserrat-SemiBold",
+            "fontSizePxBeforeTransform": 50.0,
+            "fontSizePx": 11.418258127858005,
+            "fontSizePt": 2.7403819506859213,
+            "tracking": 0,
+            "letterSpacingEm": 0.0,
+            "horizontalScale": 1.0,
+            "verticalScale": 1.0,
+            "autoLeading": true,
+            "leadingPx": 46.22658966547058,
+            "autoLeadingRatio": 1.2,
+            "lineHeightPx": 13.701909753429605,
+            "baselineShift": 0.0,
+            "fauxBold": false,
+            "fauxItalic": false,
+            "fill": {
+              "model": 2,
+              "values": [
+                1.0,
+                0.30191,
+                0.99619,
+                0.98749,
+                0.39789
+              ],
+              "hex": "#7a1416",
+              "alpha": 1.0
+            }
+          },
+          "alignment": "center"
+        }
+      ],
+      "photoLayers": [
+        {
+          "layer": "Mask",
+          "role": "photo-mask",
+          "bounds": {
+            "px": {
+              "left": -16,
+              "top": 92,
+              "right": 367,
+              "bottom": 563,
+              "width": 383,
+              "height": 471
+            },
+            "percent": {
+              "left": -4.519774011299435,
+              "top": 25.98870056497175,
+              "right": 103.67231638418079,
+              "bottom": 159.03954802259886,
+              "width": 108.19209039548022,
+              "height": 133.05084745762713
+            }
+          }
+        },
+        {
+          "layer": "gambar",
+          "role": "photo",
+          "bounds": {
+            "px": {
+              "left": 0,
+              "top": -77,
+              "right": 359,
+              "bottom": 519,
+              "width": 359,
+              "height": 596
+            },
+            "percent": {
+              "left": 0.0,
+              "top": -21.75141242937853,
+              "right": 101.41242937853107,
+              "bottom": 146.61016949152543,
+              "width": 101.41242937853107,
+              "height": 168.36158192090394
+            }
+          }
+        }
+      ],
+      "qr": null
+    },
+    "wooden-hanger": {
+      "width": 2250,
+      "height": 1320,
+      "resolution": 762.0,
+      "fields": [
+        {
+          "field": "event_date",
+          "layer": "tarikh",
+          "bounds": {
+            "px": {
+              "left": 654,
+              "top": 903,
+              "right": 1603,
+              "bottom": 969,
+              "width": 949,
+              "height": 66
+            },
+            "percent": {
+              "left": 29.066666666666666,
+              "top": 68.4090909090909,
+              "right": 71.24444444444444,
+              "bottom": 73.4090909090909,
+              "width": 42.17777777777778,
+              "height": 5.0
+            }
+          },
+          "transform": [
+            5.946943177336549,
+            0.0,
+            0.0,
+            5.9483545582838815,
+            -46596.38335239405,
+            -45868.75450202658
+          ],
+          "shapeType": 0,
+          "style": {
+            "fontPostScript": "Montserrat-Bold",
+            "fontSizePxBeforeTransform": 15.24,
+            "fontSizePx": 90.65292346824636,
+            "fontSizePt": 8.56563056392879,
+            "tracking": 50,
+            "letterSpacingEm": 0.05,
+            "horizontalScale": 1.0,
+            "verticalScale": 1,
+            "autoLeading": true,
+            "leadingPx": 160.6055730736648,
+            "autoLeadingRatio": 1.2,
+            "lineHeightPx": 108.78350816189563,
+            "baselineShift": 0.0,
+            "fauxBold": false,
+            "fauxItalic": false,
+            "fill": {
+              "model": 2,
+              "values": [
+                1.0,
+                0.69919,
+                0.673,
+                0.63971,
+                0.73801
+              ],
+              "hex": "#221e1f",
+              "alpha": 1.0
+            }
+          },
+          "alignment": "center"
+        },
+        {
+          "field": "groom_display",
+          "layer": "singkatanlelaki",
+          "bounds": {
+            "px": {
+              "left": 310,
+              "top": 462,
+              "right": 1006,
+              "bottom": 807,
+              "width": 696,
+              "height": 345
+            },
+            "percent": {
+              "left": 13.777777777777779,
+              "top": 35.0,
+              "right": 44.71111111111111,
+              "bottom": 61.13636363636363,
+              "width": 30.933333333333334,
+              "height": 26.136363636363637
+            }
+          },
+          "transform": [
+            1.8108144281197915,
+            0.0,
+            0.0,
+            1.8108144281197913,
+            997.7391980546587,
+            724.7836678550826
+          ],
+          "shapeType": 0,
+          "style": {
+            "fontPostScript": "WeddingnightRegular",
+            "fontSizePxBeforeTransform": 127.0,
+            "fontSizePx": 229.9734323712135,
+            "fontSizePt": 21.729773137437498,
+            "tracking": 0,
+            "letterSpacingEm": 0.0,
+            "horizontalScale": 1.0,
+            "verticalScale": 1.0,
+            "autoLeading": true,
+            "leadingPx": 52.76591918974388,
+            "autoLeadingRatio": 1.2,
+            "lineHeightPx": 275.9681188454562,
+            "baselineShift": 0.0,
+            "fauxBold": false,
+            "fauxItalic": false,
+            "fill": {
+              "model": 2,
+              "values": [
+                1.0,
+                0.69919,
+                0.673,
+                0.63971,
+                0.73801
+              ],
+              "hex": "#221e1f",
+              "alpha": 1.0
+            }
+          },
+          "alignment": "right"
+        },
+        {
+          "field": "bride_display",
+          "layer": "singkatanperempuan",
+          "bounds": {
+            "px": {
+              "left": 1228,
+              "top": 461,
+              "right": 1922,
+              "bottom": 801,
+              "width": 694,
+              "height": 340
+            },
+            "percent": {
+              "left": 54.577777777777776,
+              "top": 34.92424242424242,
+              "right": 85.42222222222222,
+              "bottom": 60.68181818181818,
+              "width": 30.844444444444445,
+              "height": 25.757575757575758
+            }
+          },
+          "transform": [
+            1.8108144281197915,
+            0.0,
+            0.0,
+            1.8108144281197913,
+            1252.7391980546586,
+            724.7836678550826
+          ],
+          "shapeType": 0,
+          "style": {
+            "fontPostScript": "WeddingnightRegular",
+            "fontSizePxBeforeTransform": 127.0,
+            "fontSizePx": 229.9734323712135,
+            "fontSizePt": 21.729773137437498,
+            "tracking": 0,
+            "letterSpacingEm": 0.0,
+            "horizontalScale": 1.0,
+            "verticalScale": 1.0,
+            "autoLeading": true,
+            "leadingPx": 52.76591918974388,
+            "autoLeadingRatio": 1.2,
+            "lineHeightPx": 275.9681188454562,
+            "baselineShift": 0.0,
+            "fauxBold": false,
+            "fauxItalic": false,
+            "fill": {
+              "model": 2,
+              "values": [
+                1.0,
+                0.69919,
+                0.673,
+                0.63971,
+                0.73801
+              ],
+              "hex": "#221e1f",
+              "alpha": 1.0
+            }
+          },
+          "alignment": "left"
+        }
+      ],
+      "photoLayers": [],
+      "qr": null
+    }
+  }
+}

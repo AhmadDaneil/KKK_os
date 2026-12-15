@@ -22,6 +22,7 @@
     <link rel="stylesheet" href="{{ asset('css/customer-desa-quality-overrides.css') }}?v={{ filemtime(public_path('css/customer-desa-quality-overrides.css')) }}">
     <link rel="stylesheet" href="{{ asset('css/order-dashboard-mobile.css') }}?v={{ filemtime(public_path('css/order-dashboard-mobile.css')) }}">
     <link rel="stylesheet" href="{{ asset('css/customer-order-design.css') }}?v={{ filemtime(public_path('css/customer-order-design.css')) }}">
+    <link rel="stylesheet" href="{{ asset('css/customer-ckp-002-preview.css') }}?v={{ filemtime(public_path('css/customer-ckp-002-preview.css')) }}">
 </head>
 <body class="brand-order-dashboard customer-order-design">
 @php
@@ -1675,6 +1676,7 @@ document.addEventListener('DOMContentLoaded', function () {
 <script src="{{ asset('js/qrcode-generator-core.js') }}?v={{ filemtime(public_path('js/qrcode-generator-core.js')) }}"></script>
 <script src="{{ asset('js/qrcode-generator-utf8.js') }}?v={{ filemtime(public_path('js/qrcode-generator-utf8.js')) }}"></script>
 <script src="{{ asset('js/customer-event-title-locations.js') }}?v={{ filemtime(public_path('js/customer-event-title-locations.js')) }}"></script>
+<script src="{{ asset('js/customer-ckp-002-preview.js') }}?v={{ filemtime(public_path('js/customer-ckp-002-preview.js')) }}"></script>
 <script src="{{ asset('js/customer-event-title-artwork.js') }}?v={{ filemtime(public_path('js/customer-event-title-artwork.js')) }}"></script>
 <script>
     document.addEventListener('DOMContentLoaded', function () {
@@ -1793,6 +1795,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
         function setMasterText(card, key, text) {
             card.querySelectorAll('[data-master-preview-field="' + key + '"]').forEach(function (node) {
+                if (node.matches('text[data-ckp002-field]')) node.dataset.layoutText = text;
                 node.textContent = text;
             });
         }
@@ -2042,7 +2045,20 @@ document.addEventListener('DOMContentLoaded', function () {
                 element.dataset.masterSourceTop = String(Number(field.top || 0));
                 element.dataset.masterSourceLeft = String(Number(field.left || 0));
                 element.dataset.masterSourceHeight = String(sourceHeight);
-                element.style.left = (Number(field.x) / designWidth * 100) + '%';
+                const sourceLeft = Number(field.left || 0);
+                const sourceRight = Number(field.right || 0);
+                const sourceWidth = Math.max(0, sourceRight - sourceLeft);
+                const exportedAnchorX = Number(field.x);
+                const alignedBoundsAnchorX = alignment === 'center'
+                    ? (sourceLeft + sourceRight) / 2
+                    : alignment === 'right' ? sourceRight : sourceLeft;
+                const anchorMismatch = Math.abs(exportedAnchorX - alignedBoundsAnchorX);
+                const positionX = designCode.startsWith('CKP-')
+                    && sourceWidth > 0
+                    && anchorMismatch > sourceWidth * 0.25
+                    ? alignedBoundsAnchorX
+                    : exportedAnchorX;
+                element.style.left = (positionX / designWidth * 100) + '%';
                 element.style.top = (Number(field.top) / designHeight * 100) + '%';
                 element.style.width = (width / designWidth * 100) + '%';
                 element.style.fontSize = pointFontSizeCqw + 'cqw';
@@ -2058,6 +2074,10 @@ document.addEventListener('DOMContentLoaded', function () {
         }
 
         function fitMasterText(card) {
+            if (card && card.querySelector('.ckp002-layout') && window.Ckp002PreviewLayout) {
+                window.Ckp002PreviewLayout.fit(card);
+                return;
+            }
             if (!card || !card.clientWidth) return;
 
             card.querySelectorAll('.master-preview-text').forEach(function (element) {
@@ -2121,13 +2141,17 @@ document.addEventListener('DOMContentLoaded', function () {
                 probe.src = imageUrl;
             });
 
-            Promise.all([masterPreviewMetadata.get(key), imageReady]).then(function (results) {
+            const layoutReady = code === 'CKP-002' && window.Ckp002PreviewLayout
+                ? window.Ckp002PreviewLayout.loadLayout(base) : Promise.resolve(null);
+            Promise.all([masterPreviewMetadata.get(key), imageReady, layoutReady]).then(function (results) {
                 if (card.dataset.previewRequestKey !== requestKey || card.dataset.previewDesignCode !== code) return;
 
                 image.src = results[1];
                 image.alt = 'Wedding card design ' + code + ', ' + face;
                 image.hidden = false;
-                renderMasterTextLayers(card, results[0]);
+                if (!(results[2] && window.Ckp002PreviewLayout.renderCard(card, face, results[2], results[0]))) {
+                    renderMasterTextLayers(card, results[0]);
+                }
                 card.classList.add('wedding-card--master');
                 card.dataset.previewLoadedCode = requestKey;
                 syncPreviewScope(card.closest('[data-card-preview]'), card.closest('[data-card-preview]').dataset.cardPreview, true);
@@ -2416,6 +2440,7 @@ document.addEventListener('DOMContentLoaded', function () {
             const brideDisplay = value('couple[bride_abbreviation]', brideName);
             const hostIsGroom = side === 'LELAKI';
             const theme = value(prefix + '[design][theme]', 'songket').toLowerCase();
+            const designCode = value(prefix + '[design][design_code]', '');
 
             setText(scope, 'groom_name', groomName);
             setText(scope, 'bride_name', brideName);
@@ -2458,6 +2483,9 @@ document.addEventListener('DOMContentLoaded', function () {
             }
 
             const masterDate = masterDateParts(rawEventDate);
+            const masterEventDate = ['CKP-001', 'CKP-002'].includes(designCode.trim().toUpperCase())
+                ? formatDate(rawEventDate)
+                : masterDate.full;
             setMasterText(scope, 'card_title_malay', designCardTitle(cardTitle));
             setMasterText(scope, 'groom_name', groomName);
             setMasterText(scope, 'bride_name', brideName);
@@ -2477,7 +2505,7 @@ document.addEventListener('DOMContentLoaded', function () {
             setMasterText(scope, 'father_name', value(prefix + '[parents][father_name]', 'NAMA BAPA'));
             setMasterText(scope, 'mother_name', value(prefix + '[parents][mother_name]', 'NAMA IBU'));
             setMasterText(scope, 'day_name', eventDay ? eventDay.toUpperCase() : 'HARI');
-            setMasterText(scope, 'event_date', masterDate.full);
+            setMasterText(scope, 'event_date', masterEventDate);
             setMasterText(scope, 'event_day', masterDate.day);
             setMasterText(scope, 'month_year', masterDate.monthYear);
             setMasterText(scope, 'hijri_date', value(prefix + '[event][hijri_date]', '').toUpperCase());
@@ -2494,11 +2522,13 @@ document.addEventListener('DOMContentLoaded', function () {
                 setMasterText(scope, 'contact_' + number + '_phone', value(contactPrefix + '[contact_phone]', '-'));
             }
 
-            const designCode = value(prefix + '[design][design_code]', '');
             scope.querySelectorAll('[data-live-product-theme], .wedding-card-front').forEach(function (item) {
                 item.setAttribute('data-theme', theme);
             });
             syncDesignArtwork(scope, theme, designCode);
+            if (window.Ckp002PreviewLayout) {
+                window.Ckp002PreviewLayout.syncProducts(scope, preview.dataset.previewMasterBase);
+            }
             syncCustomerEventTitleArtwork(scope, designCardTitle(cardTitle));
 
             // CKS-209 has a two-letter monogram inside its wreath in the master.

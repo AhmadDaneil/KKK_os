@@ -1466,3 +1466,42 @@ button {
     display: none;
     content: none;
 }
+
+/* Let the masked CKP-001 customer photo cover the frame while overlays stay above both. */
+.wedding-card--master.wedding-card-front[data-preview-design-code="CKP-001"] > .master-card-artwork {
+    position: relative;
+    z-index: 0;
+    pointer-events: none;
+}
+
+.wedding-card--master.wedding-card-front[data-preview-design-code="CKP-001"] > .master-card-overlays {
+    z-index: 3;
+}
+/* Keep the CKP-001 master front at its exported 2:3 portrait ratio. */
+.brand-order-dashboard .live-preview .wedding-card--master.wedding-card-front[data-preview-design-code="CKP-001"] {
+    aspect-ratio: 2 / 3;
+    overflow: hidden;
+}
+
+.brand-order-dashboard .live-preview .wedding-card--master.wedding-card-front[data-preview-design-code="CKP-001"] > .master-card-artwork {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-width: 100%;
+    object-fit: contain;
+    object-position: center;
+}
+/* Keep the CKP-002 master card fully visible at its exported 2:3 ratio. */
+.brand-order-dashboard .live-preview .wedding-card--master.wedding-card-front[data-preview-design-code="CKP-002"] {
+    aspect-ratio: 2 / 3;
+    overflow: hidden;
+}
+
+.brand-order-dashboard .live-preview .wedding-card--master.wedding-card-front[data-preview-design-code="CKP-002"] > .master-card-artwork {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-width: 100%;
+    object-fit: contain;
+    object-position: center;
+}
