@@ -264,7 +264,7 @@ html[data-customer-theme="dark"] body.brand-order-progress .payment-method-actio
         display: grid;
     }
 
-    html[data-customer-theme="dark"] body.brand-order-progress .order-lifecycle-list li.is-current {
+    html[data-customer-theme="dark"] body.brand-order-progress .order-lifecycle-list li.is-current .order-lifecycle-copy {
         border-color: #8a7547;
         background: #2b332d;
         box-shadow: none;
@@ -642,6 +642,21 @@ html[data-customer-theme="dark"] body.brand-order-progress .payment-method-actio
         overflow-wrap: anywhere;
     }
 
+    body.brand-order-progress .order-lifecycle-copy {
+        display: grid;
+        min-width: 0;
+        grid-column: 2;
+        gap: .12rem;
+        justify-self: start;
+        width: fit-content;
+        max-width: 100%;
+        margin: -.15rem 0 0 -.45rem;
+        padding: .3rem .65rem .3rem .45rem;
+        border: 1px solid transparent;
+        border-radius: 10px;
+        overflow-wrap: anywhere;
+    }
+
     body.brand-order-progress .order-lifecycle-list li:not(:last-child)::after {
         top: 40px;
         right: auto;
@@ -655,7 +670,7 @@ html[data-customer-theme="dark"] body.brand-order-progress .payment-method-actio
         width: 34px;
         height: 34px;
         margin: 0;
-        grid-row: 1 / span 2;
+        grid-row: 1;
     }
 
     body.brand-order-progress .order-lifecycle-list strong {
@@ -674,6 +689,12 @@ html[data-customer-theme="dark"] body.brand-order-progress .payment-method-actio
     }
 
     body.brand-order-progress .order-lifecycle-list li.is-current {
+        border-color: transparent;
+        background: transparent;
+        box-shadow: none;
+    }
+
+    body.brand-order-progress .order-lifecycle-list li.is-current .order-lifecycle-copy {
         border-color: #c7ad75;
         background: #fff9e9;
         box-shadow: 0 0 0 3px rgba(185, 133, 44, .08);

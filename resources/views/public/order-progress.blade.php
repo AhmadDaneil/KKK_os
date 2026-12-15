@@ -83,8 +83,10 @@
                         @foreach ($progress['stages'] as $stage)
                             <li class="is-{{ $stage['state'] }}" @if ($stage['state'] === 'current') aria-current="step" @endif>
                                 <span class="order-lifecycle-marker" aria-hidden="true">{{ $stage['state'] === 'complete' ? '✓' : $stage['number'] }}</span>
-                                <strong>{{ $stage['label'] }}</strong>
-                                <small>{{ $stage['description'] }}</small>
+                                <div class="order-lifecycle-copy">
+                                    <strong>{{ $stage['label'] }}</strong>
+                                    <small>{{ $stage['description'] }}</small>
+                                </div>
                             </li>
                         @endforeach
                     </ol>
