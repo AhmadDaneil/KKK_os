@@ -21,8 +21,9 @@
     <link rel="stylesheet" href="{{ asset('css/customer-uploaded-photo-font.css') }}?v={{ filemtime(public_path('css/customer-uploaded-photo-font.css')) }}">
     <link rel="stylesheet" href="{{ asset('css/customer-desa-quality-overrides.css') }}?v={{ filemtime(public_path('css/customer-desa-quality-overrides.css')) }}">
     <link rel="stylesheet" href="{{ asset('css/order-dashboard-mobile.css') }}?v={{ filemtime(public_path('css/order-dashboard-mobile.css')) }}">
+    <link rel="stylesheet" href="{{ asset('css/customer-order-design.css') }}?v={{ filemtime(public_path('css/customer-order-design.css')) }}">
 </head>
-<body class="brand-order-dashboard">
+<body class="brand-order-dashboard customer-order-design">
 @php
     $dashboardReference = $order->displayCustomerReference() ?: $order->order_id;
     $mobileBalanceDue = $order->invoice?->balance_due ?? $order->pricingSnapshot?->outstanding_amount;
@@ -30,6 +31,7 @@
     $mobileProofNeedsReview = preg_match('/proof|revision/i', (string) ($progress['label'] ?? '')) === 1;
     $showMobileDashboardAction = $mobileBalanceDue > 0 || $mobileProofNeedsReview;
 @endphp
+@include('public.partials.customer-order-header')
 <main>
     <section class="mobile-order-status" aria-label="Order status" data-copy-scope>
         <div class="mobile-order-status-primary">

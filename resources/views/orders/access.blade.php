@@ -11,8 +11,9 @@
     <link rel="stylesheet" href="{{ asset('css/customer-service.css') }}?v={{ filemtime(public_path('css/customer-service.css')) }}">
     <link rel="stylesheet" href="{{ asset('css/customer-brand.css') }}?v={{ filemtime(public_path('css/customer-brand.css')) }}">
     <link rel="stylesheet" href="{{ asset('css/order-access.css') }}?v={{ filemtime(public_path('css/order-access.css')) }}">
+    <link rel="stylesheet" href="{{ asset('css/customer-order-design.css') }}?v={{ filemtime(public_path('css/customer-order-design.css')) }}">
 </head>
-<body class="utility-page brand-start-order brand-order-access">
+<body class="utility-page brand-start-order brand-order-access customer-order-design">
     <header class="site-header compact-header">
         <a class="brand" href="{{ route('home') }}">
             <img class="brand-logo-image" src="{{ asset('images/landing/kingkadkahwin-logo.png') }}" alt="" width="62" height="62" decoding="async">
@@ -21,7 +22,7 @@
         <div class="access-header-actions">
             <nav aria-label="Order access navigation">
                 <a class="header-link nav-progress" href="{{ route('public.orders.progress', array_filter(['order_id' => $prefilledOrderId])) }}">← Track Progress</a>
-                <a class="header-link nav-progress" href="{{ route('public.orders.test.create') }}">Book Now</a>
+                <a class="header-link nav-progress" href="{{ route('public.orders.brand-booking.create', ['brand' => 'kingkadkahwin']) }}">Book Now</a>
                 <a class="header-link nav-progress" href="{{ route('home') }}">Back to Home</a>
             </nav>
             @include('public.partials.theme-toggle')

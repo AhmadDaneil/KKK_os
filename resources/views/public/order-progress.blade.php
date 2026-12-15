@@ -20,13 +20,14 @@
     <link rel="stylesheet" href="{{ asset('css/customer-brand.css') }}?v={{ filemtime(public_path('css/customer-brand.css')) }}">
     <link rel="stylesheet" href="{{ asset('css/printing-day-progress.css') }}?v={{ filemtime(public_path('css/printing-day-progress.css')) }}">
     <link rel="stylesheet" href="{{ asset('css/order-progress-mobile.css') }}?v={{ filemtime(public_path('css/order-progress-mobile.css')) }}">
+    <link rel="stylesheet" href="{{ asset('css/customer-order-design.css') }}?v={{ filemtime(public_path('css/customer-order-design.css')) }}">
 </head>
-<body class="utility-page brand-order-progress @if ($hasMobileBalanceAction) has-mobile-payment-bar @endif">
+<body class="utility-page brand-order-progress customer-order-design @if ($hasMobileBalanceAction) has-mobile-payment-bar @endif">
     <header class="site-header compact-header progress-site-header">
         <a class="brand" href="{{ route('home') }}"><img class="brand-logo-image" src="{{ asset('images/landing/kingkadkahwin-logo.png') }}" alt="" width="62" height="62" decoding="async"><span><b>KingKadKahwin</b><small>Beautiful cards, meaningful memories</small></span></a>
         <nav aria-label="Order tracking navigation">
             <a class="header-link nav-progress" href="{{ route('home') }}">← Back</a>
-            <a class="header-link nav-progress" href="{{ route('public.orders.test.create') }}">Book Now</a>
+            <a class="header-link nav-progress" href="{{ route('public.orders.brand-booking.create', ['brand' => 'kingkadkahwin']) }}">Book Now</a>
         </nav>
         <div class="progress-header-tools">
             @include('public.partials.theme-toggle')

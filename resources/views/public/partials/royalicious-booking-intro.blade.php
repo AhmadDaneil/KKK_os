@@ -1,6 +1,6 @@
 <section class="royalicious-order-hero">
     <div class="royalicious-order-hero-copy">
-        <p class="royalicious-order-eyebrow"><span>Sistem tempahan Royalicious</span></p>
+        <p class="royalicious-order-eyebrow"><span>Sistem tempahan {{ $bookingDisplayName ?? 'Royalicious' }}</span></p>
         <h1>Tempahan kad kahwin kini lebih mudah, cepat &amp; tersusun</h1>
         <p class="royalicious-order-hero-text">Pilih pakej anda, isi maklumat tempahan, lihat live preview dan semak progress pesanan — semuanya dalam satu sistem yang mudah digunakan.</p>
     </div>

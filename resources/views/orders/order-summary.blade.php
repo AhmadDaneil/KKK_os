@@ -45,8 +45,10 @@
     <link rel="stylesheet" href="{{ asset('css/customer-brand.css') }}?v={{ filemtime(public_path('css/customer-brand.css')) }}">
     <link rel="stylesheet" href="{{ asset('css/order-summary.css') }}?v={{ filemtime(public_path('css/order-summary.css')) }}">
     <link rel="stylesheet" href="{{ asset('css/order-summary-mobile.css') }}?v={{ filemtime(public_path('css/order-summary-mobile.css')) }}">
+    <link rel="stylesheet" href="{{ asset('css/customer-order-design.css') }}?v={{ filemtime(public_path('css/customer-order-design.css')) }}">
 </head>
-<body class="brand-customer-flow">
+<body class="brand-customer-flow customer-order-design">
+    @include('public.partials.customer-order-header')
     <main class="order-summary-page">
         <p class="summary-eyebrow">Please check your package and payment details</p>
         <section class="summary-document" aria-labelledby="order-summary-title">

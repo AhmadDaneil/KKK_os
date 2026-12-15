@@ -8,7 +8,6 @@
         const root = document.documentElement;
         const button = document.querySelector('.customer-theme-toggle');
         const savedTheme = localStorage.getItem(key);
-        const systemPrefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
 
         function applyTheme(theme) {
             const isDark = theme === 'dark';
@@ -18,7 +17,7 @@
             button.title = isDark ? 'Light mode' : 'Dark mode';
         }
 
-        applyTheme(savedTheme || (systemPrefersDark ? 'dark' : 'light'));
+        applyTheme(savedTheme === 'dark' ? 'dark' : 'light');
 
         button.addEventListener('click', function () {
             const theme = root.dataset.customerTheme === 'dark' ? 'light' : 'dark';

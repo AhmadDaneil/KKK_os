@@ -9,8 +9,10 @@
     <link rel="stylesheet" href="{{ asset('css/customer-theme.css') }}?v={{ filemtime(public_path('css/customer-theme.css')) }}">
     <link rel="stylesheet" href="{{ asset('css/customer-service.css') }}?v={{ filemtime(public_path('css/customer-service.css')) }}">
     <link rel="stylesheet" href="{{ asset('css/customer-brand.css') }}?v={{ filemtime(public_path('css/customer-brand.css')) }}">
+    <link rel="stylesheet" href="{{ asset('css/customer-order-design.css') }}?v={{ filemtime(public_path('css/customer-order-design.css')) }}">
 </head>
-<body class="brand-customer-flow">
+<body class="brand-customer-flow customer-order-design">
+    @include('public.partials.customer-order-header')
     <main class="thank-you-page">
         <section class="success-card">
             <div class="success-icon" aria-hidden="true">✓</div>

@@ -9,8 +9,9 @@
     <link rel="stylesheet" href="{{ asset('css/customer-theme.css') }}?v={{ filemtime(public_path('css/customer-theme.css')) }}">
     <link rel="stylesheet" href="{{ asset('css/customer-service.css') }}?v={{ filemtime(public_path('css/customer-service.css')) }}">
     <link rel="stylesheet" href="{{ asset('css/customer-brand.css') }}?v={{ filemtime(public_path('css/customer-brand.css')) }}">
+    <link rel="stylesheet" href="{{ asset('css/customer-order-design.css') }}?v={{ filemtime(public_path('css/customer-order-design.css')) }}">
 </head>
-<body class="brand-customer-flow">
+<body class="brand-customer-flow customer-order-design">
 @php
     $orderStatusLabels = [
         'READY_FOR_DESIGN' => 'Awaiting Design',
@@ -42,10 +43,11 @@
     $isTerminalOrder = in_array($order->status, ['CANCELLED', 'ARCHIVED'], true);
 @endphp
 
+@include('public.partials.customer-order-header')
 <div class="page-shell">
     <header class="page-header">
         <div>
-            <p class="eyebrow">King Wedding Card</p>
+            <p class="eyebrow">KingKadKahwin</p>
             <h1>Design Review</h1>
             <p class="header-copy">
                 Please review each package's design carefully before approving it or requesting changes.

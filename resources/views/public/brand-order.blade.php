@@ -1,3 +1,6 @@
+@php
+    $usesBookingDesign = in_array($brand, ['royalicious', 'kingkadkahwin'], true);
+@endphp
 <!doctype html>
 <html lang="{{ $brand === 'royalicious' ? 'ms' : 'en' }}" class="brand-customer-page">
 <head>
@@ -8,12 +11,12 @@
     <link rel="stylesheet" href="{{ asset('css/customer-theme.css') }}?v={{ filemtime(public_path('css/customer-theme.css')) }}">
     <link rel="stylesheet" href="{{ asset('css/customer-service.css') }}?v={{ filemtime(public_path('css/customer-service.css')) }}">
     <link rel="stylesheet" href="{{ asset('css/customer-brand.css') }}?v={{ filemtime(public_path('css/customer-brand.css')) }}">
-    @if ($brand === 'royalicious')
+    @if ($usesBookingDesign)
         <link rel="stylesheet" href="{{ asset('css/royalicious-order.css') }}?v={{ filemtime(public_path('css/royalicious-order.css')) }}">
     @endif
 </head>
-<body class="utility-page brand-start-order{{ $brand === 'royalicious' ? ' brand-order-royalicious' : '' }}">
-    <header class="site-header compact-header{{ $brand === 'royalicious' ? ' royalicious-order-header' : '' }}">
+<body class="utility-page brand-start-order{{ $usesBookingDesign ? ' brand-order-'.$brand : '' }}">
+    <header class="site-header compact-header{{ $usesBookingDesign ? ' royalicious-order-header' : '' }}">
         <a class="brand" href="{{ route('home', ['brand' => $brand]) }}">
             @if ($brand === 'royalicious')
                 <img class="brand-logo-image" src="{{ asset('images/brands/royalicious-logo.png') }}" alt="" width="62" height="62" decoding="async">
@@ -27,9 +30,9 @@
         </nav>
     </header>
 
-    <main class="{{ $brand === 'royalicious' ? 'royalicious-order-page' : 'form-page' }}">
-        @if ($brand === 'royalicious')
-            @include('public.partials.royalicious-booking-intro')
+    <main class="{{ $usesBookingDesign ? 'royalicious-order-page' : 'form-page' }}">
+        @if ($usesBookingDesign)
+            @include('public.partials.royalicious-booking-intro', ['bookingDisplayName' => $brandName])
         @else
             <section class="form-intro">
                 <p class="eyebrow">{{ $brandName }}</p>
@@ -45,7 +48,7 @@
             </section>
         @endif
 
-        <form class="public-form{{ $brand === 'royalicious' ? ' royalicious-form-card' : '' }}" method="POST" action="{{ route($quantityStep ? 'public.orders.brand-booking.checkout' : 'public.orders.brand-booking.store', ['brand' => $brand]) }}">
+        <form class="public-form{{ $usesBookingDesign ? ' royalicious-form-card' : '' }}" method="POST" action="{{ route($quantityStep ? 'public.orders.brand-booking.checkout' : 'public.orders.brand-booking.store', ['brand' => $brand]) }}">
             @csrf
             <p class="field-help"><span class="required-marker" aria-hidden="true">*</span> {{ $brand === 'royalicious' ? 'Medan bertanda * wajib diisi.' : 'Fields marked * must be completed.' }}</p>
             @if ($errors->any())
@@ -179,8 +182,8 @@
             @endunless
 
             @error('payment')<p class="field-error" role="alert">{{ $message }}</p>@enderror
-            @if ($brand === 'royalicious' && $isSandbox)
-                <div class="royalicious-sandbox-note" role="note"><strong>Test payment environment</strong><span>Bayaran pada halaman ini diproses melalui Billplz Sandbox.</span></div>
+            @if ($usesBookingDesign && $isSandbox)
+                <div class="royalicious-sandbox-note" role="note"><strong>Test payment environment</strong><span>{{ $brand === 'royalicious' ? 'Bayaran pada halaman ini diproses melalui Billplz Sandbox.' : 'Payments on this page are processed through Billplz Sandbox.' }}</span></div>
             @endif
             <button class="button button-primary submit-button" type="submit" data-booking-submit>
                 @if ($quantityStep)

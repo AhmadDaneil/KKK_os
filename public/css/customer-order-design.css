@@ -1,0 +1,345 @@
+body.customer-order-design {
+    --order-ink: #1e1b18;
+    --order-muted: #5c554b;
+    --order-gold: #8c671e;
+    --order-gold-hover: #735315;
+    --order-line: #e6dec8;
+    --order-paper: #fff;
+    --order-background: #faf8f5;
+    --order-selected: #f9f3e6;
+    --order-hero: linear-gradient(112deg, #fffdf8, #f6efe2 55%, #f3ead8);
+    --brand-ink: var(--order-ink);
+    --brand-muted: var(--order-muted);
+    --brand-green: var(--order-gold);
+    --brand-green-hover: var(--order-gold-hover);
+    --brand-line: var(--order-line);
+    --brand-surface: var(--order-paper);
+    --brand-soft: var(--order-selected);
+    margin: 0;
+    color: var(--order-ink);
+    background: var(--order-background);
+    font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+body.customer-order-design .customer-order-header,
+body.customer-order-design .site-header {
+    display: flex;
+    width: min(1180px, calc(100% - 40px));
+    min-height: 92px;
+    margin: 0 auto;
+    padding: 16px 0;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+body.customer-order-design .customer-order-brand {
+    display: inline-flex;
+    min-width: 0;
+    align-items: center;
+    gap: 12px;
+    color: var(--order-ink);
+    text-decoration: none;
+}
+
+body.customer-order-design .customer-order-brand img {
+    flex: 0 0 62px;
+    border: 1px solid var(--order-line);
+    border-radius: 13px;
+    object-fit: cover;
+}
+
+body.customer-order-design .customer-order-brand span {
+    display: grid;
+    gap: 2px;
+}
+
+body.customer-order-design .customer-order-brand strong,
+body.customer-order-design .site-header .brand b {
+    color: var(--order-ink);
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: 1.3rem;
+}
+
+body.customer-order-design .customer-order-brand small,
+body.customer-order-design .site-header .brand small {
+    color: var(--order-muted);
+    font-size: .78rem;
+}
+
+body.customer-order-design .customer-order-header nav,
+body.customer-order-design .site-header nav {
+    display: flex;
+    width: auto;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+}
+
+body.customer-order-design .customer-order-header nav a,
+body.customer-order-design .site-header .header-link,
+body.customer-order-design .back-home-button {
+    display: inline-flex;
+    min-height: 48px;
+    padding: 10px 18px;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--order-line);
+    border-radius: 999px;
+    color: var(--order-gold);
+    background: var(--order-paper);
+    font-weight: 700;
+    text-decoration: none;
+}
+
+body.customer-order-design :is(.customer-order-header nav a, .site-header .header-link, .back-home-button):hover {
+    border-color: var(--order-gold);
+    color: #fff;
+    background: var(--order-gold);
+}
+
+body.customer-order-design :is(.progress-page, .access-page, .order-summary-page) {
+    width: min(1024px, calc(100% - 40px));
+    margin-right: auto;
+    margin-left: auto;
+}
+
+body.customer-order-design :is(.progress-search, .access-intro) {
+    border: 1px solid var(--order-line);
+    border-radius: 20px;
+    background: var(--order-hero);
+    box-shadow: 0 14px 38px rgba(71, 52, 19, .06);
+}
+
+body.customer-order-design :is(.public-progress-card, .access-card, .summary-document, .summary-action-panel, .success-card, .order-summary, .progress-panel, .deposit-status-card, .customer-proof-panel, .customer-confirmation-card, .payment-return-card, .artwork-card, .action-panel, .history-panel, .customer-legal-document) {
+    border: 1px solid var(--order-line);
+    border-radius: 20px;
+    background: var(--order-paper);
+    box-shadow: 0 10px 30px rgba(71, 52, 19, .055);
+}
+
+body.customer-order-design :is(.progress-search h1, .access-intro h1, .access-form-heading h2, .progress-card-heading h2, .order-summary-heading h1, .summary-heading h1, .success-card h1, .customer-confirmation-card h2, .customer-proof-panel h2, .page-header h1, .artwork-card h2, .payment-return-card h1, .customer-legal-page-heading h1, .customer-legal-document h2) {
+    color: var(--order-ink);
+    font-family: "Playfair Display", Georgia, serif;
+    font-weight: 700;
+    line-height: 1.12;
+}
+
+body.customer-order-design :is(.eyebrow, .summary-eyebrow, .summary-section-label) {
+    color: var(--order-gold);
+    font-size: .75rem;
+    font-weight: 800;
+    letter-spacing: .08em;
+    opacity: 1;
+    text-transform: uppercase;
+}
+
+body.customer-order-design :is(.progress-search-content > p, .access-intro > p:not(.eyebrow), .access-form-heading > p:not(.eyebrow), .summary-company-details, .summary-muted, .summary-footer, .success-message) {
+    color: var(--order-muted);
+}
+
+body.customer-order-design :is(.button-primary, .summary-primary-button, .progress-button, .submit-button, .customer-proof-actions a, .deposit-status-card button) {
+    min-height: 48px;
+    border: 1px solid var(--order-gold);
+    border-radius: 11px;
+    color: #fff;
+    background: var(--order-gold);
+    font-weight: 700;
+}
+
+body.customer-order-design :is(.button-primary, .summary-primary-button, .progress-button, .submit-button, .customer-proof-actions a, .deposit-status-card button):hover:not(:disabled) {
+    border-color: var(--order-gold-hover);
+    color: #fff;
+    background: var(--order-gold-hover);
+}
+
+body.customer-order-design :is(.summary-primary-button, .button-primary):disabled {
+    cursor: not-allowed;
+    opacity: .65;
+}
+
+body.customer-order-design :is(.public-form, .progress-search, .customer-confirmation-card, .deposit-status-card) :is(input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]), select, textarea) {
+    min-height: 50px;
+    border: 1px solid #dcd4c4;
+    border-radius: 11px;
+    color: var(--order-ink);
+    background: var(--order-paper);
+    font-size: 1rem;
+}
+
+body.customer-order-design :is(.choice-card, .confirmation-checkbox) {
+    border-color: var(--order-line);
+    border-radius: 12px;
+    background: var(--order-paper);
+}
+
+body.customer-order-design :is(.choice-card:has(input:checked), .confirmation-checkbox:has(input:checked)) {
+    border-color: var(--order-gold);
+    background: var(--order-selected);
+}
+
+body.customer-order-design :is(a, button, input, select, textarea):focus-visible {
+    outline: 3px solid var(--order-gold);
+    outline-offset: 3px;
+}
+
+body.customer-order-design :is(.summary-lines th, .summary-total) {
+    color: #fff;
+    background: var(--order-gold-hover);
+}
+
+body.customer-order-design .summary-payment-details {
+    border-radius: 12px;
+    background: var(--order-selected);
+}
+
+body.customer-order-design :is(.payment-return-page, .customer-legal-page, .page-shell) {
+    width: min(1024px, calc(100% - 40px));
+    margin-right: auto;
+    margin-left: auto;
+}
+
+body.customer-order-design .page-header {
+    padding: clamp(22px, 4vw, 40px);
+    border: 1px solid var(--order-line);
+    border-radius: 20px;
+    background: var(--order-hero);
+}
+
+body.customer-order-design .customer-legal-page-heading {
+    border-color: var(--order-line);
+    border-radius: 20px;
+    background: var(--order-hero);
+}
+
+body.customer-order-design .customer-theme-toggle {
+    position: fixed !important;
+    right: max(20px, env(safe-area-inset-right));
+    bottom: calc(20px + env(safe-area-inset-bottom));
+    width: 48px;
+    height: 48px;
+    border-color: var(--order-line);
+    color: var(--order-gold);
+    background: var(--order-paper);
+}
+
+html[data-customer-theme="dark"] body.customer-order-design {
+    --order-ink: #f6eddf;
+    --order-muted: #d5c7ac;
+    --order-gold: #e0b95c;
+    --order-gold-hover: #f2cd77;
+    --order-line: #665334;
+    --order-paper: #332b1e;
+    --order-background: #272219;
+    --order-selected: #493b25;
+    --order-hero: linear-gradient(112deg, #332b1e, #493b25);
+    color: var(--order-ink) !important;
+    background: var(--order-background) !important;
+}
+
+html[data-customer-theme="dark"] body.customer-order-design :is(.progress-search, .access-intro, .public-progress-card, .access-card, .summary-document, .summary-action-panel, .success-card, .order-summary, .progress-panel, .deposit-status-card, .customer-proof-panel, .customer-confirmation-card, .payment-return-card, .artwork-card, .action-panel, .history-panel, .customer-legal-document) {
+    border-color: var(--order-line) !important;
+    background: var(--order-paper) !important;
+}
+
+html[data-customer-theme="dark"] body.customer-order-design :is(.progress-search, .access-intro, .page-header, .customer-legal-page-heading) {
+    background: var(--order-hero) !important;
+}
+
+html[data-customer-theme="dark"] body.customer-order-design :is(.progress-search h1, .access-intro h1, .access-form-heading h2, .progress-card-heading h2, .order-summary-heading h1, .summary-heading h1, .success-card h1, .customer-confirmation-card h2, .customer-proof-panel h2, .page-header h1, .artwork-card h2, .payment-return-card h1, .customer-legal-page-heading h1, .customer-legal-document h2, .customer-order-brand, .customer-order-brand strong, .site-header .brand b) {
+    color: var(--order-ink) !important;
+}
+
+html[data-customer-theme="dark"] body.customer-order-design :is(.button-primary, .summary-primary-button, .progress-button, .submit-button, .customer-proof-actions a, .deposit-status-card button) {
+    border-color: var(--order-gold) !important;
+    color: #241c10 !important;
+    background: var(--order-gold) !important;
+}
+
+html[data-customer-theme="dark"] body.customer-order-design :is(.button-primary, .summary-primary-button, .progress-button, .submit-button) :is(span, small, strong) {
+    color: inherit !important;
+}
+
+html[data-customer-theme="dark"] body.customer-order-design :is(.button-primary, .summary-primary-button, .progress-button, .submit-button):hover:not(:disabled) {
+    background: var(--order-gold-hover) !important;
+}
+
+html[data-customer-theme="dark"] body.customer-order-design :is(.public-form, .progress-search, .customer-confirmation-card, .deposit-status-card) :is(input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]), select, textarea) {
+    border-color: var(--order-line) !important;
+    color: var(--order-ink) !important;
+    background: #292318 !important;
+    color-scheme: dark;
+}
+
+html[data-customer-theme="dark"] body.customer-order-design :is(.customer-order-header nav a, .site-header .header-link, .back-home-button, .choice-card, .confirmation-checkbox, .customer-theme-toggle, .summary-payment-details) {
+    border-color: var(--order-line) !important;
+    color: var(--order-ink) !important;
+    background: var(--order-paper) !important;
+}
+
+html[data-customer-theme="dark"] body.customer-order-design :is(.choice-card:has(input:checked), .confirmation-checkbox:has(input:checked)) {
+    border-color: var(--order-gold) !important;
+    background: var(--order-selected) !important;
+}
+
+html[data-customer-theme="dark"] body.customer-order-design :is(.eyebrow, .summary-eyebrow, .summary-section-label, .progress-search-content > p, .access-intro > p:not(.eyebrow), .access-form-heading > p:not(.eyebrow), .summary-company-details, .summary-muted, .summary-footer, .success-message, .customer-order-brand small, .site-header .brand small) {
+    color: var(--order-muted) !important;
+}
+
+@media (max-width: 767px) {
+    body.customer-order-design .customer-order-header,
+    body.customer-order-design .site-header {
+        width: calc(100% - 32px);
+        min-height: 0;
+        padding: 14px 0;
+        flex-wrap: wrap;
+    }
+
+    body.customer-order-design .customer-order-header nav,
+    body.customer-order-design .site-header nav {
+        width: 100%;
+        justify-content: flex-start;
+    }
+
+    body.customer-order-design :is(.progress-header-tools, .access-header-actions) {
+        display: contents;
+    }
+
+    body.customer-order-design.brand-order-progress .progress-site-header {
+        display: flex;
+        flex-wrap: wrap;
+    }
+
+    body.customer-order-design :is(.progress-page, .access-page, .order-summary-page, .payment-return-page, .customer-legal-page, .page-shell) {
+        width: calc(100% - 32px);
+    }
+
+    body.customer-order-design :is(.progress-search h1, .access-intro h1, .success-card h1) {
+        font-size: clamp(1.75rem, 6vw, 2.75rem);
+    }
+
+    body.customer-order-design :is(.access-page, .progress-lookup-fields) {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    body.customer-order-design .customer-order-brand img {
+        width: 50px;
+        height: 50px;
+        flex-basis: 50px;
+    }
+
+    body.customer-order-design.has-mobile-payment-bar .customer-theme-toggle {
+        bottom: calc(86px + env(safe-area-inset-bottom));
+    }
+
+    body.customer-order-design:has(.dashboard-mobile-action) .customer-theme-toggle {
+        bottom: calc(94px + env(safe-area-inset-bottom));
+    }
+}
+
+@media print {
+    body.customer-order-design .customer-order-header,
+    body.customer-order-design .customer-theme-toggle {
+        display: none;
+    }
+}
