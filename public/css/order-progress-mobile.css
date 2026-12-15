@@ -581,8 +581,10 @@ html[data-customer-theme="dark"] body.brand-order-progress .payment-method-actio
         display: grid;
         min-height: 60px;
         align-content: center;
-        justify-items: start;
-        gap: .2rem;
+        justify-items: stretch;
+        grid-template-columns: 24px minmax(0, 1fr);
+        column-gap: .7rem;
+        row-gap: .2rem;
         padding: .7rem .8rem;
         white-space: normal;
         text-align: left;
@@ -592,10 +594,12 @@ html[data-customer-theme="dark"] body.brand-order-progress .payment-method-actio
         font-size: .9rem;
         line-height: 1.25;
         text-align: left;
+        grid-column: 1 / -1;
     }
 
     body.brand-order-progress .payment-method-actions button small {
-        margin-left: 2.2rem;
+        grid-column: 2;
+        margin: 0;
         font-size: .68rem;
     }
 
