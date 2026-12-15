@@ -35,7 +35,7 @@
     <main class="progress-page">
         <section class="progress-search" data-progress-search @if (isset($progress)) data-has-order="true" @else data-has-order="false" @endif>
             <button class="progress-search-toggle" type="button" data-progress-search-toggle aria-controls="progress-search-content" aria-expanded="true" hidden>
-                <span><small>TRACKING</small><strong>Tracking: {{ $customerReference ?: ($orderId ?? '') }}</strong></span>
+                <span><small>TRACKING</small><strong>Tracking: {{ ($customerReference ?? '') ?: ($orderId ?? '') }}</strong></span>
                 <span class="progress-search-change">Change <span aria-hidden="true">⌄</span></span>
             </button>
             <div class="progress-search-content" id="progress-search-content">
@@ -152,7 +152,7 @@
                                         @csrf
                                         <input type="hidden" name="payment_method" value="BILLPLZ">
                                         <button class="button button-primary button-online-transfer" type="submit">
-                                            <span class="payment-method-main"><span class="payment-method-icon" aria-hidden="true">↗</span><span>Pay RM {{ number_format((float) $balanceBillplzAmount, 2) }} · Online Transfer</span></span>
+                                            <span class="payment-method-main"><span class="payment-method-icon" aria-hidden="true">↗</span><span><span class="desktop-payment-label">Pay remaining balance · RM {{ number_format((float) $balanceBillplzAmount, 2) }} · Online Transfer</span><span class="mobile-payment-label">Pay RM {{ number_format((float) $balanceBillplzAmount, 2) }} · Online Transfer</span></span></span>
                                             <small>Secure Billplz online banking checkout</small>
                                         </button>
                                     </form>
@@ -161,7 +161,7 @@
                                             @csrf
                                             <input type="hidden" name="payment_method" value="DUITNOW_QR">
                                             <button class="button button-primary button-duitnow-qr" type="submit">
-                                                <span class="payment-method-main"><span class="payment-method-icon" aria-hidden="true">▦</span><span>Pay RM {{ number_format((float) $balanceBillplzAmount, 2) }} · DuitNow QR</span></span>
+                                                <span class="payment-method-main"><span class="payment-method-icon" aria-hidden="true">▦</span><span><span class="desktop-payment-label">Pay remaining balance · RM {{ number_format((float) $balanceBillplzAmount, 2) }} · DuitNow QR</span><span class="mobile-payment-label">Pay RM {{ number_format((float) $balanceBillplzAmount, 2) }} · DuitNow QR</span></span></span>
                                                 <small>QR opens in Billplz; save it there to pay on this phone</small>
                                             </button>
                                         </form>

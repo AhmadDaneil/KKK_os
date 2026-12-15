@@ -1,24 +1,5 @@
-body.brand-order-progress {
-    overflow-x: hidden;
-}
-
 body.brand-order-progress .progress-site-header {
     align-items: center;
-}
-
-body.brand-order-progress .progress-header-tools {
-    display: flex;
-    flex: 0 0 auto;
-    align-items: center;
-}
-
-body.brand-order-progress .progress-header-tools .customer-theme-toggle {
-    position: static;
-    right: auto;
-    bottom: auto;
-    width: 44px;
-    height: 44px;
-    flex: 0 0 44px;
 }
 
 body.brand-order-progress .progress-search-content,
@@ -34,16 +15,12 @@ body.brand-order-progress .mobile-payment-bar[hidden] {
     display: none !important;
 }
 
-body.brand-order-progress .progress-reference,
-body.brand-order-progress .progress-completion strong,
-body.brand-order-progress .balance-payment-heading > strong,
-body.brand-order-progress .balance-transfer-reference strong,
-body.brand-order-progress .mobile-payment-bar strong {
-    font-variant-numeric: tabular-nums;
-}
-
-body.brand-order-progress .progress-reference {
-    overflow-wrap: anywhere;
+body.brand-order-progress .progress-copy-reference,
+body.brand-order-progress .payment-method-icon,
+body.brand-order-progress .payment-method-actions button small,
+body.brand-order-progress .mobile-payment-label,
+body.brand-order-progress .progress-completion small {
+    display: none;
 }
 
 body.brand-order-progress .progress-copy-reference {
@@ -73,8 +50,21 @@ body.brand-order-progress .progress-copy-status {
     font-size: .8rem;
 }
 
+body.brand-order-progress .progress-search-content > p {
+    color: var(--muted);
+    line-height: 1.7;
+}
+
+body.brand-order-progress .progress-lookup-clear:not([hidden]) {
+    display: none;
+}
+
+body.brand-order-progress .progress-status-copy p {
+    color: var(--muted);
+}
+
 body.brand-order-progress .balance-transfer-reference {
-    display: flex;
+    display: none;
     min-width: 0;
     align-items: center;
     justify-content: space-between;
@@ -103,14 +93,11 @@ body.brand-order-progress .balance-transfer-reference strong {
 }
 
 body.brand-order-progress .payment-method-main {
-    display: flex;
-    width: 100%;
-    align-items: center;
-    gap: .7rem;
+    display: inline;
+    width: auto;
 }
 
 body.brand-order-progress .payment-method-icon {
-    display: grid;
     width: 1.5rem;
     height: 1.5rem;
     flex: 0 0 1.5rem;
@@ -127,7 +114,6 @@ body.brand-order-progress .payment-method-main > span:last-child {
 }
 
 body.brand-order-progress .payment-method-actions button small {
-    display: block;
     margin: .2rem 0 0 2.2rem;
     color: rgba(255, 255, 255, .82);
     font-size: .72rem;
@@ -181,6 +167,17 @@ body.brand-order-progress .mobile-payment-bar a {
     text-decoration: none;
 }
 
+body.brand-order-progress .progress-completion {
+    display: flex;
+    align-items: flex-end;
+    flex-direction: column;
+}
+
+body.brand-order-progress .progress-completion > strong {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.4rem;
+}
+
 html[data-customer-theme="dark"] body.brand-order-progress .progress-copy-reference,
 html[data-customer-theme="dark"] body.brand-order-progress .balance-transfer-reference {
     border-color: #506255;
@@ -202,12 +199,6 @@ html[data-customer-theme="dark"] body.brand-order-progress .progress-search-chan
     color: #d8c79d;
 }
 
-html[data-customer-theme="dark"] body.brand-order-progress .order-lifecycle-list li.is-current {
-    border-color: #8a7547;
-    background: #2b332d;
-    box-shadow: none;
-}
-
 html[data-customer-theme="dark"] body.brand-order-progress .mobile-payment-bar {
     border-color: #4b554d;
     background: #202722;
@@ -222,6 +213,93 @@ html[data-customer-theme="dark"] body.brand-order-progress .mobile-payment-bar >
 }
 
 @media (max-width: 767px) {
+    body.brand-order-progress {
+        overflow-x: hidden;
+    }
+
+    body.brand-order-progress .progress-header-tools {
+        display: flex;
+        flex: 0 0 auto;
+        align-items: center;
+    }
+
+    body.brand-order-progress .progress-header-tools .customer-theme-toggle {
+        position: static;
+        right: auto;
+        bottom: auto;
+        width: 44px;
+        height: 44px;
+        flex: 0 0 44px;
+    }
+
+    body.brand-order-progress .progress-reference,
+    body.brand-order-progress .progress-completion strong,
+    body.brand-order-progress .balance-payment-heading > strong,
+    body.brand-order-progress .balance-transfer-reference strong,
+    body.brand-order-progress .mobile-payment-bar strong {
+        font-variant-numeric: tabular-nums;
+    }
+
+    body.brand-order-progress .progress-reference {
+        overflow-wrap: anywhere;
+    }
+
+    body.brand-order-progress .progress-copy-reference:not([hidden]) {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    body.brand-order-progress .balance-transfer-reference {
+        display: flex;
+    }
+
+    body.brand-order-progress .payment-method-main {
+        display: flex;
+        width: 100%;
+        align-items: center;
+        gap: .7rem;
+    }
+
+    body.brand-order-progress .payment-method-icon {
+        display: grid;
+    }
+
+    body.brand-order-progress .payment-method-main > span:last-child {
+        min-width: 0;
+        overflow-wrap: anywhere;
+    }
+
+    body.brand-order-progress .payment-method-actions button small {
+        display: block;
+    }
+
+    body.brand-order-progress .desktop-payment-label {
+        display: none;
+    }
+
+    body.brand-order-progress .mobile-payment-label {
+        display: inline;
+    }
+
+    body.brand-order-progress .progress-completion small {
+        display: block;
+    }
+
+    body.brand-order-progress .progress-lookup-clear:not([hidden]) {
+        display: grid;
+    }
+
+    html[data-customer-theme="dark"] body.brand-order-progress .order-lifecycle-list li.is-current {
+        border-color: #8a7547;
+        background: #2b332d;
+        box-shadow: none;
+    }
+
+    body.brand-order-progress .mobile-payment-bar {
+        display: grid;
+    }
+
     body.brand-order-progress .progress-site-header {
         display: grid;
         width: calc(100% - 2rem);
