@@ -142,11 +142,6 @@
                                 <span>Please pay the current remaining balance, including any added items, to continue your order.</span>
                             </div>
                             @if (config('services.billplz.enabled') && $balanceBillplzAmount !== null && (float) $balanceBillplzAmount > 0)
-                                <div class="balance-transfer-reference">
-                                    <div><small>ONLINE TRANSFER REFERENCE</small><strong class="tabular-nums">{{ $orderId }}</strong></div>
-                                    <button class="progress-copy-reference" type="button" data-copy-order-reference data-copy-value="{{ $orderId }}" data-copy-success="Order reference copied." aria-describedby="payment-reference-copy-status">Copy reference</button>
-                                </div>
-                                <span id="payment-reference-copy-status" class="progress-copy-status" role="status" aria-live="polite" hidden></span>
                                 <div class="payment-method-actions">
                                     <form method="POST" action="{{ $balancePaymentUrl }}">
                                         @csrf

@@ -63,35 +63,6 @@ body.brand-order-progress .progress-status-copy p {
     color: var(--muted);
 }
 
-body.brand-order-progress .balance-transfer-reference {
-    display: none;
-    min-width: 0;
-    align-items: center;
-    justify-content: space-between;
-    gap: .75rem;
-    padding: .7rem .8rem;
-    border: 1px solid var(--brand-line, #d9c89e);
-    border-radius: 9px;
-    background: var(--brand-surface, #fffdf8);
-}
-
-body.brand-order-progress .balance-transfer-reference div {
-    display: grid;
-    min-width: 0;
-    gap: .2rem;
-}
-
-body.brand-order-progress .balance-transfer-reference small {
-    color: var(--brand-muted, #64716a);
-    font-size: .65rem;
-    font-weight: 850;
-    letter-spacing: .07em;
-}
-
-body.brand-order-progress .balance-transfer-reference strong {
-    overflow-wrap: anywhere;
-}
-
 body.brand-order-progress .payment-method-main {
     display: inline;
     width: auto;
@@ -178,15 +149,13 @@ body.brand-order-progress .progress-completion > strong {
     font-size: 2.4rem;
 }
 
-html[data-customer-theme="dark"] body.brand-order-progress .progress-copy-reference,
-html[data-customer-theme="dark"] body.brand-order-progress .balance-transfer-reference {
+html[data-customer-theme="dark"] body.brand-order-progress .progress-copy-reference {
     border-color: #506255;
     color: #f4e5be;
     background: #202d26;
 }
 
-html[data-customer-theme="dark"] body.brand-order-progress .progress-copy-status,
-html[data-customer-theme="dark"] body.brand-order-progress .balance-transfer-reference small {
+html[data-customer-theme="dark"] body.brand-order-progress .progress-copy-status {
     color: #d2c5a5;
 }
 
@@ -245,7 +214,6 @@ html[data-customer-theme="dark"] body.brand-order-progress .payment-method-actio
     body.brand-order-progress .progress-reference,
     body.brand-order-progress .progress-completion strong,
     body.brand-order-progress .balance-payment-heading > strong,
-    body.brand-order-progress .balance-transfer-reference strong,
     body.brand-order-progress .mobile-payment-bar strong {
         font-variant-numeric: tabular-nums;
     }
@@ -258,10 +226,6 @@ html[data-customer-theme="dark"] body.brand-order-progress .payment-method-actio
         display: inline-flex;
         align-items: center;
         justify-content: center;
-    }
-
-    body.brand-order-progress .balance-transfer-reference {
-        display: flex;
     }
 
     body.brand-order-progress .payment-method-main {
@@ -606,21 +570,6 @@ html[data-customer-theme="dark"] body.brand-order-progress .payment-method-actio
 
     body.brand-order-progress .balance-payment-notice > div:first-child span {
         font-size: .82rem;
-    }
-
-    body.brand-order-progress .balance-transfer-reference {
-        gap: .45rem;
-        padding: .6rem;
-    }
-
-    body.brand-order-progress .balance-transfer-reference small {
-        font-size: .58rem;
-    }
-
-    body.brand-order-progress .balance-transfer-reference .progress-copy-reference {
-        flex: 0 0 auto;
-        padding-inline: .55rem;
-        font-size: .72rem;
     }
 
     body.brand-order-progress .payment-method-actions {
