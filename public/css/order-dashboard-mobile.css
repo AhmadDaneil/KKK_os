@@ -100,7 +100,16 @@
 
     .brand-order-dashboard :is(input:not([type="checkbox"]):not([type="radio"]), select, textarea) { min-height: 48px; font-size: 1rem; }
     .brand-order-dashboard :is(button, a.back-home-button, .customer-view-switcher-button) { scroll-margin-bottom: 7rem; }
-    .brand-order-dashboard :is(button, a.back-home-button) { min-height: 48px; }
+    .brand-order-dashboard :is(button:not(.google-maps-link-help__trigger), a.back-home-button) { min-height: 48px; }
+    .brand-order-dashboard .google-maps-link-help__trigger {
+        width: 44px;
+        height: 44px;
+        min-width: 44px;
+        min-height: 44px;
+        flex: 0 0 44px;
+        aspect-ratio: 1;
+        border-radius: 50%;
+    }
     .brand-order-dashboard :is(.preview-side-tab, .preview-face-tab, .preview-page-tab) { min-height: 48px; }
     .customer-view-switcher { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .customer-confirmation-actions { gap: .65rem; }
