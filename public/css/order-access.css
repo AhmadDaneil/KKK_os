@@ -1,0 +1,346 @@
+/* Order access page: keep desktop styling intact and refine only its mobile ergonomics. */
+body.brand-order-access .access-header-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+body.brand-order-access .access-reference-control {
+    position: relative;
+}
+
+body.brand-order-access .access-reference-control input {
+    padding-right: 3.25rem;
+}
+
+body.brand-order-access .access-reference-clear {
+    position: absolute;
+    top: 50%;
+    right: 5px;
+    display: grid;
+    width: 44px;
+    min-width: 44px;
+    height: 44px;
+    min-height: 44px;
+    padding: 0;
+    border: 0;
+    border-radius: 8px;
+    place-items: center;
+    color: var(--brand-muted);
+    background: transparent;
+    cursor: pointer;
+    font: inherit;
+    font-size: 1.55rem;
+    line-height: 1;
+    transform: translateY(-50%);
+}
+
+body.brand-order-access .access-reference-clear:hover {
+    color: var(--brand-ink);
+    background: rgba(122, 90, 30, .09);
+}
+
+body.brand-order-access .access-reference-clear:focus-visible {
+    outline: 3px solid rgba(122, 90, 30, .35);
+    outline-offset: 1px;
+}
+
+body.brand-order-access .access-reference-clear[hidden],
+body.brand-order-access .access-field-error[hidden] {
+    display: none;
+}
+
+body.brand-order-access .access-field-error {
+    margin: 6px 0 0;
+    color: #a32626;
+    font-size: .82rem;
+    line-height: 1.45;
+}
+
+body.brand-order-access .access-card input[aria-invalid="true"] {
+    border-color: #b33b35;
+}
+
+body.brand-order-access .access-card input::placeholder {
+    color: #706858;
+    opacity: 1;
+}
+
+html[data-customer-theme="dark"] body.brand-order-access .access-reference-clear {
+    color: #d9c9a7;
+}
+
+html[data-customer-theme="dark"] body.brand-order-access .access-reference-clear:hover {
+    color: #fff8e9;
+    background: rgba(224, 185, 92, .14);
+}
+
+html[data-customer-theme="dark"] body.brand-order-access .access-field-error {
+    color: #ffaaa4;
+}
+
+html[data-customer-theme="dark"] body.brand-order-access .access-card input::placeholder {
+    color: #c8c0af;
+}
+
+@media (max-width: 767px) {
+    body.brand-order-access {
+        overflow-x: hidden;
+    }
+
+    body.brand-order-access .compact-header {
+        display: grid;
+        width: calc(100% - 2rem);
+        min-height: 0;
+        margin: 0 auto;
+        padding: 8px 0;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 8px;
+    }
+
+    body.brand-order-access .compact-header .brand {
+        min-width: 0;
+        gap: 9px;
+    }
+
+    body.brand-order-access .compact-header .brand-logo-image {
+        width: 44px;
+        height: 44px;
+        flex: 0 0 44px;
+    }
+
+    body.brand-order-access .compact-header .brand > span {
+        min-width: 0;
+    }
+
+    body.brand-order-access .compact-header .brand b {
+        display: block;
+        font-size: 1rem;
+        line-height: 1.15;
+    }
+
+    body.brand-order-access .compact-header .brand small {
+        display: block;
+        overflow: hidden;
+        font-size: .65rem;
+        line-height: 1.25;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    body.brand-order-access .access-header-actions {
+        min-width: 0;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 44px;
+        align-items: center;
+        gap: 8px;
+    }
+
+    body.brand-order-access .access-header-actions nav {
+        display: flex;
+        width: 100%;
+        min-width: 0;
+        margin: 0;
+        padding: 2px 1px;
+        overflow-x: auto;
+        overscroll-behavior-x: contain;
+        justify-content: flex-start;
+        gap: 8px;
+        scrollbar-color: var(--brand-line) transparent;
+        scrollbar-width: thin;
+    }
+
+    body.brand-order-access .access-header-actions nav .header-link {
+        min-width: max-content;
+        min-height: 44px;
+        padding: 8px 11px;
+        flex: 0 0 auto;
+        font-size: .74rem;
+        text-align: center;
+        white-space: nowrap;
+    }
+
+    body.brand-order-access .access-header-actions .customer-theme-toggle {
+        position: static;
+        right: auto;
+        bottom: auto;
+        z-index: auto;
+        width: 44px;
+        min-width: 44px;
+        height: 44px;
+        min-height: 44px;
+        margin: 0;
+        flex: 0 0 44px;
+        transform: none;
+    }
+
+    body.brand-order-access .access-header-actions .customer-theme-toggle:hover {
+        transform: none;
+    }
+
+    body.brand-order-access .access-page {
+        display: grid;
+        width: calc(100% - 2rem);
+        min-height: 0;
+        margin: 10px auto 30px;
+        padding-top: 0;
+        grid-template-columns: minmax(0, 1fr);
+        align-items: start;
+        gap: 14px;
+    }
+
+    body.brand-order-access .access-intro {
+        max-width: none;
+    }
+
+    body.brand-order-access .access-intro .eyebrow {
+        margin: 0 0 6px;
+        font-size: .68rem;
+    }
+
+    body.brand-order-access .access-intro h1 {
+        margin: 0 0 10px;
+        font-size: clamp(1.9rem, 8.3vw, 2.5rem);
+        line-height: 1.04;
+        overflow-wrap: anywhere;
+    }
+
+    body.brand-order-access .access-intro > p:not(.eyebrow) {
+        margin: 0;
+        font-size: .9rem;
+        line-height: 1.48;
+    }
+
+    body.brand-order-access .access-assurance {
+        margin-top: 12px;
+        padding: 11px 12px;
+        align-items: flex-start;
+        gap: 9px;
+    }
+
+    body.brand-order-access .access-assurance > span {
+        width: 24px;
+        height: 24px;
+    }
+
+    body.brand-order-access .access-assurance p {
+        font-size: .8rem;
+        line-height: 1.45;
+    }
+
+    body.brand-order-access .access-card {
+        width: 100%;
+        min-width: 0;
+        padding: 22px 18px;
+        border-radius: 14px;
+    }
+
+    body.brand-order-access .access-card .access-form-heading {
+        margin-bottom: 16px;
+        padding-bottom: 14px;
+    }
+
+    body.brand-order-access .access-form-heading .eyebrow {
+        margin-bottom: 4px;
+        font-size: .66rem;
+    }
+
+    body.brand-order-access .access-form-heading h2 {
+        margin: 4px 0 7px;
+        font-size: clamp(1.45rem, 6.4vw, 1.8rem);
+        line-height: 1.12;
+    }
+
+    body.brand-order-access .access-form-heading p:last-child {
+        font-size: .86rem;
+        line-height: 1.45;
+    }
+
+    body.brand-order-access .access-card form > label {
+        min-height: 24px;
+        margin-top: 14px;
+        font-size: .86rem;
+    }
+
+    body.brand-order-access .access-card input:not([type="radio"]) {
+        width: 100%;
+        min-width: 0;
+        min-height: 52px;
+        padding: 12px 13px;
+        border-radius: 8px;
+        font-size: 1rem;
+        line-height: 1.35;
+    }
+
+    body.brand-order-access .access-reference-control input {
+        padding-right: 3.25rem;
+    }
+
+    body.brand-order-access .access-field-note {
+        margin-top: 6px;
+        font-size: .76rem;
+        line-height: 1.42;
+    }
+
+    body.brand-order-access .access-field-error {
+        margin-top: 6px;
+        font-size: .82rem;
+        line-height: 1.4;
+    }
+
+    body.brand-order-access .access-card .submit-button {
+        display: flex;
+        width: 100%;
+        min-height: 52px;
+        margin-top: 18px;
+        padding: 12px 14px;
+        align-items: center;
+        justify-content: center;
+        font-size: .94rem;
+        line-height: 1.3;
+        text-align: center;
+        white-space: normal;
+    }
+
+    body.brand-order-access .access-card .privacy-note {
+        margin-top: 10px;
+        font-size: .75rem;
+        line-height: 1.4;
+    }
+
+    body.brand-order-access .access-card :is(input, button) {
+        scroll-margin-top: 20px;
+        scroll-margin-bottom: 24px;
+    }
+
+    body.brand-order-access .access-card input:focus-visible,
+    body.brand-order-access .access-reference-clear:focus-visible,
+    body.brand-order-access .access-card .submit-button:focus-visible {
+        outline: 3px solid rgba(122, 90, 30, .38);
+        outline-offset: 2px;
+    }
+
+    html[data-customer-theme="dark"] body.brand-order-access .access-card .submit-button:focus-visible {
+        outline-color: rgba(224, 185, 92, .6);
+    }
+}
+
+@media (max-width: 360px) {
+    body.brand-order-access .compact-header {
+        width: calc(100% - 2rem);
+    }
+
+    body.brand-order-access .access-page {
+        width: calc(100% - 2rem);
+    }
+
+    body.brand-order-access .access-card {
+        padding-inline: 16px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    body.brand-order-access {
+        scroll-behavior: auto;
+    }
+}
