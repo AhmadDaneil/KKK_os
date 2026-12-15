@@ -16,11 +16,19 @@
             <img class="brand-logo-image" src="{{ asset('images/landing/kingkadkahwin-logo.png') }}" alt="" width="62" height="62" decoding="async">
             <span><b>KingKadKahwin</b><small>Beautiful cards, meaningful memories</small></span>
         </a>
-        <nav aria-label="Main navigation">
+        <nav class="desktop-nav" aria-label="Main navigation">
             <a href="#kelebihan">Benefits</a>
             <a href="#cara-tempah">How to Order</a>
             <a href="#soalan-lazim">FAQs</a>
         </nav>
+        <details class="mobile-nav">
+            <summary><span aria-hidden="true">☰</span><span>Menu</span></summary>
+            <div class="mobile-nav-links" role="navigation" aria-label="Main navigation">
+                <a href="#kelebihan">Benefits</a>
+                <a href="#cara-tempah">How to Order</a>
+                <a href="#soalan-lazim">FAQs</a>
+            </div>
+        </details>
     </header>
 
     <main>

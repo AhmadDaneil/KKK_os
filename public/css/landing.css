@@ -142,3 +142,359 @@ nav a:active { transform:translateY(0) scale(.98); }
 .brand-logo-image{display:block;width:62px;height:62px;flex:0 0 62px;border:1px solid #b9852c;border-radius:12px;background:#111;box-shadow:0 5px 14px rgba(63,47,17,.16);object-fit:cover}
 .footer-brand .brand-logo-image{width:52px;height:52px;flex-basis:52px;border-radius:10px}
 @media(max-width:560px){.site-header .brand-logo-image{width:50px;height:50px;flex-basis:50px}}
+/* Responsive customer landing page layout. */
+body.brand-landing {
+    overflow-x: clip;
+}
+
+body.brand-landing .mobile-nav {
+    display: none;
+}
+
+@media (max-width: 850px) {
+    body.brand-landing .site-header {
+        position: relative;
+        width: min(100% - 32px, 1180px);
+        gap: 12px;
+    }
+
+    body.brand-landing .site-header .desktop-nav {
+        display: none;
+    }
+
+    body.brand-landing .mobile-nav {
+        position: relative;
+        display: block;
+        flex: 0 0 auto;
+    }
+
+    body.brand-landing .mobile-nav > summary {
+        display: flex;
+        min-width: 88px;
+        min-height: 44px;
+        padding: 0 12px;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        border: 1px solid var(--brand-line);
+        border-radius: 9px;
+        color: var(--brand-ink);
+        background: var(--brand-surface);
+        cursor: pointer;
+        font-size: .86rem;
+        font-weight: 700;
+        list-style: none;
+    }
+
+    body.brand-landing .mobile-nav > summary::-webkit-details-marker {
+        display: none;
+    }
+
+    body.brand-landing .mobile-nav > summary:focus-visible,
+    body.brand-landing .mobile-nav-links a:focus-visible {
+        outline: 3px solid rgba(200, 154, 75, .55);
+        outline-offset: 3px;
+    }
+
+    body.brand-landing .mobile-nav-links {
+        position: absolute;
+        z-index: 20;
+        top: calc(100% + 8px);
+        right: 0;
+        display: grid;
+        width: min(260px, calc(100vw - 32px));
+        padding: 8px;
+        gap: 4px;
+        border: 1px solid var(--brand-line);
+        border-radius: 12px;
+        background: var(--brand-surface);
+        box-shadow: 0 14px 34px rgba(47, 41, 29, .18);
+    }
+
+    body.brand-landing .mobile-nav-links a {
+        display: flex;
+        min-height: 44px;
+        padding: 10px 12px;
+        align-items: center;
+        border-radius: 7px;
+        color: var(--brand-ink);
+        font-size: .9rem;
+        font-weight: 650;
+        text-decoration: none;
+    }
+
+    body.brand-landing .mobile-nav-links a:hover {
+        background: var(--brand-soft);
+    }
+
+    body.brand-landing .hero {
+        gap: clamp(28px, 5vw, 48px);
+    }
+
+    body.brand-landing .hero h1 {
+        font-size: clamp(2.25rem, 6.2vw, 3.5rem);
+        line-height: 1.06;
+        overflow-wrap: anywhere;
+    }
+
+    body.brand-landing .hero-art {
+        display: grid;
+        min-height: 0;
+        padding: clamp(16px, 2.6vw, 26px);
+        overflow: visible;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        align-items: start;
+        gap: clamp(12px, 2.4vw, 24px);
+        perspective: none;
+    }
+
+    body.brand-landing .hero-art::before,
+    body.brand-landing .hero-art::after {
+        display: none;
+    }
+
+    body.brand-landing .hero-art .card-runner {
+        position: relative;
+        inset: auto;
+        display: flex;
+        width: 100%;
+        min-width: 0;
+        min-height: 0;
+        align-items: flex-start;
+        justify-content: center;
+        animation: none;
+        transform: none;
+        transform-style: flat;
+        will-change: auto;
+    }
+
+    body.brand-landing .hero-art .sample-card {
+        position: relative;
+        inset: auto;
+        display: block;
+        width: min(100%, 360px);
+        height: auto;
+        max-width: 100%;
+        margin: 0 auto;
+        transform: none;
+        transform-style: flat;
+        backface-visibility: visible;
+    }
+
+    body.brand-landing .feature-strip {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 28px;
+    }
+
+    body.brand-landing .journey ol,
+    body.brand-landing .customer-policies {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    body.brand-landing .customer-theme-toggle {
+        width: 44px;
+        height: 44px;
+        min-width: 44px;
+        min-height: 44px;
+    }
+
+    body.brand-landing .faq-grid summary {
+        min-height: 44px;
+        line-height: 1.45;
+    }
+}
+
+@media (min-width: 641px) and (max-width: 850px) {
+    body.brand-landing .hero-art .sample-card {
+        width: min(100%, 285px);
+    }
+}
+
+@media (max-width: 640px) {
+    body.brand-landing .site-header {
+        width: calc(100% - 28px);
+        padding: 14px 0;
+    }
+
+    body.brand-landing .site-header .brand {
+        min-width: 0;
+    }
+
+    body.brand-landing .site-header .brand b {
+        font-size: 1rem;
+    }
+
+    body.brand-landing .site-header .brand-logo-image {
+        width: 46px;
+        height: 46px;
+        flex-basis: 46px;
+    }
+
+    body.brand-landing .hero {
+        width: calc(100% - 28px);
+        padding-top: 30px;
+    }
+
+    body.brand-landing .hero h1 {
+        font-size: clamp(2.25rem, 9vw, 3.2rem);
+    }
+
+    body.brand-landing .hero-text {
+        margin: 18px 0 22px;
+        font-size: 1rem;
+        line-height: 1.65;
+    }
+
+    body.brand-landing .hero-copy > .hero-actions {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 10px;
+    }
+
+    body.brand-landing .hero-copy > .hero-actions .button {
+        width: 100%;
+        min-height: 48px;
+        order: 1;
+    }
+
+    body.brand-landing .hero-copy > .hero-actions .button-primary {
+        order: 0;
+    }
+
+    body.brand-landing .trust-list {
+        display: grid;
+        margin-top: 22px;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 9px;
+        font-size: .88rem;
+    }
+
+    body.brand-landing .hero-art {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 16px;
+    }
+
+    body.brand-landing .hero-art .sample-card {
+        width: min(100%, 360px);
+    }
+
+    body.brand-landing .feature-strip,
+    body.brand-landing .journey,
+    body.brand-landing .final-cta,
+    body.brand-landing .site-footer,
+    body.brand-landing .customer-information,
+    body.brand-landing .customer-policies {
+        width: calc(100% - 28px);
+    }
+
+    body.brand-landing .feature-strip {
+        margin: 44px auto 64px;
+        padding: 28px 4px;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 24px;
+    }
+
+    body.brand-landing .journey {
+        margin-bottom: 64px;
+    }
+
+    body.brand-landing .journey ol,
+    body.brand-landing .customer-policies {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    body.brand-landing .journey li {
+        min-height: 0;
+    }
+
+    body.brand-landing .journey h3 {
+        margin-top: 22px;
+    }
+
+    body.brand-landing .customer-information,
+    body.brand-landing .customer-policies {
+        margin: 48px auto;
+    }
+
+    body.brand-landing .section-intro {
+        margin-bottom: 28px;
+    }
+
+    body.brand-landing .section-intro h2 {
+        font-size: clamp(2rem, 8vw, 2.7rem);
+        line-height: 1.08;
+    }
+
+    body.brand-landing .faq-grid {
+        gap: 12px;
+    }
+
+    body.brand-landing .faq-grid details,
+    body.brand-landing .customer-policies article {
+        padding: 16px;
+    }
+
+    body.brand-landing .faq-grid summary {
+        font-size: .96rem;
+    }
+
+    body.brand-landing .site-footer {
+        padding: 30px 0 20px;
+        text-align: center;
+    }
+
+    body.brand-landing .footer-main,
+    body.brand-landing .footer-bottom {
+        align-items: center;
+        flex-direction: column;
+        gap: 18px;
+    }
+
+    body.brand-landing .footer-main > div:first-child {
+        display: grid;
+        justify-items: center;
+    }
+
+    body.brand-landing .footer-main > div:first-child > p {
+        max-width: 35ch;
+    }
+
+    body.brand-landing .footer-social {
+        width: 100%;
+    }
+
+    body.brand-landing .social-links {
+        justify-content: center;
+        gap: 10px;
+    }
+
+    body.brand-landing .social-links a {
+        min-height: 44px;
+    }
+
+    body.brand-landing .final-cta {
+        padding: 28px 20px;
+        align-items: flex-start;
+    }
+}
+
+@media (max-width: 390px) {
+    body.brand-landing .site-header .brand-logo-image {
+        width: 42px;
+        height: 42px;
+        flex-basis: 42px;
+    }
+
+    body.brand-landing .site-header .brand b {
+        font-size: .92rem;
+    }
+
+    body.brand-landing .mobile-nav > summary {
+        min-width: 78px;
+        padding: 0 9px;
+    }
+
+    body.brand-landing .hero-art {
+        padding-inline: 8px;
+    }
+}
