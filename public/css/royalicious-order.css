@@ -475,8 +475,6 @@ html[data-customer-theme="dark"] body:is(.brand-order-royalicious, .brand-order-
 }
 
 html[data-customer-theme="dark"] body.brand-order-royalicious .royalicious-order-hero h1 {
-    max-width: 590px;
-    font-size: clamp(2.45rem, 4.1vw, 3.8rem);
     color: #fff8e9 !important;
 }
 
@@ -490,8 +488,11 @@ html[data-customer-theme="dark"] body:is(.brand-order-royalicious, .brand-order-
 }
 
 html[data-customer-theme="dark"] body:is(.brand-order-royalicious, .brand-order-kingkadkahwin) .royalicious-order-hero-text {
-    max-width: 570px;
     color: #e0d6c2 !important;
+}
+
+html[data-customer-theme="dark"] body.brand-order-kingkadkahwin .royalicious-order-hero-text {
+    max-width: 570px;
 }
 
 html[data-customer-theme="dark"] body:is(.brand-order-royalicious, .brand-order-kingkadkahwin) .royalicious-benefit-grid article {
@@ -1547,51 +1548,51 @@ body.brand-order-kingkadkahwin .royalicious-form-card .submit-button {
     margin-top: 24px;
 }
 
-body.brand-order-kingkadkahwin .royalicious-form-card {
+body:is(.brand-order-royalicious, .brand-order-kingkadkahwin) .royalicious-form-card {
     font-size: .9375rem;
 }
 
-body.brand-order-kingkadkahwin .royalicious-form-card :is(legend, label:not(.choice-card)) {
+body:is(.brand-order-royalicious, .brand-order-kingkadkahwin) .royalicious-form-card :is(legend, label:not(.choice-card)) {
     font-size: .8125rem;
 }
 
-body.brand-order-kingkadkahwin .royalicious-form-card :is(input:not([type="radio"]), select) {
+body:is(.brand-order-royalicious, .brand-order-kingkadkahwin) .royalicious-form-card :is(input:not([type="radio"]), select) {
     font-size: .9375rem;
 }
 
-body.brand-order-kingkadkahwin .royalicious-form-card .choice-card b,
-body.brand-order-kingkadkahwin .royalicious-form-card .submit-button {
+body:is(.brand-order-royalicious, .brand-order-kingkadkahwin) .royalicious-form-card .choice-card b,
+body:is(.brand-order-royalicious, .brand-order-kingkadkahwin) .royalicious-form-card .submit-button {
     font-size: .875rem;
 }
 
-body.brand-order-kingkadkahwin .royalicious-form-card :is(.choice-card small, .field-help, .privacy-note) {
+body:is(.brand-order-royalicious, .brand-order-kingkadkahwin) .royalicious-form-card :is(.choice-card small, .field-help, .privacy-note) {
     font-size: .75rem;
 }
 
-body.brand-order-kingkadkahwin .royalicious-form-card .field-error {
+body:is(.brand-order-royalicious, .brand-order-kingkadkahwin) .royalicious-form-card .field-error {
     font-size: .8125rem;
 }
 
 @media (max-width: 767px) {
-    body.brand-order-kingkadkahwin .royalicious-form-card :is(input:not([type="radio"]), select) {
+    body:is(.brand-order-royalicious, .brand-order-kingkadkahwin) .royalicious-form-card :is(input:not([type="radio"]), select) {
         font-size: 1rem;
     }
 }
 
-body.brand-order-kingkadkahwin .royalicious-order-hero h1 {
+body:is(.brand-order-royalicious, .brand-order-kingkadkahwin) .royalicious-order-hero h1 {
     font-size: clamp(2.25rem, 4.2vw, 3.5rem);
 }
 
-body.brand-order-kingkadkahwin .royalicious-order-hero-text {
+body:is(.brand-order-royalicious, .brand-order-kingkadkahwin) .royalicious-order-hero-text {
     font-size: .9375rem;
 }
 
-body.brand-order-kingkadkahwin :is(.royalicious-order-benefits h2, .royalicious-order-steps h2) {
+body:is(.brand-order-royalicious, .brand-order-kingkadkahwin) :is(.royalicious-order-benefits h2, .royalicious-order-steps h2) {
     font-size: clamp(1.35rem, 2.3vw, 1.8rem);
 }
 
 @media (max-width: 767px) {
-    body.brand-order-kingkadkahwin .royalicious-order-hero h1 {
+    body:is(.brand-order-royalicious, .brand-order-kingkadkahwin) .royalicious-order-hero h1 {
         font-size: clamp(1.65rem, 6.5vw, 2.25rem);
     }
 }
@@ -1613,5 +1614,17 @@ body.brand-order-kingkadkahwin :is(.royalicious-order-benefits h2, .royalicious-
 
     body.brand-order-kingkadkahwin .customer-theme-toggle {
         bottom: calc(164px + env(safe-area-inset-bottom, 0px));
+    }
+}
+
+@media (max-width: 767px) {
+    body.brand-order-royalicious .royalicious-order-hero h1 {
+        font-size: clamp(1.5rem, 5.5vw, 2.1rem);
+    }
+}
+
+@media (max-width: 360px) {
+    body.brand-order-royalicious .royalicious-order-hero h1 {
+        font-size: 1.35rem;
     }
 }
