@@ -100,7 +100,7 @@ body:is(.brand-order-royalicious, .brand-order-kingkadkahwin) .royalicious-order
     line-height: 1.75;
 }
 
-body:is(.brand-order-royalicious, .brand-order-kingkadkahwin) .royalicious-sandbox-note {
+body:is(.brand-order-royalicious, .brand-order-kingkadkahwin) :is(.royalicious-sandbox-note, .booking-payment-note) {
     display: grid;
     max-width: 470px;
     margin-top: 20px;
@@ -114,7 +114,7 @@ body:is(.brand-order-royalicious, .brand-order-kingkadkahwin) .royalicious-sandb
     line-height: 1.5;
 }
 
-body:is(.brand-order-royalicious, .brand-order-kingkadkahwin) .royalicious-sandbox-note strong {
+body:is(.brand-order-royalicious, .brand-order-kingkadkahwin) :is(.royalicious-sandbox-note, .booking-payment-note) strong {
     font-size: .84rem;
 }
 
@@ -1342,7 +1342,7 @@ body:is(.brand-order-royalicious, .brand-order-kingkadkahwin) .royalicious-order
         max-width: 760px;
     }
 
-    body:is(.brand-order-royalicious, .brand-order-kingkadkahwin) .royalicious-sticky-actions .royalicious-sandbox-note {
+    body:is(.brand-order-royalicious, .brand-order-kingkadkahwin) .royalicious-sticky-actions :is(.royalicious-sandbox-note, .booking-payment-note) {
         margin: 0;
         padding: 8px 11px;
         border-radius: 10px;
@@ -1351,7 +1351,7 @@ body:is(.brand-order-royalicious, .brand-order-kingkadkahwin) .royalicious-order
         line-height: 1.35;
     }
 
-    body:is(.brand-order-royalicious, .brand-order-kingkadkahwin) .royalicious-sticky-actions .royalicious-sandbox-note strong {
+    body:is(.brand-order-royalicious, .brand-order-kingkadkahwin) .royalicious-sticky-actions :is(.royalicious-sandbox-note, .booking-payment-note) strong {
         font-size: .78rem;
     }
 
@@ -1459,7 +1459,7 @@ html[data-customer-theme="dark"] body:is(.brand-order-royalicious, .brand-order-
     box-shadow: 0 -8px 28px rgba(0, 0, 0, .3);
 }
 
-html[data-customer-theme="dark"] body:is(.brand-order-royalicious, .brand-order-kingkadkahwin) .royalicious-sticky-actions .royalicious-sandbox-note {
+html[data-customer-theme="dark"] body:is(.brand-order-royalicious, .brand-order-kingkadkahwin) .royalicious-sticky-actions :is(.royalicious-sandbox-note, .booking-payment-note) {
     border-color: #725e32;
     background: #332b1d;
     color: #ead9ad;
@@ -1593,5 +1593,25 @@ body.brand-order-kingkadkahwin :is(.royalicious-order-benefits h2, .royalicious-
 @media (max-width: 767px) {
     body.brand-order-kingkadkahwin .royalicious-order-hero h1 {
         font-size: clamp(1.65rem, 6.5vw, 2.25rem);
+    }
+}
+
+@media (min-width: 768px) {
+    body.brand-order-kingkadkahwin .booking-payment-note {
+        display: none;
+    }
+}
+
+@media (max-width: 767px) {
+    body.brand-order-kingkadkahwin .royalicious-order-page {
+        padding-bottom: calc(180px + env(safe-area-inset-bottom, 0px));
+    }
+
+    body.brand-order-kingkadkahwin .royalicious-sticky-actions .submit-button {
+        margin: 0;
+    }
+
+    body.brand-order-kingkadkahwin .customer-theme-toggle {
+        bottom: calc(164px + env(safe-area-inset-bottom, 0px));
     }
 }
