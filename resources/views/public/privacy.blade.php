@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ms" class="brand-customer-page">
+<html lang="ms" class="brand-customer-page customer-legal-root">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -11,6 +11,8 @@
     <link rel="stylesheet" href="{{ asset('css/customer-service.css') }}?v={{ filemtime(public_path('css/customer-service.css')) }}">
     <link rel="stylesheet" href="{{ asset('css/customer-brand.css') }}?v={{ filemtime(public_path('css/customer-brand.css')) }}">
     <link rel="stylesheet" href="{{ asset('css/customer-order-design.css') }}?v={{ filemtime(public_path('css/customer-order-design.css')) }}">
+    <link rel="stylesheet" href="{{ asset('css/customer-legal-mobile.css') }}?v={{ filemtime(public_path('css/customer-legal-mobile.css')) }}">
+    <script src="{{ asset('js/customer-legal.js') }}?v={{ filemtime(public_path('js/customer-legal.js')) }}" defer></script>
 </head>
 <body class="brand-landing brand-privacy customer-order-design">
     <header class="site-header compact-header">
@@ -35,6 +37,12 @@
                 <a href="#privacy-notice">English</a>
             </nav>
         </header>
+
+        <nav class="customer-legal-language-nav customer-legal-mobile-language-nav" aria-label="Choose language / Pilih bahasa">
+            <a href="#notis-bm">Bahasa Melayu</a>
+            <a href="#privacy-notice">English</a>
+            <button type="button" class="customer-legal-back-to-top" data-legal-back-to-top hidden>↑ Top</button>
+        </nav>
 
         <article class="customer-legal-document" id="notis-bm" lang="ms" aria-labelledby="privacy-title-ms">
             <header>
