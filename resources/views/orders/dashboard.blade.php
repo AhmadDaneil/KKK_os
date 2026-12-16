@@ -23,7 +23,6 @@
     <link rel="stylesheet" href="{{ asset('css/order-dashboard-mobile.css') }}?v={{ filemtime(public_path('css/order-dashboard-mobile.css')) }}">
     <link rel="stylesheet" href="{{ asset('css/customer-order-design.css') }}?v={{ filemtime(public_path('css/customer-order-design.css')) }}">
     <link rel="stylesheet" href="{{ asset('css/customer-ckp-002-preview.css') }}?v={{ filemtime(public_path('css/customer-ckp-002-preview.css')) }}">
-    <link rel="stylesheet" href="{{ asset('css/ckm001-exact-preview.css') }}?v=20261216-ckm001-1">
 </head>
 <body class="brand-order-dashboard customer-order-design">
 @php
@@ -3742,7 +3741,6 @@ document.addEventListener('DOMContentLoaded', function () {
     });
 </script>
 <script src="{{ asset('js/customer-order-mobile.js') }}?v={{ filemtime(public_path('js/customer-order-mobile.js')) }}" defer></script>
-<script src="{{ asset('js/ckm001-exact-preview.js') }}?v=20261216-ckm001-1" defer></script>
 @include('public.partials.customer-service')
 @include('public.partials.theme-toggle')
 </body>
