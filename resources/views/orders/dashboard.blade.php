@@ -1881,6 +1881,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
         function masterFieldWidth(field, metadata) {
             const sourceWidth = Math.max(1, field.right - field.left);
+            if (metadata.designCode === 'CKM-001' && (metadata.face === 'front' || metadata.assetKind === 'front')) return sourceWidth;
             const longNameFields = ['groom_name', 'bride_name', 'groom_display', 'bride_display', 'father_name', 'mother_name'];
             const contactFields = ['contact_1_name', 'contact_1_phone', 'contact_2_name', 'contact_2_phone', 'contact_3_name', 'contact_3_phone'];
 
@@ -1955,6 +1956,7 @@ document.addEventListener('DOMContentLoaded', function () {
             const designHeight = Number(metadata.height || 1);
             const resolution = Number(metadata.resolution || 300);
             const designCode = String(metadata.designCode || card.dataset.previewDesignCode || '').trim().toUpperCase();
+            const isCkm001Front = designCode === 'CKM-001' && (metadata.face === 'front' || metadata.assetKind === 'front');
             card.dataset.previewDesignCode = designCode;
             card.dataset.fontDesignCode = designCode;
             card.dataset.designCode = designCode;
@@ -2061,6 +2063,7 @@ document.addEventListener('DOMContentLoaded', function () {
                 element.style.left = (positionX / designWidth * 100) + '%';
                 element.style.top = (Number(field.top) / designHeight * 100) + '%';
                 element.style.width = (width / designWidth * 100) + '%';
+                if (isCkm001Front && sourceHeight > 0) element.style.height = (sourceHeight / designHeight * 100) + '%';
                 element.style.fontSize = pointFontSizeCqw + 'cqw';
                 element.style.fontFamily = field.field === 'card_title_malay'
                     ? masterTitleFontFamily(field.font)
@@ -2079,12 +2082,13 @@ document.addEventListener('DOMContentLoaded', function () {
                 return;
             }
             if (!card || !card.clientWidth) return;
+            const isCkm001Front = card.matches('.wedding-card-front[data-preview-design-code="CKM-001"]');
 
             card.querySelectorAll('.master-preview-text').forEach(function (element) {
                 const baseFontCqw = Number(element.dataset.masterBaseFontCqw || 0);
                 element.style.fontSize = baseFontCqw + 'cqw';
 
-                if (['groom_display', 'bride_display', 'groom_name', 'bride_name'].includes(element.dataset.masterPreviewField)) return;
+                if (!isCkm001Front && ['groom_display', 'bride_display', 'groom_name', 'bride_name'].includes(element.dataset.masterPreviewField)) return;
 
                 if (element.classList.contains('master-preview-point-text') && element.scrollWidth > element.clientWidth && element.clientWidth > 0) {
                     const currentFontSize = parseFloat(window.getComputedStyle(element).fontSize);
@@ -2111,6 +2115,21 @@ document.addEventListener('DOMContentLoaded', function () {
                 }));
                 names.forEach(function (name) {
                     name.style.fontSize = sharedSizeCqw + 'cqw';
+                    if (!isCkm001Front) return;
+
+                    for (let attempt = 0; attempt < 5; attempt += 1) {
+                        const widthScale = name.clientWidth > 0 && name.scrollWidth > name.clientWidth
+                            ? name.clientWidth / name.scrollWidth
+                            : 1;
+                        const heightScale = name.clientHeight > 0 && name.scrollHeight > name.clientHeight
+                            ? name.clientHeight / name.scrollHeight
+                            : 1;
+                        const fitScale = Math.min(widthScale, heightScale);
+                        if (fitScale >= 0.999 || fitScale <= 0) break;
+
+                        const currentFontSize = parseFloat(window.getComputedStyle(name).fontSize);
+                        name.style.fontSize = Math.max(5, currentFontSize * fitScale) + 'px';
+                    }
                 });
             });
         }
