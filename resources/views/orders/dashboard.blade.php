@@ -1825,6 +1825,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
             if (font.includes('greatvibes')) return '"PSD GreatVibes-Regular", cursive';
             if (font.includes('montserrat')) return '"PSD Montserrat-Regular", Arial, sans-serif';
+            if (font.includes('weddingnight')) return '"PSD WeddingNightRegular", cursive';
             if (font.includes('centurygothic')) return '"PSD CenturyGothic", "Century Gothic", Arial, sans-serif';
             if (font.includes('constantia')) return 'Constantia, "PSD Baskervville", Georgia, serif';
             if (font.includes('baskervville')) return '"PSD Baskervville", Baskerville, Georgia, serif';
@@ -1879,9 +1880,195 @@ document.addEventListener('DOMContentLoaded', function () {
             return 'center';
         }
 
+        let ckm002ProductLayoutRequest = null;
+        const ckm002ProductLayoutOriginals = new WeakMap();
+
+        function loadCkm002ProductLayout(base) {
+            if (!ckm002ProductLayoutRequest) {
+                const layoutBase = String(base || '/images/card-previews').replace(/\/+$/, '');
+                ckm002ProductLayoutRequest = fetch(layoutBase + '/CKM-002-products.json?v=20261216-ckm002-layout-1', { cache: 'no-cache' })
+                    .then(function (response) {
+                        if (!response.ok) throw new Error('CKM-002 product layout metadata not found');
+                        return response.json();
+                    })
+                    .catch(function () {
+                        ckm002ProductLayoutRequest = null;
+                        return null;
+                    });
+            }
+
+            return ckm002ProductLayoutRequest;
+        }
+
+        function rememberCkm002ProductStyle(element) {
+            let state = ckm002ProductLayoutOriginals.get(element);
+            if (state) return state;
+
+            state = { styles: new Map(), hidden: null };
+            ckm002ProductLayoutOriginals.set(element, state);
+            return state;
+        }
+
+        function setCkm002ProductStyle(element, property, value) {
+            const state = rememberCkm002ProductStyle(element);
+            if (!state.styles.has(property)) {
+                state.styles.set(property, {
+                    value: element.style.getPropertyValue(property),
+                    priority: element.style.getPropertyPriority(property),
+                });
+            }
+            element.style.setProperty(property, value, 'important');
+            element.dataset.ckm002PsdLayout = 'true';
+        }
+
+        function setCkm002ProductHidden(element, hidden) {
+            const state = rememberCkm002ProductStyle(element);
+            if (state.hidden === null) state.hidden = element.hidden;
+            element.hidden = hidden;
+            element.dataset.ckm002PsdLayout = 'true';
+        }
+
+        function restoreCkm002ProductLayout(scope) {
+            scope.querySelectorAll('[data-ckm002-psd-layout]').forEach(function (element) {
+                const state = ckm002ProductLayoutOriginals.get(element);
+                if (!state) return;
+
+                state.styles.forEach(function (original, property) {
+                    if (original.value) {
+                        element.style.setProperty(property, original.value, original.priority);
+                    } else {
+                        element.style.removeProperty(property);
+                    }
+                });
+                if (state.hidden !== null) element.hidden = state.hidden;
+                delete element.dataset.ckm002PsdLayout;
+                ckm002ProductLayoutOriginals.delete(element);
+            });
+        }
+
+        function fitCkm002ProductText(element, field) {
+            const baseFontCqw = Number(field.fontSizeCqw || 0);
+            if (!baseFontCqw) return;
+
+            const measureAndFit = function () {
+                if (!element.isConnected || element.clientWidth <= 0 || element.clientHeight <= 0) return;
+
+                setCkm002ProductStyle(element, 'font-size', baseFontCqw + 'cqw');
+                const widthScale = element.scrollWidth > element.clientWidth
+                    ? element.clientWidth / element.scrollWidth
+                    : 1;
+                const heightScale = element.scrollHeight > element.clientHeight
+                    ? element.clientHeight / element.scrollHeight
+                    : 1;
+                const fitScale = Math.min(1, widthScale, heightScale);
+                if (fitScale >= 0.999 || fitScale <= 0) return;
+
+                const currentFontSize = parseFloat(window.getComputedStyle(element).fontSize);
+                setCkm002ProductStyle(element, 'font-size', Math.max(1, currentFontSize * fitScale) + 'px');
+            };
+
+            window.requestAnimationFrame(measureAndFit);
+            if (document.fonts && document.fonts.ready) {
+                document.fonts.ready.then(function () {
+                    window.requestAnimationFrame(measureAndFit);
+                });
+            }
+        }
+
+        function applyCkm002ProductLayout(scope, designCode, base) {
+            const normalizedDesignCode = String(designCode || '').trim().toUpperCase();
+            scope.dataset.previewDesignCode = normalizedDesignCode;
+            if (normalizedDesignCode !== 'CKM-002') {
+                restoreCkm002ProductLayout(scope);
+                return;
+            }
+
+            loadCkm002ProductLayout(base).then(function (configuration) {
+                if (!configuration || scope.dataset.previewDesignCode !== 'CKM-002') return;
+
+                scope.querySelectorAll('.live-product[data-preview-artwork-slot]').forEach(function (product) {
+                    const item = configuration.items[product.dataset.previewArtworkSlot];
+                    const customCopy = product.querySelector('[data-desa-product-custom-copy]');
+                    if (!item || !customCopy) return;
+
+                    setCkm002ProductStyle(product, 'container-type', 'inline-size');
+                    [customCopy, customCopy.querySelector('.desa-product-copy-couple'), customCopy.querySelector('.desa-product-copy-date')]
+                        .filter(Boolean)
+                        .forEach(function (container) {
+                            setCkm002ProductStyle(container, 'position', 'absolute');
+                            setCkm002ProductStyle(container, 'inset', '0');
+                            setCkm002ProductStyle(container, 'left', '0');
+                            setCkm002ProductStyle(container, 'right', 'auto');
+                            setCkm002ProductStyle(container, 'top', '0');
+                            setCkm002ProductStyle(container, 'bottom', 'auto');
+                            setCkm002ProductStyle(container, 'width', '100%');
+                            setCkm002ProductStyle(container, 'height', '100%');
+                            setCkm002ProductStyle(container, 'display', 'block');
+                            setCkm002ProductStyle(container, 'margin', '0');
+                            setCkm002ProductStyle(container, 'padding', '0');
+                            setCkm002ProductStyle(container, 'transform', 'none');
+                            setCkm002ProductStyle(container, 'translate', 'none');
+                        });
+
+                    customCopy.querySelectorAll('[data-preview-field]').forEach(function (element) {
+                        const field = item.fields[element.dataset.previewField];
+                        if (!field) {
+                            setCkm002ProductHidden(element, true);
+                            return;
+                        }
+
+                        setCkm002ProductHidden(element, false);
+                        const bounds = field.boundsPercent;
+                        [
+                            ['position', 'absolute'],
+                            ['left', bounds.left + '%'],
+                            ['right', 'auto'],
+                            ['top', bounds.top + '%'],
+                            ['bottom', 'auto'],
+                            ['width', bounds.width + '%'],
+                            ['height', bounds.height + '%'],
+                            ['display', 'flex'],
+                            ['align-items', 'center'],
+                            ['justify-content', field.paragraphAlignment === 'left' ? 'flex-start' : field.paragraphAlignment === 'right' ? 'flex-end' : 'center'],
+                            ['box-sizing', 'border-box'],
+                            ['min-width', '0'],
+                            ['max-width', bounds.width + '%'],
+                            ['margin', '0'],
+                            ['padding', '0'],
+                            ['transform', 'none'],
+                            ['translate', 'none'],
+                            ['overflow', 'hidden'],
+                            ['white-space', 'nowrap'],
+                            ['text-overflow', 'clip'],
+                            ['line-height', '1'],
+                            ['text-align', field.paragraphAlignment || 'center'],
+                            ['font-size', Number(field.fontSizeCqw || 0) + 'cqw'],
+                            ['font-family', field.field === 'card_title_malay' ? masterTitleFontFamily(field.font) : masterFontFamily(field.font)],
+                            ['font-weight', masterFontWeight(field.font)],
+                            ['font-style', String(field.font || '').toLowerCase().includes('italic') ? 'italic' : 'normal'],
+                            ['letter-spacing', (Number(field.trackingThousandthsEm || 0) / 1000) + 'em'],
+                            ['color', field.colorHex || '#3A1F0F'],
+                        ].forEach(function (style) {
+                            setCkm002ProductStyle(element, style[0], style[1]);
+                        });
+                        fitCkm002ProductText(element, field);
+                    });
+
+                    customCopy.querySelectorAll('.desa-couple-ampersand-spacer').forEach(function (element) {
+                        setCkm002ProductHidden(element, true);
+                    });
+                    if (product.dataset.previewArtworkSlot === 'banner') {
+                        customCopy.querySelectorAll('.desa-product-copy-subtitle').forEach(function (element) {
+                            setCkm002ProductHidden(element, true);
+                        });
+                    }
+                });
+            });
+        }
+
         function masterFieldWidth(field, metadata) {
             const sourceWidth = Math.max(1, field.right - field.left);
-            if (metadata.designCode === 'CKM-001' && (metadata.face === 'front' || metadata.assetKind === 'front')) return sourceWidth;
+            if (['CKM-001', 'CKM-002'].includes(metadata.designCode) && (metadata.face === 'front' || metadata.assetKind === 'front')) return sourceWidth;
             const longNameFields = ['groom_name', 'bride_name', 'groom_display', 'bride_display', 'father_name', 'mother_name'];
             const contactFields = ['contact_1_name', 'contact_1_phone', 'contact_2_name', 'contact_2_phone', 'contact_3_name', 'contact_3_phone'];
 
@@ -1957,6 +2144,7 @@ document.addEventListener('DOMContentLoaded', function () {
             const resolution = Number(metadata.resolution || 300);
             const designCode = String(metadata.designCode || card.dataset.previewDesignCode || '').trim().toUpperCase();
             const isCkm001Front = designCode === 'CKM-001' && (metadata.face === 'front' || metadata.assetKind === 'front');
+            const isCkm002Front = designCode === 'CKM-002' && (metadata.face === 'front' || metadata.assetKind === 'front');
             card.dataset.previewDesignCode = designCode;
             card.dataset.fontDesignCode = designCode;
             card.dataset.designCode = designCode;
@@ -2006,21 +2194,23 @@ document.addEventListener('DOMContentLoaded', function () {
                 const element = document.createElement('div');
                 const alignment = masterAlignment(field.alignment);
                 const fontSizePt = Number(field.fontSizePt || 0);
-                const fontSizePx = fontSizePt * resolution / 72;
+                const fontSizePx = Number(field.fontSizePxEffective)
+                    || Number(field.fontSizePxAtCanvasResolution) * Number(field.fontTransformScale || 1)
+                    || fontSizePt * resolution / 72;
                 const sourceHeight = Math.max(0, Number(field.bottom || 0) - Number(field.top || 0));
                 const isCoupleName = coupleNameFieldKeys.includes(field.field);
-                const pointFontSizeCqw = isCoupleName ? sharedCoupleNameSizeCqw : (sourceHeight > 0
+                const baseFontCqw = fontSizePx / designWidth * 100;
+                const pointFontSizeCqw = isCkm002Front ? baseFontCqw : isCoupleName ? sharedCoupleNameSizeCqw : (sourceHeight > 0
                     ? sourceHeight * 1.1 / designWidth * 100
-                    : fontSizePx / designWidth * 100);
+                    : baseFontCqw);
                 const leadingPt = Number(field.leadingPt || 0);
                 const leadingRatio = fontSizePt > 0 ? leadingPt / fontSizePt : 0;
-                const baseFontCqw = fontSizePx / designWidth * 100;
                 const width = masterFieldWidth(field, metadata);
-                const color = field.color
+                const color = field.colorHex || (field.color
                     ? 'rgb(' + [field.color.red, field.color.green, field.color.blue].map(function (channel) {
                         return Math.max(0, Math.min(255, Math.round(Number(channel) || 0)));
                     }).join(', ') + ')'
-                    : '#111111';
+                    : '#111111');
 
                 if (isParagraph) {
                     element.className = 'master-preview-text';
@@ -2062,23 +2252,41 @@ document.addEventListener('DOMContentLoaded', function () {
                     ? (sourceLeft + sourceRight) / 2
                     : alignment === 'right' ? sourceRight : sourceLeft;
                 const anchorMismatch = Math.abs(exportedAnchorX - alignedBoundsAnchorX);
-                const positionX = designCode.startsWith('CKP-')
+                const positionX = isCkm002Front ? sourceLeft : designCode.startsWith('CKP-')
                     && sourceWidth > 0
                     && anchorMismatch > sourceWidth * 0.25
                     ? alignedBoundsAnchorX
                     : exportedAnchorX;
-                element.style.left = (positionX / designWidth * 100) + '%';
-                element.style.top = (Number(field.top) / designHeight * 100) + '%';
-                element.style.width = (width / designWidth * 100) + '%';
-                if (isCkm001Front && sourceHeight > 0) element.style.height = (sourceHeight / designHeight * 100) + '%';
-                element.style.fontSize = pointFontSizeCqw + 'cqw';
-                element.style.fontFamily = field.field === 'card_title_malay'
+                const setPointStyle = function (property, value) {
+                    element.style.setProperty(property, value, isCkm002Front ? 'important' : '');
+                };
+                setPointStyle('position', 'absolute');
+                setPointStyle('left', (positionX / designWidth * 100) + '%');
+                setPointStyle('top', (Number(field.top) / designHeight * 100) + '%');
+                setPointStyle('width', (width / designWidth * 100) + '%');
+                if ((isCkm001Front || isCkm002Front) && sourceHeight > 0) setPointStyle('height', (sourceHeight / designHeight * 100) + '%');
+                setPointStyle('font-size', pointFontSizeCqw + 'cqw');
+                setPointStyle('font-family', field.field === 'card_title_malay'
                     ? masterTitleFontFamily(field.font)
-                    : masterFontFamily(field.font);
-                element.style.fontWeight = masterFontWeight(field.font);
-                element.style.fontStyle = String(field.font || '').toLowerCase().includes('italic') ? 'italic' : 'normal';
-                element.style.letterSpacing = (Number(field.tracking || 0) / 1000) + 'em';
-                element.style.color = color;
+                    : masterFontFamily(field.font));
+                setPointStyle('font-weight', masterFontWeight(field.font));
+                setPointStyle('font-style', String(field.font || '').toLowerCase().includes('italic') ? 'italic' : 'normal');
+                setPointStyle('letter-spacing', (Number(field.tracking || 0) / 1000) + 'em');
+                setPointStyle('color', color);
+                if (isCkm002Front) {
+                    setPointStyle('box-sizing', 'border-box');
+                    setPointStyle('display', 'flex');
+                    setPointStyle('align-items', 'center');
+                    setPointStyle('justify-content', alignment === 'left' ? 'flex-start' : alignment === 'right' ? 'flex-end' : 'center');
+                    setPointStyle('overflow', 'hidden');
+                    setPointStyle('white-space', 'nowrap');
+                    setPointStyle('line-height', '1');
+                    setPointStyle('text-align', alignment);
+                    setPointStyle('transform', 'none');
+                    setPointStyle('translate', 'none');
+                    setPointStyle('margin', '0');
+                    setPointStyle('padding', '0');
+                }
                 overlay.appendChild(element);
             });
         }
@@ -2090,21 +2298,26 @@ document.addEventListener('DOMContentLoaded', function () {
             }
             if (!card || !card.clientWidth) return;
             const isCkm001Front = card.matches('.wedding-card-front[data-preview-design-code="CKM-001"]');
+            const isCkm002Front = card.matches('.wedding-card-front[data-preview-design-code="CKM-002"]');
+            const hasPsdBoundedNames = isCkm001Front || isCkm002Front;
+            const setTextFontSize = function (element, value) {
+                element.style.setProperty('font-size', value, isCkm002Front ? 'important' : '');
+            };
 
             card.querySelectorAll('.master-preview-text').forEach(function (element) {
                 const baseFontCqw = Number(element.dataset.masterBaseFontCqw || 0);
-                element.style.fontSize = baseFontCqw + 'cqw';
+                setTextFontSize(element, baseFontCqw + 'cqw');
 
-                if (!isCkm001Front && ['groom_display', 'bride_display', 'groom_name', 'bride_name'].includes(element.dataset.masterPreviewField)) return;
+                if (!hasPsdBoundedNames && ['groom_display', 'bride_display', 'groom_name', 'bride_name'].includes(element.dataset.masterPreviewField)) return;
 
                 if (element.classList.contains('master-preview-point-text') && element.scrollWidth > element.clientWidth && element.clientWidth > 0) {
                     const currentFontSize = parseFloat(window.getComputedStyle(element).fontSize);
-                    element.style.fontSize = Math.max(5, currentFontSize * element.clientWidth / element.scrollWidth) + 'px';
+                    setTextFontSize(element, Math.max(5, currentFontSize * element.clientWidth / element.scrollWidth) + 'px');
                 }
 
                 if (element.scrollHeight > element.clientHeight && element.clientHeight > 0) {
                     const currentFontSize = parseFloat(window.getComputedStyle(element).fontSize);
-                    element.style.fontSize = Math.max(5, currentFontSize * element.clientHeight / element.scrollHeight) + 'px';
+                    setTextFontSize(element, Math.max(5, currentFontSize * element.clientHeight / element.scrollHeight) + 'px');
                 }
             });
 
@@ -2121,8 +2334,8 @@ document.addEventListener('DOMContentLoaded', function () {
                     return Number(name.dataset.masterBaseFontCqw || 0);
                 }));
                 names.forEach(function (name) {
-                    name.style.fontSize = sharedSizeCqw + 'cqw';
-                    if (!isCkm001Front) return;
+                    setTextFontSize(name, sharedSizeCqw + 'cqw');
+                    if (!hasPsdBoundedNames) return;
 
                     for (let attempt = 0; attempt < 5; attempt += 1) {
                         const widthScale = name.clientWidth > 0 && name.scrollWidth > name.clientWidth
@@ -2135,7 +2348,7 @@ document.addEventListener('DOMContentLoaded', function () {
                         if (fitScale >= 0.999 || fitScale <= 0) break;
 
                         const currentFontSize = parseFloat(window.getComputedStyle(name).fontSize);
-                        name.style.fontSize = Math.max(5, currentFontSize * fitScale) + 'px';
+                        setTextFontSize(name, Math.max(5, currentFontSize * fitScale) + 'px');
                     }
                 });
             });
@@ -2146,7 +2359,9 @@ document.addEventListener('DOMContentLoaded', function () {
             const key = code + '-' + face;
             const requestKey = key;
             const imageUrl = base + '/' + key + '.webp';
-            const metadataVersion = code === 'CKM-001' && face === 'front' ? '?v=20261216-ckm001-front-2' : '';
+            const metadataVersion = code === 'CKM-001' && face === 'front'
+                ? '?v=20261216-ckm001-front-2'
+                : code === 'CKM-002' && face === 'front' ? '?v=20261216-ckm002-front-1' : '';
             const metadataUrl = base + '/' + key + '.json' + metadataVersion;
             const image = card.querySelector('[data-preview-master-image]');
             const overlay = card.querySelector('[data-preview-master-overlays]');
@@ -2553,6 +2768,7 @@ document.addEventListener('DOMContentLoaded', function () {
                 item.setAttribute('data-theme', theme);
             });
             syncDesignArtwork(scope, theme, designCode);
+            applyCkm002ProductLayout(scope, designCode, preview.dataset.previewMasterBase);
             if (window.Ckp002PreviewLayout) {
                 window.Ckp002PreviewLayout.syncProducts(scope, preview.dataset.previewMasterBase);
             }

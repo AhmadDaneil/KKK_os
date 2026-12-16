@@ -1,0 +1,5435 @@
+{
+  "documents": [
+    {
+      "file": "ARROW KANAN.psd",
+      "canvas": {
+        "width": 2480,
+        "height": 3508
+      },
+      "resolutionDpi": 300,
+      "colorMode": "ColorMode.CMYK",
+      "layers": [
+        {
+          "name": "Shape",
+          "depth": 0,
+          "kind": "pixel",
+          "visible": true,
+          "bbox": {
+            "left": 0,
+            "top": 0,
+            "right": 2480,
+            "bottom": 3508,
+            "width": 2480,
+            "height": 3508
+          },
+          "bboxPercent": {
+            "left": 0.0,
+            "top": 0.0,
+            "right": 100.0,
+            "bottom": 100.0,
+            "width": 100.0,
+            "height": 100.0
+          }
+        },
+        {
+          "name": "FIX",
+          "depth": 0,
+          "kind": "group",
+          "visible": true,
+          "bbox": {
+            "left": 0,
+            "top": 1107,
+            "right": 2480,
+            "bottom": 3508,
+            "width": 2480,
+            "height": 2401
+          },
+          "children": [
+            {
+              "name": "&",
+              "depth": 1,
+              "kind": "type",
+              "visible": true,
+              "bbox": {
+                "left": 1142,
+                "top": 1107,
+                "right": 1343,
+                "bottom": 1580,
+                "width": 201,
+                "height": 473
+              },
+              "text": "&",
+              "field": null,
+              "typeToolTransform": [
+                7.529279213149015,
+                0,
+                -8.857463138628566e-16,
+                7.529279213149016,
+                1247.7812813841717,
+                1549.9806985635435
+              ],
+              "style": {
+                "fontPostScript": "MidnightSignature",
+                "fontSizePt": 12.207921599999999,
+                "fontSizePxAtCanvasResolution": 50.86634,
+                "fillColorRaw": "{'Type': 2, 'Values': [1.0, 0.18039, 0.2706, 0.36859, 0.0]}",
+                "colorHexSrgb": "#D1B69E",
+                "trackingThousandthsEm": 0,
+                "letterSpacingPxAtCanvasFontSize": 0,
+                "leadingAuto": true,
+                "leadingPxRaw": 241.20001,
+                "paragraphAlignmentRaw": 2,
+                "paragraphAlignment": "center",
+                "textType": "TextType.POINT",
+                "fontTransformScale": 7.52927921,
+                "fontSizePtEffective": 91.91685034,
+                "fontSizePxEffective": 382.98687641,
+                "fontSizeCqw": 15.44301921,
+                "leadingPt": 57.888002
+              },
+              "bboxPercent": {
+                "left": 46.048387,
+                "top": 31.556442,
+                "right": 54.153226,
+                "bottom": 45.039909,
+                "width": 8.104839,
+                "height": 13.483466
+              },
+              "typeToolAnchorPercent": {
+                "x": 50.313761,
+                "y": 44.18417
+              }
+            },
+            {
+              "name": "Calendar Icon",
+              "depth": 1,
+              "kind": "pixel",
+              "visible": true,
+              "bbox": {
+                "left": 1121,
+                "top": 1971,
+                "right": 1330,
+                "bottom": 2178,
+                "width": 209,
+                "height": 207
+              },
+              "bboxPercent": {
+                "left": 45.201613,
+                "top": 56.185861,
+                "right": 53.629032,
+                "bottom": 62.086659,
+                "width": 8.427419,
+                "height": 5.900798
+              }
+            },
+            {
+              "name": "Shape 1",
+              "depth": 1,
+              "kind": "shape",
+              "visible": true,
+              "bbox": {
+                "left": 490,
+                "top": 2593,
+                "right": 1990,
+                "bottom": 3269,
+                "width": 1500,
+                "height": 676
+              },
+              "bboxPercent": {
+                "left": 19.758065,
+                "top": 73.916762,
+                "right": 80.241935,
+                "bottom": 93.187001,
+                "width": 60.483871,
+                "height": 19.270239
+              }
+            },
+            {
+              "name": "SIGNATURE ARROW",
+              "depth": 1,
+              "kind": "smartobject",
+              "visible": true,
+              "bbox": {
+                "left": 0,
+                "top": 3326,
+                "right": 2480,
+                "bottom": 3508,
+                "width": 2480,
+                "height": 182
+              },
+              "bboxPercent": {
+                "left": 0.0,
+                "top": 94.811859,
+                "right": 100.0,
+                "bottom": 100.0,
+                "width": 100.0,
+                "height": 5.188141
+              }
+            }
+          ],
+          "bboxPercent": {
+            "left": 0.0,
+            "top": 31.556442,
+            "right": 100.0,
+            "bottom": 100.0,
+            "width": 100.0,
+            "height": 68.443558
+          }
+        },
+        {
+          "name": "tajukmajlis",
+          "depth": 0,
+          "kind": "type",
+          "visible": true,
+          "bbox": {
+            "left": 793,
+            "top": 286,
+            "right": 1671,
+            "bottom": 431,
+            "width": 878,
+            "height": 145
+          },
+          "text": "Walimatul Urus",
+          "field": "card_title_malay",
+          "typeToolTransform": [
+            2.568531891235361,
+            0,
+            0,
+            2.5685318912353603,
+            1233.5106011622347,
+            429.5840578398166
+          ],
+          "style": {
+            "fontPostScript": "AgencyFB-Reg",
+            "fontSizePt": 17.5402992,
+            "fontSizePxAtCanvasResolution": 73.08458,
+            "fillColorRaw": "{'Type': 2, 'Values': [1.0, 0.50269, 0.72769, 0.8334, 0.7117]}",
+            "colorHexSrgb": "#3A1F0F",
+            "trackingThousandthsEm": 0,
+            "letterSpacingPxAtCanvasFontSize": 0,
+            "leadingAuto": false,
+            "leadingPxRaw": 99.08286,
+            "paragraphAlignmentRaw": 2,
+            "paragraphAlignment": "center",
+            "textType": "TextType.POINT",
+            "fontTransformScale": 2.56853189,
+            "fontSizePtEffective": 45.05281788,
+            "fontSizePxEffective": 187.72007449,
+            "fontSizeCqw": 7.56935784,
+            "leadingPt": 23.779886
+          },
+          "bboxPercent": {
+            "left": 31.975806,
+            "top": 8.152794,
+            "right": 67.379032,
+            "bottom": 12.286203,
+            "width": 35.403226,
+            "height": 4.133409
+          },
+          "typeToolAnchorPercent": {
+            "x": 49.738331,
+            "y": 12.24584
+          }
+        },
+        {
+          "name": "tarikh",
+          "depth": 0,
+          "kind": "type",
+          "visible": true,
+          "bbox": {
+            "left": 702,
+            "top": 2333,
+            "right": 1768,
+            "bottom": 2410,
+            "width": 1066,
+            "height": 77
+          },
+          "text": "16 SEPTEMBER 2026",
+          "field": "event_date",
+          "typeToolTransform": [
+            6.739072005937726,
+            0,
+            0,
+            6.739072005937726,
+            1236.8505461389393,
+            2407.503854775827
+          ],
+          "style": {
+            "fontPostScript": "Montserrat-Medium",
+            "fontSizePt": 3.6975192,
+            "fontSizePxAtCanvasResolution": 15.40633,
+            "fillColorRaw": "{'Type': 2, 'Values': [1.0, 0.50201, 0.7294, 0.8353, 0.70981]}",
+            "colorHexSrgb": "#3A1F0F",
+            "trackingThousandthsEm": 0,
+            "letterSpacingPxAtCanvasFontSize": 0,
+            "leadingAuto": false,
+            "leadingPxRaw": 86.89173,
+            "paragraphAlignmentRaw": 2,
+            "paragraphAlignment": "center",
+            "textType": "TextType.POINT",
+            "fontTransformScale": 6.73907201,
+            "fontSizePtEffective": 24.91784813,
+            "fontSizePxEffective": 103.82436722,
+            "fontSizeCqw": 4.18646642,
+            "leadingPt": 20.854015
+          },
+          "bboxPercent": {
+            "left": 28.306452,
+            "top": 66.505131,
+            "right": 71.290323,
+            "bottom": 68.700114,
+            "width": 42.983871,
+            "height": 2.194983
+          },
+          "typeToolAnchorPercent": {
+            "x": 49.873006,
+            "y": 68.628958
+          }
+        },
+        {
+          "name": "hari",
+          "depth": 0,
+          "kind": "type",
+          "visible": true,
+          "bbox": {
+            "left": 1046,
+            "top": 2218,
+            "right": 1391,
+            "bottom": 2293,
+            "width": 345,
+            "height": 75
+          },
+          "text": "SABTU",
+          "field": "day_name",
+          "typeToolTransform": [
+            6.739072005937726,
+            0,
+            0,
+            6.739072005937726,
+            1221.7335668852888,
+            2292.258767400471
+          ],
+          "style": {
+            "fontPostScript": "MontserratRoman-Medium",
+            "fontSizePt": 3.6975192,
+            "fontSizePxAtCanvasResolution": 15.40633,
+            "fillColorRaw": "{'Type': 2, 'Values': [1.0, 0.50201, 0.7294, 0.8353, 0.70981]}",
+            "colorHexSrgb": "#3A1F0F",
+            "trackingThousandthsEm": 0,
+            "letterSpacingPxAtCanvasFontSize": 0,
+            "leadingAuto": false,
+            "leadingPxRaw": 86.89173,
+            "paragraphAlignmentRaw": 2,
+            "paragraphAlignment": "center",
+            "textType": "TextType.POINT",
+            "fontTransformScale": 6.73907201,
+            "fontSizePtEffective": 24.91784813,
+            "fontSizePxEffective": 103.82436722,
+            "fontSizeCqw": 4.18646642,
+            "leadingPt": 20.854015
+          },
+          "bboxPercent": {
+            "left": 42.177419,
+            "top": 63.22691,
+            "right": 56.08871,
+            "bottom": 65.36488,
+            "width": 13.91129,
+            "height": 2.13797
+          },
+          "typeToolAnchorPercent": {
+            "x": 49.26345,
+            "y": 65.34375
+          }
+        },
+        {
+          "name": "singkatanperempuan",
+          "depth": 0,
+          "kind": "type",
+          "visible": true,
+          "bbox": {
+            "left": 552,
+            "top": 1491,
+            "right": 1868,
+            "bottom": 1971,
+            "width": 1316,
+            "height": 480
+          },
+          "text": "Awanis",
+          "field": "bride_display",
+          "typeToolTransform": [
+            6.946294264724462,
+            0,
+            -8.171638168553361e-16,
+            6.946294264724458,
+            1220.8661633466027,
+            1791.7126760909969
+          ],
+          "style": {
+            "fontPostScript": "AmalfiCoast",
+            "fontSizePt": 8.319420000000001,
+            "fontSizePxAtCanvasResolution": 34.66425,
+            "fillColorRaw": "{'Type': 2, 'Values': [1.0, 0.50201, 0.7294, 0.8353, 0.70981]}",
+            "colorHexSrgb": "#3A1F0F",
+            "trackingThousandthsEm": 0,
+            "letterSpacingPxAtCanvasFontSize": 0,
+            "leadingAuto": true,
+            "leadingPxRaw": 241.20001,
+            "paragraphAlignmentRaw": 2,
+            "paragraphAlignment": "center",
+            "textType": "TextType.POINT",
+            "fontTransformScale": 6.94629426,
+            "fontSizePtEffective": 57.78913943,
+            "fontSizePxEffective": 240.78808097,
+            "fontSizeCqw": 9.70919681,
+            "leadingPt": 57.888002
+          },
+          "bboxPercent": {
+            "left": 22.258065,
+            "top": 42.502851,
+            "right": 75.322581,
+            "bottom": 56.185861,
+            "width": 53.064516,
+            "height": 13.68301
+          },
+          "typeToolAnchorPercent": {
+            "x": 49.228474,
+            "y": 51.075048
+          }
+        },
+        {
+          "name": "singkatanlelaki",
+          "depth": 0,
+          "kind": "type",
+          "visible": true,
+          "bbox": {
+            "left": 745,
+            "top": 580,
+            "right": 1785,
+            "bottom": 1096,
+            "width": 1040,
+            "height": 516
+          },
+          "text": "Syafiq",
+          "field": "groom_display",
+          "typeToolTransform": [
+            6.946294264724462,
+            0,
+            -8.171638168553361e-16,
+            6.946294264724458,
+            1272.4637011144584,
+            901.9707766605543
+          ],
+          "style": {
+            "fontPostScript": "AmalfiCoast",
+            "fontSizePt": 8.319420000000001,
+            "fontSizePxAtCanvasResolution": 34.66425,
+            "fillColorRaw": "{'Type': 2, 'Values': [1.0, 0.50201, 0.7294, 0.8353, 0.70981]}",
+            "colorHexSrgb": "#3A1F0F",
+            "trackingThousandthsEm": 0,
+            "letterSpacingPxAtCanvasFontSize": 0,
+            "leadingAuto": true,
+            "leadingPxRaw": 241.20001,
+            "paragraphAlignmentRaw": 2,
+            "paragraphAlignment": "center",
+            "textType": "TextType.POINT",
+            "fontTransformScale": 6.94629426,
+            "fontSizePtEffective": 57.78913943,
+            "fontSizePxEffective": 240.78808097,
+            "fontSizeCqw": 9.70919681,
+            "leadingPt": 57.888002
+          },
+          "bboxPercent": {
+            "left": 30.040323,
+            "top": 16.533637,
+            "right": 71.975806,
+            "bottom": 31.242873,
+            "width": 41.935484,
+            "height": 14.709236
+          },
+          "typeToolAnchorPercent": {
+            "x": 51.30902,
+            "y": 25.711824
+          }
+        }
+      ]
+    },
+    {
+      "file": "ARROW KIRI.psd",
+      "canvas": {
+        "width": 2480,
+        "height": 3508
+      },
+      "resolutionDpi": 300,
+      "colorMode": "ColorMode.CMYK",
+      "layers": [
+        {
+          "name": "Shape",
+          "depth": 0,
+          "kind": "pixel",
+          "visible": true,
+          "bbox": {
+            "left": 0,
+            "top": 0,
+            "right": 2480,
+            "bottom": 3508,
+            "width": 2480,
+            "height": 3508
+          },
+          "bboxPercent": {
+            "left": 0.0,
+            "top": 0.0,
+            "right": 100.0,
+            "bottom": 100.0,
+            "width": 100.0,
+            "height": 100.0
+          }
+        },
+        {
+          "name": "FIX",
+          "depth": 0,
+          "kind": "group",
+          "visible": true,
+          "bbox": {
+            "left": 0,
+            "top": 1092,
+            "right": 2480,
+            "bottom": 3508,
+            "width": 2480,
+            "height": 2416
+          },
+          "children": [
+            {
+              "name": "&",
+              "depth": 1,
+              "kind": "type",
+              "visible": true,
+              "bbox": {
+                "left": 1133,
+                "top": 1092,
+                "right": 1334,
+                "bottom": 1565,
+                "width": 201,
+                "height": 473
+              },
+              "text": "&",
+              "field": null,
+              "typeToolTransform": [
+                7.529279213149015,
+                0,
+                -8.857463138628566e-16,
+                7.529279213149016,
+                1238.7812813841717,
+                1534.9806985635435
+              ],
+              "style": {
+                "fontPostScript": "MidnightSignature",
+                "fontSizePt": 12.207921599999999,
+                "fontSizePxAtCanvasResolution": 50.86634,
+                "fillColorRaw": "{'Type': 2, 'Values': [1.0, 0.18039, 0.2706, 0.36859, 0.0]}",
+                "colorHexSrgb": "#D1B69E",
+                "trackingThousandthsEm": 0,
+                "letterSpacingPxAtCanvasFontSize": 0,
+                "leadingAuto": true,
+                "leadingPxRaw": 241.20001,
+                "paragraphAlignmentRaw": 2,
+                "paragraphAlignment": "center",
+                "textType": "TextType.POINT",
+                "fontTransformScale": 7.52927921,
+                "fontSizePtEffective": 91.91685034,
+                "fontSizePxEffective": 382.98687641,
+                "fontSizeCqw": 15.44301921,
+                "leadingPt": 57.888002
+              },
+              "bboxPercent": {
+                "left": 45.685484,
+                "top": 31.128848,
+                "right": 53.790323,
+                "bottom": 44.612315,
+                "width": 8.104839,
+                "height": 13.483466
+              },
+              "typeToolAnchorPercent": {
+                "x": 49.950858,
+                "y": 43.756576
+              }
+            },
+            {
+              "name": "Calendar Icon",
+              "depth": 1,
+              "kind": "pixel",
+              "visible": true,
+              "bbox": {
+                "left": 1121,
+                "top": 1971,
+                "right": 1330,
+                "bottom": 2178,
+                "width": 209,
+                "height": 207
+              },
+              "bboxPercent": {
+                "left": 45.201613,
+                "top": 56.185861,
+                "right": 53.629032,
+                "bottom": 62.086659,
+                "width": 8.427419,
+                "height": 5.900798
+              }
+            },
+            {
+              "name": "Shape 1",
+              "depth": 1,
+              "kind": "shape",
+              "visible": true,
+              "bbox": {
+                "left": 490,
+                "top": 2593,
+                "right": 1990,
+                "bottom": 3269,
+                "width": 1500,
+                "height": 676
+              },
+              "bboxPercent": {
+                "left": 19.758065,
+                "top": 73.916762,
+                "right": 80.241935,
+                "bottom": 93.187001,
+                "width": 60.483871,
+                "height": 19.270239
+              }
+            },
+            {
+              "name": "SIGNATURE ARROW",
+              "depth": 1,
+              "kind": "smartobject",
+              "visible": true,
+              "bbox": {
+                "left": 0,
+                "top": 3326,
+                "right": 2480,
+                "bottom": 3508,
+                "width": 2480,
+                "height": 182
+              },
+              "bboxPercent": {
+                "left": 0.0,
+                "top": 94.811859,
+                "right": 100.0,
+                "bottom": 100.0,
+                "width": 100.0,
+                "height": 5.188141
+              }
+            }
+          ],
+          "bboxPercent": {
+            "left": 0.0,
+            "top": 31.128848,
+            "right": 100.0,
+            "bottom": 100.0,
+            "width": 100.0,
+            "height": 68.871152
+          }
+        },
+        {
+          "name": "tajukmajlis",
+          "depth": 0,
+          "kind": "type",
+          "visible": true,
+          "bbox": {
+            "left": 793,
+            "top": 286,
+            "right": 1671,
+            "bottom": 431,
+            "width": 878,
+            "height": 145
+          },
+          "text": "Walimatul Urus",
+          "field": "card_title_malay",
+          "typeToolTransform": [
+            2.568531891235361,
+            0,
+            0,
+            2.5685318912353603,
+            1233.5106011622347,
+            429.5840578398166
+          ],
+          "style": {
+            "fontPostScript": "AgencyFB-Reg",
+            "fontSizePt": 17.5402992,
+            "fontSizePxAtCanvasResolution": 73.08458,
+            "fillColorRaw": "{'Type': 2, 'Values': [1.0, 0.50269, 0.72769, 0.8334, 0.7117]}",
+            "colorHexSrgb": "#3A1F0F",
+            "trackingThousandthsEm": 0,
+            "letterSpacingPxAtCanvasFontSize": 0,
+            "leadingAuto": false,
+            "leadingPxRaw": 99.08286,
+            "paragraphAlignmentRaw": 2,
+            "paragraphAlignment": "center",
+            "textType": "TextType.POINT",
+            "fontTransformScale": 2.56853189,
+            "fontSizePtEffective": 45.05281788,
+            "fontSizePxEffective": 187.72007449,
+            "fontSizeCqw": 7.56935784,
+            "leadingPt": 23.779886
+          },
+          "bboxPercent": {
+            "left": 31.975806,
+            "top": 8.152794,
+            "right": 67.379032,
+            "bottom": 12.286203,
+            "width": 35.403226,
+            "height": 4.133409
+          },
+          "typeToolAnchorPercent": {
+            "x": 49.738331,
+            "y": 12.24584
+          }
+        },
+        {
+          "name": "tarikh",
+          "depth": 0,
+          "kind": "type",
+          "visible": true,
+          "bbox": {
+            "left": 702,
+            "top": 2333,
+            "right": 1768,
+            "bottom": 2410,
+            "width": 1066,
+            "height": 77
+          },
+          "text": "16 SEPTEMBER 2026",
+          "field": "event_date",
+          "typeToolTransform": [
+            6.739072005937726,
+            0,
+            0,
+            6.739072005937726,
+            1236.8505461389393,
+            2407.503854775827
+          ],
+          "style": {
+            "fontPostScript": "Montserrat-Medium",
+            "fontSizePt": 3.6975192,
+            "fontSizePxAtCanvasResolution": 15.40633,
+            "fillColorRaw": "{'Type': 2, 'Values': [1.0, 0.50201, 0.7294, 0.8353, 0.70981]}",
+            "colorHexSrgb": "#3A1F0F",
+            "trackingThousandthsEm": 0,
+            "letterSpacingPxAtCanvasFontSize": 0,
+            "leadingAuto": false,
+            "leadingPxRaw": 86.89173,
+            "paragraphAlignmentRaw": 2,
+            "paragraphAlignment": "center",
+            "textType": "TextType.POINT",
+            "fontTransformScale": 6.73907201,
+            "fontSizePtEffective": 24.91784813,
+            "fontSizePxEffective": 103.82436722,
+            "fontSizeCqw": 4.18646642,
+            "leadingPt": 20.854015
+          },
+          "bboxPercent": {
+            "left": 28.306452,
+            "top": 66.505131,
+            "right": 71.290323,
+            "bottom": 68.700114,
+            "width": 42.983871,
+            "height": 2.194983
+          },
+          "typeToolAnchorPercent": {
+            "x": 49.873006,
+            "y": 68.628958
+          }
+        },
+        {
+          "name": "hari",
+          "depth": 0,
+          "kind": "type",
+          "visible": true,
+          "bbox": {
+            "left": 1046,
+            "top": 2218,
+            "right": 1391,
+            "bottom": 2293,
+            "width": 345,
+            "height": 75
+          },
+          "text": "SABTU",
+          "field": "day_name",
+          "typeToolTransform": [
+            6.739072005937726,
+            0,
+            0,
+            6.739072005937726,
+            1221.7335668852888,
+            2292.258767400471
+          ],
+          "style": {
+            "fontPostScript": "MontserratRoman-Medium",
+            "fontSizePt": 3.6975192,
+            "fontSizePxAtCanvasResolution": 15.40633,
+            "fillColorRaw": "{'Type': 2, 'Values': [1.0, 0.50201, 0.7294, 0.8353, 0.70981]}",
+            "colorHexSrgb": "#3A1F0F",
+            "trackingThousandthsEm": 0,
+            "letterSpacingPxAtCanvasFontSize": 0,
+            "leadingAuto": false,
+            "leadingPxRaw": 86.89173,
+            "paragraphAlignmentRaw": 2,
+            "paragraphAlignment": "center",
+            "textType": "TextType.POINT",
+            "fontTransformScale": 6.73907201,
+            "fontSizePtEffective": 24.91784813,
+            "fontSizePxEffective": 103.82436722,
+            "fontSizeCqw": 4.18646642,
+            "leadingPt": 20.854015
+          },
+          "bboxPercent": {
+            "left": 42.177419,
+            "top": 63.22691,
+            "right": 56.08871,
+            "bottom": 65.36488,
+            "width": 13.91129,
+            "height": 2.13797
+          },
+          "typeToolAnchorPercent": {
+            "x": 49.26345,
+            "y": 65.34375
+          }
+        },
+        {
+          "name": "singkatanperempuan",
+          "depth": 0,
+          "kind": "type",
+          "visible": true,
+          "bbox": {
+            "left": 443,
+            "top": 1466,
+            "right": 1947,
+            "bottom": 1946,
+            "width": 1504,
+            "height": 480
+          },
+          "text": "Aawanis",
+          "field": "bride_display",
+          "typeToolTransform": [
+            6.946294264724462,
+            0,
+            -8.171638168553361e-16,
+            6.946294264724458,
+            1205.8661633466027,
+            1766.7126760909969
+          ],
+          "style": {
+            "fontPostScript": "AmalfiCoast",
+            "fontSizePt": 8.319420000000001,
+            "fontSizePxAtCanvasResolution": 34.66425,
+            "fillColorRaw": "{'Type': 2, 'Values': [1.0, 0.50201, 0.7294, 0.8353, 0.70981]}",
+            "colorHexSrgb": "#3A1F0F",
+            "trackingThousandthsEm": 0,
+            "letterSpacingPxAtCanvasFontSize": 0,
+            "leadingAuto": true,
+            "leadingPxRaw": 241.20001,
+            "paragraphAlignmentRaw": 2,
+            "paragraphAlignment": "center",
+            "textType": "TextType.POINT",
+            "fontTransformScale": 6.94629426,
+            "fontSizePtEffective": 57.78913943,
+            "fontSizePxEffective": 240.78808097,
+            "fontSizeCqw": 9.70919681,
+            "leadingPt": 57.888002
+          },
+          "bboxPercent": {
+            "left": 17.862903,
+            "top": 41.790194,
+            "right": 78.508065,
+            "bottom": 55.473204,
+            "width": 60.645161,
+            "height": 13.68301
+          },
+          "typeToolAnchorPercent": {
+            "x": 48.623636,
+            "y": 50.362391
+          }
+        },
+        {
+          "name": "singkatanlelaki",
+          "depth": 0,
+          "kind": "type",
+          "visible": true,
+          "bbox": {
+            "left": 751,
+            "top": 607,
+            "right": 1791,
+            "bottom": 1123,
+            "width": 1040,
+            "height": 516
+          },
+          "text": "Syafiq",
+          "field": "groom_display",
+          "typeToolTransform": [
+            6.946294264724462,
+            0,
+            -8.171638168553361e-16,
+            6.946294264724458,
+            1278.4637011144584,
+            928.9707766605543
+          ],
+          "style": {
+            "fontPostScript": "AmalfiCoast",
+            "fontSizePt": 8.319420000000001,
+            "fontSizePxAtCanvasResolution": 34.66425,
+            "fillColorRaw": "{'Type': 2, 'Values': [1.0, 0.50201, 0.7294, 0.8353, 0.70981]}",
+            "colorHexSrgb": "#3A1F0F",
+            "trackingThousandthsEm": 0,
+            "letterSpacingPxAtCanvasFontSize": 0,
+            "leadingAuto": true,
+            "leadingPxRaw": 241.20001,
+            "paragraphAlignmentRaw": 2,
+            "paragraphAlignment": "center",
+            "textType": "TextType.POINT",
+            "fontTransformScale": 6.94629426,
+            "fontSizePtEffective": 57.78913943,
+            "fontSizePxEffective": 240.78808097,
+            "fontSizeCqw": 9.70919681,
+            "leadingPt": 57.888002
+          },
+          "bboxPercent": {
+            "left": 30.282258,
+            "top": 17.303307,
+            "right": 72.217742,
+            "bottom": 32.012543,
+            "width": 41.935484,
+            "height": 14.709236
+          },
+          "typeToolAnchorPercent": {
+            "x": 51.550956,
+            "y": 26.481493
+          }
+        }
+      ]
+    },
+    {
+      "file": "BANNER.psd",
+      "canvas": {
+        "width": 5400,
+        "height": 2700
+      },
+      "resolutionDpi": 300,
+      "colorMode": "ColorMode.CMYK",
+      "layers": [
+        {
+          "name": "Shape",
+          "depth": 0,
+          "kind": "pixel",
+          "visible": true,
+          "bbox": {
+            "left": 0,
+            "top": 0,
+            "right": 5400,
+            "bottom": 2700,
+            "width": 5400,
+            "height": 2700
+          },
+          "bboxPercent": {
+            "left": 0.0,
+            "top": 0.0,
+            "right": 100.0,
+            "bottom": 100.0,
+            "width": 100.0,
+            "height": 100.0
+          }
+        },
+        {
+          "name": "FIX",
+          "depth": 0,
+          "kind": "group",
+          "visible": true,
+          "bbox": {
+            "left": 991,
+            "top": 239,
+            "right": 4410,
+            "bottom": 2464,
+            "width": 3419,
+            "height": 2225
+          },
+          "children": [
+            {
+              "name": "Selamat Datang",
+              "depth": 1,
+              "kind": "type",
+              "visible": true,
+              "bbox": {
+                "left": 1750,
+                "top": 239,
+                "right": 3638,
+                "bottom": 613,
+                "width": 1888,
+                "height": 374
+              },
+              "text": "Selamat Datang",
+              "field": null,
+              "typeToolTransform": [
+                1.2835863523355444,
+                0,
+                0,
+                1.2835863523355437,
+                2682.3851372844692,
+                507.81959184400955
+              ],
+              "style": {
+                "fontPostScript": "GreatVibes-Regular",
+                "fontSizePt": 61.2589752,
+                "fontSizePxAtCanvasResolution": 255.24573,
+                "fillColorRaw": "{'Type': 2, 'Values': [1.0, 0.50201, 0.7294, 0.8353, 0.70981]}",
+                "colorHexSrgb": "#3A1F0F",
+                "trackingThousandthsEm": 0,
+                "letterSpacingPxAtCanvasFontSize": 0,
+                "leadingAuto": false,
+                "leadingPxRaw": 174.03119,
+                "paragraphAlignmentRaw": 2,
+                "paragraphAlignment": "center",
+                "textType": "TextType.POINT",
+                "fontTransformScale": 1.28358635,
+                "fontSizePtEffective": 78.63118452,
+                "fontSizePxEffective": 327.62993552,
+                "fontSizeCqw": 6.06722103,
+                "leadingPt": 41.767486
+              },
+              "bboxPercent": {
+                "left": 32.407407,
+                "top": 8.851852,
+                "right": 67.37037,
+                "bottom": 22.703704,
+                "width": 34.962963,
+                "height": 13.851852
+              },
+              "typeToolAnchorPercent": {
+                "x": 49.673799,
+                "y": 18.808133
+              }
+            },
+            {
+              "name": "Ke Majlis Perkahwinan",
+              "depth": 1,
+              "kind": "type",
+              "visible": true,
+              "bbox": {
+                "left": 1750,
+                "top": 562,
+                "right": 3607,
+                "bottom": 637,
+                "width": 1857,
+                "height": 75
+              },
+              "text": "Ke Majlis Perkahwinan",
+              "field": null,
+              "typeToolTransform": [
+                1.2295014098125185,
+                0,
+                0,
+                1.2295014098125183,
+                2669.5613669440763,
+                634.1144065185263
+              ],
+              "style": {
+                "fontPostScript": "TimesNewRomanPSMT",
+                "fontSizePt": 20.1876168,
+                "fontSizePxAtCanvasResolution": 84.11507,
+                "fillColorRaw": "{'Type': 2, 'Values': [1.0, 0.18039, 0.2706, 0.36859, 0.0]}",
+                "colorHexSrgb": "#D1B69E",
+                "trackingThousandthsEm": 200,
+                "letterSpacingPxAtCanvasFontSize": 16.823014,
+                "leadingAuto": false,
+                "leadingPxRaw": 104.41871,
+                "paragraphAlignmentRaw": 2,
+                "paragraphAlignment": "center",
+                "textType": "TextType.POINT",
+                "fontTransformScale": 1.22950141,
+                "fontSizePtEffective": 24.82070332,
+                "fontSizePxEffective": 103.41959715,
+                "fontSizeCqw": 1.91517773,
+                "leadingPt": 25.06049
+              },
+              "bboxPercent": {
+                "left": 32.407407,
+                "top": 20.814815,
+                "right": 66.796296,
+                "bottom": 23.592593,
+                "width": 34.388889,
+                "height": 2.777778
+              },
+              "typeToolAnchorPercent": {
+                "x": 49.436322,
+                "y": 23.485719
+              }
+            },
+            {
+              "name": "&",
+              "depth": 1,
+              "kind": "type",
+              "visible": true,
+              "bbox": {
+                "left": 2620,
+                "top": 1148,
+                "right": 2773,
+                "bottom": 1504,
+                "width": 153,
+                "height": 356
+              },
+              "text": "&",
+              "field": null,
+              "typeToolTransform": [
+                2.3451985914589404,
+                0,
+                0,
+                2.345198591458942,
+                2700.835130380108,
+                1480.45238877683
+              ],
+              "style": {
+                "fontPostScript": "MidnightSignature",
+                "fontSizePt": 29.264047199999997,
+                "fontSizePxAtCanvasResolution": 121.93353,
+                "fillColorRaw": "{'Type': 2, 'Values': [1.0, 0.25491, 0.36469, 0.49411, 0.00781]}",
+                "colorHexSrgb": "#C09F84",
+                "trackingThousandthsEm": 0,
+                "letterSpacingPxAtCanvasFontSize": 0,
+                "leadingAuto": true,
+                "leadingPxRaw": 241.20001,
+                "paragraphAlignmentRaw": 2,
+                "paragraphAlignment": "center",
+                "textType": "TextType.POINT",
+                "fontTransformScale": 2.34519859,
+                "fontSizePtEffective": 68.63000227,
+                "fontSizePxEffective": 285.95834281,
+                "fontSizeCqw": 5.29552487,
+                "leadingPt": 57.888002
+              },
+              "bboxPercent": {
+                "left": 48.518519,
+                "top": 42.518519,
+                "right": 51.351852,
+                "bottom": 55.703704,
+                "width": 2.833333,
+                "height": 13.185185
+              },
+              "typeToolAnchorPercent": {
+                "x": 50.015465,
+                "y": 54.83157
+              }
+            },
+            {
+              "name": "Calendar Icon",
+              "depth": 1,
+              "kind": "pixel",
+              "visible": true,
+              "bbox": {
+                "left": 2612,
+                "top": 1754,
+                "right": 2789,
+                "bottom": 1931,
+                "width": 177,
+                "height": 177
+              },
+              "bboxPercent": {
+                "left": 48.37037,
+                "top": 64.962963,
+                "right": 51.648148,
+                "bottom": 71.518519,
+                "width": 3.277778,
+                "height": 6.555556
+              }
+            },
+            {
+              "name": "“ Semoga Allah Memberkati Pasangan Ini  & Menghimpunkan Mereka ",
+              "depth": 1,
+              "kind": "type",
+              "visible": true,
+              "bbox": {
+                "left": 991,
+                "top": 2375,
+                "right": 4410,
+                "bottom": 2464,
+                "width": 3419,
+                "height": 89
+              },
+              "text": "“ Semoga Allah Memberkati Pasangan Ini  & Menghimpunkan Mereka Berdua Dalam Kebaikan..”",
+              "field": null,
+              "typeToolTransform": [
+                2.013419232994397,
+                0,
+                2.1925279381307327e-15,
+                2.0228580105951433,
+                2678.9316132211025,
+                2438.285983350556
+              ],
+              "style": {
+                "fontPostScript": "MonotypeCorsiva",
+                "fontSizePt": 10.8757032,
+                "fontSizePxAtCanvasResolution": 45.31543,
+                "fillColorRaw": "{'Type': 2, 'Values': [1.0, 0.50201, 0.7294, 0.8353, 0.70981]}",
+                "colorHexSrgb": "#3A1F0F",
+                "trackingThousandthsEm": 0,
+                "letterSpacingPxAtCanvasFontSize": 0,
+                "leadingAuto": false,
+                "leadingPxRaw": 49.43501,
+                "paragraphAlignmentRaw": 2,
+                "paragraphAlignment": "center",
+                "textType": "TextType.POINT",
+                "fontTransformScale": 2.0181331,
+                "fontSizePtEffective": 21.94861665,
+                "fontSizePxEffective": 91.45256939,
+                "fontSizeCqw": 1.6935661,
+                "leadingPt": 11.864402
+              },
+              "bboxPercent": {
+                "left": 18.351852,
+                "top": 87.962963,
+                "right": 81.666667,
+                "bottom": 91.259259,
+                "width": 63.314815,
+                "height": 3.296296
+              },
+              "typeToolAnchorPercent": {
+                "x": 49.609845,
+                "y": 90.306888
+              }
+            }
+          ],
+          "bboxPercent": {
+            "left": 18.351852,
+            "top": 8.851852,
+            "right": 81.666667,
+            "bottom": 91.259259,
+            "width": 63.314815,
+            "height": 82.407407
+          }
+        },
+        {
+          "name": "TEMPLATE TAK BERUBAH",
+          "depth": 0,
+          "kind": "group",
+          "visible": true,
+          "bbox": {
+            "left": 0,
+            "top": 2479,
+            "right": 722,
+            "bottom": 2615,
+            "width": 722,
+            "height": 136
+          },
+          "children": [
+            {
+              "name": "SIGNATURE BANNER",
+              "depth": 1,
+              "kind": "smartobject",
+              "visible": true,
+              "bbox": {
+                "left": 0,
+                "top": 2479,
+                "right": 722,
+                "bottom": 2615,
+                "width": 722,
+                "height": 136
+              },
+              "bboxPercent": {
+                "left": 0.0,
+                "top": 91.814815,
+                "right": 13.37037,
+                "bottom": 96.851852,
+                "width": 13.37037,
+                "height": 5.037037
+              }
+            }
+          ],
+          "bboxPercent": {
+            "left": 0.0,
+            "top": 91.814815,
+            "right": 13.37037,
+            "bottom": 96.851852,
+            "width": 13.37037,
+            "height": 5.037037
+          }
+        },
+        {
+          "name": "tarikh",
+          "depth": 0,
+          "kind": "type",
+          "visible": true,
+          "bbox": {
+            "left": 2089,
+            "top": 2124,
+            "right": 3286,
+            "bottom": 2210,
+            "width": 1197,
+            "height": 86
+          },
+          "text": "16 SEPTEMBER 2026",
+          "field": "event_date",
+          "typeToolTransform": [
+            2.163612088796197,
+            0,
+            0,
+            2.163612088796197,
+            2688.848863033851,
+            2207.5877798360016
+          ],
+          "style": {
+            "fontPostScript": "Montserrat-Medium",
+            "fontSizePt": 12.9413208,
+            "fontSizePxAtCanvasResolution": 53.92217,
+            "fillColorRaw": "{'Type': 2, 'Values': [1.0, 0.50201, 0.7294, 0.8353, 0.70981]}",
+            "colorHexSrgb": "#3A1F0F",
+            "trackingThousandthsEm": 0,
+            "letterSpacingPxAtCanvasFontSize": 0,
+            "leadingAuto": false,
+            "leadingPxRaw": 86.89173,
+            "paragraphAlignmentRaw": 2,
+            "paragraphAlignment": "center",
+            "textType": "TextType.POINT",
+            "fontTransformScale": 2.16361209,
+            "fontSizePtEffective": 27.99999813,
+            "fontSizePxEffective": 116.66665887,
+            "fontSizeCqw": 2.16049368,
+            "leadingPt": 20.854015
+          },
+          "bboxPercent": {
+            "left": 38.685185,
+            "top": 78.666667,
+            "right": 60.851852,
+            "bottom": 81.851852,
+            "width": 22.166667,
+            "height": 3.185185
+          },
+          "typeToolAnchorPercent": {
+            "x": 49.793497,
+            "y": 81.76251
+          }
+        },
+        {
+          "name": "hari",
+          "depth": 0,
+          "kind": "type",
+          "visible": true,
+          "bbox": {
+            "left": 2491,
+            "top": 2014,
+            "right": 2880,
+            "bottom": 2098,
+            "width": 389,
+            "height": 84
+          },
+          "text": "SABTU",
+          "field": "day_name",
+          "typeToolTransform": [
+            2.163612088796197,
+            0,
+            0,
+            2.163612088796197,
+            2688.9954827716338,
+            2096.5877798360016
+          ],
+          "style": {
+            "fontPostScript": "MontserratRoman-Medium",
+            "fontSizePt": 12.9413208,
+            "fontSizePxAtCanvasResolution": 53.92217,
+            "fillColorRaw": "{'Type': 2, 'Values': [1.0, 0.50201, 0.7294, 0.8353, 0.70981]}",
+            "colorHexSrgb": "#3A1F0F",
+            "trackingThousandthsEm": 0,
+            "letterSpacingPxAtCanvasFontSize": 0,
+            "leadingAuto": false,
+            "leadingPxRaw": 86.89173,
+            "paragraphAlignmentRaw": 2,
+            "paragraphAlignment": "center",
+            "textType": "TextType.POINT",
+            "fontTransformScale": 2.16361209,
+            "fontSizePtEffective": 27.99999813,
+            "fontSizePxEffective": 116.66665887,
+            "fontSizeCqw": 2.16049368,
+            "leadingPt": 20.854015
+          },
+          "bboxPercent": {
+            "left": 46.12963,
+            "top": 74.592593,
+            "right": 53.333333,
+            "bottom": 77.703704,
+            "width": 7.203704,
+            "height": 3.111111
+          },
+          "typeToolAnchorPercent": {
+            "x": 49.796213,
+            "y": 77.651399
+          }
+        },
+        {
+          "name": "singkatanperempuan",
+          "depth": 0,
+          "kind": "type",
+          "visible": true,
+          "bbox": {
+            "left": 2854,
+            "top": 1039,
+            "right": 4363,
+            "bottom": 1522,
+            "width": 1509,
+            "height": 483
+          },
+          "text": "Aawanis",
+          "field": "bride_display",
+          "typeToolTransform": [
+            2.163612088796197,
+            0,
+            0,
+            2.163612088796197,
+            2885.664863715625,
+            1341.6477600001676
+          ],
+          "style": {
+            "fontPostScript": "AmalfiCoast",
+            "fontSizePt": 26.8070232,
+            "fontSizePxAtCanvasResolution": 111.69593,
+            "fillColorRaw": "{'Type': 2, 'Values': [1.0, 0.50201, 0.7294, 0.8353, 0.70981]}",
+            "colorHexSrgb": "#3A1F0F",
+            "trackingThousandthsEm": 0,
+            "letterSpacingPxAtCanvasFontSize": 0,
+            "leadingAuto": true,
+            "leadingPxRaw": 241.20001,
+            "paragraphAlignmentRaw": 0,
+            "paragraphAlignment": "left",
+            "textType": "TextType.POINT",
+            "fontTransformScale": 2.16361209,
+            "fontSizePtEffective": 57.99999946,
+            "fontSizePxEffective": 241.66666442,
+            "fontSizeCqw": 4.4753086,
+            "leadingPt": 57.888002
+          },
+          "bboxPercent": {
+            "left": 52.851852,
+            "top": 38.481481,
+            "right": 80.796296,
+            "bottom": 56.37037,
+            "width": 27.944444,
+            "height": 17.888889
+          },
+          "typeToolAnchorPercent": {
+            "x": 53.438238,
+            "y": 49.690658
+          }
+        },
+        {
+          "name": "singkatanlelaki",
+          "depth": 0,
+          "kind": "type",
+          "visible": true,
+          "bbox": {
+            "left": 1413,
+            "top": 1003,
+            "right": 2456,
+            "bottom": 1522,
+            "width": 1043,
+            "height": 519
+          },
+          "text": "Syafiq",
+          "field": "groom_display",
+          "typeToolTransform": [
+            2.163612088796197,
+            0,
+            0,
+            2.163612088796197,
+            2474.719846117294,
+            1326.579790596113
+          ],
+          "style": {
+            "fontPostScript": "AmalfiCoast",
+            "fontSizePt": 26.8070232,
+            "fontSizePxAtCanvasResolution": 111.69593,
+            "fillColorRaw": "{'Type': 2, 'Values': [1.0, 0.50201, 0.7294, 0.8353, 0.70981]}",
+            "colorHexSrgb": "#3A1F0F",
+            "trackingThousandthsEm": 0,
+            "letterSpacingPxAtCanvasFontSize": 0,
+            "leadingAuto": true,
+            "leadingPxRaw": 241.20001,
+            "paragraphAlignmentRaw": 1,
+            "paragraphAlignment": "right",
+            "textType": "TextType.POINT",
+            "fontTransformScale": 2.16361209,
+            "fontSizePtEffective": 57.99999946,
+            "fontSizePxEffective": 241.66666442,
+            "fontSizeCqw": 4.4753086,
+            "leadingPt": 57.888002
+          },
+          "bboxPercent": {
+            "left": 26.166667,
+            "top": 37.148148,
+            "right": 45.481481,
+            "bottom": 56.37037,
+            "width": 19.314815,
+            "height": 19.222222
+          },
+          "typeToolAnchorPercent": {
+            "x": 45.828145,
+            "y": 49.132585
+          }
+        }
+      ]
+    },
+    {
+      "file": "BANTING.psd",
+      "canvas": {
+        "width": 1200,
+        "height": 2400
+      },
+      "resolutionDpi": 300,
+      "colorMode": "ColorMode.CMYK",
+      "layers": [
+        {
+          "name": "Shape",
+          "depth": 0,
+          "kind": "pixel",
+          "visible": true,
+          "bbox": {
+            "left": 0,
+            "top": 0,
+            "right": 1200,
+            "bottom": 2342,
+            "width": 1200,
+            "height": 2342
+          },
+          "bboxPercent": {
+            "left": 0.0,
+            "top": 0.0,
+            "right": 100.0,
+            "bottom": 97.583333,
+            "width": 100.0,
+            "height": 97.583333
+          }
+        },
+        {
+          "name": "FIX",
+          "depth": 0,
+          "kind": "group",
+          "visible": true,
+          "bbox": {
+            "left": -14,
+            "top": 909,
+            "right": 1224,
+            "bottom": 2414,
+            "width": 1238,
+            "height": 1505
+          },
+          "children": [
+            {
+              "name": "&",
+              "depth": 1,
+              "kind": "type",
+              "visible": true,
+              "bbox": {
+                "left": 551,
+                "top": 909,
+                "right": 649,
+                "bottom": 1138,
+                "width": 98,
+                "height": 229
+              },
+              "text": "&",
+              "field": null,
+              "typeToolTransform": [
+                3.620009706408256,
+                0,
+                0,
+                3.6200097064082586,
+                602.4518415785315,
+                1122.9524840150993
+              ],
+              "style": {
+                "fontPostScript": "MidnightSignature",
+                "fontSizePt": 12.207921599999999,
+                "fontSizePxAtCanvasResolution": 50.86634,
+                "fillColorRaw": "{'Type': 2, 'Values': [1.0, 0.18039, 0.2706, 0.36859, 0.0]}",
+                "colorHexSrgb": "#D1B69E",
+                "trackingThousandthsEm": 0,
+                "letterSpacingPxAtCanvasFontSize": 0,
+                "leadingAuto": true,
+                "leadingPxRaw": 241.20001,
+                "paragraphAlignmentRaw": 2,
+                "paragraphAlignment": "center",
+                "textType": "TextType.POINT",
+                "fontTransformScale": 3.62000971,
+                "fontSizePtEffective": 44.19279469,
+                "fontSizePxEffective": 184.13664453,
+                "fontSizeCqw": 15.34472038,
+                "leadingPt": 57.888002
+              },
+              "bboxPercent": {
+                "left": 45.916667,
+                "top": 37.875,
+                "right": 54.083333,
+                "bottom": 47.416667,
+                "width": 8.166667,
+                "height": 9.541667
+              },
+              "typeToolAnchorPercent": {
+                "x": 50.20432,
+                "y": 46.789687
+              }
+            },
+            {
+              "name": "Calendar Icon",
+              "depth": 1,
+              "kind": "pixel",
+              "visible": true,
+              "bbox": {
+                "left": 550,
+                "top": 1755,
+                "right": 636,
+                "bottom": 1841,
+                "width": 86,
+                "height": 86
+              },
+              "bboxPercent": {
+                "left": 45.833333,
+                "top": 73.125,
+                "right": 53.0,
+                "bottom": 76.708333,
+                "width": 7.166667,
+                "height": 3.583333
+              }
+            },
+            {
+              "name": "SIGNATURE BANTING",
+              "depth": 1,
+              "kind": "smartobject",
+              "visible": true,
+              "bbox": {
+                "left": -14,
+                "top": 2301,
+                "right": 1224,
+                "bottom": 2414,
+                "width": 1238,
+                "height": 113
+              },
+              "bboxPercent": {
+                "left": -1.166667,
+                "top": 95.875,
+                "right": 102.0,
+                "bottom": 100.583333,
+                "width": 103.166667,
+                "height": 4.708333
+              }
+            }
+          ],
+          "bboxPercent": {
+            "left": -1.166667,
+            "top": 37.875,
+            "right": 102.0,
+            "bottom": 100.583333,
+            "width": 103.166667,
+            "height": 62.708333
+          }
+        },
+        {
+          "name": "tajukmajlis",
+          "depth": 0,
+          "kind": "type",
+          "visible": true,
+          "bbox": {
+            "left": 399,
+            "top": 286,
+            "right": 810,
+            "bottom": 353,
+            "width": 411,
+            "height": 67
+          },
+          "text": "Walimatul Urus",
+          "field": "card_title_malay",
+          "typeToolTransform": [
+            1.1972429444771624,
+            0,
+            0,
+            1.197242944477162,
+            605.1217020594295,
+            352.55600720109794
+          ],
+          "style": {
+            "fontPostScript": "AgencyFB-Reg",
+            "fontSizePt": 17.5402992,
+            "fontSizePxAtCanvasResolution": 73.08458,
+            "fillColorRaw": "{'Type': 2, 'Values': [1.0, 0.50269, 0.72769, 0.8334, 0.7117]}",
+            "colorHexSrgb": "#3A1F0F",
+            "trackingThousandthsEm": 0,
+            "letterSpacingPxAtCanvasFontSize": 0,
+            "leadingAuto": false,
+            "leadingPxRaw": 99.08286,
+            "paragraphAlignmentRaw": 2,
+            "paragraphAlignment": "center",
+            "textType": "TextType.POINT",
+            "fontTransformScale": 1.19724294,
+            "fontSizePtEffective": 20.99999946,
+            "fontSizePxEffective": 87.49999776,
+            "fontSizeCqw": 7.29166648,
+            "leadingPt": 23.779886
+          },
+          "bboxPercent": {
+            "left": 33.25,
+            "top": 11.916667,
+            "right": 67.5,
+            "bottom": 14.708333,
+            "width": 34.25,
+            "height": 2.791667
+          },
+          "typeToolAnchorPercent": {
+            "x": 50.426809,
+            "y": 14.689834
+          }
+        },
+        {
+          "name": "tarikh",
+          "depth": 0,
+          "kind": "type",
+          "visible": true,
+          "bbox": {
+            "left": 376,
+            "top": 1905,
+            "right": 818,
+            "bottom": 1937,
+            "width": 442,
+            "height": 32
+          },
+          "text": "16 SEPTEMBER 2026",
+          "field": "event_date",
+          "typeToolTransform": [
+            2.7873878142843926,
+            0,
+            0,
+            2.787387814284392,
+            597.4900119513998,
+            1935.626756300782
+          ],
+          "style": {
+            "fontPostScript": "Montserrat-Medium",
+            "fontSizePt": 3.6975192,
+            "fontSizePxAtCanvasResolution": 15.40633,
+            "fillColorRaw": "{'Type': 2, 'Values': [1.0, 0.50201, 0.7294, 0.8353, 0.70981]}",
+            "colorHexSrgb": "#3A1F0F",
+            "trackingThousandthsEm": 0,
+            "letterSpacingPxAtCanvasFontSize": 0,
+            "leadingAuto": false,
+            "leadingPxRaw": 86.89173,
+            "paragraphAlignmentRaw": 2,
+            "paragraphAlignment": "center",
+            "textType": "TextType.POINT",
+            "fontTransformScale": 2.78738781,
+            "fontSizePtEffective": 10.30641996,
+            "fontSizePxEffective": 42.9434165,
+            "fontSizeCqw": 3.57861804,
+            "leadingPt": 20.854015
+          },
+          "bboxPercent": {
+            "left": 31.333333,
+            "top": 79.375,
+            "right": 68.166667,
+            "bottom": 80.708333,
+            "width": 36.833333,
+            "height": 1.333333
+          },
+          "typeToolAnchorPercent": {
+            "x": 49.790834,
+            "y": 80.651115
+          }
+        },
+        {
+          "name": "hari",
+          "depth": 0,
+          "kind": "type",
+          "visible": true,
+          "bbox": {
+            "left": 518,
+            "top": 1857,
+            "right": 662,
+            "bottom": 1889,
+            "width": 144,
+            "height": 32
+          },
+          "text": "SABTU",
+          "field": "day_name",
+          "typeToolTransform": [
+            2.7873878142843926,
+            0,
+            0,
+            2.787387814284392,
+            591.2373878922876,
+            1887.959547533288
+          ],
+          "style": {
+            "fontPostScript": "MontserratRoman-Medium",
+            "fontSizePt": 3.6975192,
+            "fontSizePxAtCanvasResolution": 15.40633,
+            "fillColorRaw": "{'Type': 2, 'Values': [1.0, 0.50201, 0.7294, 0.8353, 0.70981]}",
+            "colorHexSrgb": "#3A1F0F",
+            "trackingThousandthsEm": 0,
+            "letterSpacingPxAtCanvasFontSize": 0,
+            "leadingAuto": false,
+            "leadingPxRaw": 86.89173,
+            "paragraphAlignmentRaw": 2,
+            "paragraphAlignment": "center",
+            "textType": "TextType.POINT",
+            "fontTransformScale": 2.78738781,
+            "fontSizePtEffective": 10.30641996,
+            "fontSizePxEffective": 42.9434165,
+            "fontSizeCqw": 3.57861804,
+            "leadingPt": 20.854015
+          },
+          "bboxPercent": {
+            "left": 43.166667,
+            "top": 77.375,
+            "right": 55.166667,
+            "bottom": 78.708333,
+            "width": 12.0,
+            "height": 1.333333
+          },
+          "typeToolAnchorPercent": {
+            "x": 49.269782,
+            "y": 78.664981
+          }
+        },
+        {
+          "name": "singkatanperempuan",
+          "depth": 0,
+          "kind": "type",
+          "visible": true,
+          "bbox": {
+            "left": 225,
+            "top": 1174,
+            "right": 950,
+            "bottom": 1405,
+            "width": 725,
+            "height": 231
+          },
+          "text": "Aawanis",
+          "field": "bride_display",
+          "typeToolTransform": [
+            3.3397157881934545,
+            0,
+            0,
+            3.3397157881934545,
+            592.8197710913776,
+            1319.017975524254
+          ],
+          "style": {
+            "fontPostScript": "AmalfiCoast",
+            "fontSizePt": 8.319420000000001,
+            "fontSizePxAtCanvasResolution": 34.66425,
+            "fillColorRaw": "{'Type': 2, 'Values': [1.0, 0.50201, 0.7294, 0.8353, 0.70981]}",
+            "colorHexSrgb": "#3A1F0F",
+            "trackingThousandthsEm": 0,
+            "letterSpacingPxAtCanvasFontSize": 0,
+            "leadingAuto": true,
+            "leadingPxRaw": 241.20001,
+            "paragraphAlignmentRaw": 2,
+            "paragraphAlignment": "center",
+            "textType": "TextType.POINT",
+            "fontTransformScale": 3.33971579,
+            "fontSizePtEffective": 27.78449832,
+            "fontSizePxEffective": 115.76874301,
+            "fontSizeCqw": 9.64739525,
+            "leadingPt": 57.888002
+          },
+          "bboxPercent": {
+            "left": 18.75,
+            "top": 48.916667,
+            "right": 79.166667,
+            "bottom": 58.541667,
+            "width": 60.416667,
+            "height": 9.625
+          },
+          "typeToolAnchorPercent": {
+            "x": 49.401648,
+            "y": 54.959082
+          }
+        },
+        {
+          "name": "singkatanlelaki",
+          "depth": 0,
+          "kind": "type",
+          "visible": true,
+          "bbox": {
+            "left": 361,
+            "top": 610,
+            "right": 860,
+            "bottom": 858,
+            "width": 499,
+            "height": 248
+          },
+          "text": "Syafiq",
+          "field": "groom_display",
+          "typeToolTransform": [
+            3.3397157881934545,
+            0,
+            0,
+            3.3397157881934545,
+            613.9918078935623,
+            765.0934604558217
+          ],
+          "style": {
+            "fontPostScript": "AmalfiCoast",
+            "fontSizePt": 8.319420000000001,
+            "fontSizePxAtCanvasResolution": 34.66425,
+            "fillColorRaw": "{'Type': 2, 'Values': [1.0, 0.50201, 0.7294, 0.8353, 0.70981]}",
+            "colorHexSrgb": "#3A1F0F",
+            "trackingThousandthsEm": 0,
+            "letterSpacingPxAtCanvasFontSize": 0,
+            "leadingAuto": true,
+            "leadingPxRaw": 241.20001,
+            "paragraphAlignmentRaw": 2,
+            "paragraphAlignment": "center",
+            "textType": "TextType.POINT",
+            "fontTransformScale": 3.33971579,
+            "fontSizePtEffective": 27.78449832,
+            "fontSizePxEffective": 115.76874301,
+            "fontSizeCqw": 9.64739525,
+            "leadingPt": 57.888002
+          },
+          "bboxPercent": {
+            "left": 30.083333,
+            "top": 25.416667,
+            "right": 71.666667,
+            "bottom": 35.75,
+            "width": 41.583333,
+            "height": 10.333333
+          },
+          "typeToolAnchorPercent": {
+            "x": 51.165984,
+            "y": 31.878894
+          }
+        }
+      ]
+    },
+    {
+      "file": "KAD BELAKANG.psd",
+      "canvas": {
+        "width": 1200,
+        "height": 1800
+      },
+      "resolutionDpi": 300,
+      "colorMode": "ColorMode.CMYK",
+      "layers": [
+        {
+          "name": "Shape",
+          "depth": 0,
+          "kind": "pixel",
+          "visible": true,
+          "bbox": {
+            "left": -230,
+            "top": -681,
+            "right": 1607,
+            "bottom": 2063,
+            "width": 1837,
+            "height": 2744
+          },
+          "bboxPercent": {
+            "left": -19.166667,
+            "top": -37.833333,
+            "right": 133.916667,
+            "bottom": 114.611111,
+            "width": 153.083333,
+            "height": 152.444444
+          }
+        },
+        {
+          "name": "FRAME",
+          "depth": 0,
+          "kind": "group",
+          "visible": true,
+          "bbox": {
+            "left": 84,
+            "top": 54,
+            "right": 1117,
+            "bottom": 1723,
+            "width": 1033,
+            "height": 1669
+          },
+          "children": [
+            {
+              "name": "Vector Smart Object",
+              "depth": 1,
+              "kind": "pixel",
+              "visible": true,
+              "bbox": {
+                "left": 84,
+                "top": 54,
+                "right": 1117,
+                "bottom": 1723,
+                "width": 1033,
+                "height": 1669
+              },
+              "bboxPercent": {
+                "left": 7.0,
+                "top": 3.0,
+                "right": 93.083333,
+                "bottom": 95.722222,
+                "width": 86.083333,
+                "height": 92.722222
+              }
+            },
+            {
+              "name": "Vector Smart Object",
+              "depth": 1,
+              "kind": "smartobject",
+              "visible": true,
+              "bbox": {
+                "left": 97,
+                "top": 69,
+                "right": 1106,
+                "bottom": 1718,
+                "width": 1009,
+                "height": 1649
+              },
+              "bboxPercent": {
+                "left": 8.083333,
+                "top": 3.833333,
+                "right": 92.166667,
+                "bottom": 95.444444,
+                "width": 84.083333,
+                "height": 91.611111
+              }
+            },
+            {
+              "name": "Rectangle 1 copy 3",
+              "depth": 1,
+              "kind": "shape",
+              "visible": true,
+              "bbox": {
+                "left": 97,
+                "top": 1527,
+                "right": 1106,
+                "bottom": 1535,
+                "width": 1009,
+                "height": 8
+              },
+              "bboxPercent": {
+                "left": 8.083333,
+                "top": 84.833333,
+                "right": 92.166667,
+                "bottom": 85.277778,
+                "width": 84.083333,
+                "height": 0.444444
+              }
+            },
+            {
+              "name": "Rectangle 1 copy 4",
+              "depth": 1,
+              "kind": "shape",
+              "visible": true,
+              "bbox": {
+                "left": 95,
+                "top": 1163,
+                "right": 1107,
+                "bottom": 1171,
+                "width": 1012,
+                "height": 8
+              },
+              "bboxPercent": {
+                "left": 7.916667,
+                "top": 64.611111,
+                "right": 92.25,
+                "bottom": 65.055556,
+                "width": 84.333333,
+                "height": 0.444444
+              }
+            },
+            {
+              "name": "Rectangle 1 copy 5",
+              "depth": 1,
+              "kind": "shape",
+              "visible": true,
+              "bbox": {
+                "left": 95,
+                "top": 841,
+                "right": 1106,
+                "bottom": 849,
+                "width": 1011,
+                "height": 8
+              },
+              "bboxPercent": {
+                "left": 7.916667,
+                "top": 46.722222,
+                "right": 92.166667,
+                "bottom": 47.166667,
+                "width": 84.25,
+                "height": 0.444444
+              }
+            },
+            {
+              "name": "Rectangle 1 copy 6",
+              "depth": 1,
+              "kind": "shape",
+              "visible": true,
+              "bbox": {
+                "left": 410,
+                "top": 841,
+                "right": 419,
+                "bottom": 1167,
+                "width": 9,
+                "height": 326
+              },
+              "bboxPercent": {
+                "left": 34.166667,
+                "top": 46.722222,
+                "right": 34.916667,
+                "bottom": 64.833333,
+                "width": 0.75,
+                "height": 18.111111
+              }
+            },
+            {
+              "name": "Rectangle 1 copy 7",
+              "depth": 1,
+              "kind": "shape",
+              "visible": true,
+              "bbox": {
+                "left": 752,
+                "top": 843,
+                "right": 761,
+                "bottom": 1169,
+                "width": 9,
+                "height": 326
+              },
+              "bboxPercent": {
+                "left": 62.666667,
+                "top": 46.833333,
+                "right": 63.416667,
+                "bottom": 64.944444,
+                "width": 0.75,
+                "height": 18.111111
+              }
+            }
+          ],
+          "bboxPercent": {
+            "left": 7.0,
+            "top": 3.0,
+            "right": 93.083333,
+            "bottom": 95.722222,
+            "width": 86.083333,
+            "height": 92.722222
+          }
+        },
+        {
+          "name": "TEMPLATE TAK UBAH",
+          "depth": 0,
+          "kind": "group",
+          "visible": true,
+          "bbox": {
+            "left": 183,
+            "top": 93,
+            "right": 1046,
+            "bottom": 1732,
+            "width": 863,
+            "height": 1639
+          },
+          "children": [
+            {
+              "name": "Group 1",
+              "depth": 1,
+              "kind": "group",
+              "visible": true,
+              "bbox": {
+                "left": 415,
+                "top": 1643,
+                "right": 785,
+                "bottom": 1732,
+                "width": 370,
+                "height": 89
+              },
+              "children": [
+                {
+                  "name": "Rounded Rectangle 2",
+                  "depth": 2,
+                  "kind": "shape",
+                  "visible": true,
+                  "bbox": {
+                    "left": 415,
+                    "top": 1643,
+                    "right": 785,
+                    "bottom": 1730,
+                    "width": 370,
+                    "height": 87
+                  },
+                  "bboxPercent": {
+                    "left": 34.583333,
+                    "top": 91.277778,
+                    "right": 65.416667,
+                    "bottom": 96.111111,
+                    "width": 30.833333,
+                    "height": 4.833333
+                  }
+                },
+                {
+                  "name": "Vector Smart Object",
+                  "depth": 2,
+                  "kind": "pixel",
+                  "visible": true,
+                  "bbox": {
+                    "left": 416,
+                    "top": 1645,
+                    "right": 782,
+                    "bottom": 1732,
+                    "width": 366,
+                    "height": 87
+                  },
+                  "bboxPercent": {
+                    "left": 34.666667,
+                    "top": 91.388889,
+                    "right": 65.166667,
+                    "bottom": 96.222222,
+                    "width": 30.5,
+                    "height": 4.833333
+                  }
+                },
+                {
+                  "name": "Layer 3",
+                  "depth": 2,
+                  "kind": "pixel",
+                  "visible": true,
+                  "bbox": {
+                    "left": 473,
+                    "top": 1679,
+                    "right": 494,
+                    "bottom": 1701,
+                    "width": 21,
+                    "height": 22
+                  },
+                  "bboxPercent": {
+                    "left": 39.416667,
+                    "top": 93.277778,
+                    "right": 41.166667,
+                    "bottom": 94.5,
+                    "width": 1.75,
+                    "height": 1.222222
+                  }
+                },
+                {
+                  "name": "Layer 4",
+                  "depth": 2,
+                  "kind": "pixel",
+                  "visible": true,
+                  "bbox": {
+                    "left": 497,
+                    "top": 1679,
+                    "right": 520,
+                    "bottom": 1701,
+                    "width": 23,
+                    "height": 22
+                  },
+                  "bboxPercent": {
+                    "left": 41.416667,
+                    "top": 93.277778,
+                    "right": 43.333333,
+                    "bottom": 94.5,
+                    "width": 1.916667,
+                    "height": 1.222222
+                  }
+                },
+                {
+                  "name": "Layer 5",
+                  "depth": 2,
+                  "kind": "pixel",
+                  "visible": true,
+                  "bbox": {
+                    "left": 523,
+                    "top": 1679,
+                    "right": 549,
+                    "bottom": 1701,
+                    "width": 26,
+                    "height": 22
+                  },
+                  "bboxPercent": {
+                    "left": 43.583333,
+                    "top": 93.277778,
+                    "right": 45.75,
+                    "bottom": 94.5,
+                    "width": 2.166667,
+                    "height": 1.222222
+                  }
+                },
+                {
+                  "name": "@kingkadkahwin",
+                  "depth": 2,
+                  "kind": "type",
+                  "visible": true,
+                  "bbox": {
+                    "left": 562,
+                    "top": 1680,
+                    "right": 731,
+                    "bottom": 1699,
+                    "width": 169,
+                    "height": 19
+                  },
+                  "text": "@kingkadkahwin",
+                  "field": null,
+                  "typeToolTransform": [
+                    0.5460904938905156,
+                    0,
+                    9.516239471578439e-18,
+                    0.5411848440676623,
+                    561.1085282132121,
+                    1694.7187712991595
+                  ],
+                  "style": {
+                    "fontPostScript": "MontserratRoman-SemiBold",
+                    "fontSizePt": 8.5718304,
+                    "fontSizePxAtCanvasResolution": 35.71596,
+                    "fillColorRaw": "{'Type': 2, 'Values': [1.0, 0.74969, 0.67859, 0.6705, 0.90051]}",
+                    "colorHexSrgb": "#040707",
+                    "trackingThousandthsEm": -30,
+                    "letterSpacingPxAtCanvasFontSize": -1.0714788,
+                    "leadingAuto": true,
+                    "leadingPxRaw": 42.85915,
+                    "paragraphAlignmentRaw": 0,
+                    "paragraphAlignment": "left",
+                    "textType": "TextType.POINT",
+                    "fontTransformScale": 0.54363214,
+                    "fontSizePtEffective": 4.65992247,
+                    "fontSizePxEffective": 19.41634361,
+                    "fontSizeCqw": 1.61802863,
+                    "leadingPt": 10.286196
+                  },
+                  "bboxPercent": {
+                    "left": 46.833333,
+                    "top": 93.333333,
+                    "right": 60.916667,
+                    "bottom": 94.388889,
+                    "width": 14.083333,
+                    "height": 1.055556
+                  },
+                  "typeToolAnchorPercent": {
+                    "x": 46.759044,
+                    "y": 94.151043
+                  }
+                }
+              ],
+              "bboxPercent": {
+                "left": 34.583333,
+                "top": 91.277778,
+                "right": 65.416667,
+                "bottom": 96.222222,
+                "width": 30.833333,
+                "height": 4.944444
+              }
+            },
+            {
+              "name": "Semoga dengan kehadiran para hadirin akan memeriahkan lagi majl",
+              "depth": 1,
+              "kind": "type",
+              "visible": true,
+              "bbox": {
+                "left": 183,
+                "top": 1554,
+                "right": 1016,
+                "bottom": 1614,
+                "width": 833,
+                "height": 60
+              },
+              "text": "Semoga dengan kehadiran para hadirin akan memeriahkan\rlagi majlis ini dan diberkati oleh-Nya..",
+              "field": null,
+              "typeToolTransform": [
+                0.971275540027642,
+                0,
+                1.702310666659458e-17,
+                0.9680974669062303,
+                600.3318782801159,
+                1575.2569070055542
+              ],
+              "style": {
+                "fontPostScript": "CenturyGothic",
+                "fontSizePt": 7.0000008,
+                "fontSizePxAtCanvasResolution": 29.16667,
+                "fillColorRaw": "{'Type': 2, 'Values': [1.0, 0.74969, 0.6792, 0.6705, 0.90149]}",
+                "colorHexSrgb": "#040707",
+                "trackingThousandthsEm": 0,
+                "letterSpacingPxAtCanvasFontSize": 0,
+                "leadingAuto": true,
+                "leadingPxRaw": 50,
+                "paragraphAlignmentRaw": 2,
+                "paragraphAlignment": "center",
+                "textType": "TextType.POINT",
+                "fontTransformScale": 0.9696852,
+                "fontSizePtEffective": 6.78779719,
+                "fontSizePxEffective": 28.28248828,
+                "fontSizeCqw": 2.35687402,
+                "leadingPt": 12.0
+              },
+              "bboxPercent": {
+                "left": 15.25,
+                "top": 86.333333,
+                "right": 84.666667,
+                "bottom": 89.666667,
+                "width": 69.416667,
+                "height": 3.333333
+              },
+              "typeToolAnchorPercent": {
+                "x": 50.027657,
+                "y": 87.514273
+              }
+            },
+            {
+              "name": "LOKASI MAJLIS PERKAHWINAN :-",
+              "depth": 1,
+              "kind": "type",
+              "visible": true,
+              "bbox": {
+                "left": 564,
+                "top": 1346,
+                "right": 977,
+                "bottom": 1365,
+                "width": 413,
+                "height": 19
+              },
+              "text": "LOKASI MAJLIS PERKAHWINAN :-",
+              "field": null,
+              "typeToolTransform": [
+                0.404229324175962,
+                0,
+                5.211537162057551e-16,
+                0.40422932417596147,
+                770.6138590338479,
+                1365.0461919144032
+              ],
+              "style": {
+                "fontPostScript": "CenturyGothic-Bold",
+                "fontSizePt": 16.0315968,
+                "fontSizePxAtCanvasResolution": 66.79832,
+                "fillColorRaw": "{'Type': 2, 'Values': [1.0, 0.75021, 0.67969, 0.6702, 0.90161]}",
+                "colorHexSrgb": "#040707",
+                "trackingThousandthsEm": 0,
+                "letterSpacingPxAtCanvasFontSize": 0,
+                "leadingAuto": false,
+                "leadingPxRaw": 61.08522,
+                "paragraphAlignmentRaw": 2,
+                "paragraphAlignment": "center",
+                "textType": "TextType.POINT",
+                "fontTransformScale": 0.40422932,
+                "fontSizePtEffective": 6.48044154,
+                "fontSizePxEffective": 27.00183975,
+                "fontSizeCqw": 2.25015331,
+                "leadingPt": 14.660453
+              },
+              "bboxPercent": {
+                "left": 47.0,
+                "top": 74.777778,
+                "right": 81.416667,
+                "bottom": 75.833333,
+                "width": 34.416667,
+                "height": 1.055556
+              },
+              "typeToolAnchorPercent": {
+                "x": 64.217822,
+                "y": 75.8359
+              }
+            },
+            {
+              "name": "MAJLIS PERKAHWINAN",
+              "depth": 1,
+              "kind": "type",
+              "visible": true,
+              "bbox": {
+                "left": 671,
+                "top": 1313,
+                "right": 867,
+                "bottom": 1326,
+                "width": 196,
+                "height": 13
+              },
+              "text": "MAJLIS PERKAHWINAN",
+              "field": null,
+              "typeToolTransform": [
+                0.43663776886580813,
+                0,
+                5.629363885069111e-16,
+                0.4366377688658085,
+                769.4478048199456,
+                1326.0174622660293
+              ],
+              "style": {
+                "fontPostScript": "CenturyGothic-Bold",
+                "fontSizePt": 10.0790616,
+                "fontSizePxAtCanvasResolution": 41.99609,
+                "fillColorRaw": "{'Type': 2, 'Values': [1.0, 0.75021, 0.67969, 0.6702, 0.90161]}",
+                "colorHexSrgb": "#040707",
+                "trackingThousandthsEm": 0,
+                "letterSpacingPxAtCanvasFontSize": 0,
+                "leadingAuto": false,
+                "leadingPxRaw": 61.08522,
+                "paragraphAlignmentRaw": 2,
+                "paragraphAlignment": "center",
+                "textType": "TextType.POINT",
+                "fontTransformScale": 0.43663777,
+                "fontSizePtEffective": 4.40089897,
+                "fontSizePxEffective": 18.33707904,
+                "fontSizeCqw": 1.52808992,
+                "leadingPt": 14.660453
+              },
+              "bboxPercent": {
+                "left": 55.916667,
+                "top": 72.944444,
+                "right": 72.25,
+                "bottom": 73.666667,
+                "width": 16.333333,
+                "height": 0.722222
+              },
+              "typeToolAnchorPercent": {
+                "x": 64.12065,
+                "y": 73.667637
+              }
+            },
+            {
+              "name": "UNTUK LOKASI",
+              "depth": 1,
+              "kind": "type",
+              "visible": true,
+              "bbox": {
+                "left": 672,
+                "top": 1286,
+                "right": 867,
+                "bottom": 1307,
+                "width": 195,
+                "height": 21
+              },
+              "text": "UNTUK LOKASI",
+              "field": null,
+              "typeToolTransform": [
+                0.7002485758315752,
+                0,
+                9.02797312655019e-16,
+                0.7002485758315737,
+                769.4979299272599,
+                1306.5270564051937
+              ],
+              "style": {
+                "fontPostScript": "CenturyGothic-Bold",
+                "fontSizePt": 10.0790616,
+                "fontSizePxAtCanvasResolution": 41.99609,
+                "fillColorRaw": "{'Type': 2, 'Values': [1.0, 0.75021, 0.67969, 0.6702, 0.90161]}",
+                "colorHexSrgb": "#040707",
+                "trackingThousandthsEm": 0,
+                "letterSpacingPxAtCanvasFontSize": 0,
+                "leadingAuto": false,
+                "leadingPxRaw": 61.08522,
+                "paragraphAlignmentRaw": 2,
+                "paragraphAlignment": "center",
+                "textType": "TextType.POINT",
+                "fontTransformScale": 0.70024858,
+                "fontSizePtEffective": 7.05784853,
+                "fontSizePxEffective": 29.40770221,
+                "fontSizeCqw": 2.45064185,
+                "leadingPt": 14.660453
+              },
+              "bboxPercent": {
+                "left": 56.0,
+                "top": 71.444444,
+                "right": 72.25,
+                "bottom": 72.611111,
+                "width": 16.25,
+                "height": 1.166667
+              },
+              "typeToolAnchorPercent": {
+                "x": 64.124827,
+                "y": 72.584836
+              }
+            },
+            {
+              "name": "QR CODE",
+              "depth": 1,
+              "kind": "type",
+              "visible": true,
+              "bbox": {
+                "left": 671,
+                "top": 1245,
+                "right": 867,
+                "bottom": 1281,
+                "width": 196,
+                "height": 36
+              },
+              "text": "QR CODE",
+              "field": null,
+              "typeToolTransform": [
+                1.0450873366236217,
+                0,
+                1.3473815892779897e-15,
+                1.0450873366236226,
+                768.8260577203613,
+                1277.966897913704
+              ],
+              "style": {
+                "fontPostScript": "CenturyGothic-Bold",
+                "fontSizePt": 10.0790616,
+                "fontSizePxAtCanvasResolution": 41.99609,
+                "fillColorRaw": "{'Type': 2, 'Values': [1.0, 0.75021, 0.67969, 0.6702, 0.90161]}",
+                "colorHexSrgb": "#040707",
+                "trackingThousandthsEm": 0,
+                "letterSpacingPxAtCanvasFontSize": 0,
+                "leadingAuto": false,
+                "leadingPxRaw": 61.08522,
+                "paragraphAlignmentRaw": 2,
+                "paragraphAlignment": "center",
+                "textType": "TextType.POINT",
+                "fontTransformScale": 1.04508734,
+                "fontSizePtEffective": 10.53349964,
+                "fontSizePxEffective": 43.88958185,
+                "fontSizeCqw": 3.65746515,
+                "leadingPt": 14.660453
+              },
+              "bboxPercent": {
+                "left": 55.916667,
+                "top": 69.166667,
+                "right": 72.25,
+                "bottom": 71.166667,
+                "width": 16.333333,
+                "height": 2.0
+              },
+              "typeToolAnchorPercent": {
+                "x": 64.068838,
+                "y": 70.998161
+              }
+            },
+            {
+              "name": "SILA SCAN",
+              "depth": 1,
+              "kind": "type",
+              "visible": true,
+              "bbox": {
+                "left": 670,
+                "top": 1212,
+                "right": 868,
+                "bottom": 1241,
+                "width": 198,
+                "height": 29
+              },
+              "text": "SILA SCAN",
+              "field": null,
+              "typeToolTransform": [
+                0.944208473000444,
+                0,
+                1.2173232498168295e-15,
+                0.944208473000447,
+                770.210129772011,
+                1241.327756327217
+              ],
+              "style": {
+                "fontPostScript": "CenturyGothic-Bold",
+                "fontSizePt": 10.0790616,
+                "fontSizePxAtCanvasResolution": 41.99609,
+                "fillColorRaw": "{'Type': 2, 'Values': [1.0, 0.75021, 0.67969, 0.6702, 0.90161]}",
+                "colorHexSrgb": "#040707",
+                "trackingThousandthsEm": 0,
+                "letterSpacingPxAtCanvasFontSize": 0,
+                "leadingAuto": false,
+                "leadingPxRaw": 61.08522,
+                "paragraphAlignmentRaw": 2,
+                "paragraphAlignment": "center",
+                "textType": "TextType.POINT",
+                "fontTransformScale": 0.94420847,
+                "fontSizePtEffective": 9.51673536,
+                "fontSizePxEffective": 39.65306401,
+                "fontSizeCqw": 3.304422,
+                "leadingPt": 14.660453
+              },
+              "bboxPercent": {
+                "left": 55.833333,
+                "top": 67.333333,
+                "right": 72.333333,
+                "bottom": 68.944444,
+                "width": 16.5,
+                "height": 1.611111
+              },
+              "typeToolAnchorPercent": {
+                "x": 64.184177,
+                "y": 68.962653
+              }
+            },
+            {
+              "name": "HUBUNGI",
+              "depth": 1,
+              "kind": "type",
+              "visible": true,
+              "bbox": {
+                "left": 831,
+                "top": 892,
+                "right": 1046,
+                "bottom": 930,
+                "width": 215,
+                "height": 38
+              },
+              "text": "HUBUNGI",
+              "field": null,
+              "typeToolTransform": [
+                1.091371474361699,
+                0,
+                1.4070535352278536e-15,
+                1.0913714743616991,
+                937.7799825017253,
+                928.845098430169
+              ],
+              "style": {
+                "fontPostScript": "CenturyGothic-Bold",
+                "fontSizePt": 11.0870592,
+                "fontSizePxAtCanvasResolution": 46.19608,
+                "fillColorRaw": "{'Type': 2, 'Values': [1.0, 0.75021, 0.67969, 0.6702, 0.90161]}",
+                "colorHexSrgb": "#040707",
+                "trackingThousandthsEm": 0,
+                "letterSpacingPxAtCanvasFontSize": 0,
+                "leadingAuto": false,
+                "leadingPxRaw": 61.08522,
+                "paragraphAlignmentRaw": 2,
+                "paragraphAlignment": "center",
+                "textType": "TextType.POINT",
+                "fontTransformScale": 1.09137147,
+                "fontSizePtEffective": 12.10010015,
+                "fontSizePxEffective": 50.41708394,
+                "fontSizeCqw": 4.20142366,
+                "leadingPt": 14.660453
+              },
+              "bboxPercent": {
+                "left": 69.25,
+                "top": 49.555556,
+                "right": 87.166667,
+                "bottom": 51.666667,
+                "width": 17.916667,
+                "height": 2.111111
+              },
+              "typeToolAnchorPercent": {
+                "x": 78.148332,
+                "y": 51.602505
+              }
+            },
+            {
+              "name": "BERSANDING",
+              "depth": 1,
+              "kind": "type",
+              "visible": true,
+              "bbox": {
+                "left": 497,
+                "top": 1085,
+                "right": 702,
+                "bottom": 1116,
+                "width": 205,
+                "height": 31
+              },
+              "text": "BERSANDING",
+              "field": null,
+              "typeToolTransform": [
+                1.057969036506853,
+                0,
+                1.857965328405379e-17,
+                1.0566176687117435,
+                599.8101502622563,
+                1108.2321229303907
+              ],
+              "style": {
+                "fontPostScript": "CenturyGothic",
+                "fontSizePt": 7.366399199999999,
+                "fontSizePxAtCanvasResolution": 30.69333,
+                "fillColorRaw": "{'Type': 2, 'Values': [1.0, 0.74301, 0.6748, 0.6629, 0.85849]}",
+                "colorHexSrgb": "#0A0D0E",
+                "trackingThousandthsEm": 0,
+                "letterSpacingPxAtCanvasFontSize": 0,
+                "leadingAuto": false,
+                "leadingPxRaw": 29.8892,
+                "paragraphAlignmentRaw": 2,
+                "paragraphAlignment": "center",
+                "textType": "TextType.POINT",
+                "fontTransformScale": 1.05729314,
+                "fontSizePtEffective": 7.78844332,
+                "fontSizePxEffective": 32.45184715,
+                "fontSizeCqw": 2.7043206,
+                "leadingPt": 7.173408
+              },
+              "bboxPercent": {
+                "left": 41.416667,
+                "top": 60.277778,
+                "right": 58.5,
+                "bottom": 62.0,
+                "width": 17.083333,
+                "height": 1.722222
+              },
+              "typeToolAnchorPercent": {
+                "x": 49.984179,
+                "y": 61.568451
+              }
+            },
+            {
+              "name": "JAMUAN MAKAN",
+              "depth": 1,
+              "kind": "type",
+              "visible": true,
+              "bbox": {
+                "left": 465,
+                "top": 1012,
+                "right": 735,
+                "bottom": 1043,
+                "width": 270,
+                "height": 31
+              },
+              "text": "JAMUAN MAKAN",
+              "field": null,
+              "typeToolTransform": [
+                1.057969036506853,
+                0,
+                1.857965328405379e-17,
+                1.0566176687117435,
+                599.8101502622563,
+                1035.2321229303907
+              ],
+              "style": {
+                "fontPostScript": "CenturyGothic",
+                "fontSizePt": 7.366399199999999,
+                "fontSizePxAtCanvasResolution": 30.69333,
+                "fillColorRaw": "{'Type': 2, 'Values': [1.0, 0.74301, 0.6748, 0.6629, 0.85849]}",
+                "colorHexSrgb": "#0A0D0E",
+                "trackingThousandthsEm": 0,
+                "letterSpacingPxAtCanvasFontSize": 0,
+                "leadingAuto": false,
+                "leadingPxRaw": 29.8892,
+                "paragraphAlignmentRaw": 2,
+                "paragraphAlignment": "center",
+                "textType": "TextType.POINT",
+                "fontTransformScale": 1.05729314,
+                "fontSizePtEffective": 7.78844332,
+                "fontSizePxEffective": 32.45184715,
+                "fontSizeCqw": 2.7043206,
+                "leadingPt": 7.173408
+              },
+              "bboxPercent": {
+                "left": 38.75,
+                "top": 56.222222,
+                "right": 61.25,
+                "bottom": 57.944444,
+                "width": 22.5,
+                "height": 1.722222
+              },
+              "typeToolAnchorPercent": {
+                "x": 49.984179,
+                "y": 57.512896
+              }
+            },
+            {
+              "name": "ATURCARA MAJLIS",
+              "depth": 1,
+              "kind": "type",
+              "visible": true,
+              "bbox": {
+                "left": 466,
+                "top": 889,
+                "right": 727,
+                "bottom": 994,
+                "width": 261,
+                "height": 105
+              },
+              "text": "ATURCARA\rMAJLIS",
+              "field": null,
+              "typeToolTransform": [
+                1.091371474361699,
+                0,
+                1.4070535352278536e-15,
+                1.0913714743616991,
+                596.7799825017253,
+                925.845098430169
+              ],
+              "style": {
+                "fontPostScript": "CenturyGothic-Bold",
+                "fontSizePt": 11.0870592,
+                "fontSizePxAtCanvasResolution": 46.19608,
+                "fillColorRaw": "{'Type': 2, 'Values': [1.0, 0.75021, 0.67969, 0.6702, 0.90161]}",
+                "colorHexSrgb": "#040707",
+                "trackingThousandthsEm": 0,
+                "letterSpacingPxAtCanvasFontSize": 0,
+                "leadingAuto": false,
+                "leadingPxRaw": 61.08522,
+                "paragraphAlignmentRaw": 2,
+                "paragraphAlignment": "center",
+                "textType": "TextType.POINT",
+                "fontTransformScale": 1.09137147,
+                "fontSizePtEffective": 12.10010015,
+                "fontSizePxEffective": 50.41708394,
+                "fontSizeCqw": 4.20142366,
+                "leadingPt": 14.660453
+              },
+              "bboxPercent": {
+                "left": 38.833333,
+                "top": 49.388889,
+                "right": 60.583333,
+                "bottom": 55.222222,
+                "width": 21.75,
+                "height": 5.833333
+              },
+              "typeToolAnchorPercent": {
+                "x": 49.731665,
+                "y": 51.435839
+              }
+            },
+            {
+              "name": "seperti ketetapan berikut :-",
+              "depth": 1,
+              "kind": "type",
+              "visible": true,
+              "bbox": {
+                "left": 403,
+                "top": 790,
+                "right": 797,
+                "bottom": 819,
+                "width": 394,
+                "height": 29
+              },
+              "text": "seperti ketetapan berikut :-",
+              "field": null,
+              "typeToolTransform": [
+                0.9813798120155836,
+                0,
+                1.7234622203521662e-17,
+                0.9801262733703432,
+                600.0770360420436,
+                813.2153991518406
+              ],
+              "style": {
+                "fontPostScript": "CenturyGothic",
+                "fontSizePt": 7.366399199999999,
+                "fontSizePxAtCanvasResolution": 30.69333,
+                "fillColorRaw": "{'Type': 2, 'Values': [1.0, 0.74301, 0.6748, 0.6629, 0.85849]}",
+                "colorHexSrgb": "#0A0D0E",
+                "trackingThousandthsEm": 0,
+                "letterSpacingPxAtCanvasFontSize": 0,
+                "leadingAuto": false,
+                "leadingPxRaw": 29.8892,
+                "paragraphAlignmentRaw": 2,
+                "paragraphAlignment": "center",
+                "textType": "TextType.POINT",
+                "fontTransformScale": 0.98075284,
+                "fontSizePtEffective": 7.22461695,
+                "fontSizePxEffective": 30.10257064,
+                "fontSizeCqw": 2.50854755,
+                "leadingPt": 7.173408
+              },
+              "bboxPercent": {
+                "left": 33.583333,
+                "top": 43.888889,
+                "right": 66.416667,
+                "bottom": 45.5,
+                "width": 32.833333,
+                "height": 1.611111
+              },
+              "typeToolAnchorPercent": {
+                "x": 50.00642,
+                "y": 45.178633
+              }
+            },
+            {
+              "name": "dengan pasangannya",
+              "depth": 1,
+              "kind": "type",
+              "visible": true,
+              "bbox": {
+                "left": 435,
+                "top": 686,
+                "right": 764,
+                "bottom": 715,
+                "width": 329,
+                "height": 29
+              },
+              "text": "dengan pasangannya",
+              "field": null,
+              "typeToolTransform": [
+                0.9813798120155836,
+                0,
+                1.7234622203521662e-17,
+                0.9801262733703432,
+                600.0770360420436,
+                709.2153991518406
+              ],
+              "style": {
+                "fontPostScript": "CenturyGothic",
+                "fontSizePt": 7.366399199999999,
+                "fontSizePxAtCanvasResolution": 30.69333,
+                "fillColorRaw": "{'Type': 2, 'Values': [1.0, 0.74301, 0.6748, 0.6629, 0.85849]}",
+                "colorHexSrgb": "#0A0D0E",
+                "trackingThousandthsEm": 0,
+                "letterSpacingPxAtCanvasFontSize": 0,
+                "leadingAuto": false,
+                "leadingPxRaw": 29.8892,
+                "paragraphAlignmentRaw": 2,
+                "paragraphAlignment": "center",
+                "textType": "TextType.POINT",
+                "fontTransformScale": 0.98075284,
+                "fontSizePtEffective": 7.22461695,
+                "fontSizePxEffective": 30.10257064,
+                "fontSizeCqw": 2.50854755,
+                "leadingPt": 7.173408
+              },
+              "bboxPercent": {
+                "left": 36.25,
+                "top": 38.111111,
+                "right": 63.666667,
+                "bottom": 39.722222,
+                "width": 27.416667,
+                "height": 1.611111
+              },
+              "typeToolAnchorPercent": {
+                "x": 50.00642,
+                "y": 39.400856
+              }
+            },
+            {
+              "name": "sekeluarga ke majlis perkahwinan anakanda kami",
+              "depth": 1,
+              "kind": "type",
+              "visible": true,
+              "bbox": {
+                "left": 236,
+                "top": 569,
+                "right": 966,
+                "bottom": 598,
+                "width": 730,
+                "height": 29
+              },
+              "text": "sekeluarga ke majlis perkahwinan anakanda kami",
+              "field": null,
+              "typeToolTransform": [
+                0.8661581020482104,
+                0,
+                1.5230596365902877e-17,
+                0.8661581020482111,
+                601.0815100618186,
+                591.763826128541
+              ],
+              "style": {
+                "fontPostScript": "CenturyGothic",
+                "fontSizePt": 8.335660800000001,
+                "fontSizePxAtCanvasResolution": 34.73192,
+                "fillColorRaw": "{'Type': 2, 'Values': [1.0, 0.74301, 0.6748, 0.6629, 0.85849]}",
+                "colorHexSrgb": "#0A0D0E",
+                "trackingThousandthsEm": 0,
+                "letterSpacingPxAtCanvasFontSize": 0,
+                "leadingAuto": false,
+                "leadingPxRaw": 36.64408,
+                "paragraphAlignmentRaw": 2,
+                "paragraphAlignment": "center",
+                "textType": "TextType.POINT",
+                "fontTransformScale": 0.8661581,
+                "fontSizePtEffective": 7.22000014,
+                "fontSizePxEffective": 30.08333391,
+                "fontSizeCqw": 2.50694449,
+                "leadingPt": 8.794579
+              },
+              "bboxPercent": {
+                "left": 19.666667,
+                "top": 31.611111,
+                "right": 80.5,
+                "bottom": 33.222222,
+                "width": 60.833333,
+                "height": 1.611111
+              },
+              "typeToolAnchorPercent": {
+                "x": 50.090126,
+                "y": 32.875768
+              }
+            },
+            {
+              "name": "Rounded Rectangle 1",
+              "depth": 1,
+              "kind": "shape",
+              "visible": true,
+              "bbox": {
+                "left": 262,
+                "top": 502,
+                "right": 940,
+                "bottom": 548,
+                "width": 678,
+                "height": 46
+              },
+              "bboxPercent": {
+                "left": 21.833333,
+                "top": 27.888889,
+                "right": 78.333333,
+                "bottom": 30.444444,
+                "width": 56.5,
+                "height": 2.555556
+              }
+            },
+            {
+              "name": "dengan segala hormatnya ingin menjemput Dato’/Datin/Tuan/Puan/E",
+              "depth": 1,
+              "kind": "type",
+              "visible": true,
+              "bbox": {
+                "left": 277,
+                "top": 428,
+                "right": 924,
+                "bottom": 482,
+                "width": 647,
+                "height": 54
+              },
+              "text": "dengan segala hormatnya ingin menjemput\rDato’/Datin/Tuan/Puan/Encik/Cik",
+              "field": null,
+              "typeToolTransform": [
+                0.8661581020482104,
+                0,
+                1.5230596365902877e-17,
+                0.8661581020482111,
+                599.8902578971083,
+                451.22266055223446
+              ],
+              "style": {
+                "fontPostScript": "CenturyGothic",
+                "fontSizePt": 8.335660800000001,
+                "fontSizePxAtCanvasResolution": 34.73192,
+                "fillColorRaw": "{'Type': 2, 'Values': [1.0, 0.74301, 0.6748, 0.6629, 0.85849]}",
+                "colorHexSrgb": "#0A0D0E",
+                "trackingThousandthsEm": 0,
+                "letterSpacingPxAtCanvasFontSize": 0,
+                "leadingAuto": false,
+                "leadingPxRaw": 32.06357,
+                "paragraphAlignmentRaw": 2,
+                "paragraphAlignment": "center",
+                "textType": "TextType.POINT",
+                "fontTransformScale": 0.8661581,
+                "fontSizePtEffective": 7.22000014,
+                "fontSizePxEffective": 30.08333391,
+                "fontSizeCqw": 2.50694449,
+                "leadingPt": 7.695257
+              },
+              "bboxPercent": {
+                "left": 23.083333,
+                "top": 23.777778,
+                "right": 77.0,
+                "bottom": 26.777778,
+                "width": 53.916667,
+                "height": 3.0
+              },
+              "typeToolAnchorPercent": {
+                "x": 49.990855,
+                "y": 25.067926
+              }
+            },
+            {
+              "name": "&",
+              "depth": 1,
+              "kind": "type",
+              "visible": true,
+              "bbox": {
+                "left": 589,
+                "top": 321,
+                "right": 613,
+                "bottom": 347,
+                "width": 24,
+                "height": 26
+              },
+              "text": "&",
+              "field": null,
+              "typeToolTransform": [
+                1.0155675278602498,
+                0,
+                1.7857824180805685e-17,
+                1.0155675278602507,
+                600.7727310625528,
+                345.9818568801297
+              ],
+              "style": {
+                "fontPostScript": "Constantia",
+                "fontSizePt": 8.438318400000002,
+                "fontSizePxAtCanvasResolution": 35.15966,
+                "fillColorRaw": "{'Type': 2, 'Values': [1.0, 0.74921, 0.6792, 0.66959, 0.89719]}",
+                "colorHexSrgb": "#050708",
+                "trackingThousandthsEm": 50,
+                "letterSpacingPxAtCanvasFontSize": 1.7579830000000003,
+                "leadingAuto": false,
+                "leadingPxRaw": 45.83333,
+                "paragraphAlignmentRaw": 2,
+                "paragraphAlignment": "center",
+                "textType": "TextType.POINT",
+                "fontTransformScale": 1.01556753,
+                "fontSizePtEffective": 8.56968216,
+                "fontSizePxEffective": 35.70700899,
+                "fontSizeCqw": 2.97558408,
+                "leadingPt": 10.999999
+              },
+              "bboxPercent": {
+                "left": 49.083333,
+                "top": 17.833333,
+                "right": 51.083333,
+                "bottom": 19.277778,
+                "width": 2.0,
+                "height": 1.444444
+              },
+              "typeToolAnchorPercent": {
+                "x": 50.064394,
+                "y": 19.221214
+              }
+            },
+            {
+              "name": "Syukur ke hadrat-Nya kerana dengan limpah keredhaan & keizinanN",
+              "depth": 1,
+              "kind": "type",
+              "visible": true,
+              "bbox": {
+                "left": 273,
+                "top": 174,
+                "right": 928,
+                "bottom": 234,
+                "width": 655,
+                "height": 60
+              },
+              "text": "Syukur ke hadrat-Nya kerana dengan limpah\rkeredhaan & keizinanNya, kami  ",
+              "field": null,
+              "typeToolTransform": [
+                0.9783361532012173,
+                0,
+                1.7203144581043808e-17,
+                0.9783361532012189,
+                601.4998805742,
+                196.50964785263736
+              ],
+              "style": {
+                "fontPostScript": "CenturyGothic",
+                "fontSizePt": 7.3798775999999995,
+                "fontSizePxAtCanvasResolution": 30.74949,
+                "fillColorRaw": "{'Type': 2, 'Values': [1.0, 0.74301, 0.6748, 0.6629, 0.85849]}",
+                "colorHexSrgb": "#0A0D0E",
+                "trackingThousandthsEm": 0,
+                "letterSpacingPxAtCanvasFontSize": 0,
+                "leadingAuto": false,
+                "leadingPxRaw": 32.06357,
+                "paragraphAlignmentRaw": 2,
+                "paragraphAlignment": "center",
+                "textType": "TextType.POINT",
+                "fontTransformScale": 0.97833615,
+                "fontSizePtEffective": 7.22000106,
+                "fontSizePxEffective": 30.08333776,
+                "fontSizeCqw": 2.50694481,
+                "leadingPt": 7.695257
+              },
+              "bboxPercent": {
+                "left": 22.75,
+                "top": 9.666667,
+                "right": 77.333333,
+                "bottom": 13.0,
+                "width": 54.583333,
+                "height": 3.333333
+              },
+              "typeToolAnchorPercent": {
+                "x": 50.12499,
+                "y": 10.917203
+              }
+            },
+            {
+              "name": "Walimatul Urus 01",
+              "depth": 1,
+              "kind": "smartobject",
+              "visible": true,
+              "bbox": {
+                "left": 497,
+                "top": 93,
+                "right": 700,
+                "bottom": 155,
+                "width": 203,
+                "height": 62
+              },
+              "bboxPercent": {
+                "left": 41.416667,
+                "top": 5.166667,
+                "right": 58.333333,
+                "bottom": 8.611111,
+                "width": 16.916667,
+                "height": 3.444444
+              }
+            }
+          ],
+          "bboxPercent": {
+            "left": 15.25,
+            "top": 5.166667,
+            "right": 87.166667,
+            "bottom": 96.222222,
+            "width": 71.916667,
+            "height": 91.055556
+          }
+        },
+        {
+          "name": "qrlocation",
+          "depth": 0,
+          "kind": "smartobject",
+          "visible": true,
+          "bbox": {
+            "left": 182,
+            "top": 1190,
+            "right": 504,
+            "bottom": 1509,
+            "width": 322,
+            "height": 319
+          },
+          "bboxPercent": {
+            "left": 15.166667,
+            "top": 66.111111,
+            "right": 42.0,
+            "bottom": 83.833333,
+            "width": 26.833333,
+            "height": 17.722222
+          }
+        },
+        {
+          "name": "alamat",
+          "depth": 0,
+          "kind": "type",
+          "visible": true,
+          "bbox": {
+            "left": 568,
+            "top": 1380,
+            "right": 976,
+            "bottom": 1476,
+            "width": 408,
+            "height": 96
+          },
+          "text": "NO. 87, LALUAN TAMAN\rMERU 8, TAMAN MERU 2B,\r 30020 IPOH PERAK ",
+          "field": "full_address",
+          "typeToolTransform": [
+            1,
+            0,
+            0,
+            1,
+            506.633130962706,
+            1379.7493835644125
+          ],
+          "style": {
+            "fontPostScript": "CenturyGothic",
+            "fontSizePt": 7.999999199999999,
+            "fontSizePxAtCanvasResolution": 33.33333,
+            "fillColorRaw": "{'Type': 2, 'Values': [1.0, 0.74301, 0.6748, 0.6629, 0.85849]}",
+            "colorHexSrgb": "#0A0D0E",
+            "trackingThousandthsEm": 0,
+            "letterSpacingPxAtCanvasFontSize": 0,
+            "leadingAuto": false,
+            "leadingPxRaw": 35.74546,
+            "paragraphAlignmentRaw": 2,
+            "paragraphAlignment": "center",
+            "textType": "TextType.PARAGRAPH",
+            "fontTransformScale": 1.0,
+            "fontSizePtEffective": 7.9999992,
+            "fontSizePxEffective": 33.33333,
+            "fontSizeCqw": 2.7777775,
+            "leadingPt": 8.57891
+          },
+          "bboxPercent": {
+            "left": 47.333333,
+            "top": 76.666667,
+            "right": 81.333333,
+            "bottom": 82.0,
+            "width": 34.0,
+            "height": 5.333333
+          },
+          "typeToolAnchorPercent": {
+            "x": 42.219428,
+            "y": 76.652744
+          }
+        },
+        {
+          "name": "notel3",
+          "depth": 0,
+          "kind": "type",
+          "visible": true,
+          "bbox": {
+            "left": 858,
+            "top": 1116,
+            "right": 1019,
+            "bottom": 1138,
+            "width": 161,
+            "height": 22
+          },
+          "text": "017-2345678\r",
+          "field": "contact_3_phone",
+          "typeToolTransform": [
+            0.8058323671308544,
+            6.435464083443519e-17,
+            6.095135092318741e-18,
+            0.8988192242986945,
+            938.6531119945205,
+            1136.8909281780843
+          ],
+          "style": {
+            "fontPostScript": "CenturyGothic",
+            "fontSizePt": 7.6555127999999995,
+            "fontSizePxAtCanvasResolution": 31.89797,
+            "fillColorRaw": "{'Type': 2, 'Values': [1.0, 0.74979, 0.67831, 0.67029, 0.89969]}",
+            "colorHexSrgb": "#050708",
+            "trackingThousandthsEm": 0,
+            "letterSpacingPxAtCanvasFontSize": 0,
+            "leadingAuto": true,
+            "leadingPxRaw": 0,
+            "paragraphAlignmentRaw": 2,
+            "paragraphAlignment": "center",
+            "textType": "TextType.POINT",
+            "fontTransformScale": 0.85105677,
+            "fontSizePtEffective": 6.51527598,
+            "fontSizePxEffective": 27.14698327,
+            "fontSizeCqw": 2.26224861,
+            "leadingPt": 0.0
+          },
+          "bboxPercent": {
+            "left": 71.5,
+            "top": 62.0,
+            "right": 84.916667,
+            "bottom": 63.222222,
+            "width": 13.416667,
+            "height": 1.222222
+          },
+          "typeToolAnchorPercent": {
+            "x": 78.221093,
+            "y": 63.160607
+          }
+        },
+        {
+          "name": "nama3",
+          "depth": 0,
+          "kind": "type",
+          "visible": true,
+          "bbox": {
+            "left": 899,
+            "top": 1081,
+            "right": 979,
+            "bottom": 1103,
+            "width": 80,
+            "height": 22
+          },
+          "text": "ahli 3\r",
+          "field": "contact_3_name",
+          "typeToolTransform": [
+            0.8058323671308544,
+            6.435464083443519e-17,
+            6.095135092318741e-18,
+            0.8988192242986945,
+            938.6531119945205,
+            1101.8909281780843
+          ],
+          "style": {
+            "fontPostScript": "CenturyGothic-Bold",
+            "fontSizePt": 7.6555127999999995,
+            "fontSizePxAtCanvasResolution": 31.89797,
+            "fillColorRaw": "{'Type': 2, 'Values': [1.0, 0.74979, 0.67831, 0.67029, 0.89969]}",
+            "colorHexSrgb": "#050708",
+            "trackingThousandthsEm": 0,
+            "letterSpacingPxAtCanvasFontSize": 0,
+            "leadingAuto": true,
+            "leadingPxRaw": 0,
+            "paragraphAlignmentRaw": 2,
+            "paragraphAlignment": "center",
+            "textType": "TextType.POINT",
+            "fontTransformScale": 0.85105677,
+            "fontSizePtEffective": 6.51527598,
+            "fontSizePxEffective": 27.14698327,
+            "fontSizeCqw": 2.26224861,
+            "leadingPt": 0.0
+          },
+          "bboxPercent": {
+            "left": 74.916667,
+            "top": 60.055556,
+            "right": 81.583333,
+            "bottom": 61.277778,
+            "width": 6.666667,
+            "height": 1.222222
+          },
+          "typeToolAnchorPercent": {
+            "x": 78.221093,
+            "y": 61.216163
+          }
+        },
+        {
+          "name": "notel2",
+          "depth": 0,
+          "kind": "type",
+          "visible": true,
+          "bbox": {
+            "left": 856,
+            "top": 1046,
+            "right": 1017,
+            "bottom": 1068,
+            "width": 161,
+            "height": 22
+          },
+          "text": "017-2345678\r",
+          "field": "contact_2_phone",
+          "typeToolTransform": [
+            0.8058323671308544,
+            6.435464083443519e-17,
+            6.095135092318741e-18,
+            0.8988192242986945,
+            936.6531119945205,
+            1066.8909281780843
+          ],
+          "style": {
+            "fontPostScript": "CenturyGothic",
+            "fontSizePt": 7.6555127999999995,
+            "fontSizePxAtCanvasResolution": 31.89797,
+            "fillColorRaw": "{'Type': 2, 'Values': [1.0, 0.74979, 0.67831, 0.67029, 0.89969]}",
+            "colorHexSrgb": "#050708",
+            "trackingThousandthsEm": 0,
+            "letterSpacingPxAtCanvasFontSize": 0,
+            "leadingAuto": true,
+            "leadingPxRaw": 0,
+            "paragraphAlignmentRaw": 2,
+            "paragraphAlignment": "center",
+            "textType": "TextType.POINT",
+            "fontTransformScale": 0.85105677,
+            "fontSizePtEffective": 6.51527598,
+            "fontSizePxEffective": 27.14698327,
+            "fontSizeCqw": 2.26224861,
+            "leadingPt": 0.0
+          },
+          "bboxPercent": {
+            "left": 71.333333,
+            "top": 58.111111,
+            "right": 84.75,
+            "bottom": 59.333333,
+            "width": 13.416667,
+            "height": 1.222222
+          },
+          "typeToolAnchorPercent": {
+            "x": 78.054426,
+            "y": 59.271718
+          }
+        },
+        {
+          "name": "nama2",
+          "depth": 0,
+          "kind": "type",
+          "visible": true,
+          "bbox": {
+            "left": 897,
+            "top": 1012,
+            "right": 977,
+            "bottom": 1034,
+            "width": 80,
+            "height": 22
+          },
+          "text": "ahli 2\r",
+          "field": "contact_2_name",
+          "typeToolTransform": [
+            0.8058323671308544,
+            6.435464083443519e-17,
+            6.095135092318741e-18,
+            0.8988192242986945,
+            936.6531119945205,
+            1032.8909281780843
+          ],
+          "style": {
+            "fontPostScript": "CenturyGothic-Bold",
+            "fontSizePt": 7.6555127999999995,
+            "fontSizePxAtCanvasResolution": 31.89797,
+            "fillColorRaw": "{'Type': 2, 'Values': [1.0, 0.74979, 0.67831, 0.67029, 0.89969]}",
+            "colorHexSrgb": "#050708",
+            "trackingThousandthsEm": 0,
+            "letterSpacingPxAtCanvasFontSize": 0,
+            "leadingAuto": true,
+            "leadingPxRaw": 0,
+            "paragraphAlignmentRaw": 2,
+            "paragraphAlignment": "center",
+            "textType": "TextType.POINT",
+            "fontTransformScale": 0.85105677,
+            "fontSizePtEffective": 6.51527598,
+            "fontSizePxEffective": 27.14698327,
+            "fontSizeCqw": 2.26224861,
+            "leadingPt": 0.0
+          },
+          "bboxPercent": {
+            "left": 74.75,
+            "top": 56.222222,
+            "right": 81.416667,
+            "bottom": 57.444444,
+            "width": 6.666667,
+            "height": 1.222222
+          },
+          "typeToolAnchorPercent": {
+            "x": 78.054426,
+            "y": 57.382829
+          }
+        },
+        {
+          "name": "notel1",
+          "depth": 0,
+          "kind": "type",
+          "visible": true,
+          "bbox": {
+            "left": 856,
+            "top": 977,
+            "right": 1017,
+            "bottom": 999,
+            "width": 161,
+            "height": 22
+          },
+          "text": "017-2345678\r",
+          "field": "contact_1_phone",
+          "typeToolTransform": [
+            0.8058323671308544,
+            6.435464083443519e-17,
+            6.095135092318741e-18,
+            0.8988192242986945,
+            936.6531119945205,
+            997.8909281780843
+          ],
+          "style": {
+            "fontPostScript": "CenturyGothic",
+            "fontSizePt": 7.6555127999999995,
+            "fontSizePxAtCanvasResolution": 31.89797,
+            "fillColorRaw": "{'Type': 2, 'Values': [1.0, 0.74979, 0.67831, 0.67029, 0.89969]}",
+            "colorHexSrgb": "#050708",
+            "trackingThousandthsEm": 0,
+            "letterSpacingPxAtCanvasFontSize": 0,
+            "leadingAuto": true,
+            "leadingPxRaw": 0,
+            "paragraphAlignmentRaw": 2,
+            "paragraphAlignment": "center",
+            "textType": "TextType.POINT",
+            "fontTransformScale": 0.85105677,
+            "fontSizePtEffective": 6.51527598,
+            "fontSizePxEffective": 27.14698327,
+            "fontSizeCqw": 2.26224861,
+            "leadingPt": 0.0
+          },
+          "bboxPercent": {
+            "left": 71.333333,
+            "top": 54.277778,
+            "right": 84.75,
+            "bottom": 55.5,
+            "width": 13.416667,
+            "height": 1.222222
+          },
+          "typeToolAnchorPercent": {
+            "x": 78.054426,
+            "y": 55.438385
+          }
+        },
+        {
+          "name": "nama1",
+          "depth": 0,
+          "kind": "type",
+          "visible": true,
+          "bbox": {
+            "left": 897,
+            "top": 943,
+            "right": 973,
+            "bottom": 965,
+            "width": 76,
+            "height": 22
+          },
+          "text": "ahli 1\r",
+          "field": "contact_1_name",
+          "typeToolTransform": [
+            0.8058323671308544,
+            6.435464083443519e-17,
+            6.095135092318741e-18,
+            0.8988192242986945,
+            936.6531119945205,
+            963.8909281780843
+          ],
+          "style": {
+            "fontPostScript": "CenturyGothic-Bold",
+            "fontSizePt": 7.6555127999999995,
+            "fontSizePxAtCanvasResolution": 31.89797,
+            "fillColorRaw": "{'Type': 2, 'Values': [1.0, 0.74979, 0.67831, 0.67029, 0.89969]}",
+            "colorHexSrgb": "#050708",
+            "trackingThousandthsEm": 0,
+            "letterSpacingPxAtCanvasFontSize": 0,
+            "leadingAuto": true,
+            "leadingPxRaw": 0,
+            "paragraphAlignmentRaw": 2,
+            "paragraphAlignment": "center",
+            "textType": "TextType.POINT",
+            "fontTransformScale": 0.85105677,
+            "fontSizePtEffective": 6.51527598,
+            "fontSizePxEffective": 27.14698327,
+            "fontSizeCqw": 2.26224861,
+            "leadingPt": 0.0
+          },
+          "bboxPercent": {
+            "left": 74.75,
+            "top": 52.388889,
+            "right": 81.083333,
+            "bottom": 53.611111,
+            "width": 6.333333,
+            "height": 1.222222
+          },
+          "typeToolAnchorPercent": {
+            "x": 78.054426,
+            "y": 53.549496
+          }
+        },
+        {
+          "name": "masabersanding",
+          "depth": 0,
+          "kind": "type",
+          "visible": true,
+          "bbox": {
+            "left": 540,
+            "top": 1121,
+            "right": 657,
+            "bottom": 1139,
+            "width": 117,
+            "height": 18
+          },
+          "text": "12:30 PM\r",
+          "field": "bersanding_time",
+          "typeToolTransform": [
+            0.8500394227287266,
+            6.0942713312764e-17,
+            6.429507335099258e-18,
+            0.8511660013356207,
+            597.4292997323537,
+            1138.5287829521244
+          ],
+          "style": {
+            "fontPostScript": "CenturyGothic",
+            "fontSizePt": 6.9131256,
+            "fontSizePxAtCanvasResolution": 28.80469,
+            "fillColorRaw": "{'Type': 2, 'Values': [1.0, 0.74979, 0.67831, 0.67029, 0.89969]}",
+            "colorHexSrgb": "#050708",
+            "trackingThousandthsEm": 100,
+            "letterSpacingPxAtCanvasFontSize": 2.880469,
+            "leadingAuto": true,
+            "leadingPxRaw": 0,
+            "paragraphAlignmentRaw": 2,
+            "paragraphAlignment": "center",
+            "textType": "TextType.POINT",
+            "fontTransformScale": 0.85060253,
+            "fontSizePtEffective": 5.88032209,
+            "fontSizePxEffective": 24.50134206,
+            "fontSizeCqw": 2.04177851,
+            "leadingPt": 0.0
+          },
+          "bboxPercent": {
+            "left": 45.0,
+            "top": 62.277778,
+            "right": 54.75,
+            "bottom": 63.277778,
+            "width": 9.75,
+            "height": 1.0
+          },
+          "typeToolAnchorPercent": {
+            "x": 49.785775,
+            "y": 63.251599
+          }
+        },
+        {
+          "name": "masajamuanmakan",
+          "depth": 0,
+          "kind": "type",
+          "visible": true,
+          "bbox": {
+            "left": 465,
+            "top": 1051,
+            "right": 732,
+            "bottom": 1069,
+            "width": 267,
+            "height": 18
+          },
+          "text": "11:30 AM - 3:30 PM\r\r",
+          "field": "meal_time",
+          "typeToolTransform": [
+            0.8500394227287266,
+            6.0942713312764e-17,
+            6.429507335099258e-18,
+            0.8511660013356207,
+            597.4292997323537,
+            1069.193548412868
+          ],
+          "style": {
+            "fontPostScript": "CenturyGothic",
+            "fontSizePt": 6.9131256,
+            "fontSizePxAtCanvasResolution": 28.80469,
+            "fillColorRaw": "{'Type': 2, 'Values': [1.0, 0.74979, 0.67831, 0.67029, 0.89969]}",
+            "colorHexSrgb": "#050708",
+            "trackingThousandthsEm": 120,
+            "letterSpacingPxAtCanvasFontSize": 3.4565628,
+            "leadingAuto": true,
+            "leadingPxRaw": 0,
+            "paragraphAlignmentRaw": 2,
+            "paragraphAlignment": "center",
+            "textType": "TextType.POINT",
+            "fontTransformScale": 0.85060253,
+            "fontSizePtEffective": 5.88032209,
+            "fontSizePxEffective": 24.50134206,
+            "fontSizeCqw": 2.04177851,
+            "leadingPt": 0.0
+          },
+          "bboxPercent": {
+            "left": 38.75,
+            "top": 58.388889,
+            "right": 61.0,
+            "bottom": 59.388889,
+            "width": 22.25,
+            "height": 1.0
+          },
+          "typeToolAnchorPercent": {
+            "x": 49.785775,
+            "y": 59.399642
+          }
+        },
+        {
+          "name": "bulanislam",
+          "depth": 0,
+          "kind": "type",
+          "visible": true,
+          "bbox": {
+            "left": 170,
+            "top": 1123,
+            "right": 318,
+            "bottom": 1135,
+            "width": 148,
+            "height": 12
+          },
+          "text": "4 ZULHIJAH 1446H",
+          "field": "hijri_date",
+          "typeToolTransform": [
+            0.6010372278671309,
+            4.309075378012746e-17,
+            4.621683131952993e-18,
+            0.6118384109136434,
+            244.38636888520514,
+            1134.0230214808043
+          ],
+          "style": {
+            "fontPostScript": "CenturyGothic",
+            "fontSizePt": 5.7638544000000005,
+            "fontSizePxAtCanvasResolution": 24.01606,
+            "fillColorRaw": "{'Type': 2, 'Values': [1.0, 0.74979, 0.67831, 0.67029, 0.89969]}",
+            "colorHexSrgb": "#050708",
+            "trackingThousandthsEm": 100,
+            "letterSpacingPxAtCanvasFontSize": 2.401606,
+            "leadingAuto": true,
+            "leadingPxRaw": 0,
+            "paragraphAlignmentRaw": 2,
+            "paragraphAlignment": "center",
+            "textType": "TextType.POINT",
+            "fontTransformScale": 0.60641377,
+            "fontSizePtEffective": 3.49528069,
+            "fontSizePxEffective": 14.56366952,
+            "fontSizeCqw": 1.21363913,
+            "leadingPt": 0.0
+          },
+          "bboxPercent": {
+            "left": 14.166667,
+            "top": 62.388889,
+            "right": 26.5,
+            "bottom": 63.055556,
+            "width": 12.333333,
+            "height": 0.666667
+          },
+          "typeToolAnchorPercent": {
+            "x": 20.365531,
+            "y": 63.001279
+          }
+        },
+        {
+          "name": "bulan",
+          "depth": 0,
+          "kind": "type",
+          "visible": true,
+          "bbox": {
+            "left": 168,
+            "top": 1086,
+            "right": 320,
+            "bottom": 1109,
+            "width": 152,
+            "height": 23
+          },
+          "text": "MEI 2025",
+          "field": "month_year",
+          "typeToolTransform": [
+            0.8037005028392376,
+            5.762049150217673e-17,
+            6.18006486935179e-18,
+            0.8181437283887455,
+            244.07893223366852,
+            1108.3485561685038
+          ],
+          "style": {
+            "fontPostScript": "CenturyGothic",
+            "fontSizePt": 9.067137599999999,
+            "fontSizePxAtCanvasResolution": 37.77974,
+            "fillColorRaw": "{'Type': 2, 'Values': [1.0, 0.74979, 0.67831, 0.67029, 0.89969]}",
+            "colorHexSrgb": "#050708",
+            "trackingThousandthsEm": 100,
+            "letterSpacingPxAtCanvasFontSize": 3.777974,
+            "leadingAuto": true,
+            "leadingPxRaw": 0,
+            "paragraphAlignmentRaw": 2,
+            "paragraphAlignment": "center",
+            "textType": "TextType.POINT",
+            "fontTransformScale": 0.81088996,
+            "fontSizePtEffective": 7.35245084,
+            "fontSizePxEffective": 30.63521183,
+            "fontSizeCqw": 2.55293432,
+            "leadingPt": 0.0
+          },
+          "bboxPercent": {
+            "left": 14.0,
+            "top": 60.333333,
+            "right": 26.666667,
+            "bottom": 61.611111,
+            "width": 12.666667,
+            "height": 1.277778
+          },
+          "typeToolAnchorPercent": {
+            "x": 20.339911,
+            "y": 61.57492
+          }
+        },
+        {
+          "name": "tarikhhari",
+          "depth": 0,
+          "kind": "type",
+          "visible": true,
+          "bbox": {
+            "left": 177,
+            "top": 941,
+            "right": 314,
+            "bottom": 1076,
+            "width": 137,
+            "height": 135
+          },
+          "text": "31",
+          "field": "event_day",
+          "typeToolTransform": [
+            4.6017273493178505,
+            3.299161698791942e-16,
+            3.5066537453440656e-17,
+            4.642259960104708,
+            265.22701354229207,
+            1072.1494012266312
+          ],
+          "style": {
+            "fontPostScript": "CenturyGothic",
+            "fontSizePt": 9.1423032,
+            "fontSizePxAtCanvasResolution": 38.09293,
+            "fillColorRaw": "{'Type': 2, 'Values': [1.0, 0.74979, 0.67831, 0.67029, 0.89969]}",
+            "colorHexSrgb": "#050708",
+            "trackingThousandthsEm": -100,
+            "letterSpacingPxAtCanvasFontSize": -3.8092930000000003,
+            "leadingAuto": true,
+            "leadingPxRaw": 0,
+            "paragraphAlignmentRaw": 2,
+            "paragraphAlignment": "center",
+            "textType": "TextType.POINT",
+            "fontTransformScale": 4.62194922,
+            "fontSizePtEffective": 42.25526117,
+            "fontSizePxEffective": 176.06358822,
+            "fontSizeCqw": 14.67196568,
+            "leadingPt": 0.0
+          },
+          "bboxPercent": {
+            "left": 14.75,
+            "top": 52.277778,
+            "right": 26.166667,
+            "bottom": 59.777778,
+            "width": 11.416667,
+            "height": 7.5
+          },
+          "typeToolAnchorPercent": {
+            "x": 22.102251,
+            "y": 59.563856
+          }
+        },
+        {
+          "name": "hari",
+          "depth": 0,
+          "kind": "type",
+          "visible": true,
+          "bbox": {
+            "left": 160,
+            "top": 888,
+            "right": 327,
+            "bottom": 932,
+            "width": 167,
+            "height": 44
+          },
+          "text": "SABTU",
+          "field": "day_name",
+          "typeToolTransform": [
+            1.4058760819528988,
+            1.0079285821908262e-16,
+            1.0742809784487876e-17,
+            1.422179643135995,
+            246.23608784258644,
+            929.6793500933553
+          ],
+          "style": {
+            "fontPostScript": "CenturyGothic",
+            "fontSizePt": 9.693549599999999,
+            "fontSizePxAtCanvasResolution": 40.38979,
+            "fillColorRaw": "{'Type': 2, 'Values': [1.0, 0.74979, 0.67831, 0.67029, 0.89969]}",
+            "colorHexSrgb": "#050708",
+            "trackingThousandthsEm": 0,
+            "letterSpacingPxAtCanvasFontSize": 0,
+            "leadingAuto": true,
+            "leadingPxRaw": 0,
+            "paragraphAlignmentRaw": 2,
+            "paragraphAlignment": "center",
+            "textType": "TextType.POINT",
+            "fontTransformScale": 1.41400437,
+            "fontSizePtEffective": 13.70672145,
+            "fontSizePxEffective": 57.11133937,
+            "fontSizeCqw": 4.75927828,
+            "leadingPt": 0.0
+          },
+          "bboxPercent": {
+            "left": 13.333333,
+            "top": 49.333333,
+            "right": 27.25,
+            "bottom": 51.777778,
+            "width": 13.916667,
+            "height": 2.444444
+          },
+          "typeToolAnchorPercent": {
+            "x": 20.519674,
+            "y": 51.648853
+          }
+        },
+        {
+          "name": "namapengantinperempuan",
+          "depth": 0,
+          "kind": "type",
+          "visible": true,
+          "bbox": {
+            "left": 417,
+            "top": 738,
+            "right": 787,
+            "bottom": 768,
+            "width": 370,
+            "height": 30
+          },
+          "text": "nama pengantin",
+          "field": "bride_name",
+          "typeToolTransform": [
+            1.2946031723026523,
+            0,
+            0,
+            1.2939839786150773,
+            601.6209085718617,
+            766.25453754958
+          ],
+          "style": {
+            "fontPostScript": "Constantia",
+            "fontSizePt": 7.378629599999999,
+            "fontSizePxAtCanvasResolution": 30.74429,
+            "fillColorRaw": "{'Type': 2, 'Values': [1.0, 0.74301, 0.6748, 0.6629, 0.85849]}",
+            "colorHexSrgb": "#0A0D0E",
+            "trackingThousandthsEm": 0,
+            "letterSpacingPxAtCanvasFontSize": 0,
+            "leadingAuto": false,
+            "leadingPxRaw": 27.36432,
+            "paragraphAlignmentRaw": 2,
+            "paragraphAlignment": "center",
+            "textType": "TextType.POINT",
+            "fontTransformScale": 1.29429354,
+            "fontSizePtEffective": 9.55011261,
+            "fontSizePxEffective": 39.79213589,
+            "fontSizeCqw": 3.31601132,
+            "leadingPt": 6.567437
+          },
+          "bboxPercent": {
+            "left": 34.75,
+            "top": 41.0,
+            "right": 65.583333,
+            "bottom": 42.666667,
+            "width": 30.833333,
+            "height": 1.666667
+          },
+          "typeToolAnchorPercent": {
+            "x": 50.135076,
+            "y": 42.569697
+          }
+        },
+        {
+          "name": "namapengantinlelaki",
+          "depth": 0,
+          "kind": "type",
+          "visible": true,
+          "bbox": {
+            "left": 416,
+            "top": 634,
+            "right": 786,
+            "bottom": 664,
+            "width": 370,
+            "height": 30
+          },
+          "text": "nama pengantin",
+          "field": "groom_name",
+          "typeToolTransform": [
+            1.2946031723026523,
+            0,
+            0,
+            1.2939839786150773,
+            600.6209085718617,
+            662.25453754958
+          ],
+          "style": {
+            "fontPostScript": "Constantia",
+            "fontSizePt": 7.378629599999999,
+            "fontSizePxAtCanvasResolution": 30.74429,
+            "fillColorRaw": "{'Type': 2, 'Values': [1.0, 0.74301, 0.6748, 0.6629, 0.85849]}",
+            "colorHexSrgb": "#0A0D0E",
+            "trackingThousandthsEm": 0,
+            "letterSpacingPxAtCanvasFontSize": 0,
+            "leadingAuto": false,
+            "leadingPxRaw": 27.36432,
+            "paragraphAlignmentRaw": 2,
+            "paragraphAlignment": "center",
+            "textType": "TextType.POINT",
+            "fontTransformScale": 1.29429354,
+            "fontSizePtEffective": 9.55011261,
+            "fontSizePxEffective": 39.79213589,
+            "fontSizeCqw": 3.31601132,
+            "leadingPt": 6.567437
+          },
+          "bboxPercent": {
+            "left": 34.666667,
+            "top": 35.222222,
+            "right": 65.5,
+            "bottom": 36.888889,
+            "width": 30.833333,
+            "height": 1.666667
+          },
+          "typeToolAnchorPercent": {
+            "x": 50.051742,
+            "y": 36.791919
+          }
+        },
+        {
+          "name": "namaibu",
+          "depth": 0,
+          "kind": "type",
+          "visible": true,
+          "bbox": {
+            "left": 500,
+            "top": 372,
+            "right": 703,
+            "bottom": 400,
+            "width": 203,
+            "height": 28
+          },
+          "text": "nama ibu",
+          "field": "mother_name",
+          "typeToolTransform": [
+            0.684888917460272,
+            0,
+            0,
+            0.6880108313221371,
+            601.5037386413485,
+            398.2740762485735
+          ],
+          "style": {
+            "fontPostScript": "Constantia",
+            "fontSizePt": 13.081190399999999,
+            "fontSizePxAtCanvasResolution": 54.50496,
+            "fillColorRaw": "{'Type': 2, 'Values': [1.0, 0.74921, 0.6792, 0.66959, 0.89719]}",
+            "colorHexSrgb": "#050708",
+            "trackingThousandthsEm": 50,
+            "letterSpacingPxAtCanvasFontSize": 2.725248,
+            "leadingAuto": false,
+            "leadingPxRaw": 45.83333,
+            "paragraphAlignmentRaw": 2,
+            "paragraphAlignment": "center",
+            "textType": "TextType.POINT",
+            "fontTransformScale": 0.6864481,
+            "fontSizePtEffective": 8.97955829,
+            "fontSizePxEffective": 37.41482621,
+            "fontSizeCqw": 3.11790218,
+            "leadingPt": 10.999999
+          },
+          "bboxPercent": {
+            "left": 41.666667,
+            "top": 20.666667,
+            "right": 58.583333,
+            "bottom": 22.222222,
+            "width": 16.916667,
+            "height": 1.555556
+          },
+          "typeToolAnchorPercent": {
+            "x": 50.125312,
+            "y": 22.126338
+          }
+        },
+        {
+          "name": "namaayah",
+          "depth": 0,
+          "kind": "type",
+          "visible": true,
+          "bbox": {
+            "left": 481,
+            "top": 268,
+            "right": 717,
+            "bottom": 295,
+            "width": 236,
+            "height": 27
+          },
+          "text": "nama bapa",
+          "field": "father_name",
+          "typeToolTransform": [
+            0.684888917460272,
+            0,
+            0,
+            0.6880108313221371,
+            598.1835124334732,
+            294.3283357709862
+          ],
+          "style": {
+            "fontPostScript": "Constantia",
+            "fontSizePt": 13.081190399999999,
+            "fontSizePxAtCanvasResolution": 54.50496,
+            "fillColorRaw": "{'Type': 2, 'Values': [1.0, 0.74921, 0.6792, 0.66959, 0.89719]}",
+            "colorHexSrgb": "#050708",
+            "trackingThousandthsEm": 50,
+            "letterSpacingPxAtCanvasFontSize": 2.725248,
+            "leadingAuto": false,
+            "leadingPxRaw": 45.83333,
+            "paragraphAlignmentRaw": 2,
+            "paragraphAlignment": "center",
+            "textType": "TextType.POINT",
+            "fontTransformScale": 0.6864481,
+            "fontSizePtEffective": 8.97955829,
+            "fontSizePxEffective": 37.41482621,
+            "fontSizeCqw": 3.11790218,
+            "leadingPt": 10.999999
+          },
+          "bboxPercent": {
+            "left": 40.083333,
+            "top": 14.888889,
+            "right": 59.75,
+            "bottom": 16.388889,
+            "width": 19.666667,
+            "height": 1.5
+          },
+          "typeToolAnchorPercent": {
+            "x": 49.848626,
+            "y": 16.351574
+          }
+        }
+      ]
+    },
+    {
+      "file": "KAD DEPAN.psd",
+      "canvas": {
+        "width": 1200,
+        "height": 1800
+      },
+      "resolutionDpi": 300,
+      "colorMode": "ColorMode.CMYK",
+      "layers": [
+        {
+          "name": "Shape",
+          "depth": 0,
+          "kind": "pixel",
+          "visible": true,
+          "bbox": {
+            "left": 0,
+            "top": 0,
+            "right": 1200,
+            "bottom": 1800,
+            "width": 1200,
+            "height": 1800
+          },
+          "bboxPercent": {
+            "left": 0.0,
+            "top": 0.0,
+            "right": 100.0,
+            "bottom": 100.0,
+            "width": 100.0,
+            "height": 100.0
+          }
+        },
+        {
+          "name": "FIX",
+          "depth": 0,
+          "kind": "group",
+          "visible": true,
+          "bbox": {
+            "left": 554,
+            "top": 699,
+            "right": 640,
+            "bottom": 1397,
+            "width": 86,
+            "height": 698
+          },
+          "children": [
+            {
+              "name": "&",
+              "depth": 1,
+              "kind": "type",
+              "visible": true,
+              "bbox": {
+                "left": 558,
+                "top": 699,
+                "right": 640,
+                "bottom": 890,
+                "width": 82,
+                "height": 191
+              },
+              "text": "&",
+              "field": null,
+              "typeToolTransform": [
+                3.0160907100221066,
+                0,
+                0,
+                3.016090710022109,
+                600.9957040023248,
+                877.288912557775
+              ],
+              "style": {
+                "fontPostScript": "MidnightSignature",
+                "fontSizePt": 12.207921599999999,
+                "fontSizePxAtCanvasResolution": 50.86634,
+                "fillColorRaw": "{'Type': 2, 'Values': [1.0, 0.18039, 0.2706, 0.36859, 0.0]}",
+                "colorHexSrgb": "#D1B69E",
+                "trackingThousandthsEm": 0,
+                "letterSpacingPxAtCanvasFontSize": 0,
+                "leadingAuto": true,
+                "leadingPxRaw": 241.20001,
+                "paragraphAlignmentRaw": 2,
+                "paragraphAlignment": "center",
+                "textType": "TextType.POINT",
+                "fontTransformScale": 3.01609071,
+                "fontSizePtEffective": 36.82019893,
+                "fontSizePxEffective": 153.41749553,
+                "fontSizeCqw": 12.78479129,
+                "leadingPt": 57.888002
+              },
+              "bboxPercent": {
+                "left": 46.5,
+                "top": 38.833333,
+                "right": 53.333333,
+                "bottom": 49.444444,
+                "width": 6.833333,
+                "height": 10.611111
+              },
+              "typeToolAnchorPercent": {
+                "x": 50.082975,
+                "y": 48.738273
+              }
+            },
+            {
+              "name": "Calendar Icon",
+              "depth": 1,
+              "kind": "pixel",
+              "visible": true,
+              "bbox": {
+                "left": 554,
+                "top": 1311,
+                "right": 640,
+                "bottom": 1397,
+                "width": 86,
+                "height": 86
+              },
+              "bboxPercent": {
+                "left": 46.166667,
+                "top": 72.833333,
+                "right": 53.333333,
+                "bottom": 77.611111,
+                "width": 7.166667,
+                "height": 4.777778
+              }
+            }
+          ],
+          "bboxPercent": {
+            "left": 46.166667,
+            "top": 38.833333,
+            "right": 53.333333,
+            "bottom": 77.611111,
+            "width": 7.166667,
+            "height": 38.777778
+          }
+        },
+        {
+          "name": "tajukmajlis",
+          "depth": 0,
+          "kind": "type",
+          "visible": true,
+          "bbox": {
+            "left": 394,
+            "top": 247,
+            "right": 805,
+            "bottom": 314,
+            "width": 411,
+            "height": 67
+          },
+          "text": "Walimatul Urus",
+          "field": "card_title_malay",
+          "typeToolTransform": [
+            1.1972429444771624,
+            0,
+            0,
+            1.197242944477162,
+            600.1217020594295,
+            313.55600720109794
+          ],
+          "style": {
+            "fontPostScript": "AgencyFB-Reg",
+            "fontSizePt": 17.5402992,
+            "fontSizePxAtCanvasResolution": 73.08458,
+            "fillColorRaw": "{'Type': 2, 'Values': [1.0, 0.50269, 0.72769, 0.8334, 0.7117]}",
+            "colorHexSrgb": "#3A1F0F",
+            "trackingThousandthsEm": 0,
+            "letterSpacingPxAtCanvasFontSize": 0,
+            "leadingAuto": false,
+            "leadingPxRaw": 99.08286,
+            "paragraphAlignmentRaw": 2,
+            "paragraphAlignment": "center",
+            "textType": "TextType.POINT",
+            "fontTransformScale": 1.19724294,
+            "fontSizePtEffective": 20.99999946,
+            "fontSizePxEffective": 87.49999776,
+            "fontSizeCqw": 7.29166648,
+            "leadingPt": 23.779886
+          },
+          "bboxPercent": {
+            "left": 32.833333,
+            "top": 13.722222,
+            "right": 67.083333,
+            "bottom": 17.444444,
+            "width": 34.25,
+            "height": 3.722222
+          },
+          "typeToolAnchorPercent": {
+            "x": 50.010142,
+            "y": 17.419778
+          }
+        },
+        {
+          "name": "tarikh",
+          "depth": 0,
+          "kind": "type",
+          "visible": true,
+          "bbox": {
+            "left": 380,
+            "top": 1461,
+            "right": 822,
+            "bottom": 1493,
+            "width": 442,
+            "height": 32
+          },
+          "text": "16 SEPTEMBER 2026",
+          "field": "event_date",
+          "typeToolTransform": [
+            2.7873878142843926,
+            0,
+            0,
+            2.787387814284392,
+            601.4900119513998,
+            1491.626756300782
+          ],
+          "style": {
+            "fontPostScript": "Montserrat-Medium",
+            "fontSizePt": 3.6975192,
+            "fontSizePxAtCanvasResolution": 15.40633,
+            "fillColorRaw": "{'Type': 2, 'Values': [1.0, 0.50201, 0.7294, 0.8353, 0.70981]}",
+            "colorHexSrgb": "#3A1F0F",
+            "trackingThousandthsEm": 0,
+            "letterSpacingPxAtCanvasFontSize": 0,
+            "leadingAuto": false,
+            "leadingPxRaw": 86.89173,
+            "paragraphAlignmentRaw": 2,
+            "paragraphAlignment": "center",
+            "textType": "TextType.POINT",
+            "fontTransformScale": 2.78738781,
+            "fontSizePtEffective": 10.30641996,
+            "fontSizePxEffective": 42.9434165,
+            "fontSizeCqw": 3.57861804,
+            "leadingPt": 20.854015
+          },
+          "bboxPercent": {
+            "left": 31.666667,
+            "top": 81.166667,
+            "right": 68.5,
+            "bottom": 82.944444,
+            "width": 36.833333,
+            "height": 1.777778
+          },
+          "typeToolAnchorPercent": {
+            "x": 50.124168,
+            "y": 82.868153
+          }
+        },
+        {
+          "name": "hari",
+          "depth": 0,
+          "kind": "type",
+          "visible": true,
+          "bbox": {
+            "left": 522,
+            "top": 1413,
+            "right": 666,
+            "bottom": 1445,
+            "width": 144,
+            "height": 32
+          },
+          "text": "SABTU",
+          "field": "day_name",
+          "typeToolTransform": [
+            2.7873878142843926,
+            0,
+            0,
+            2.787387814284392,
+            595.2373878922876,
+            1443.959547533288
+          ],
+          "style": {
+            "fontPostScript": "MontserratRoman-Medium",
+            "fontSizePt": 3.6975192,
+            "fontSizePxAtCanvasResolution": 15.40633,
+            "fillColorRaw": "{'Type': 2, 'Values': [1.0, 0.50201, 0.7294, 0.8353, 0.70981]}",
+            "colorHexSrgb": "#3A1F0F",
+            "trackingThousandthsEm": 0,
+            "letterSpacingPxAtCanvasFontSize": 0,
+            "leadingAuto": false,
+            "leadingPxRaw": 86.89173,
+            "paragraphAlignmentRaw": 2,
+            "paragraphAlignment": "center",
+            "textType": "TextType.POINT",
+            "fontTransformScale": 2.78738781,
+            "fontSizePtEffective": 10.30641996,
+            "fontSizePxEffective": 42.9434165,
+            "fontSizeCqw": 3.57861804,
+            "leadingPt": 20.854015
+          },
+          "bboxPercent": {
+            "left": 43.5,
+            "top": 78.5,
+            "right": 55.5,
+            "bottom": 80.277778,
+            "width": 12.0,
+            "height": 1.777778
+          },
+          "typeToolAnchorPercent": {
+            "x": 49.603116,
+            "y": 80.219975
+          }
+        },
+        {
+          "name": "singkatanperempuan",
+          "depth": 0,
+          "kind": "type",
+          "visible": true,
+          "bbox": {
+            "left": 280,
+            "top": 932,
+            "right": 883,
+            "bottom": 1125,
+            "width": 603,
+            "height": 193
+          },
+          "text": "Aawanis",
+          "field": "bride_display",
+          "typeToolTransform": [
+            2.782557666918156,
+            0,
+            0,
+            2.782557666918156,
+            585.6349405497865,
+            1052.8362180367435
+          ],
+          "style": {
+            "fontPostScript": "AmalfiCoast",
+            "fontSizePt": 8.319420000000001,
+            "fontSizePxAtCanvasResolution": 34.66425,
+            "fillColorRaw": "{'Type': 2, 'Values': [1.0, 0.50201, 0.7294, 0.8353, 0.70981]}",
+            "colorHexSrgb": "#3A1F0F",
+            "trackingThousandthsEm": 0,
+            "letterSpacingPxAtCanvasFontSize": 0,
+            "leadingAuto": true,
+            "leadingPxRaw": 241.20001,
+            "paragraphAlignmentRaw": 2,
+            "paragraphAlignment": "center",
+            "textType": "TextType.POINT",
+            "fontTransformScale": 2.78255767,
+            "fontSizePtEffective": 23.14926591,
+            "fontSizePxEffective": 96.45527461,
+            "fontSizeCqw": 8.03793955,
+            "leadingPt": 57.888002
+          },
+          "bboxPercent": {
+            "left": 23.333333,
+            "top": 51.777778,
+            "right": 73.583333,
+            "bottom": 62.5,
+            "width": 50.25,
+            "height": 10.722222
+          },
+          "typeToolAnchorPercent": {
+            "x": 48.802912,
+            "y": 58.490901
+          }
+        },
+        {
+          "name": "singkatanlelaki",
+          "depth": 0,
+          "kind": "type",
+          "visible": true,
+          "bbox": {
+            "left": 400,
+            "top": 439,
+            "right": 817,
+            "bottom": 646,
+            "width": 417,
+            "height": 207
+          },
+          "text": "Syafiq",
+          "field": "groom_display",
+          "typeToolTransform": [
+            2.782557666918156,
+            0,
+            0,
+            2.782557666918156,
+            611.2777927813652,
+            568.268583025011
+          ],
+          "style": {
+            "fontPostScript": "AmalfiCoast",
+            "fontSizePt": 8.319420000000001,
+            "fontSizePxAtCanvasResolution": 34.66425,
+            "fillColorRaw": "{'Type': 2, 'Values': [1.0, 0.50201, 0.7294, 0.8353, 0.70981]}",
+            "colorHexSrgb": "#3A1F0F",
+            "trackingThousandthsEm": 0,
+            "letterSpacingPxAtCanvasFontSize": 0,
+            "leadingAuto": true,
+            "leadingPxRaw": 241.20001,
+            "paragraphAlignmentRaw": 2,
+            "paragraphAlignment": "center",
+            "textType": "TextType.POINT",
+            "fontTransformScale": 2.78255767,
+            "fontSizePtEffective": 23.14926591,
+            "fontSizePxEffective": 96.45527461,
+            "fontSizeCqw": 8.03793955,
+            "leadingPt": 57.888002
+          },
+          "bboxPercent": {
+            "left": 33.333333,
+            "top": 24.388889,
+            "right": 68.083333,
+            "bottom": 35.888889,
+            "width": 34.75,
+            "height": 11.5
+          },
+          "typeToolAnchorPercent": {
+            "x": 50.939816,
+            "y": 31.570477
+          }
+        }
+      ]
+    },
+    {
+      "file": "STICKER.psd",
+      "canvas": {
+        "width": 354,
+        "height": 354
+      },
+      "resolutionDpi": 300,
+      "colorMode": "ColorMode.CMYK",
+      "layers": [
+        {
+          "name": "Design Here",
+          "depth": 0,
+          "kind": "group",
+          "visible": true,
+          "bbox": {
+            "left": 0,
+            "top": 0,
+            "right": 354,
+            "bottom": 354,
+            "width": 354,
+            "height": 354
+          },
+          "children": [
+            {
+              "name": "Shape",
+              "depth": 1,
+              "kind": "pixel",
+              "visible": true,
+              "bbox": {
+                "left": 0,
+                "top": 0,
+                "right": 354,
+                "bottom": 354,
+                "width": 354,
+                "height": 354
+              },
+              "bboxPercent": {
+                "left": 0.0,
+                "top": 0.0,
+                "right": 100.0,
+                "bottom": 100.0,
+                "width": 100.0,
+                "height": 100.0
+              }
+            }
+          ],
+          "bboxPercent": {
+            "left": 0.0,
+            "top": 0.0,
+            "right": 100.0,
+            "bottom": 100.0,
+            "width": 100.0,
+            "height": 100.0
+          }
+        },
+        {
+          "name": "FIX",
+          "depth": 0,
+          "kind": "group",
+          "visible": true,
+          "bbox": {
+            "left": 106,
+            "top": 48,
+            "right": 244,
+            "bottom": 262,
+            "width": 138,
+            "height": 214
+          },
+          "children": [
+            {
+              "name": "&",
+              "depth": 1,
+              "kind": "type",
+              "visible": true,
+              "bbox": {
+                "left": 165,
+                "top": 137,
+                "right": 188,
+                "bottom": 188,
+                "width": 23,
+                "height": 51
+              },
+              "text": "&",
+              "field": null,
+              "typeToolTransform": [
+                0.7951071499711738,
+                0,
+                0,
+                0.7951071499711746,
+                175.90560155708442,
+                183.6016236742521
+              ],
+              "style": {
+                "fontPostScript": "MidnightSignature",
+                "fontSizePt": 12.207921599999999,
+                "fontSizePxAtCanvasResolution": 50.86634,
+                "fillColorRaw": "{'Type': 2, 'Values': [1.0, 0.18039, 0.2706, 0.36859, 0.0]}",
+                "colorHexSrgb": "#D1B69E",
+                "trackingThousandthsEm": 0,
+                "letterSpacingPxAtCanvasFontSize": 0,
+                "leadingAuto": true,
+                "leadingPxRaw": 241.20001,
+                "paragraphAlignmentRaw": 2,
+                "paragraphAlignment": "center",
+                "textType": "TextType.POINT",
+                "fontTransformScale": 0.79510715,
+                "fontSizePtEffective": 9.70660575,
+                "fontSizePxEffective": 40.44419063,
+                "fontSizeCqw": 11.42491261,
+                "leadingPt": 57.888002
+              },
+              "bboxPercent": {
+                "left": 46.610169,
+                "top": 38.700565,
+                "right": 53.107345,
+                "bottom": 53.107345,
+                "width": 6.497175,
+                "height": 14.40678
+              },
+              "typeToolAnchorPercent": {
+                "x": 49.690848,
+                "y": 51.864865
+              }
+            },
+            {
+              "name": "Calendar Icon",
+              "depth": 1,
+              "kind": "pixel",
+              "visible": true,
+              "bbox": {
+                "left": 161,
+                "top": 234,
+                "right": 189,
+                "bottom": 262,
+                "width": 28,
+                "height": 28
+              },
+              "bboxPercent": {
+                "left": 45.480226,
+                "top": 66.101695,
+                "right": 53.389831,
+                "bottom": 74.011299,
+                "width": 7.909605,
+                "height": 7.909605
+              }
+            },
+            {
+              "name": "TERIMA KASIH",
+              "depth": 1,
+              "kind": "type",
+              "visible": true,
+              "bbox": {
+                "left": 106,
+                "top": 48,
+                "right": 244,
+                "bottom": 73,
+                "width": 138,
+                "height": 25
+              },
+              "text": "TERIMA KASIH",
+              "field": null,
+              "typeToolTransform": [
+                0.44620314830734004,
+                0,
+                0,
+                0.44620314830734,
+                175.90223957975184,
+                73.15517111566403
+              ],
+              "style": {
+                "fontPostScript": "AgencyFB-Reg",
+                "fontSizePt": 17.5402992,
+                "fontSizePxAtCanvasResolution": 73.08458,
+                "fillColorRaw": "{'Type': 2, 'Values': [1.0, 0.50201, 0.7294, 0.8353, 0.70981]}",
+                "colorHexSrgb": "#3A1F0F",
+                "trackingThousandthsEm": 0,
+                "letterSpacingPxAtCanvasFontSize": 0,
+                "leadingAuto": false,
+                "leadingPxRaw": 99.08286,
+                "paragraphAlignmentRaw": 2,
+                "paragraphAlignment": "center",
+                "textType": "TextType.POINT",
+                "fontTransformScale": 0.44620315,
+                "fontSizePtEffective": 7.82653673,
+                "fontSizePxEffective": 32.61056969,
+                "fontSizeCqw": 9.21202534,
+                "leadingPt": 23.779886
+              },
+              "bboxPercent": {
+                "left": 29.943503,
+                "top": 13.559322,
+                "right": 68.926554,
+                "bottom": 20.621469,
+                "width": 38.983051,
+                "height": 7.062147
+              },
+              "typeToolAnchorPercent": {
+                "x": 49.689898,
+                "y": 20.665303
+              }
+            }
+          ],
+          "bboxPercent": {
+            "left": 29.943503,
+            "top": 13.559322,
+            "right": 68.926554,
+            "bottom": 74.011299,
+            "width": 38.983051,
+            "height": 60.451977
+          }
+        },
+        {
+          "name": "tarikh",
+          "depth": 0,
+          "kind": "type",
+          "visible": true,
+          "bbox": {
+            "left": 103,
+            "top": 294,
+            "right": 250,
+            "bottom": 304,
+            "width": 147,
+            "height": 10
+          },
+          "text": "16 SEPTEMBER 2026",
+          "field": "event_date",
+          "typeToolTransform": [
+            0.924083509096604,
+            0,
+            0,
+            0.9240835090966035,
+            177.08883974238302,
+            304.4548465083589
+          ],
+          "style": {
+            "fontPostScript": "Montserrat-Medium",
+            "fontSizePt": 3.6975192,
+            "fontSizePxAtCanvasResolution": 15.40633,
+            "fillColorRaw": "{'Type': 2, 'Values': [1.0, 0.50201, 0.7294, 0.8353, 0.70981]}",
+            "colorHexSrgb": "#3A1F0F",
+            "trackingThousandthsEm": 0,
+            "letterSpacingPxAtCanvasFontSize": 0,
+            "leadingAuto": false,
+            "leadingPxRaw": 86.89173,
+            "paragraphAlignmentRaw": 2,
+            "paragraphAlignment": "center",
+            "textType": "TextType.POINT",
+            "fontTransformScale": 0.92408351,
+            "fontSizePtEffective": 3.41681652,
+            "fontSizePxEffective": 14.23673549,
+            "fontSizeCqw": 4.02167669,
+            "leadingPt": 20.854015
+          },
+          "bboxPercent": {
+            "left": 29.096045,
+            "top": 83.050847,
+            "right": 70.621469,
+            "bottom": 85.875706,
+            "width": 41.525424,
+            "height": 2.824859
+          },
+          "typeToolAnchorPercent": {
+            "x": 50.025096,
+            "y": 86.004194
+          }
+        },
+        {
+          "name": "hari",
+          "depth": 0,
+          "kind": "type",
+          "visible": true,
+          "bbox": {
+            "left": 150,
+            "top": 277,
+            "right": 199,
+            "bottom": 289,
+            "width": 49,
+            "height": 12
+          },
+          "text": "SABTU",
+          "field": "day_name",
+          "typeToolTransform": [
+            0.924083509096604,
+            0,
+            0,
+            0.9240835090966035,
+            175.01595029657426,
+            287.652064663302
+          ],
+          "style": {
+            "fontPostScript": "MontserratRoman-Medium",
+            "fontSizePt": 3.6975192,
+            "fontSizePxAtCanvasResolution": 15.40633,
+            "fillColorRaw": "{'Type': 2, 'Values': [1.0, 0.50201, 0.7294, 0.8353, 0.70981]}",
+            "colorHexSrgb": "#3A1F0F",
+            "trackingThousandthsEm": 0,
+            "letterSpacingPxAtCanvasFontSize": 0,
+            "leadingAuto": false,
+            "leadingPxRaw": 86.89173,
+            "paragraphAlignmentRaw": 2,
+            "paragraphAlignment": "center",
+            "textType": "TextType.POINT",
+            "fontTransformScale": 0.92408351,
+            "fontSizePtEffective": 3.41681652,
+            "fontSizePxEffective": 14.23673549,
+            "fontSizeCqw": 4.02167669,
+            "leadingPt": 20.854015
+          },
+          "bboxPercent": {
+            "left": 42.372881,
+            "top": 78.248588,
+            "right": 56.214689,
+            "bottom": 81.638418,
+            "width": 13.841808,
+            "height": 3.389831
+          },
+          "typeToolAnchorPercent": {
+            "x": 49.439534,
+            "y": 81.257645
+          }
+        },
+        {
+          "name": "singkatanperempuan",
+          "depth": 0,
+          "kind": "type",
+          "visible": true,
+          "bbox": {
+            "left": 94,
+            "top": 180,
+            "right": 253,
+            "bottom": 231,
+            "width": 159,
+            "height": 51
+          },
+          "text": "Aawanis",
+          "field": "bride_display",
+          "typeToolTransform": [
+            0.7335427574582192,
+            0,
+            0,
+            0.7335427574582194,
+            174.86498351125044,
+            212.49991053587655
+          ],
+          "style": {
+            "fontPostScript": "AmalfiCoast",
+            "fontSizePt": 8.319420000000001,
+            "fontSizePxAtCanvasResolution": 34.66425,
+            "fillColorRaw": "{'Type': 2, 'Values': [1.0, 0.50201, 0.7294, 0.8353, 0.70981]}",
+            "colorHexSrgb": "#3A1F0F",
+            "trackingThousandthsEm": 0,
+            "letterSpacingPxAtCanvasFontSize": 0,
+            "leadingAuto": true,
+            "leadingPxRaw": 241.20001,
+            "paragraphAlignmentRaw": 2,
+            "paragraphAlignment": "center",
+            "textType": "TextType.POINT",
+            "fontTransformScale": 0.73354276,
+            "fontSizePtEffective": 6.10265029,
+            "fontSizePxEffective": 25.42770953,
+            "fontSizeCqw": 7.18296879,
+            "leadingPt": 57.888002
+          },
+          "bboxPercent": {
+            "left": 26.553672,
+            "top": 50.847458,
+            "right": 71.468927,
+            "bottom": 65.254237,
+            "width": 44.915254,
+            "height": 14.40678
+          },
+          "typeToolAnchorPercent": {
+            "x": 49.396888,
+            "y": 60.028223
+          }
+        },
+        {
+          "name": "singkatanlelaki",
+          "depth": 0,
+          "kind": "type",
+          "visible": true,
+          "bbox": {
+            "left": 125,
+            "top": 88,
+            "right": 236,
+            "bottom": 143,
+            "width": 111,
+            "height": 55
+          },
+          "text": "Syafiq",
+          "field": "groom_display",
+          "typeToolTransform": [
+            0.7335427574582192,
+            0,
+            0,
+            0.7335427574582194,
+            181.5616968755611,
+            122.3166216984022
+          ],
+          "style": {
+            "fontPostScript": "AmalfiCoast",
+            "fontSizePt": 8.319420000000001,
+            "fontSizePxAtCanvasResolution": 34.66425,
+            "fillColorRaw": "{'Type': 2, 'Values': [1.0, 0.50201, 0.7294, 0.8353, 0.70981]}",
+            "colorHexSrgb": "#3A1F0F",
+            "trackingThousandthsEm": 0,
+            "letterSpacingPxAtCanvasFontSize": 0,
+            "leadingAuto": true,
+            "leadingPxRaw": 241.20001,
+            "paragraphAlignmentRaw": 2,
+            "paragraphAlignment": "center",
+            "textType": "TextType.POINT",
+            "fontTransformScale": 0.73354276,
+            "fontSizePtEffective": 6.10265029,
+            "fontSizePxEffective": 25.42770953,
+            "fontSizeCqw": 7.18296879,
+            "leadingPt": 57.888002
+          },
+          "bboxPercent": {
+            "left": 35.310734,
+            "top": 24.858757,
+            "right": 66.666667,
+            "bottom": 40.39548,
+            "width": 31.355932,
+            "height": 15.536723
+          },
+          "typeToolAnchorPercent": {
+            "x": 51.288615,
+            "y": 34.552718
+          }
+        }
+      ]
+    },
+    {
+      "file": "WOODEN HANGER.psd",
+      "canvas": {
+        "width": 2250,
+        "height": 1320
+      },
+      "resolutionDpi": 762,
+      "colorMode": "ColorMode.CMYK",
+      "layers": [
+        {
+          "name": "Background",
+          "depth": 0,
+          "kind": "pixel",
+          "visible": true,
+          "bbox": {
+            "left": 0,
+            "top": 0,
+            "right": 2250,
+            "bottom": 1320,
+            "width": 2250,
+            "height": 1320
+          },
+          "bboxPercent": {
+            "left": 0.0,
+            "top": 0.0,
+            "right": 100.0,
+            "bottom": 100.0,
+            "width": 100.0,
+            "height": 100.0
+          }
+        },
+        {
+          "name": "Vector Smart Object",
+          "depth": 0,
+          "kind": "smartobject",
+          "visible": true,
+          "bbox": {
+            "left": 248,
+            "top": 150,
+            "right": 2002,
+            "bottom": 461,
+            "width": 1754,
+            "height": 311
+          },
+          "bboxPercent": {
+            "left": 11.022222,
+            "top": 11.363636,
+            "right": 88.977778,
+            "bottom": 34.924242,
+            "width": 77.955556,
+            "height": 23.560606
+          }
+        },
+        {
+          "name": "&",
+          "depth": 0,
+          "kind": "type",
+          "visible": true,
+          "bbox": {
+            "left": 1044,
+            "top": 539,
+            "right": 1216,
+            "bottom": 721,
+            "width": 172,
+            "height": 182
+          },
+          "text": "&",
+          "field": null,
+          "typeToolTransform": [
+            1.1452833168125753,
+            0,
+            0,
+            1.1452833168125751,
+            1124.9999126218172,
+            718.8764642274205
+          ],
+          "style": {
+            "fontPostScript": "CambriaMath",
+            "fontSizePt": 21.99999968503937,
+            "fontSizePxAtCanvasResolution": 232.83333,
+            "fillColorRaw": "{'Type': 2, 'Values': [1.0, 0.69919, 0.673, 0.63971, 0.73801]}",
+            "colorHexSrgb": "#221E1F",
+            "trackingThousandthsEm": 0,
+            "letterSpacingPxAtCanvasFontSize": 0,
+            "leadingAuto": true,
+            "leadingPxRaw": 152.40001,
+            "paragraphAlignmentRaw": 2,
+            "paragraphAlignment": "center",
+            "textType": "TextType.POINT",
+            "fontTransformScale": 1.14528332,
+            "fontSizePtEffective": 25.19623261,
+            "fontSizePxEffective": 266.66012845,
+            "fontSizeCqw": 11.85156126,
+            "leadingPt": 14.400001
+          },
+          "bboxPercent": {
+            "left": 46.4,
+            "top": 40.833333,
+            "right": 54.044444,
+            "bottom": 54.621212,
+            "width": 7.644444,
+            "height": 13.787879
+          },
+          "typeToolAnchorPercent": {
+            "x": 49.999996,
+            "y": 54.460338
+          }
+        },
+        {
+          "name": "tarikh",
+          "depth": 0,
+          "kind": "type",
+          "visible": true,
+          "bbox": {
+            "left": 654,
+            "top": 903,
+            "right": 1604,
+            "bottom": 970,
+            "width": 950,
+            "height": 67
+          },
+          "text": "30 FEBRUARI 2026",
+          "field": "event_date",
+          "typeToolTransform": [
+            5.946943177336549,
+            0,
+            0,
+            5.9483545582838815,
+            -46596.38335239405,
+            -45868.75450202658
+          ],
+          "style": {
+            "fontPostScript": "Montserrat-Bold",
+            "fontSizePt": 1.44,
+            "fontSizePxAtCanvasResolution": 15.24,
+            "fillColorRaw": "{'Type': 2, 'Values': [1.0, 0.69919, 0.673, 0.63971, 0.73801]}",
+            "colorHexSrgb": "#221E1F",
+            "trackingThousandthsEm": 50,
+            "letterSpacingPxAtCanvasFontSize": 0.762,
+            "leadingAuto": false,
+            "leadingPxRaw": 27,
+            "paragraphAlignmentRaw": 2,
+            "paragraphAlignment": "center",
+            "textType": "TextType.POINT",
+            "fontTransformScale": 5.94764883,
+            "fontSizePtEffective": 8.56461431,
+            "fontSizePxEffective": 90.64216811,
+            "fontSizeCqw": 4.0285408,
+            "leadingPt": 2.551181
+          },
+          "bboxPercent": {
+            "left": 29.066667,
+            "top": 68.409091,
+            "right": 71.288889,
+            "bottom": 73.484848,
+            "width": 42.222222,
+            "height": 5.075758
+          },
+          "typeToolAnchorPercent": {
+            "x": -2070.950371,
+            "y": -3474.905644
+          }
+        },
+        {
+          "name": "singkatanlelaki",
+          "depth": 0,
+          "kind": "type",
+          "visible": true,
+          "bbox": {
+            "left": 306,
+            "top": 494,
+            "right": 1002,
+            "bottom": 839,
+            "width": 696,
+            "height": 345
+          },
+          "text": "Syafiq",
+          "field": "groom_display",
+          "typeToolTransform": [
+            1.8108144281197915,
+            0,
+            0,
+            1.8108144281197913,
+            993.7391980546587,
+            756.7836678550826
+          ],
+          "style": {
+            "fontPostScript": "WeddingnightRegular",
+            "fontSizePt": 12,
+            "fontSizePxAtCanvasResolution": 127,
+            "fillColorRaw": "{'Type': 2, 'Values': [1.0, 0.69919, 0.673, 0.63971, 0.73801]}",
+            "colorHexSrgb": "#221E1F",
+            "trackingThousandthsEm": 0,
+            "letterSpacingPxAtCanvasFontSize": 0,
+            "leadingAuto": true,
+            "leadingPxRaw": 29.13933,
+            "paragraphAlignmentRaw": 1,
+            "paragraphAlignment": "right",
+            "textType": "TextType.POINT",
+            "fontTransformScale": 1.81081443,
+            "fontSizePtEffective": 21.72977314,
+            "fontSizePxEffective": 229.97343237,
+            "fontSizeCqw": 10.22104144,
+            "leadingPt": 2.753323
+          },
+          "bboxPercent": {
+            "left": 13.6,
+            "top": 37.424242,
+            "right": 44.533333,
+            "bottom": 63.560606,
+            "width": 30.933333,
+            "height": 26.136364
+          },
+          "typeToolAnchorPercent": {
+            "x": 44.166187,
+            "y": 57.332096
+          }
+        },
+        {
+          "name": "singkatanperempuan",
+          "depth": 0,
+          "kind": "type",
+          "visible": true,
+          "bbox": {
+            "left": 1224,
+            "top": 493,
+            "right": 1918,
+            "bottom": 833,
+            "width": 694,
+            "height": 340
+          },
+          "text": "Awanis",
+          "field": "bride_display",
+          "typeToolTransform": [
+            1.8108144281197915,
+            0,
+            0,
+            1.8108144281197913,
+            1248.7391980546586,
+            756.7836678550826
+          ],
+          "style": {
+            "fontPostScript": "WeddingnightRegular",
+            "fontSizePt": 12,
+            "fontSizePxAtCanvasResolution": 127,
+            "fillColorRaw": "{'Type': 2, 'Values': [1.0, 0.69919, 0.673, 0.63971, 0.73801]}",
+            "colorHexSrgb": "#221E1F",
+            "trackingThousandthsEm": 0,
+            "letterSpacingPxAtCanvasFontSize": 0,
+            "leadingAuto": true,
+            "leadingPxRaw": 29.13933,
+            "paragraphAlignmentRaw": 0,
+            "paragraphAlignment": "left",
+            "textType": "TextType.POINT",
+            "fontTransformScale": 1.81081443,
+            "fontSizePtEffective": 21.72977314,
+            "fontSizePxEffective": 229.97343237,
+            "fontSizeCqw": 10.22104144,
+            "leadingPt": 2.753323
+          },
+          "bboxPercent": {
+            "left": 54.4,
+            "top": 37.348485,
+            "right": 85.244444,
+            "bottom": 63.106061,
+            "width": 30.844444,
+            "height": 25.757576
+          },
+          "typeToolAnchorPercent": {
+            "x": 55.49952,
+            "y": 57.332096
+          }
+        }
+      ]
+    }
+  ],
+  "summary": [
+    {
+      "file": "ARROW KANAN.psd",
+      "canvas": {
+        "width": 2480,
+        "height": 3508
+      },
+      "resolutionDpi": 300,
+      "layers": 11,
+      "groups": 1,
+      "textLayers": 6,
+      "imageAndSmartObjectLayers": 3,
+      "photoPlaceholderCandidates": 0
+    },
+    {
+      "file": "ARROW KIRI.psd",
+      "canvas": {
+        "width": 2480,
+        "height": 3508
+      },
+      "resolutionDpi": 300,
+      "layers": 11,
+      "groups": 1,
+      "textLayers": 6,
+      "imageAndSmartObjectLayers": 3,
+      "photoPlaceholderCandidates": 0
+    },
+    {
+      "file": "BANNER.psd",
+      "canvas": {
+        "width": 5400,
+        "height": 2700
+      },
+      "resolutionDpi": 300,
+      "layers": 13,
+      "groups": 2,
+      "textLayers": 8,
+      "imageAndSmartObjectLayers": 3,
+      "photoPlaceholderCandidates": 0
+    },
+    {
+      "file": "BANTING.psd",
+      "canvas": {
+        "width": 1200,
+        "height": 2400
+      },
+      "resolutionDpi": 300,
+      "layers": 10,
+      "groups": 1,
+      "textLayers": 6,
+      "imageAndSmartObjectLayers": 3,
+      "photoPlaceholderCandidates": 0
+    },
+    {
+      "file": "KAD BELAKANG.psd",
+      "canvas": {
+        "width": 1200,
+        "height": 1800
+      },
+      "resolutionDpi": 300,
+      "layers": 53,
+      "groups": 3,
+      "textLayers": 34,
+      "imageAndSmartObjectLayers": 9,
+      "photoPlaceholderCandidates": 0
+    },
+    {
+      "file": "KAD DEPAN.psd",
+      "canvas": {
+        "width": 1200,
+        "height": 1800
+      },
+      "resolutionDpi": 300,
+      "layers": 9,
+      "groups": 1,
+      "textLayers": 6,
+      "imageAndSmartObjectLayers": 2,
+      "photoPlaceholderCandidates": 0
+    },
+    {
+      "file": "STICKER.psd",
+      "canvas": {
+        "width": 354,
+        "height": 354
+      },
+      "resolutionDpi": 300,
+      "layers": 10,
+      "groups": 2,
+      "textLayers": 6,
+      "imageAndSmartObjectLayers": 2,
+      "photoPlaceholderCandidates": 0
+    },
+    {
+      "file": "WOODEN HANGER.psd",
+      "canvas": {
+        "width": 2250,
+        "height": 1320
+      },
+      "resolutionDpi": 762,
+      "layers": 6,
+      "groups": 0,
+      "textLayers": 4,
+      "imageAndSmartObjectLayers": 2,
+      "photoPlaceholderCandidates": 0
+    }
+  ],
+  "photoPlaceholderCandidates": []
+}
