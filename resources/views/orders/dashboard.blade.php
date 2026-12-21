@@ -2380,7 +2380,10 @@ document.addEventListener('DOMContentLoaded', function () {
                     );
                     const widthScale = textWidth > 0 ? Math.max(1, element.clientWidth - 2) / textWidth : 1;
                     const heightScale = textHeight > 0 ? Math.max(1, element.clientHeight - 2) / textHeight : 1;
-                    const fitScale = Math.min(1, widthScale, heightScale);
+                    const longTitleScale = element.dataset.masterPreviewField === 'card_title_malay' && text.length > 12
+                        ? 0.66
+                        : 1;
+                    const fitScale = Math.min(1, widthScale, heightScale, longTitleScale);
 
                     if (fitScale < 0.999) {
                         setTextFontSize(element, Math.max(1, fontSize * fitScale) + 'px');
