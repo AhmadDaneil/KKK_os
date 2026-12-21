@@ -15,13 +15,7 @@
     <div class="royalicious-order-hero-art" aria-hidden="true">
         <div class="royalicious-order-card">
             <img src="{{ asset('images/landing/wedding-card-booking-v2.webp') }}" alt="" width="1122" height="1402" decoding="async" fetchpriority="high">
-            <span class="royalicious-order-card-label">
-                @if ($isRoyaliciousBooking)
-                    Wedding<br>Card
-                @else
-                    Kad<br>Kahwin
-                @endif
-            </span>
+            <span class="royalicious-order-card-label">Wedding<br>Card</span>
             <span class="royalicious-order-card-seal">{{ $isRoyaliciousBooking ? 'R' : 'K' }}</span>
         </div>
     </div>
