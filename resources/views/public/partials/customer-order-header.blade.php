@@ -5,6 +5,10 @@
     </a>
     <nav aria-label="Customer navigation">
         <a href="{{ route('public.orders.progress', ['order_id' => $order->displayCustomerReference() ?: $order->order_id]) }}">Track Progress</a>
-        <a href="{{ route('home', ['brand' => 'kingkadkahwin']) }}">← Back to home</a>
+        @if ($isAdminPreview ?? false)
+            <button type="button" disabled>← Back to home</button>
+        @else
+            <a href="{{ route('home', ['brand' => 'kingkadkahwin']) }}">← Back to home</a>
+        @endif
     </nav>
 </header>

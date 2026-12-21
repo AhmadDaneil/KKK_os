@@ -76,7 +76,7 @@ body.customer-order-design .site-header nav {
     gap: 10px;
 }
 
-body.customer-order-design .customer-order-header nav a,
+body.customer-order-design .customer-order-header nav :is(a, button),
 body.customer-order-design .site-header .header-link,
 body.customer-order-design .back-home-button {
     display: inline-flex;
@@ -88,8 +88,14 @@ body.customer-order-design .back-home-button {
     border-radius: 999px;
     color: var(--order-gold);
     background: var(--order-paper);
+    font: inherit;
     font-weight: 700;
     text-decoration: none;
+}
+
+body.customer-order-design .customer-order-header nav button:disabled {
+    cursor: not-allowed;
+    opacity: 1;
 }
 
 body.customer-order-design :is(.customer-order-header nav a, .site-header .header-link, .back-home-button):hover {
@@ -271,7 +277,7 @@ html[data-customer-theme="dark"] body.customer-order-design :is(.public-form, .p
     color-scheme: dark;
 }
 
-html[data-customer-theme="dark"] body.customer-order-design :is(.customer-order-header nav a, .site-header .header-link, .back-home-button, .choice-card, .confirmation-checkbox, .customer-theme-toggle, .summary-payment-details) {
+html[data-customer-theme="dark"] body.customer-order-design :is(.customer-order-header nav :is(a, button), .site-header .header-link, .back-home-button, .choice-card, .confirmation-checkbox, .customer-theme-toggle, .summary-payment-details) {
     border-color: var(--order-line) !important;
     color: var(--order-ink) !important;
     background: var(--order-paper) !important;
