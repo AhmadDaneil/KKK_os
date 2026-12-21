@@ -10,7 +10,7 @@
     <link rel="stylesheet" href="{{ asset('css/customer-brand.css') }}?v={{ filemtime(public_path('css/customer-brand.css')) }}">
     <link rel="stylesheet" href="{{ asset('css/royalicious-order.css') }}?v={{ filemtime(public_path('css/royalicious-order.css')) }}">
 </head>
-<body class="utility-page brand-start-order brand-order-royalicious booking-test-page">
+<body class="utility-page brand-start-order brand-order-booking brand-order-royalicious booking-test-page">
     <header class="site-header compact-header royalicious-order-header">
         <a class="brand" href="{{ route('home', ['brand' => 'royalicious']) }}">
             <img class="brand-logo-image" src="{{ asset('images/brands/royalicious-logo.png') }}" alt="" width="62" height="62" decoding="async">

@@ -1,5 +1,5 @@
 @php
-    $usesBookingDesign = in_array($brand, ['royalicious', 'kingkadkahwin'], true);
+    $usesBookingDesign = in_array($brand, ['royalicious', 'kingkadkahwin', 'destinasi-raja-sehari', 'cetaking'], true);
 @endphp
 <!doctype html>
 <html lang="{{ $usesBookingDesign ? 'ms' : 'en' }}" class="brand-customer-page">
@@ -15,15 +15,11 @@
         <link rel="stylesheet" href="{{ asset('css/royalicious-order.css') }}?v={{ filemtime(public_path('css/royalicious-order.css')) }}">
     @endif
 </head>
-<body class="utility-page brand-start-order{{ $usesBookingDesign ? ' brand-order-'.$brand : '' }}">
+<body class="utility-page brand-start-order{{ $usesBookingDesign ? ' brand-order-booking brand-order-'.$brand : '' }}">
     <header class="site-header compact-header{{ $usesBookingDesign ? ' royalicious-order-header' : '' }}">
         <a class="brand" href="{{ route('home', ['brand' => $brand]) }}">
-            @if ($brand === 'royalicious')
-                <img class="brand-logo-image" src="{{ asset('images/brands/royalicious-logo.png') }}" alt="" width="62" height="62" decoding="async">
-            @elseif ($brand === 'kingkadkahwin')
-                <img class="brand-logo-image" src="{{ asset('images/landing/kingkadkahwin-logo.png') }}" alt="" width="62" height="62" decoding="async">
-            @endif
-            <span><b>{{ $brandName }}</b>@unless ($brand === 'royalicious')<small>{{ $usesBookingDesign ? 'Kad indah, kenangan bermakna' : 'Beautiful cards, meaningful memories' }}</small>@endunless</span>
+            <img class="brand-logo-image" src="{{ asset($brandLogo) }}" alt="" width="52" height="52" decoding="async">
+            <span><b>{{ $brandName }}</b>@if (filled($brandTagline))<small>{{ $brandTagline }}</small>@endif</span>
         </a>
         <nav aria-label="{{ $usesBookingDesign ? 'Navigasi halaman tempahan' : 'Order page navigation' }}">
             <a class="header-link nav-progress" href="{{ route('home', ['brand' => $brand]) }}">{{ $usesBookingDesign ? '← Kembali ke laman utama' : '← Back to home' }}</a>
@@ -32,7 +28,7 @@
 
     <main class="{{ $usesBookingDesign ? 'royalicious-order-page' : 'form-page' }}">
         @if ($usesBookingDesign)
-            @include('public.partials.royalicious-booking-intro', ['bookingDisplayName' => $brandName])
+            @include('public.partials.royalicious-booking-intro', ['bookingDisplayName' => $brandName, 'bookingHeroImage' => $bookingHeroImage])
         @else
             <section class="form-intro">
                 <p class="eyebrow">{{ $brandName }}</p>
@@ -90,7 +86,7 @@
                 @error('side')<p class="field-error">{{ $usesBookingDesign ? 'Sila semak maklumat ini.' : $message }}</p>@enderror
             </fieldset>
 
-            @unless (in_array($brand, ['royalicious', 'kingkadkahwin'], true))
+            @unless ($usesBookingDesign)
                 <fieldset>
                     <label for="test-payment-plan">{{ $usesBookingDesign ? 'Bayaran' : 'Payment' }}</label>
                     <select id="test-payment-plan" name="payment_plan" required>
@@ -184,7 +180,7 @@
             @error('payment')<p class="field-error" role="alert">{{ $usesBookingDesign ? 'Sila semak maklumat ini.' : $message }}</p>@enderror
             <button class="button button-primary submit-button" type="submit" data-booking-submit>
                 @if ($quantityStep)
-                    {{ $usesBookingDesign ? ($brand === 'royalicious' ? 'Bayar deposit & buat pesanan →' : 'Teruskan ke pembayaran →') : ($brand === 'royalicious' ? 'Pay Deposit & Create Order →' : 'Continue to payment →') }}
+                    {{ $usesBookingDesign ? 'Bayar deposit & buat pesanan →' : 'Pay Deposit & Create Order →' }}
                 @elseif ($usesBookingDesign)
                     Bayar deposit & buat pesanan →
                 @else

@@ -43,19 +43,42 @@ return [
             'cetaking' => ['name' => 'Cetaking', 'number' => '60175863239'],
             'royalicious' => ['name' => 'Royalicious', 'number' => '601135623239'],
         ],
+        'brand_assets' => [
+            'kingkadkahwin' => [
+                'logo' => 'images/landing/kingkadkahwin-logo.png',
+                'hero_image' => 'images/landing/kingkadkahwin-booking-hero.webp',
+                'tagline' => 'Kad indah, kenangan bermakna',
+            ],
+            'destinasi-raja-sehari' => [
+                'logo' => 'images/landing/destinasirajasehari-logo.png',
+                'hero_image' => 'images/landing/kingkadkahwin-booking-hero.webp',
+                'tagline' => 'Kad indah, kenangan bermakna',
+            ],
+            'cetaking' => [
+                'logo' => 'images/landing/cetaking-logo.png',
+                'hero_image' => 'images/landing/kingkadkahwin-booking-hero.webp',
+                'tagline' => 'Kad indah, kenangan bermakna',
+            ],
+            'royalicious' => [
+                'logo' => 'images/brands/royalicious-logo.png',
+                'hero_image' => 'images/landing/royalicious-booking-hero.webp',
+                'tagline' => null,
+            ],
+        ],
         'reference_prefixes' => [
             'kingkadkahwin' => 'KKK',
             'destinasi-raja-sehari' => 'DRS',
-            'cetaking' => 'CK',
+            'cetaking' => 'CTK',
             'royalicious' => 'RYL',
         ],
         'reference_prefix_aliases' => [
+            'cetaking' => ['CK'],
             'royalicious' => ['RYC'],
         ],
         'order_id_prefixes' => [
             'kingkadkahwin' => 'KKK',
-            'destinasi-raja-sehari' => 'KKK',
-            'cetaking' => 'KKK',
+            'destinasi-raja-sehari' => 'DRS',
+            'cetaking' => 'CTK',
             'royalicious' => 'RYL',
         ],
     ],

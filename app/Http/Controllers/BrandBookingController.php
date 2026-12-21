@@ -15,15 +15,21 @@ use Illuminate\Validation\ValidationException;
 
 class BrandBookingController extends Controller
 {
+    private const BOOKING_DESIGN_BRANDS = ['royalicious', 'kingkadkahwin', 'destinasi-raja-sehari', 'cetaking'];
+
     public function create(string $brand): Response
     {
         $channel = $this->channel($brand);
+        $assets = $this->brandAssets($brand);
         $this->ensureCheckoutEnabled();
 
         return response()->view('public.brand-order', [
             'quantityStep' => false,
             'brand' => $brand,
             'brandName' => $channel['name'],
+            'brandLogo' => $assets['logo'],
+            'brandTagline' => $assets['tagline'],
+            'bookingHeroImage' => $assets['hero_image'],
             'referencePrefix' => config("kingkadkahwin.booking.reference_prefixes.{$brand}"),
             'isSandbox' => parse_url((string) config('services.billplz.base_url'), PHP_URL_HOST) === 'www.billplz-sandbox.com',
         ])->header('Cache-Control', 'private, no-store');
@@ -39,7 +45,7 @@ class BrandBookingController extends Controller
         $this->channel($brand);
         $this->ensureCheckoutEnabled();
 
-        if (in_array($brand, ['royalicious', 'kingkadkahwin'], true)) {
+        if (in_array($brand, self::BOOKING_DESIGN_BRANDS, true)) {
             $request->merge(['payment_plan' => 'DEPOSIT']);
         }
 
@@ -52,7 +58,7 @@ class BrandBookingController extends Controller
             'customer_email' => ['required', 'email', 'max:255'],
             'customer_phone' => ['required', 'string', 'regex:/^01\\d{8,9}$/'],
         ]);
-        if (in_array($brand, ['royalicious', 'kingkadkahwin'], true) && $validated['payment_plan'] === 'DEPOSIT') {
+        if (in_array($brand, self::BOOKING_DESIGN_BRANDS, true) && $validated['payment_plan'] === 'DEPOSIT') {
             $validated['customer_name'] = trim($validated['customer_name']);
             $validated['customer_email'] = strtolower(trim($validated['customer_email']));
             $validated['customer_phone'] = $phones->normalize($validated['customer_phone']);
@@ -105,6 +111,7 @@ class BrandBookingController extends Controller
     public function quantities(Request $request, string $brand, BuildTestOrderQuantityOptionsService $quantityOptions): Response|RedirectResponse
     {
         $channel = $this->channel($brand);
+        $assets = $this->brandAssets($brand);
         $this->ensureCheckoutEnabled();
         $draft = $request->session()->get("brand_booking_details.{$brand}");
         if (! is_array($draft) || ($draft['expires_at'] ?? 0) <= now()->timestamp) {
@@ -117,6 +124,9 @@ class BrandBookingController extends Controller
             'quantityOptions' => $quantityOptions->build(),
             'brand' => $brand,
             'brandName' => $channel['name'],
+            'brandLogo' => $assets['logo'],
+            'brandTagline' => $assets['tagline'],
+            'bookingHeroImage' => $assets['hero_image'],
             'referencePrefix' => config("kingkadkahwin.booking.reference_prefixes.{$brand}"),
             'isSandbox' => parse_url((string) config('services.billplz.base_url'), PHP_URL_HOST) === 'www.billplz-sandbox.com',
         ])->header('Cache-Control', 'private, no-store');
@@ -139,7 +149,7 @@ class BrandBookingController extends Controller
         }
         $request->merge($draft['details']);
 
-        if ($brand === 'royalicious') {
+        if (in_array($brand, self::BOOKING_DESIGN_BRANDS, true)) {
             $request->merge(['payment_plan' => 'DEPOSIT']);
         }
 
@@ -204,6 +214,15 @@ class BrandBookingController extends Controller
         abort_unless(is_array($channel), 404);
 
         return $channel;
+    }
+
+    /** @return array{logo: string, hero_image: string, tagline: ?string} */
+    private function brandAssets(string $brand): array
+    {
+        $assets = config("kingkadkahwin.booking.brand_assets.{$brand}");
+        abort_unless(is_array($assets), 404);
+
+        return $assets;
     }
 
     private function ensureCheckoutEnabled(): void

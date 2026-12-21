@@ -1,17 +1,17 @@
 @php
     $bookingDisplayName = $bookingDisplayName ?? 'Royalicious';
-    $isRoyaliciousBooking = $bookingDisplayName === 'Royalicious';
+    $bookingHeroImage = $bookingHeroImage ?? 'images/landing/royalicious-booking-hero.webp';
 @endphp
 
 <section class="royalicious-order-hero">
     <div class="royalicious-order-hero-copy">
-        <p class="royalicious-order-eyebrow"><span>{{ $isRoyaliciousBooking ? 'Sistem Tempahan Royalicious' : 'Sistem Tempahan KingKadKahwin' }}</span></p>
+        <p class="royalicious-order-eyebrow"><span>Sistem Tempahan {{ $bookingDisplayName }}</span></p>
         <h1>Tempahan kad kahwin kini lebih mudah, cepat &amp; tersusun</h1>
         <p class="royalicious-order-hero-text">Pilih pakej, isi maklumat tempahan, lihat pratonton reka bentuk dan semak kemajuan pesanan — semuanya dalam satu sistem yang mudah digunakan.</p>
     </div>
     <div class="royalicious-order-hero-art" aria-hidden="true">
         <div class="royalicious-order-card">
-            <img src="{{ asset($isRoyaliciousBooking ? 'images/landing/royalicious-booking-hero.webp' : 'images/landing/kingkadkahwin-booking-hero.webp') }}" alt="" width="1086" height="1448" decoding="async" fetchpriority="high">
+            <img src="{{ asset($bookingHeroImage) }}" alt="" width="1086" height="1448" decoding="async" fetchpriority="high">
         </div>
     </div>
 </section>
