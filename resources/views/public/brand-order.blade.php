@@ -2,7 +2,7 @@
     $usesBookingDesign = in_array($brand, ['royalicious', 'kingkadkahwin'], true);
 @endphp
 <!doctype html>
-<html lang="{{ $brand === 'royalicious' ? 'ms' : 'en' }}" class="brand-customer-page">
+<html lang="en" class="brand-customer-page">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -26,7 +26,7 @@
             <span><b>{{ $brandName }}</b>@unless ($brand === 'royalicious')<small>Beautiful cards, meaningful memories</small>@endunless</span>
         </a>
         <nav aria-label="Order page navigation">
-            <a class="header-link nav-progress" href="{{ route('home', ['brand' => $brand]) }}">← {{ $brand === 'royalicious' ? 'Kembali ke laman utama' : 'Back to home' }}</a>
+            <a class="header-link nav-progress" href="{{ route('home', ['brand' => $brand]) }}">← Back to home</a>
         </nav>
     </header>
 
@@ -50,22 +50,22 @@
 
         <form id="package-form" class="public-form{{ $usesBookingDesign ? ' royalicious-form-card' : '' }}" method="POST" action="{{ route($quantityStep ? 'public.orders.brand-booking.checkout' : 'public.orders.brand-booking.store', ['brand' => $brand]) }}">
             @csrf
-            <p class="field-help"><span class="required-marker" aria-hidden="true">*</span> {{ $brand === 'royalicious' ? 'Medan bertanda * wajib diisi.' : 'Fields marked * must be completed.' }}</p>
+            <p class="field-help"><span class="required-marker" aria-hidden="true">*</span> Fields marked * must be completed.</p>
             @if ($errors->any())
                 <div class="form-alert" role="alert">Please review the information below.</div>
             @endif
 
             @unless ($quantityStep)
             <fieldset>
-                <legend>{{ $brand === 'royalicious' ? 'Bilangan pakej' : 'Number of packages' }} <span class="required-marker" aria-hidden="true">*</span></legend>
+                <legend>Number of packages <span class="required-marker" aria-hidden="true">*</span></legend>
                 <div class="choice-grid">
                     <label class="choice-card">
                         <input type="radio" name="package_count" value="1" @checked(old('package_count', '1') == '1')>
-                        <span><b>{{ $brand === 'royalicious' ? 'Satu pakej' : 'One package' }}</b><small>{{ $brand === 'royalicious' ? 'Pilih satu pihak' : 'Choose one side' }}</small></span>
+                        <span><b>One package</b><small>Choose one side</small></span>
                     </label>
                     <label class="choice-card">
                         <input type="radio" name="package_count" value="2" @checked(old('package_count') == '2')>
-                        <span><b>{{ $brand === 'royalicious' ? 'Dua pakej' : 'Two packages' }}</b><small>{{ $brand === 'royalicious' ? 'Untuk kedua-dua pihak' : 'For both sides' }}</small></span>
+                        <span><b>Two packages</b><small>For both sides</small></span>
                     </label>
                 </div>
                 @error('package_count')<p class="field-error">{{ $message }}</p>@enderror
@@ -186,7 +186,7 @@
                 <div class="royalicious-sticky-actions">
             @endif
             @if ($usesBookingDesign && $isSandbox)
-                <div class="royalicious-sandbox-note" role="note"><strong>Test payment environment</strong><span>{{ $brand === 'royalicious' ? 'Bayaran pada halaman ini diproses melalui Billplz Sandbox.' : 'Payments on this page are processed through Billplz Sandbox.' }}</span></div>
+                <div class="royalicious-sandbox-note" role="note"><strong>Test payment environment</strong><span>Payments on this page are processed through Billplz Sandbox.</span></div>
             @elseif ($brand === 'kingkadkahwin')
                 <div class="booking-payment-note" role="note"><strong>Payment via Billplz</strong><span>You will be redirected to Billplz to pay your booking deposit.</span></div>
             @endif
