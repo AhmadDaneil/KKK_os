@@ -1799,7 +1799,7 @@ html[data-customer-theme="dark"] body:is(.brand-order-royalicious, .brand-order-
     }
 
     body:is(.brand-order-royalicious, .brand-order-kingkadkahwin) .royalicious-order-benefits {
-        margin-top: 24px;
+        margin-top: 0;
     }
 
     body:is(.brand-order-royalicious, .brand-order-kingkadkahwin) .royalicious-order-benefits h2,
@@ -1859,21 +1859,49 @@ html[data-customer-theme="dark"] body:is(.brand-order-royalicious, .brand-order-
     }
 
     body:is(.brand-order-royalicious, .brand-order-kingkadkahwin) .royalicious-order-steps {
-        margin: 24px auto 16px;
+        margin: 12px auto 12px;
+    }
+
+    body:is(.brand-order-royalicious, .brand-order-kingkadkahwin) .royalicious-order-steps h2 {
+        display: flex;
+        margin-bottom: 10px;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        font-size: clamp(.95rem, 4.2vw, 1.12rem);
+        line-height: 1.2;
+        white-space: nowrap;
+    }
+
+    body:is(.brand-order-royalicious, .brand-order-kingkadkahwin) .royalicious-order-steps h2::before,
+    body:is(.brand-order-royalicious, .brand-order-kingkadkahwin) .royalicious-order-steps h2::after {
+        height: 1px;
+        flex: 1 1 auto;
+        background: #c7a967;
+        content: '';
+    }
+
+    body:is(.brand-order-royalicious, .brand-order-kingkadkahwin) .royalicious-order-steps h2::before {
+        max-width: 44px;
+    }
+
+    body:is(.brand-order-royalicious, .brand-order-kingkadkahwin) .royalicious-order-steps h2::after {
+        max-width: 44px;
     }
 
     body:is(.brand-order-royalicious, .brand-order-kingkadkahwin) .royalicious-order-steps ol {
-        --steps-arrow-offset: 5px;
-        gap: 10px;
+        --steps-arrow-offset: 4px;
+        gap: 8px;
     }
 
     body:is(.brand-order-royalicious, .brand-order-kingkadkahwin) .royalicious-order-steps li {
         min-width: 0;
-        min-height: 62px;
-        padding: 8px 4px;
+        min-height: 52px;
+        padding: 6px 3px;
+        border-radius: 12px;
         flex-direction: column;
-        gap: 4px;
-        font-size: clamp(.58rem, 2.4vw, .7rem);
+        gap: 3px;
+        font-size: clamp(.56rem, 2.2vw, .66rem);
         line-height: 1.15;
         text-align: center;
     }
@@ -1885,9 +1913,9 @@ html[data-customer-theme="dark"] body:is(.brand-order-royalicious, .brand-order-
     }
 
     body:is(.brand-order-royalicious, .brand-order-kingkadkahwin) .royalicious-order-steps svg {
-        width: 20px;
-        height: 20px;
-        flex-basis: 20px;
+        width: 18px;
+        height: 18px;
+        flex-basis: 18px;
     }
 
     body:is(.brand-order-royalicious, .brand-order-kingkadkahwin) .royalicious-form-card .choice-grid {
