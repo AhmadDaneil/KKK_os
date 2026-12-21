@@ -2272,11 +2272,36 @@ body:is(.brand-order-royalicious, .brand-order-kingkadkahwin) .royalicious-order
     }
 }
 
-html[data-customer-theme="dark"] body:is(.brand-order-royalicious, .brand-order-kingkadkahwin) .royalicious-order-hero,
-html[data-customer-theme="dark"] body:is(.brand-order-royalicious, .brand-order-kingkadkahwin) .royalicious-order-hero-art {
+html[data-customer-theme="dark"] body.brand-start-order:is(.brand-order-royalicious, .brand-order-kingkadkahwin) .royalicious-order-hero {
     border: 0 !important;
-    background: transparent !important;
+    background-color: #211c13 !important;
+    background-image: radial-gradient(ellipse at 78% 45%, rgba(140, 103, 30, .1), transparent 48%) !important;
     box-shadow: none !important;
+}
+
+html[data-customer-theme="dark"] body.brand-start-order:is(.brand-order-royalicious, .brand-order-kingkadkahwin) .royalicious-order-hero-copy {
+    background: transparent !important;
+    color: #f4eddb !important;
+}
+
+html[data-customer-theme="dark"] body.brand-start-order:is(.brand-order-royalicious, .brand-order-kingkadkahwin) .royalicious-order-hero h1 {
+    color: #fff8e9 !important;
+}
+
+html[data-customer-theme="dark"] body.brand-start-order:is(.brand-order-royalicious, .brand-order-kingkadkahwin) .royalicious-order-eyebrow {
+    color: #e0b95c !important;
+}
+
+html[data-customer-theme="dark"] body.brand-start-order:is(.brand-order-royalicious, .brand-order-kingkadkahwin) .royalicious-order-hero-text {
+    color: #d1c4a7 !important;
+}
+
+html[data-customer-theme="dark"] body.brand-start-order:is(.brand-order-royalicious, .brand-order-kingkadkahwin) .royalicious-order-hero-art {
+    background: radial-gradient(ellipse at 76% 48%, rgba(140, 103, 30, .16), transparent 62%) !important;
+}
+
+html[data-customer-theme="dark"] body.brand-start-order:is(.brand-order-royalicious, .brand-order-kingkadkahwin) .royalicious-order-card img {
+    filter: brightness(.86) saturate(.88) contrast(1.02);
 }
 
 html[data-customer-theme="dark"] body:is(.brand-order-royalicious, .brand-order-kingkadkahwin) .royalicious-benefit-grid article {
