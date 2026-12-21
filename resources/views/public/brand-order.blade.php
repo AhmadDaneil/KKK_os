@@ -182,14 +182,6 @@
             @endunless
 
             @error('payment')<p class="field-error" role="alert">{{ $usesBookingDesign ? 'Sila semak maklumat ini.' : $message }}</p>@enderror
-            @if ($usesBookingDesign)
-                <div class="royalicious-sticky-actions">
-            @endif
-            @if ($usesBookingDesign && $isSandbox)
-                <div class="royalicious-sandbox-note" role="note"><strong>Persekitaran pembayaran ujian</strong><span>Bayaran di halaman ini diproses melalui Billplz Sandbox.</span></div>
-            @elseif ($usesBookingDesign)
-                <div class="booking-payment-note" role="note"><strong>Bayaran melalui Billplz</strong><span>Anda akan dibawa ke Billplz untuk membayar deposit tempahan.</span></div>
-            @endif
             <button class="button button-primary submit-button" type="submit" data-booking-submit>
                 @if ($quantityStep)
                     {{ $usesBookingDesign ? ($brand === 'royalicious' ? 'Bayar deposit & buat pesanan →' : 'Teruskan ke pembayaran →') : ($brand === 'royalicious' ? 'Pay Deposit & Create Order →' : 'Continue to payment →') }}
@@ -199,9 +191,6 @@
                     Continue →
                 @endif
             </button>
-            @if ($usesBookingDesign)
-                </div>
-            @endif
             <p class="privacy-note">{{ $usesBookingDesign ? 'Rujukan tempahan anda selepas disahkan akan bermula dengan' : 'Your confirmed order reference will begin with' }} {{ $referencePrefix }}. {{ $usesBookingDesign ? 'Caj pos dan tambahan dikira secara berasingan.' : 'Postage and add-ons are calculated separately.' }}</p>
         </form>
     </main>
