@@ -25,6 +25,8 @@ use Illuminate\Validation\ValidationException;
 
 class CustomerFormPreviewController extends Controller
 {
+    private const PREVIEW_BRANDS = ['kingkadkahwin', 'royalicious', 'destinasi-raja-sehari', 'cetaking'];
+
     private const PREVIEW_HEADERS = [
         'Cache-Control' => 'private, no-store',
         'Content-Security-Policy' => "sandbox allow-scripts allow-same-origin; form-action 'none'; object-src 'none'; frame-ancestors 'self'",
@@ -47,6 +49,7 @@ class CustomerFormPreviewController extends Controller
         BuildTestOrderQuantityOptionsService $quantityOptions,
         OrderAddOnCatalogService $addOns,
     ): Response {
+        $selection = $this->selection($request);
         [$order, $quantities, $pairs] = $this->sampleData($request, $quantityOptions);
 
         return response()->view('orders.dashboard', [
@@ -58,6 +61,8 @@ class CustomerFormPreviewController extends Controller
             'selectedAddOns' => collect(),
             'confirmationAcknowledgements' => [],
             'isAdminPreview' => true,
+            'previewBrandName' => $selection['brandName'],
+            'previewBrandLogo' => $selection['brandLogo'],
         ])->withHeaders(self::PREVIEW_HEADERS);
     }
 
@@ -68,6 +73,7 @@ class CustomerFormPreviewController extends Controller
         BuildFinalReviewService $review,
         BuildInvoiceLineItemsService $lineItems,
     ): Response {
+        $selection = $this->selection($request);
         [$order] = $this->sampleData($request, $quantityOptions);
         $order->created_at = now();
         $order->booking_payment_status = $request->query('payment') === 'pending' ? 'PENDING' : 'PAID';
@@ -90,6 +96,8 @@ class CustomerFormPreviewController extends Controller
                 'post_confirmation_liability_acknowledged' => true,
             ],
             'isAdminPreview' => true,
+            'previewBrandName' => $selection['brandName'],
+            'previewBrandLogo' => $selection['brandLogo'],
         ])->withHeaders(self::PREVIEW_HEADERS);
     }
 
@@ -99,7 +107,7 @@ class CustomerFormPreviewController extends Controller
         $selection = $this->selection($request);
         $order = new Order([
             'order_id' => 'ADMIN-FORM-PREVIEW',
-            'customer_reference' => 'KKK-PREVIEW',
+            'customer_reference' => $selection['referencePrefix'].'-PREVIEW',
             'source' => 'DIRECT',
             'package_count' => $selection['packages'],
             'package_type' => $selection['package'],
@@ -185,10 +193,21 @@ class CustomerFormPreviewController extends Controller
         return [$order, $quantities, $pairs];
     }
 
-    /** @return array{packages: int, side: string, package: string} */
+    /** @return array{brand: string, brandName: string, brandLogo: string, referencePrefix: string, packages: int, side: string, package: string} */
     private function selection(Request $request): array
     {
+        $requestedBrand = $request->query('brand');
+        $brand = is_string($requestedBrand) && in_array($requestedBrand, self::PREVIEW_BRANDS, true)
+            ? $requestedBrand
+            : 'kingkadkahwin';
+        $channels = config('kingkadkahwin.booking.whatsapp_channels');
+        $assets = config('kingkadkahwin.booking.brand_assets');
+
         return [
+            'brand' => $brand,
+            'brandName' => $channels[$brand]['name'],
+            'brandLogo' => $assets[$brand]['logo'],
+            'referencePrefix' => config("kingkadkahwin.booking.reference_prefixes.{$brand}"),
             'package' => $request->query('package') === 'PUTERI_MANIS' ? 'PUTERI_MANIS' : 'JELATA',
             'packages' => $request->query('packages') === '2' ? 2 : 1,
             'side' => $request->query('side') === 'PEREMPUAN' ? 'PEREMPUAN' : 'LELAKI',

@@ -5,7 +5,7 @@
 
 @section('content')
     @php
-        $previewOptions = ['package' => $package, 'packages' => $packages, 'side' => $side];
+        $previewOptions = ['brand' => $brand, 'package' => $package, 'packages' => $packages, 'side' => $side];
         $documentRoute = $preview === 'summary' ? 'admin.customer-form-preview.summary' : 'admin.customer-form-preview.document';
     @endphp
 
@@ -28,6 +28,15 @@
 
     <form method="GET" action="{{ route('admin.customer-form-preview') }}" class="admin-filter-form" style="display:flex;flex-wrap:wrap;gap:1rem;align-items:end;margin:1rem 0">
         <input type="hidden" name="view" value="{{ $preview }}">
+        <div>
+            <label for="preview-brand">Brand</label>
+            <select id="preview-brand" name="brand">
+                <option value="kingkadkahwin" @selected($brand === 'kingkadkahwin')>KingKadKahwin</option>
+                <option value="royalicious" @selected($brand === 'royalicious')>Royalicious</option>
+                <option value="destinasi-raja-sehari" @selected($brand === 'destinasi-raja-sehari')>Destinasi Raja Sehari</option>
+                <option value="cetaking" @selected($brand === 'cetaking')>Cetaking</option>
+            </select>
+        </div>
         <div>
             <label for="preview-package">Card package</label>
             <select id="preview-package" name="package">

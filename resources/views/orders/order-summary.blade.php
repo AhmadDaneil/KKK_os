@@ -57,7 +57,7 @@
         <section class="summary-document" aria-labelledby="order-summary-title">
             <header class="summary-header">
                 <div>
-                    <div class="summary-brand">{{ config('invoice.business_name') }}</div>
+                    <div class="summary-brand">{{ $previewBrandName ?? config('invoice.business_name') }}</div>
                     <div class="summary-company-details">
                         @if (config('invoice.registration_number'))<div>Registration No.: {{ config('invoice.registration_number') }}</div>@endif
                         @if (config('invoice.business_address'))<div>{{ config('invoice.business_address') }}</div>@endif
