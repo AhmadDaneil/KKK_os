@@ -2352,6 +2352,41 @@ document.addEventListener('DOMContentLoaded', function () {
                     }
                 });
             });
+
+            if (isCkm002Front) {
+                const measurementCanvas = document.createElement('canvas');
+                const measurementContext = measurementCanvas.getContext('2d');
+                if (!measurementContext) return;
+
+                card.querySelectorAll('.master-preview-point-text').forEach(function (element) {
+                    const text = element.textContent.trim();
+                    if (!text || element.clientWidth <= 0 || element.clientHeight <= 0) return;
+
+                    const style = window.getComputedStyle(element);
+                    const fontSize = parseFloat(style.fontSize);
+                    if (!Number.isFinite(fontSize) || fontSize <= 0) return;
+
+                    measurementContext.font = [style.fontStyle, style.fontWeight, fontSize + 'px', style.fontFamily].join(' ');
+                    const metrics = measurementContext.measureText(text);
+                    const inkWidth = Math.max(
+                        metrics.width,
+                        Math.abs(metrics.actualBoundingBoxLeft || 0) + Math.abs(metrics.actualBoundingBoxRight || 0)
+                    );
+                    const letterSpacing = style.letterSpacing === 'normal' ? 0 : parseFloat(style.letterSpacing) || 0;
+                    const textWidth = inkWidth + Math.max(0, text.length - 1) * letterSpacing;
+                    const textHeight = Math.max(
+                        fontSize,
+                        (metrics.actualBoundingBoxAscent || fontSize) + (metrics.actualBoundingBoxDescent || 0)
+                    );
+                    const widthScale = textWidth > 0 ? Math.max(1, element.clientWidth - 2) / textWidth : 1;
+                    const heightScale = textHeight > 0 ? Math.max(1, element.clientHeight - 2) / textHeight : 1;
+                    const fitScale = Math.min(1, widthScale, heightScale);
+
+                    if (fitScale < 0.999) {
+                        setTextFontSize(element, Math.max(1, fontSize * fitScale) + 'px');
+                    }
+                });
+            }
         }
 
         function loadMasterPreview(card, code, face) {
