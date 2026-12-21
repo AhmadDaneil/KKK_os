@@ -8,9 +8,6 @@
         <p class="royalicious-order-eyebrow"><span>{{ $isRoyaliciousBooking ? 'Sistem Tempahan Royalicious' : 'Sistem Tempahan KingKadKahwin' }}</span></p>
         <h1>Kad kahwin kini lebih mudah, cepat dan tersusun</h1>
         <p class="royalicious-order-hero-text">Pilih pakej, isi maklumat tempahan, lihat pratonton reka bentuk dan semak kemajuan pesanan — semuanya dalam satu sistem yang mudah digunakan.</p>
-        @if ($showPackageFormLink ?? false)
-            <a class="royalicious-package-form-link" href="#package-form">Ke Borang Pakej <span aria-hidden="true">⬇️</span></a>
-        @endif
     </div>
     <div class="royalicious-order-hero-art" aria-hidden="true">
         <div class="royalicious-order-card">

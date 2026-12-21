@@ -32,7 +32,7 @@
 
     <main class="{{ $usesBookingDesign ? 'royalicious-order-page' : 'form-page' }}">
         @if ($usesBookingDesign)
-            @include('public.partials.royalicious-booking-intro', ['bookingDisplayName' => $brandName, 'showPackageFormLink' => true])
+            @include('public.partials.royalicious-booking-intro', ['bookingDisplayName' => $brandName])
         @else
             <section class="form-intro">
                 <p class="eyebrow">{{ $brandName }}</p>
