@@ -8,6 +8,9 @@
         <p class="royalicious-order-eyebrow"><span>{{ $isRoyaliciousBooking ? 'Sistem tempahan '.$bookingDisplayName : $bookingDisplayName.' Order System' }}</span></p>
         <h1>{{ $isRoyaliciousBooking ? 'Tempahan kad kahwin kini lebih mudah, cepat & tersusun' : 'Wedding cards, made easier, faster & more organised' }}</h1>
         <p class="royalicious-order-hero-text">{{ $isRoyaliciousBooking ? 'Pilih pakej anda, isi maklumat tempahan, lihat pratonton kad dan semak kemajuan pesanan — semuanya dalam satu sistem yang mudah digunakan.' : 'Choose your package, enter your order details, preview your design, and track your order — all in one easy-to-use system.' }}</p>
+        @if ($showPackageFormLink ?? false)
+            <a class="royalicious-package-form-link" href="#package-form">To Package Form <span aria-hidden="true">⬇️</span></a>
+        @endif
     </div>
     <div class="royalicious-order-hero-art" aria-hidden="true">
         <div class="royalicious-order-card">

@@ -32,7 +32,7 @@
 
     <main class="{{ $usesBookingDesign ? 'royalicious-order-page' : 'form-page' }}">
         @if ($usesBookingDesign)
-            @include('public.partials.royalicious-booking-intro', ['bookingDisplayName' => $brandName])
+            @include('public.partials.royalicious-booking-intro', ['bookingDisplayName' => $brandName, 'showPackageFormLink' => true])
         @else
             <section class="form-intro">
                 <p class="eyebrow">{{ $brandName }}</p>
@@ -48,7 +48,7 @@
             </section>
         @endif
 
-        <form class="public-form{{ $usesBookingDesign ? ' royalicious-form-card' : '' }}" method="POST" action="{{ route($quantityStep ? 'public.orders.brand-booking.checkout' : 'public.orders.brand-booking.store', ['brand' => $brand]) }}">
+        <form id="package-form" class="public-form{{ $usesBookingDesign ? ' royalicious-form-card' : '' }}" method="POST" action="{{ route($quantityStep ? 'public.orders.brand-booking.checkout' : 'public.orders.brand-booking.store', ['brand' => $brand]) }}">
             @csrf
             <p class="field-help"><span class="required-marker" aria-hidden="true">*</span> {{ $brand === 'royalicious' ? 'Medan bertanda * wajib diisi.' : 'Fields marked * must be completed.' }}</p>
             @if ($errors->any())

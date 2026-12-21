@@ -1891,7 +1891,7 @@ html[data-customer-theme="dark"] body:is(.brand-order-royalicious, .brand-order-
     }
 
     body:is(.brand-order-royalicious, .brand-order-kingkadkahwin) .royalicious-order-hero {
-        min-height: 310px;
+        min-height: clamp(340px, 86vw, 390px);
         padding: 22px 16px;
         border-radius: 16px;
         grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr);
@@ -2081,5 +2081,63 @@ html[data-customer-theme="dark"] body:is(.brand-order-royalicious, .brand-order-
     body:is(.brand-order-royalicious, .brand-order-kingkadkahwin) .royalicious-order-hero h1,
     body:is(.brand-order-royalicious, .brand-order-kingkadkahwin) .royalicious-order-hero-text {
         max-width: 100%;
+    }
+}
+
+body:is(.brand-order-royalicious, .brand-order-kingkadkahwin) .royalicious-package-form-link {
+    display: inline-flex;
+    min-height: 48px;
+    margin-top: 14px;
+    padding: 0 20px;
+    border: 1px solid #8a6518;
+    border-radius: 999px;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    background: #8a6518;
+    box-shadow: 0 8px 20px rgba(103, 75, 19, .18);
+    color: #fffdf9;
+    font-size: .9rem;
+    font-weight: 700;
+    line-height: 1.2;
+    text-decoration: none;
+    transition: background-color .2s ease, border-color .2s ease, transform .2s ease;
+}
+
+body:is(.brand-order-royalicious, .brand-order-kingkadkahwin) .royalicious-package-form-link:hover {
+    border-color: #705113;
+    background: #705113;
+    color: #fffdf9;
+    transform: translateY(-1px);
+}
+
+body:is(.brand-order-royalicious, .brand-order-kingkadkahwin) .royalicious-package-form-link:focus-visible {
+    outline: 3px solid rgba(154, 114, 34, .35);
+    outline-offset: 3px;
+}
+
+body:is(.brand-order-royalicious, .brand-order-kingkadkahwin) #package-form {
+    scroll-margin-top: 20px;
+}
+
+html[data-customer-theme="dark"] body:is(.brand-order-royalicious, .brand-order-kingkadkahwin) .royalicious-package-form-link {
+    border-color: #e0b95c;
+    background: #e0b95c;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, .24);
+    color: #302817;
+}
+
+html[data-customer-theme="dark"] body:is(.brand-order-royalicious, .brand-order-kingkadkahwin) .royalicious-package-form-link:hover {
+    border-color: #f0cf77;
+    background: #f0cf77;
+    color: #302817;
+}
+
+@media (max-width: 767px) {
+    body:is(.brand-order-royalicious, .brand-order-kingkadkahwin) .royalicious-package-form-link {
+        min-height: 48px;
+        margin-top: 12px;
+        padding: 0 16px;
+        font-size: .82rem;
     }
 }
