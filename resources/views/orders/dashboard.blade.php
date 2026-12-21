@@ -2203,6 +2203,9 @@ document.addEventListener('DOMContentLoaded', function () {
                 const pointFontSizeCqw = isCkm002Front ? baseFontCqw : isCoupleName ? sharedCoupleNameSizeCqw : (sourceHeight > 0
                     ? sourceHeight * 1.1 / designWidth * 100
                     : baseFontCqw);
+                const fitBaseFontCqw = isCkm002Front && field.field === 'card_title_malay'
+                    ? pointFontSizeCqw * 0.66
+                    : pointFontSizeCqw;
                 const leadingPt = Number(field.leadingPt || 0);
                 const leadingRatio = fontSizePt > 0 ? leadingPt / fontSizePt : 0;
                 const width = masterFieldWidth(field, metadata);
@@ -2239,7 +2242,7 @@ document.addEventListener('DOMContentLoaded', function () {
                 element.className = 'master-preview-text master-preview-point-text';
                 element.dataset.masterPreviewField = field.field;
                 if (isCoupleName || field.field === 'card_title_malay') element.dataset.previewField = field.field;
-                element.dataset.masterBaseFontCqw = String(pointFontSizeCqw);
+                element.dataset.masterBaseFontCqw = String(fitBaseFontCqw);
                 element.dataset.masterAlign = alignment;
                 element.dataset.masterSourceTop = String(Number(field.top || 0));
                 element.dataset.masterSourceLeft = String(Number(field.left || 0));
@@ -2265,7 +2268,7 @@ document.addEventListener('DOMContentLoaded', function () {
                 setPointStyle('top', (Number(field.top) / designHeight * 100) + '%');
                 setPointStyle('width', (width / designWidth * 100) + '%');
                 if ((isCkm001Front || isCkm002Front) && sourceHeight > 0) setPointStyle('height', (sourceHeight / designHeight * 100) + '%');
-                setPointStyle('font-size', pointFontSizeCqw + 'cqw');
+                setPointStyle('font-size', fitBaseFontCqw + 'cqw');
                 setPointStyle('font-family', field.field === 'card_title_malay'
                     ? masterTitleFontFamily(field.font)
                     : masterFontFamily(field.font));
@@ -2380,10 +2383,7 @@ document.addEventListener('DOMContentLoaded', function () {
                     );
                     const widthScale = textWidth > 0 ? Math.max(1, element.clientWidth - 2) / textWidth : 1;
                     const heightScale = textHeight > 0 ? Math.max(1, element.clientHeight - 2) / textHeight : 1;
-                    const longTitleScale = element.dataset.masterPreviewField === 'card_title_malay' && text.length > 12
-                        ? 0.66
-                        : 1;
-                    const fitScale = Math.min(1, widthScale, heightScale, longTitleScale);
+                    const fitScale = Math.min(1, widthScale, heightScale);
 
                     if (fitScale < 0.999) {
                         setTextFontSize(element, Math.max(1, fontSize * fitScale) + 'px');
