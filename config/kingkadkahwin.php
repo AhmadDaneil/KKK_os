@@ -62,7 +62,7 @@ return [
             'royalicious' => [
                 'logo' => 'images/brands/royalicious-logo.png',
                 'hero_image' => 'images/landing/royalicious-booking-hero.webp',
-                'tagline' => null,
+                'tagline' => 'Kad indah, kenangan bermakna',
             ],
         ],
         'reference_prefixes' => [

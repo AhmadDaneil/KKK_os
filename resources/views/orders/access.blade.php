@@ -17,7 +17,7 @@
     <header class="site-header compact-header">
         <a class="brand" href="{{ route('home') }}">
             <img class="brand-logo-image" src="{{ asset('images/landing/kingkadkahwin-logo.png') }}" alt="" width="62" height="62" decoding="async">
-            <span><b>KingKadKahwin</b><small>Beautiful cards, meaningful memories</small></span>
+            <span><b>KingKadKahwin</b><small>Kad indah, kenangan bermakna</small></span>
         </a>
         <div class="access-header-actions">
             <nav aria-label="Order access navigation">
