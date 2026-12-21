@@ -182,12 +182,12 @@
             @endunless
 
             @error('payment')<p class="field-error" role="alert">{{ $message }}</p>@enderror
-            @if ($brand === 'kingkadkahwin')
+            @if ($usesBookingDesign)
                 <div class="royalicious-sticky-actions">
             @endif
             @if ($usesBookingDesign && $isSandbox)
                 <div class="royalicious-sandbox-note" role="note"><strong>Test payment environment</strong><span>Payments on this page are processed through Billplz Sandbox.</span></div>
-            @elseif ($brand === 'kingkadkahwin')
+            @elseif ($usesBookingDesign)
                 <div class="booking-payment-note" role="note"><strong>Payment via Billplz</strong><span>You will be redirected to Billplz to pay your booking deposit.</span></div>
             @endif
             <button class="button button-primary submit-button" type="submit" data-booking-submit>
@@ -199,7 +199,7 @@
                     Continue →
                 @endif
             </button>
-            @if ($brand === 'kingkadkahwin')
+            @if ($usesBookingDesign)
                 </div>
             @endif
             <p class="privacy-note">Your confirmed order reference will begin with {{ $referencePrefix }}. Postage and add-ons are calculated separately.</p>

@@ -1603,21 +1603,21 @@ body:is(.brand-order-royalicious, .brand-order-kingkadkahwin) :is(.royalicious-o
 }
 
 @media (min-width: 768px) {
-    body.brand-order-kingkadkahwin .booking-payment-note {
+    body:is(.brand-order-royalicious, .brand-order-kingkadkahwin) .booking-payment-note {
         display: none;
     }
 }
 
 @media (max-width: 767px) {
-    body.brand-order-kingkadkahwin .royalicious-order-page {
+    body:is(.brand-order-royalicious, .brand-order-kingkadkahwin) .royalicious-order-page {
         padding-bottom: calc(180px + env(safe-area-inset-bottom, 0px));
     }
 
-    body.brand-order-kingkadkahwin .royalicious-sticky-actions .submit-button {
+    body:is(.brand-order-royalicious, .brand-order-kingkadkahwin) .royalicious-sticky-actions .submit-button {
         margin: 0;
     }
 
-    body.brand-order-kingkadkahwin .customer-theme-toggle {
+    body:is(.brand-order-royalicious, .brand-order-kingkadkahwin) .customer-theme-toggle {
         bottom: calc(164px + env(safe-area-inset-bottom, 0px));
     }
 }
