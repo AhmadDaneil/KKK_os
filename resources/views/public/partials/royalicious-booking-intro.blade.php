@@ -21,19 +21,19 @@
     <div class="royalicious-benefit-grid">
         <article>
             <span class="royalicious-icon-badge" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m13 2-9 12h7l-1 8 10-13h-7l1-7Z"/></svg></span>
-            <p>Tempah dengan lebih pantas tanpa perlu menunggu balasan manual.</p>
+            <p>Tempahan lebih cepat tanpa perlu tunggu balasan manual.</p>
         </article>
         <article>
             <span class="royalicious-icon-badge" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m15 5 4 4M4 20l4.5-1 11-11a2.83 2.83 0 0 0-4-4l-11 11L4 20Z"/><path d="M13 6 18 11"/></svg></span>
-            <p>Kemas kini maklumat sebelum menghantar untuk mengelakkan kesilapan.</p>
+            <p>Maklumat boleh dikemas kini sebelum dihantar untuk elakkan kesilapan.</p>
         </article>
         <article>
             <span class="royalicious-icon-badge" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 22h8m-4-4v4"/></svg></span>
-            <p>Lihat pratonton reka bentuk kad kahwin dengan lebih awal.</p>
+            <p>Lihat live preview kad anda dengan lebih pantas.</p>
         </article>
         <article>
             <span class="royalicious-icon-badge" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5M3 16l9 5 9-5"/></svg></span>
-            <p>Urus invois, bayaran dan kemajuan tempahan di satu tempat.</p>
+            <p>Invoice, bayaran dan progress tempahan semuanya tersusun di satu tempat.</p>
         </article>
     </div>
     <div class="royalicious-trust-pill">
