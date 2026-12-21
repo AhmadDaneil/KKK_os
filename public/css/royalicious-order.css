@@ -2047,13 +2047,13 @@ body:is(.brand-order-royalicious, .brand-order-kingkadkahwin) .royalicious-order
 body:is(.brand-order-royalicious, .brand-order-kingkadkahwin) .royalicious-benefit-grid {
     position: relative;
     column-gap: 0;
-    row-gap: 8px;
+    row-gap: 4px;
 }
 
 body:is(.brand-order-royalicious, .brand-order-kingkadkahwin) .royalicious-benefit-grid::before {
     position: absolute;
-    top: 8px;
-    bottom: 8px;
+    top: 6px;
+    bottom: 6px;
     left: 50%;
     width: 1px;
     background: #eae2d3;
@@ -2062,11 +2062,11 @@ body:is(.brand-order-royalicious, .brand-order-kingkadkahwin) .royalicious-benef
 }
 
 body:is(.brand-order-royalicious, .brand-order-kingkadkahwin) .royalicious-benefit-grid article {
-    min-height: 72px;
-    padding: 10px 18px;
+    min-height: 66px;
+    padding: 8px 14px;
     border: 0;
     border-radius: 0;
-    gap: 12px;
+    gap: 10px;
     background: transparent;
 }
 
@@ -2091,8 +2091,8 @@ body:is(.brand-order-royalicious, .brand-order-kingkadkahwin) .royalicious-benef
 
 body:is(.brand-order-royalicious, .brand-order-kingkadkahwin) .royalicious-trust-pill {
     min-height: 44px;
-    margin-top: 8px;
-    padding: 9px 16px;
+    margin-top: 6px;
+    padding: 7px 14px;
     border-color: #e5dec9;
     background: var(--royalicious-cream);
 }
@@ -2197,13 +2197,13 @@ body:is(.brand-order-royalicious, .brand-order-kingkadkahwin) .royalicious-order
 
     body:is(.brand-order-royalicious, .brand-order-kingkadkahwin) .royalicious-benefit-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
-        row-gap: 6px;
+        row-gap: 3px;
     }
 
     body:is(.brand-order-royalicious, .brand-order-kingkadkahwin) .royalicious-benefit-grid article {
-        min-height: 70px;
-        padding: 8px 10px;
-        gap: 9px;
+        min-height: 64px;
+        padding: 6px 8px;
+        gap: 7px;
     }
 
     body:is(.brand-order-royalicious, .brand-order-kingkadkahwin) .royalicious-benefit-grid p {
