@@ -107,7 +107,7 @@ class CustomerFormPreviewController extends Controller
         $selection = $this->selection($request);
         $order = new Order([
             'order_id' => 'ADMIN-FORM-PREVIEW',
-            'customer_reference' => $selection['referencePrefix'].'-PREVIEW',
+            'customer_reference' => $selection['referencePrefix'].'-260529-001',
             'source' => 'DIRECT',
             'package_count' => $selection['packages'],
             'package_type' => $selection['package'],
