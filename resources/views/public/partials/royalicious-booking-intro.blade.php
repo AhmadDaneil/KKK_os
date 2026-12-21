@@ -11,9 +11,7 @@
     </div>
     <div class="royalicious-order-hero-art" aria-hidden="true">
         <div class="royalicious-order-card">
-            <img src="{{ asset('images/landing/wedding-card-booking-v2.webp') }}" alt="" width="1122" height="1402" decoding="async" fetchpriority="high">
-            <span class="royalicious-order-card-label">Kad<br>Kahwin</span>
-            <span class="royalicious-order-card-seal">{{ $isRoyaliciousBooking ? 'R' : 'K' }}</span>
+            <img src="{{ asset($isRoyaliciousBooking ? 'images/landing/royalicious-booking-hero.webp' : 'images/landing/kingkadkahwin-booking-hero.webp') }}" alt="" width="1086" height="1448" decoding="async" fetchpriority="high">
         </div>
     </div>
 </section>
