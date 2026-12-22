@@ -189,6 +189,106 @@
                 <div><span>Next action</span><strong>{{ $nextActions[$order->status] ?? 'Open each section for review' }}</strong></div>
             </section>
 
+            @php
+                $topPackingStart = $order->relationLoaded('packingJob')
+                    ? $order->packingJob?->events->whereIn('event_type', ['PACKING_STARTED', 'PACKING_CHECKLIST_CONFIRMED'])->sortByDesc('id')->first()
+                    : null;
+                $topConfirmedPackingChecklist = $topPackingStart?->metadata['package_checklist'] ?? [];
+            @endphp
+            @if (auth()->user()->isOperationManagement()
+                && $order->packingJob
+                && ($order->packingJob->status === 'READY_FOR_PACKING'
+                    || ($order->packingJob->status === 'PACKING' && $topConfirmedPackingChecklist === [])))
+                <section class="staff-card staff-om-packing-checklist" aria-labelledby="om-packing-checklist-heading">
+                    <div class="staff-card-heading">
+                        <h2 id="om-packing-checklist-heading">Package checklist before packing</h2>
+                        <span class="staff-status">{{ count($packingChecklist) }} items to check</span>
+                    </div>
+                    <form method="POST" action="{{ route($operationRoutePrefix.'packing-jobs.start', $order->packingJob) }}" class="staff-packing-complete-form js-staff-confirmation-form" data-confirm-title="Start packing?" data-confirm-message="Confirm that every package item has been checked. Your checklist and packing start time will be recorded." data-confirm-button="Yes, start packing">
+                        @csrf
+                        <fieldset class="staff-packing-checklist">
+                            <legend>{{ $order->package_type === 'PUTERI_MANIS' ? 'Puteri Manis' : ($order->package_type === 'JELATA' ? 'Jelata' : 'Order items') }}</legend>
+                            <p>Check the quantity, correct design and condition of every physical item before starting packing.</p>
+                            @forelse ($packingChecklist as $check)
+                                <label class="staff-progress-visibility">
+                                    <input type="checkbox" name="packing_checks[{{ $check['key'] }}]" value="1" required @checked(old('packing_checks.'.$check['key']))>
+                                    <span>{{ $check['description'] }}{{ $check['side'] ? ' — '.($check['side'] === 'LELAKI' ? "Groom's side" : "Bride's side") : '' }}</span>
+                                </label>
+                            @empty
+                                <p>No package items are configured. Complete the package quantities before starting packing.</p>
+                            @endforelse
+                        </fieldset>
+                        <button type="submit" class="staff-button staff-button-primary" @disabled(empty($packingChecklist))>{{ $order->packingJob->status === 'PACKING' ? 'Confirm Checklist' : 'Start Packing' }}</button>
+                    </form>
+                </section>
+            @endif
+
+            @if (auth()->user()->isCustomerService())
+                <section class="staff-card staff-post-order-addons" aria-labelledby="post-order-addons-heading">
+                    <div class="staff-card-heading">
+                        <h2 id="post-order-addons-heading">Post-order Add-ons</h2>
+                        <span class="staff-status">{{ $order->items->where('item_type', 'ADDON')->count() }} added</span>
+                    </div>
+
+                    @if ($order->pricingSnapshot)
+                        <div class="staff-order-brief staff-order-addon-totals" aria-label="Updated order totals">
+                            <div><span>Total amount</span><strong>RM {{ number_format((float) $order->pricingSnapshot->total_amount, 2) }}</strong></div>
+                            <div><span>Paid</span><strong>RM {{ number_format((float) $order->pricingSnapshot->paid_amount, 2) }}</strong></div>
+                            <div><span>Balance due</span><strong>RM {{ number_format((float) $order->pricingSnapshot->outstanding_amount, 2) }}</strong></div>
+                        </div>
+                    @endif
+
+                    @if ($order->items->where('item_type', 'ADDON')->isNotEmpty())
+                        <div class="staff-detail-group">
+                            <h3>Previously added</h3>
+                            <div class="staff-contact-list">
+                                @foreach ($order->items->where('item_type', 'ADDON') as $addOnItem)
+                                    <div class="staff-contact-row">
+                                        <span>{{ $addOnItem->description }} · {{ $addOnItem->quantity }} × RM {{ number_format((float) $addOnItem->unit_price, 2) }}</span>
+                                        <strong>RM {{ number_format((float) $addOnItem->line_total, 2) }}</strong>
+                                    </div>
+                                @endforeach
+                            </div>
+                        </div>
+                    @endif
+
+                    @if (! $order->pricingSnapshot)
+                        <div class="staff-empty">Add-ons are unavailable because this order has no pricing snapshot.</div>
+                    @elseif ($order->status === 'DETAILS_INCOMPLETE' || $order->isAssignmentLocked() || in_array($order->status, ['PACKING', 'PACKED', 'READY_FOR_FULFILMENT', 'READY_FOR_PICKUP', 'SHIPPED'], true) || ($order->packingJob && $order->packingJob->status !== 'READY_FOR_PACKING'))
+                        <div class="staff-empty">Add-ons can only be added to an active order before packing starts.</div>
+                    @elseif ($availableAddOns->isEmpty())
+                        <div class="staff-empty">No active add-ons are configured in the price catalog.</div>
+                    @else
+                        <form method="POST" action="{{ route('staff.orders.post-order-add-ons.store', $order) }}" class="staff-post-order-addon-form">
+                            @csrf
+                            <p class="staff-muted-text">Choose an add-on and quantity. Prices come from the active price catalog.</p>
+                            <div class="staff-contact-list staff-post-order-addon-list">
+                                @foreach ($availableAddOns as $catalogItem)
+                                    <div class="staff-contact-row staff-post-order-addon-option">
+                                        <label class="staff-post-order-addon-choice" for="add-on-{{ $catalogItem->id }}">
+                                            <input id="add-on-{{ $catalogItem->id }}" type="checkbox" name="add_ons[{{ $catalogItem->id }}][selected]" value="1" @checked(old("add_ons.{$catalogItem->id}.selected"))>
+                                            <span>
+                                                <strong>{{ $catalogItem->name }}</strong>
+                                                @if ($catalogItem->description)
+                                                    <small>{{ $catalogItem->description }}</small>
+                                                @endif
+                                                <small>RM {{ number_format((float) $catalogItem->unit_price, 2) }} / {{ $catalogItem->unit_label }}</small>
+                                            </span>
+                                        </label>
+                                        <label class="staff-post-order-addon-quantity" for="add-on-quantity-{{ $catalogItem->id }}">
+                                            Quantity
+                                            <input id="add-on-quantity-{{ $catalogItem->id }}" type="number" name="add_ons[{{ $catalogItem->id }}][quantity]" value="{{ old("add_ons.{$catalogItem->id}.quantity", 1) }}" min="1" max="100000" required>
+                                        </label>
+                                    </div>
+                                @endforeach
+                            </div>
+                            @error('add_ons')<p class="staff-upload-notice is-error">{{ $message }}</p>@enderror
+                            <button class="staff-button staff-button-primary" type="submit">Add Selected Add-ons</button>
+                        </form>
+                    @endif
+                </section>
+            @endif
+
             @if (auth()->user()->isOperationManagement() && ! $order->isTerminalOperationalStatus())
                 <section class="staff-card" aria-labelledby="order-lifecycle-heading">
                     <h2 id="order-lifecycle-heading">Close Order Without Deleting Records</h2>
@@ -344,7 +444,7 @@
                                     <span class="staff-timeline-marker" aria-hidden="true"></span>
                                     <div class="staff-timeline-content">
                                         <div class="staff-timeline-heading">
-                                            <strong>{{ str_replace('_', ' ', $event['to_status'] ?: $event['event_type']) }}</strong>
+                                            <strong>{{ $event['event_type'] === 'ADDON_ADDED' ? 'Order add-ons added' : str_replace('_', ' ', $event['to_status'] ?: $event['event_type']) }}</strong>
                                             <time datetime="{{ $event['occurred_at']?->toIso8601String() }}">{{ $event['occurred_at']?->timezone(config('app.display_timezone'))->format('d/m/Y, H:i') ?? '-' }}</time>
                                         </div>
                                         <p>{{ $event['actor']?->name ?? 'System' }} @if ($event['from_status'] && $event['from_status'] !== $event['to_status'])<span>· {{ str_replace('_', ' ', $event['from_status']) }} → {{ str_replace('_', ' ', $event['to_status']) }}</span>@endif</p>
@@ -1208,24 +1308,6 @@
                         @endif
 
                         @if (auth()->user()->isOperationManagement())
-                            @if ($order->packingJob->status === 'READY_FOR_PACKING' || ($order->packingJob->status === 'PACKING' && $confirmedPackingChecklist === []))
-                                <form method="POST" action="{{ route($operationRoutePrefix.'packing-jobs.start', $order->packingJob) }}" class="staff-packing-complete-form js-staff-confirmation-form" data-confirm-title="Start packing?" data-confirm-message="Confirm that every package item has been checked. Your checklist and packing start time will be recorded." data-confirm-button="Yes, start packing">
-                                    @csrf
-                                    <fieldset class="staff-packing-checklist">
-                                        <legend>Package checklist before packing — {{ $order->package_type === 'PUTERI_MANIS' ? 'Puteri Manis' : ($order->package_type === 'JELATA' ? 'Jelata' : 'Order items') }}</legend>
-                                        <p>Check the quantity, correct design and condition of every physical item before starting packing.</p>
-                                        @forelse ($packingChecklist as $check)
-                                            <label class="staff-progress-visibility">
-                                                <input type="checkbox" name="packing_checks[{{ $check['key'] }}]" value="1" required @checked(old('packing_checks.'.$check['key']))>
-                                                <span>{{ $check['description'] }}{{ $check['side'] ? ' — '.($check['side'] === 'LELAKI' ? "Groom's side" : "Bride's side") : '' }}</span>
-                                            </label>
-                                        @empty
-                                            <p>No package items are configured. Complete the package quantities before starting packing.</p>
-                                        @endforelse
-                                    </fieldset>
-                                    <button type="submit" class="staff-button staff-button-primary" @disabled(empty($packingChecklist))>{{ $order->packingJob->status === 'PACKING' ? 'Confirm Checklist' : 'Start Packing' }}</button>
-                                </form>
-                            @endif
                             @if ($order->packingJob->status === 'PACKING')
                                 @if ($confirmedPackingChecklist !== [] || $order->packingJob->items->every(fn ($item) => $item->verified_present))
                                     <form method="POST" enctype="multipart/form-data" action="{{ route($operationRoutePrefix.'packing-jobs.mark-packed', $order->packingJob) }}" class="staff-packing-complete-form js-staff-confirmation-form" data-confirm-title="Upload proof and mark packing complete?" data-confirm-message="{{ $order->fulfilment?->method === 'COURIER' ? 'Check that the packing photo, courier name and tracking number are correct. Packing will be marked complete after dispatch.' : 'Check that the photo shows all items packed. Packing will be marked complete for self pickup.' }}" data-confirm-button="Yes, mark packing complete">

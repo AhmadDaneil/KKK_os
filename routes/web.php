@@ -52,6 +52,7 @@ use App\Http\Controllers\Staff\StaffOrderProgressUpdateController;
 use App\Http\Controllers\Staff\StaffPackingWorkflowController;
 use App\Http\Controllers\Staff\StaffPaymentReminderController;
 use App\Http\Controllers\Staff\StaffPhotoshopController;
+use App\Http\Controllers\Staff\StaffPostOrderAddOnController;
 use App\Http\Controllers\Staff\StaffPrintingWorkflowController;
 use App\Models\User;
 use Illuminate\Support\Facades\Route;
@@ -360,6 +361,9 @@ Route::middleware(['auth:staff', 'active.staff'])
 
         Route::post('/orders/{order}/add-ons', [StaffOrderAddOnController::class, 'store'])->name('orders.add-ons.store');
         Route::delete('/orders/{order}/add-ons/{orderItem}', [StaffOrderAddOnController::class, 'destroy'])->name('orders.add-ons.destroy');
+        Route::post('/orders/{order}/post-order-add-ons', [StaffPostOrderAddOnController::class, 'store'])
+            ->middleware('staff.role:'.User::ROLE_CUSTOMER_SERVICE)
+            ->name('orders.post-order-add-ons.store');
         Route::get('/orders/{orderId}', [StaffOrderController::class, 'show'])
             ->name('orders.show');
         Route::get('/orders/{orderId}/gambar-pengantin/{side}', [StaffOrderController::class, 'downloadCustomerPhoto'])

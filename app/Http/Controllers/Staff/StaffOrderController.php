@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Staff;
 use App\Http\Controllers\Controller;
 use App\Models\DesignJob;
 use App\Models\Order;
+use App\Models\PriceCatalogItem;
 use App\Models\PrintJob;
 use App\Models\User;
 use App\Services\Design\ApproveArtworkService;
@@ -304,6 +305,7 @@ class StaffOrderController extends Controller
                 'fulfilment',
                 'payments',
                 'pricingSnapshot',
+                'items',
                 'invoice',
                 'confirmation',
                 'fulfilmentJob.events.actor',
@@ -467,9 +469,16 @@ class StaffOrderController extends Controller
             'staffOrderAddOns' => $user->isOperationManagement() ? $order->items()->where('item_type', 'ADDON')->get() : collect(),
             'addOnBlockingReason' => $user->isOperationManagement() ? $addOns->blockingReason($order) : null,
             'addOnRemovalBlockingReason' => $user->isOperationManagement() ? $addOns->blockingReason($order, forRemoval: true) : null,
-            'packingChecklist' => $order->packingJob?->status === 'READY_FOR_PACKING' && $user->isOperationManagement()
+            'packingChecklist' => in_array($order->packingJob?->status, ['READY_FOR_PACKING', 'PACKING'], true) && $user->isOperationManagement()
                 ? $packingChecklist->build($order)
                 : [],
+            'availableAddOns' => $user->isCustomerService()
+                ? PriceCatalogItem::query()
+                    ->where('item_type', 'ADDON')
+                    ->where('is_active', true)
+                    ->orderBy('name')
+                    ->get()
+                : collect(),
             'canAssignProduction' => $order->designJobs()->exists()
                 && $order->designJobs()
                     ->where('status', '!=', 'DESIGN_APPROVED')
