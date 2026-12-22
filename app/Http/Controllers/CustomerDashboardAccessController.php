@@ -41,9 +41,9 @@ class CustomerDashboardAccessController extends Controller
             ],
             'customer_phone' => ['required', 'string', 'max:32'],
         ], [
-            'customer_reference.required' => 'Please enter your order ID or customer reference.',
-            'customer_reference.regex' => 'The order ID or customer reference format is invalid.',
-            'customer_phone.required' => 'Please enter the phone number used when booking.',
+            'customer_reference.required' => 'Sila masukkan ID tempahan atau rujukan pelanggan anda.',
+            'customer_reference.regex' => 'Format ID tempahan atau rujukan pelanggan tidak sah.',
+            'customer_phone.required' => 'Sila masukkan nombor telefon yang digunakan semasa membuat tempahan.',
         ]);
         $identifier = $validated['customer_reference'];
         $key = 'customer-dashboard:'.hash('sha256', $identifier.'|'.$request->ip());
@@ -52,7 +52,7 @@ class CustomerDashboardAccessController extends Controller
             $this->audit($request, null, $identifier, null, 'LOCKED');
 
             return back()->withErrors([
-                'customer_reference' => 'Too many attempts. Please try again after 15 minutes.',
+                'customer_reference' => 'Terlalu banyak percubaan. Sila cuba lagi selepas 15 minit.',
             ]);
         }
 
@@ -74,7 +74,7 @@ class CustomerDashboardAccessController extends Controller
             $this->audit($request, $order, $identifier, $phone, 'FAILED');
 
             return back()->withInput(['customer_reference' => $identifier])->withErrors([
-                'customer_reference' => 'The customer reference and phone number do not match.',
+                'customer_reference' => 'Rujukan pelanggan dan nombor telefon tidak sepadan.',
             ]);
         }
 

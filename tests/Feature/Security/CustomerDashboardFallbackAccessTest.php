@@ -19,7 +19,8 @@ class CustomerDashboardFallbackAccessTest extends TestCase
         ]);
 
         $this->get(route('orders.access.create', ['order_id' => $order->order_id]))
-            ->assertSee('Access Your Order Dashboard')
+            ->assertSee('Akses Tempahan Anda')
+            ->assertSee('lang="ms"', false)
             ->assertSee('KingKadKahwin')
             ->assertSee('class="brand-customer-page"', false)
             ->assertSee('brand-order-access', false)
@@ -27,10 +28,10 @@ class CustomerDashboardFallbackAccessTest extends TestCase
             ->assertSee('css/customer-theme.css', false)
             ->assertSee('css/customer-service.css', false)
             ->assertSee('css/customer-brand.css', false)
-            ->assertSee('Back to Home')
-            ->assertSee('Track Progress')
+            ->assertSee('Kembali ke Laman Utama')
+            ->assertSee('Jejak Perkembangan')
             ->assertSee('value="'.$order->order_id.'"', false)
-            ->assertSee('readonly', false)
+            ->assertSee('Buka Halaman Tempahan')
             ->assertDontSee('validation.regex');
     }
 
@@ -59,7 +60,7 @@ class CustomerDashboardFallbackAccessTest extends TestCase
         ]);
     }
 
-    public function test_invalid_order_identifier_shows_an_english_validation_message(): void
+    public function test_invalid_order_identifier_shows_a_malay_validation_message(): void
     {
         $this->from(route('orders.access.create'))
             ->post(route('orders.access.store'), [
@@ -68,7 +69,7 @@ class CustomerDashboardFallbackAccessTest extends TestCase
             ])
             ->assertRedirect(route('orders.access.create'))
             ->assertSessionHasErrors([
-                'customer_reference' => 'The order ID or customer reference format is invalid.',
+                'customer_reference' => 'Format ID tempahan atau rujukan pelanggan tidak sah.',
             ]);
     }
 
