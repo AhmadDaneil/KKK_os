@@ -28,7 +28,7 @@
         <section class="form-intro access-intro" aria-labelledby="access-page-title">
             <p class="eyebrow">Akses pelanggan yang selamat</p>
             <h1 id="access-page-title">Akses Tempahan Anda</h1>
-            <p>Sahkan tempahan anda untuk melihat perkembangan terkini, bukti reka bentuk dan maklumat tempahan daripada pasukan kami.</p>
+            <p>Sahkan tempahan anda untuk melihat perkembangan terkini dan maklumat tempahan anda.</p>
             <div class="access-assurance" aria-label="Maklumat keselamatan akses">
                 <span aria-hidden="true">✓</span>
                 <p><strong>Tempahan anda kekal peribadi.</strong><br>Hanya nombor telefon yang digunakan semasa membuat tempahan boleh mengakses halaman ini.</p>
