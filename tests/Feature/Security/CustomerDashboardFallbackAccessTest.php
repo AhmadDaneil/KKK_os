@@ -28,8 +28,10 @@ class CustomerDashboardFallbackAccessTest extends TestCase
             ->assertSee('css/customer-theme.css', false)
             ->assertSee('css/customer-service.css', false)
             ->assertSee('css/customer-brand.css', false)
-            ->assertSee('Kembali ke Laman Utama')
-            ->assertSee('Jejak Perkembangan')
+            ->assertSee('Beautiful cards, meaningful memories')
+            ->assertSee('Back to Home')
+            ->assertSee('Book Now')
+            ->assertSee('Track Progress')
             ->assertSee('value="'.$order->order_id.'"', false)
             ->assertSee('Buka Halaman Tempahan')
             ->assertDontSee('validation.regex');
