@@ -161,7 +161,7 @@ Route::middleware('guest:admin')->prefix('admin')->name('admin.password.')->grou
         ->name('update');
 });
 
-Route::middleware(['auth:admin', 'active.staff', 'staff.role:ADMIN'])
+Route::middleware(['portal.session:admin', 'auth:admin', 'active.staff', 'staff.role:ADMIN'])
     ->prefix('admin')
     ->name('admin.')
     ->group(function () {
@@ -345,7 +345,7 @@ Route::post('/staff/login', [StaffAuthController::class, 'store'])
     ->middleware('throttle:10,1')
     ->name('staff.login.store');
 
-Route::middleware(['auth:staff', 'active.staff'])
+Route::middleware(['portal.session:staff', 'auth:staff', 'active.staff'])
     ->prefix('staff')
     ->name('staff.')
     ->group(function () {

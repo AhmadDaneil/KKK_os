@@ -51,13 +51,15 @@ class StaffAuthController extends Controller
             ]);
         }
 
+        Auth::guard('admin')->logout();
+        $request->session()->forget('url.intended');
         $request->session()->regenerate();
 
         /** @var User $staff */
         $staff = Auth::guard('staff')->user();
         $auditLog->record($request, 'STAFF_LOGIN_SUCCEEDED', actor: $staff, target: $staff, metadata: ['portal' => 'staff']);
 
-        return redirect()->intended(route('staff.dashboard'));
+        return redirect()->route('staff.dashboard');
     }
 
     public function destroy(Request $request, RecordStaffAuditLogService $auditLog): RedirectResponse
