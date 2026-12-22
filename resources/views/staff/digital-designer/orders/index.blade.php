@@ -64,7 +64,7 @@
                     <div class="staff-section-title digital-designer-queue-heading">
                         <h2>Paid booking queue</h2>
                         @if ($orders->isNotEmpty())
-                            <a href="{{ route($pageCsvRoute, ['page' => $orders->currentPage()]) }}" class="staff-button staff-button-primary">Download CSV For 10 Customer</a>
+                            <a href="{{ route($pageCsvRoute, ['page' => $orders->currentPage()]) }}" class="staff-button staff-button-primary">Download CSV for 20 customers</a>
                         @endif
                     </div>
                     <p class="digital-designer-note">Orders appear here after the booking deposit is paid. The separate Digital Designer CSV follows the Alive Card V1 format and reflects the information saved by the customer; fields not filled yet remain blank.</p>
