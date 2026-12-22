@@ -15,12 +15,12 @@
     <header class="site-header compact-header">
         <a class="brand" href="{{ route('home') }}">
             <img class="brand-logo-image" src="{{ asset('images/landing/kingkadkahwin-logo.png') }}" alt="" width="62" height="62" decoding="async">
-            <span><b>KingKadKahwin</b><small>Kad indah, kenangan bermakna</small></span>
+            <span><b>KingKadKahwin</b><small>Beautiful cards, meaningful memories</small></span>
         </a>
-        <nav aria-label="Navigasi akses tempahan">
-            <a class="header-link nav-progress" href="{{ route('public.orders.progress', array_filter(['order_id' => $prefilledOrderId])) }}">← Jejak Perkembangan</a>
-            <a class="header-link nav-progress" href="{{ route('public.orders.test.create') }}">Tempah Sekarang</a>
-            <a class="header-link nav-progress" href="{{ route('home') }}">Kembali ke Laman Utama</a>
+        <nav aria-label="Order access navigation">
+            <a class="header-link nav-progress" href="{{ route('public.orders.progress', array_filter(['order_id' => $prefilledOrderId])) }}">← Track Progress</a>
+            <a class="header-link nav-progress" href="{{ route('public.orders.test.create') }}">Book Now</a>
+            <a class="header-link nav-progress" href="{{ route('home') }}">Back to Home</a>
         </nav>
     </header>
 
