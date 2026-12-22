@@ -13,14 +13,14 @@ class StaffDigitalDesignerBatchCsvTest extends TestCase
 {
     use RefreshDatabase;
 
-    public function test_bulk_csv_contains_the_ten_paid_orders_on_the_requested_queue_page(): void
+    public function test_bulk_csv_contains_the_twenty_paid_orders_on_the_requested_queue_page(): void
     {
         $designer = User::factory()->create([
             'role' => User::ROLE_DIGITAL_DESIGNER,
             'is_active' => true,
         ]);
         Storage::fake('local');
-        $this->createPaidOrders(11);
+        $this->createPaidOrders(21);
 
         $response = $this->actingAs($designer, 'staff')
             ->get(route('staff.digital-designer.orders.page-csv', ['page' => 1]));
@@ -33,19 +33,11 @@ class StaffDigitalDesignerBatchCsvTest extends TestCase
         $invoiceIndex = array_search('noinvoice', $headers, true);
 
         $this->assertIsInt($invoiceIndex);
-        $this->assertCount(10, $rows);
-        $this->assertSame([
-            'DD-BATCH-011',
-            'DD-BATCH-010',
-            'DD-BATCH-009',
-            'DD-BATCH-008',
-            'DD-BATCH-007',
-            'DD-BATCH-006',
-            'DD-BATCH-005',
-            'DD-BATCH-004',
-            'DD-BATCH-003',
-            'DD-BATCH-002',
-        ], array_map(
+        $this->assertCount(20, $rows);
+        $this->assertSame(array_map(
+            static fn (int $number): string => sprintf('DD-BATCH-%03d', $number),
+            range(21, 2),
+        ), array_map(
             static fn (array $row): string => (string) ($row[$invoiceIndex] ?? ''),
             $rows,
         ));
@@ -58,7 +50,7 @@ class StaffDigitalDesignerBatchCsvTest extends TestCase
             'is_active' => true,
         ]);
         Storage::fake('local');
-        $this->createPaidOrders(11);
+        $this->createPaidOrders(21);
 
         $response = $this->actingAs($designer, 'staff')
             ->get(route('staff.digital-designer.orders.page-csv', ['page' => 2]));
@@ -81,11 +73,17 @@ class StaffDigitalDesignerBatchCsvTest extends TestCase
             'role' => User::ROLE_DIGITAL_DESIGNER,
             'is_active' => true,
         ]);
-        $this->createPaidOrders(11);
+        $this->createPaidOrders(21);
+
+        $this->actingAs($designer, 'staff')
+            ->get(route('staff.digital-designer.orders.index'))
+            ->assertSee('Showing 1–20 of 21 orders')
+            ->assertSee('Download CSV for 20 customers');
 
         $this->actingAs($designer, 'staff')
             ->get(route('staff.digital-designer.orders.index', ['page' => 2]))
-            ->assertSee('Download CSV For 10 Customer')
+            ->assertSee('Showing 21–21 of 21 orders')
+            ->assertSee('Download CSV for 20 customers')
             ->assertSee(route('staff.digital-designer.orders.page-csv', ['page' => 2]), false);
     }
 

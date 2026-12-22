@@ -22,12 +22,14 @@ use Symfony\Component\HttpKernel\Exception\HttpExceptionInterface;
 
 class StaffDigitalDesignerController extends Controller
 {
+    private const PAGE_SIZE = 20;
+
     public function __construct(private AssignDigitalDesignerForOrderService $assignments) {}
 
     public function index(): View
     {
         $orders = $this->paidOrdersQuery()
-            ->paginate(10)
+            ->paginate(self::PAGE_SIZE)
             ->withQueryString();
 
         return view('staff.digital-designer.orders.index', compact('orders'));
@@ -94,7 +96,7 @@ class StaffDigitalDesignerController extends Controller
             'page' => ['sometimes', 'integer', 'min:1'],
         ]);
         $page = (int) ($validated['page'] ?? 1);
-        $orders = $this->paidOrdersQuery()->paginate(10, ['*'], 'page', $page);
+        $orders = $this->paidOrdersQuery()->paginate(self::PAGE_SIZE, ['*'], 'page', $page);
 
         abort_if($orders->isEmpty(), 404);
 
