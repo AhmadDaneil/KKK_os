@@ -21,9 +21,15 @@ class PackingPreflightChecklistTest extends TestCase
         [$order, $job, $om] = $this->packingOrder($package);
         $checklist = app(BuildPackingChecklistService::class)->build($order);
         $this->assertCount($expectedCount, $checklist);
-        $this->actingAs($om, 'staff')->get(route('staff.orders.show', $order->order_id))
+        $response = $this->actingAs($om, 'staff')->get(route('staff.orders.show', $order->order_id))
             ->assertSee('Package checklist before packing')
             ->assertSee('Kad Kahwin 4x6 50 pcs');
+        $content = $response->getContent();
+        $checklistPosition = strpos($content, 'Package checklist before packing');
+        $orderSummaryPosition = strpos($content, 'Order Summary');
+        $this->assertNotFalse($checklistPosition);
+        $this->assertNotFalse($orderSummaryPosition);
+        $this->assertLessThan($orderSummaryPosition, $checklistPosition);
 
         $this->post(route('staff.packing-jobs.start', $job))->assertSessionHasErrors('packing_checks');
         $this->assertSame('READY_FOR_PACKING', $job->fresh()->status);

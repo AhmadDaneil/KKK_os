@@ -53,6 +53,7 @@ use App\Http\Controllers\Staff\StaffOrderProgressUpdateController;
 use App\Http\Controllers\Staff\StaffPackingWorkflowController;
 use App\Http\Controllers\Staff\StaffPaymentReminderController;
 use App\Http\Controllers\Staff\StaffPhotoshopController;
+use App\Http\Controllers\Staff\StaffPostOrderAddOnController;
 use App\Http\Controllers\Staff\StaffPrintingWorkflowController;
 use App\Models\User;
 use Illuminate\Support\Facades\Route;
@@ -381,6 +382,9 @@ Route::middleware(['portal.session:staff', 'auth:staff', 'active.staff'])
 
         Route::get('/orders/{orderId}', [StaffOrderController::class, 'show'])
             ->name('orders.show');
+        Route::post('/orders/{order}/post-order-add-ons', [StaffPostOrderAddOnController::class, 'store'])
+            ->middleware('staff.role:'.User::ROLE_CUSTOMER_SERVICE)
+            ->name('orders.post-order-add-ons.store');
         Route::get('/orders/{orderId}/gambar-pengantin/{side}', [StaffOrderController::class, 'downloadCustomerPhoto'])
             ->name('orders.customer-photo');
         Route::get('/progress-updates/{progressUpdate}/attachment', [StaffOrderProgressUpdateController::class, 'attachment'])
