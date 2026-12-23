@@ -73,7 +73,8 @@ document.addEventListener('DOMContentLoaded', function () {
             message.textContent = isStarting ? 'Starting selected work…' : 'Updating selected orders…';
 
             try {
-                const response = await fetch(submitter?.formAction || form.action, {
+                const actionUrl = submitter?.hasAttribute('formaction') ? submitter.formAction : form.action;
+                const response = await fetch(actionUrl, {
                     method: 'POST',
                     body: new FormData(form),
                     credentials: 'same-origin',
