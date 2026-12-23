@@ -7,6 +7,7 @@
     $displayCustomerReference = $order->displayCustomerReference();
     $displayOrderIdentifier = $displayCustomerReference ?: $order->order_id;
     $displayOrderIdentifierLabel = $displayCustomerReference ? 'Customer Reference' : 'Order ID';
+    $ordersReturnQuery = array_filter(request()->only(['workstream', 'search', 'status', 'attention', 'page']), 'is_scalar');
     $customerWhatsappNumber = preg_replace('/\D+/', '', (string) $order->customer_phone);
     if (str_starts_with($customerWhatsappNumber, '0')) {
         $customerWhatsappNumber = '6'.$customerWhatsappNumber;
@@ -85,12 +86,12 @@
     <title>{{ $displayOrderIdentifier }} - KKK OS Staff</title>
 
     <link rel="stylesheet" href="{{ asset('css/staff.css') }}?v={{ filemtime(public_path('css/staff.css')) }}">
-    <link rel="stylesheet" href="{{ asset('css/dashboard-compact.css') }}?v={{ filemtime(public_path('css/dashboard-compact.css')) }}">
-    <link rel="stylesheet" href="{{ asset('css/operations-theme.css') }}?v={{ filemtime(public_path('css/operations-theme.css')) }}">
-    <link rel="stylesheet" href="{{ asset('css/printing-day-progress.css') }}?v={{ filemtime(public_path('css/printing-day-progress.css')) }}">
     @if ($isAdminPortal)
         <link rel="stylesheet" href="{{ asset('css/admin.css') }}?v={{ filemtime(public_path('css/admin.css')) }}">
     @endif
+    <link rel="stylesheet" href="{{ asset('css/dashboard-compact.css') }}?v={{ filemtime(public_path('css/dashboard-compact.css')) }}">
+    <link rel="stylesheet" href="{{ asset('css/operations-theme.css') }}?v={{ filemtime(public_path('css/operations-theme.css')) }}">
+    <link rel="stylesheet" href="{{ asset('css/printing-day-progress.css') }}?v={{ filemtime(public_path('css/printing-day-progress.css')) }}">
     @include('staff.partials.theme-init')
 </head>
 <body @class(['admin-operations-mode' => auth()->user()->isAdmin()])>
@@ -106,16 +107,14 @@
                 ])
                 <main class="staff-main admin-main admin-operations-main">
     @else
-    <div class="staff-app-shell">
+    <div class="staff-app-shell" data-staff-shell>
         @include('staff.partials.sidebar')
         <div class="staff-workspace">
-            <header class="staff-topbar">
-                <div><p class="staff-kicker">{{ auth()->user()->isAdmin() ? __('ui.admin_operations') : __('ui.staff_operations') }} · {{ __('ui.order_detail') }}</p><h1>{{ $displayOrderIdentifier }}</h1></div>
-                <div class="staff-topbar-actions">
-                    @include('staff.partials.theme-toggle')
-                    <form class="js-logout-form staff-logout-profile" method="POST" action="{{ route($logoutRoute) }}">@csrf<button type="submit"><span class="staff-topbar-avatar" aria-hidden="true"></span><span>{{ __('ui.logout') }}</span></button></form>
-                </div>
-            </header>
+            @include('staff.partials.topbar', [
+                    'staffKicker' => (auth()->user()->isAdmin() ? __('ui.admin_operations') : __('ui.staff_operations')).' · '.__('ui.order_detail'),
+                    'staffHeading' => $displayOrderIdentifier,
+                    'staffLogoutRoute' => $logoutRoute,
+                ])
 
         <main class="staff-main">
     @endif
@@ -138,7 +137,7 @@
 @endif
             <div class="staff-page-header">
                 <div>
-                    <a href="{{ route($ordersIndexRoute) }}" class="staff-button staff-button-small staff-back-link">
+                    <a href="{{ route($ordersIndexRoute, $ordersReturnQuery) }}" class="staff-button staff-button-small staff-back-link">
                         &larr; Back
                     </a>
 
@@ -160,7 +159,7 @@
                         {{ $order->package_count }}
                         {{ $order->package_count === 1 ? 'package' : 'packages' }}
                     </div>
-                    @if ($order->invoice?->issued_at && $order->booking_payment_status === 'PAID' && (auth()->user()->isAdmin() || auth()->user()->hasStaffRole(\App\Models\User::ROLE_OM) || auth()->user()->hasStaffRole(\App\Models\User::ROLE_PRODUCTION)))
+                    @if ($order->invoice?->issued_at && $order->booking_payment_status === 'PAID' && (auth()->user()->isAdmin() || auth()->user()->isCustomerService() || auth()->user()->hasStaffRole(\App\Models\User::ROLE_PRODUCTION)))
                         <a class="staff-button" href="{{ route(request()->routeIs('admin.orders.*') ? 'admin.invoices.print' : 'staff.invoices.print', $order->invoice) }}" target="_blank" rel="noopener">View Invoice</a>
                         <a class="staff-button staff-button-primary" href="{{ route(request()->routeIs('admin.orders.*') ? 'admin.invoices.download' : 'staff.invoices.download', $order->invoice) }}">
                             Download Invoice
@@ -687,7 +686,7 @@
                                 <ol>
                                     <li>Download the customer order CSV file.</li>
                                     <li>Open Photoshop on a Windows workstation and run the approved V35 JavaScript.</li>
-                                    <li>Select the MASTER folder, then choose the downloaded CSV file.</li>
+                                    <li>Select the ROOT folder, then choose the downloaded CSV file.</li>
                                 </ol>
                                 <p class="staff-design-tools-note">
                                     KKK OS provides the customer CSV for the Photoshop Auto Merge workflow.
@@ -748,7 +747,7 @@
                                     </div>
                                 </dl>
 
-                                @if ((auth()->user()->isOperationManagement() || auth()->user()->isDesignLeader()) && \App\Services\Design\AssignDesignJobService::canAssign($job, $order) && ! request()->attributes->get('staff_overview_mode', false))
+                                @if (auth()->user()->isAdmin() && \App\Services\Design\AssignDesignJobService::canAssign($job, $order) && ! request()->attributes->get('staff_overview_mode', false))
                                     <form method="POST" action="{{ route($operationRoutePrefix.'design-jobs.assign', $job) }}" class="staff-form">
                                         @csrf
                                         <label for="design-assignee-{{ $job->id }}">Assign design to</label>
@@ -1069,10 +1068,10 @@
             </section>
             @endif
 
-            @if (($canAssignProduction ?? false) && ! $order->isAssignmentLocked() && (auth()->user()->isOperationManagement() || (auth()->user()->isProductionLeader() && (int) $order->printing_assigned_user_id === (int) auth()->id())) && ! request()->attributes->get('staff_overview_mode', false))
+            @if (($canAssignProduction ?? false) && ! $order->isAssignmentLocked() && auth()->user()->isAdmin() && ! request()->attributes->get('staff_overview_mode', false))
                 @php
                     $canAssignPrintingStage = \App\Services\Orders\AssignOrderProductionStaffService::canAssignPrinting($order);
-                    $canAssignPackingStage = auth()->user()->isOperationManagement() && \App\Services\Orders\AssignOrderProductionStaffService::canAssignPackingAndFulfilment($order);
+                    $canAssignPackingStage = auth()->user()->isAdmin() && \App\Services\Orders\AssignOrderProductionStaffService::canAssignPackingAndFulfilment($order);
                 @endphp
                 @if ($canAssignPrintingStage || $canAssignPackingStage)
                 <section class="staff-section">
@@ -1226,6 +1225,12 @@
                                         <form method="POST" action="{{ route($operationRoutePrefix.'print-jobs.mark-printed', $job) }}" class="staff-workflow-form js-staff-confirmation-form" data-confirm-title="Mark printing {{ $job->side === 'LELAKI' ? 'Groom' : 'Bride' }} as complete?" data-confirm-message="Make sure all {{ $job->quantity ?? $order->card_quantity ?? '-' }} cards have been printed and checked before continuing." data-confirm-button="Yes, mark complete" data-confirm-tone="danger">@csrf<button type="submit" class="staff-button staff-button-primary">Mark Printing Complete</button></form>
                                     @elseif ($job->status === 'PRINTED')
                                         <p class="staff-work-message">Printing for this package is complete.</p>
+                                    @endif
+                                @elseif (auth()->user()->hasStaffRole(\App\Models\User::ROLE_PRODUCTION) && $job->assigned_user_id === null)
+                                    @if ($job->status === 'WAITING_FOR_PAYMENT')
+                                        <p class="staff-work-message">Design is complete. This order is awaiting full payment and production assignment.</p>
+                                    @else
+                                        <p class="staff-work-message">New production work is ready. Awaiting assignment by an admin before printing can begin.</p>
                                     @endif
                                 @endif
                             </article>
@@ -1544,9 +1549,7 @@
         </main>
         </div>
     </div>
-    @if ($isAdminPortal)
-        <script src="{{ asset('js/admin-navigation.js') }}?v={{ filemtime(public_path('js/admin-navigation.js')) }}" defer></script>
-    @endif
+    <script src="{{ asset('js/admin-navigation.js') }}?v={{ filemtime(public_path('js/admin-navigation.js')) }}" defer></script>
 <script>
     document.addEventListener('DOMContentLoaded', function () {
         document.querySelectorAll('[data-proof-preview-select]').forEach(function (select) {

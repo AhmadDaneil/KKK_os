@@ -73,6 +73,49 @@ class OrderStatusFilterTest extends TestCase
             ->assertDontSee($completedOrder->order_id);
     }
 
+    public function test_staff_order_links_preserve_production_queue_filters(): void
+    {
+        $productionStaff = User::factory()->create([
+            'role' => User::ROLE_PRODUCTION,
+            'is_active' => true,
+        ]);
+        $order = $this->order('KKK-QUEUE-RETURN', 'PRINTING', 'Production Queue Customer');
+        $order->update(['printing_assigned_user_id' => $productionStaff->id]);
+        $returnQuery = [
+            'workstream' => 'printing',
+            'search' => $order->order_id,
+            'status' => 'PRINTING',
+        ];
+        $orderDetailUrl = route('staff.orders.show', array_merge(['orderId' => $order->order_id], $returnQuery));
+        $ordersUrl = route('staff.orders.index', $returnQuery);
+
+        $this->actingAs($productionStaff, 'staff')
+            ->get($ordersUrl)
+            ->assertSee('href="'.e($orderDetailUrl).'"', false);
+
+        $this->get($orderDetailUrl)
+            ->assertSee('href="'.e($ordersUrl).'"', false);
+    }
+
+    public function test_staff_order_opened_from_all_orders_returns_to_all_orders(): void
+    {
+        $productionStaff = User::factory()->create([
+            'role' => User::ROLE_PRODUCTION,
+            'is_active' => true,
+        ]);
+        $order = $this->order('KKK-ALL-ORDERS-RETURN', 'PRINTING', 'All Orders Customer');
+        $order->update(['printing_assigned_user_id' => $productionStaff->id]);
+        $orderDetailUrl = route('staff.orders.show', $order->order_id);
+        $ordersUrl = route('staff.orders.index');
+
+        $this->actingAs($productionStaff, 'staff')
+            ->get($ordersUrl)
+            ->assertSee('href="'.e($orderDetailUrl).'"', false);
+
+        $this->get($orderDetailUrl)
+            ->assertSee('href="'.e($ordersUrl).'"', false);
+    }
+
     public function test_incomplete_customer_drafts_are_available_to_admin_and_operation_management(): void
     {
         $manager = User::factory()->create([

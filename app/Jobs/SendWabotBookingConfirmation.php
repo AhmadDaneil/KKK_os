@@ -3,6 +3,7 @@
 namespace App\Jobs;
 
 use App\Models\WabotMessageLog;
+use App\Services\Orders\CustomerOrderLinkService;
 use App\Services\Wabot\WabotService;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Queue\Queueable;
@@ -23,7 +24,7 @@ class SendWabotBookingConfirmation implements ShouldQueue
         return [60, 300, 900];
     }
 
-    public function handle(WabotService $wabot): void
+    public function handle(WabotService $wabot, CustomerOrderLinkService $links): void
     {
         $log = WabotMessageLog::query()->with(['order', 'payment'])->findOrFail($this->messageLogId);
         if ($log->status === 'SENT' || $log->status === 'FAILED') {
@@ -42,13 +43,39 @@ class SendWabotBookingConfirmation implements ShouldQueue
         }
 
         $dashboardUrl = Crypt::decryptString($encryptedUrl);
+        $reference = $order->displayCustomerReference() ?? $order->order_id;
+        $publicUrl = rtrim(trim((string) config('services.wabot.booking_confirmation.public_url')) ?: (string) config('app.url'), '/');
+        $shortFormUrl = $links->shortFormUrl($dashboardUrl, $publicUrl);
+        if ($shortFormUrl === null) {
+            throw new RuntimeException('The shortened dashboard link is not available.');
+        }
+
+        $depositAmount = number_format((float) $payment->amount, 2, '.', '');
         $message = "Booking anda telah berjaya ✅\n\n"
-            .'No Tempahan: '.($order->displayCustomerReference() ?? $order->order_id)."\n"
+            .'No Tempahan: '.$reference."\n"
             .'Bayaran Booking: RM'.number_format((float) $payment->amount, 2)."\n\n"
-            ."Sila lengkapkan maklumat tempahan anda di:\n{$dashboardUrl}";
+            ."Sila lengkapkan maklumat tempahan anda melalui pautan ini:\n{$shortFormUrl}";
 
         $log->update(['attempts' => $log->attempts + 1, 'requested_at' => now(), 'status' => 'PENDING']);
-        $result = $wabot->sendText((string) $order->wabot_channel, $log->phone, $message);
+        $channel = (string) $order->wabot_channel;
+        $buttonTemplate = trim((string) config('services.wabot.booking_confirmation.templates.'.$channel));
+        if ($channel === 'royalicious' && $buttonTemplate !== '') {
+            $result = $wabot->sendTemplateWithUrlButton(
+                $channel,
+                $log->phone,
+                $buttonTemplate,
+                'ms',
+                [$reference, $depositAmount],
+                $shortFormUrl,
+                $publicUrl.'/',
+            );
+
+            if (! $result['success'] && ! $result['retryable']) {
+                $result = $wabot->sendText($channel, $log->phone, $message);
+            }
+        } else {
+            $result = $wabot->sendText($channel, $log->phone, $message);
+        }
         $log->update([
             'status' => $result['success'] ? 'SENT' : ($result['retryable'] ? 'PENDING' : 'FAILED'),
             'http_status' => $result['http_status'],

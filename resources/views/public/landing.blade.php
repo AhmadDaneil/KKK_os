@@ -14,13 +14,21 @@
     <header class="site-header">
         <a class="brand" href="{{ route('home', $bookingBrand ? ['brand' => $bookingBrand] : []) }}" aria-label="KingKadKahwin home">
             <img class="brand-logo-image" src="{{ asset('images/landing/kingkadkahwin-logo.png') }}" alt="" width="62" height="62" decoding="async">
-            <span><b>KingKadKahwin</b><small>Beautiful cards, meaningful memories</small></span>
+            <span><b>KingKadKahwin</b><small>Kad indah, kenangan bermakna</small></span>
         </a>
-        <nav aria-label="Main navigation">
+        <nav class="desktop-nav" aria-label="Main navigation">
             <a href="#kelebihan">Benefits</a>
             <a href="#cara-tempah">How to Order</a>
             <a href="#soalan-lazim">FAQs</a>
         </nav>
+        <details class="mobile-nav">
+            <summary><span aria-hidden="true">☰</span><span>Menu</span></summary>
+            <div class="mobile-nav-links" role="navigation" aria-label="Main navigation">
+                <a href="#kelebihan">Benefits</a>
+                <a href="#cara-tempah">How to Order</a>
+                <a href="#soalan-lazim">FAQs</a>
+            </div>
+        </details>
     </header>
 
     <main>
@@ -46,6 +54,7 @@
                         @endif
                     @endunless
                     <a class="button button-secondary" href="{{ route('orders.access.create') }}"><span>Continue Existing Order</span><span class="button-arrow" aria-hidden="true">→</span></a>
+                    <a class="button button-primary" href="{{ $brandBookingEnabled ? route('public.orders.brand-booking.create', ['brand' => $bookingBrand]) : ($canTestOrder ? route('public.orders.test.create') : route('public.orders.create')) }}"><span>Book Now</span><span class="button-arrow" aria-hidden="true">→</span></a>
                 </div>
                 <ul class="trust-list" aria-label="Key benefits">
                     <li><span>✓</span> Live preview</li>
@@ -129,7 +138,7 @@
             </div>
             <div class="faq-grid">
                 <details><summary>How do payments work?</summary><p>Pay the RM50 or RM100 booking fee using the link Wabot sends you. Your dashboard becomes available after that payment is confirmed. The remaining balance is due after design approval and before production.</p></details>
-                <details><summary>How do I request a design correction?</summary><p>Select the affected artwork, describe the changes and submit proof of correction payment on the Track Order page.</p></details>
+                <details><summary>Can I edit my order after confirming it?</summary><p>Customer edits are locked after you confirm your order details. Contact our support team promptly with your Order ID and requested changes. Changes may incur correction fees and affect design or production timing.</p></details>
                 <details><summary>How long will my order take?</summary><p>Timing depends on the number of packages, corrections, quantity and delivery method. Use your Order ID and phone number to see current progress.</p></details>
                 <details><summary>Are banners and bunting available?</summary><p>Yes. You can specify sizes, quantities, materials, orientation and additional instructions in the order form.</p></details>
             </div>

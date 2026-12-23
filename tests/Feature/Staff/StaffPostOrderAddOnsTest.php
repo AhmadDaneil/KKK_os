@@ -8,6 +8,7 @@ use App\Models\User;
 use App\Services\Orders\CreateOrderService;
 use App\Services\Payments\SynchronizeOrderFinancialsService;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Str;
 use Tests\TestCase;
 
 class StaffPostOrderAddOnsTest extends TestCase
@@ -142,7 +143,7 @@ class StaffPostOrderAddOnsTest extends TestCase
         $this->post('/staff/orders/'.$order->order_id.'/add-ons', [
             'code' => 'BANTING_2X4',
             'quantity' => 1,
-            'request_id' => (string) \Illuminate\Support\Str::uuid(),
+            'request_id' => (string) Str::uuid(),
         ])->assertNotFound();
 
         $this->delete('/staff/orders/'.$order->order_id.'/add-ons/1')->assertNotFound();

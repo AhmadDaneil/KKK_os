@@ -19,6 +19,7 @@ use App\Services\Packing\InitializePackingJobForOrderService;
 use App\Services\Photoshop\GeneratePhotoshopCsvForOrdersService;
 use App\Services\Printing\InitializePrintJobsForOrderService;
 use App\Services\Printing\MarkPrintJobPrintedService;
+use App\Services\Printing\StartPrintingService;
 use App\Services\Printing\SyncOrderPrintStatusService;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -49,25 +50,43 @@ class StaffOrderController extends Controller
             if ($workstream === 'printing') {
                 $query->where(fn (Builder $assignedQuery) => $assignedQuery
                     ->where('printing_assigned_user_id', $user->id)
-                    ->orWhereHas('printJobs', fn (Builder $jobQuery) => $jobQuery->where('assigned_user_id', $user->id)));
+                    ->orWhereHas('printJobs', fn (Builder $jobQuery) => $jobQuery->where('assigned_user_id', $user->id))
+                    ->orWhere(fn (Builder $unassignedQuery) => $unassignedQuery
+                        ->whereNull('printing_assigned_user_id')
+                        ->whereHas('printJobs', fn (Builder $jobQuery) => $jobQuery
+                            ->whereNull('assigned_user_id')
+                            ->whereIn('status', ['WAITING_FOR_PAYMENT', 'READY_FOR_PRINT', 'PRINTING']))));
             }
         }
         $this->applyWorkstream($query, $workstream);
         $this->applyFilters($query, $request, $user);
 
-        if ($user->hasStaffRole(User::ROLE_DESIGNER)) {
+        if ($user->isAdmin()) {
+            $query->with([
+                'designJobs' => fn (HasMany $jobQuery) => $jobQuery
+                    ->whereIn('status', ['READY_FOR_DESIGN', 'DESIGN_IN_PROGRESS', 'CORRECTION_REQUESTED'])
+                    ->select(['id', 'order_id', 'status', 'assigned_at', 'started_at']),
+                'printJobs' => fn (HasMany $jobQuery) => $jobQuery
+                    ->whereIn('status', ['WAITING_FOR_PAYMENT', 'READY_FOR_PRINT', 'PRINTING'])
+                    ->select(['id', 'order_id', 'status', 'assigned_at', 'started_at']),
+            ]);
+        } elseif ($user->hasStaffRole(User::ROLE_DESIGNER)) {
             $query->with(['designJobs' => fn (HasMany $jobQuery) => $jobQuery
                 ->where('assigned_user_id', $user->id)
                 ->whereIn('status', ['READY_FOR_DESIGN', 'DESIGN_IN_PROGRESS', 'CORRECTION_REQUESTED', 'DESIGN_APPROVED'])
                 ->select(['id', 'order_id', 'status', 'assigned_user_id', 'assigned_at', 'started_at'])]);
         } elseif ($user->hasStaffRole(User::ROLE_PRODUCTION)) {
             $query->with(['printJobs' => fn (HasMany $jobQuery) => $jobQuery
-                ->where('assigned_user_id', $user->id)
+                ->where(fn ($assignedQuery) => $assignedQuery
+                    ->where('assigned_user_id', $user->id)
+                    ->orWhere(fn ($unassignedQuery) => $unassignedQuery
+                        ->whereNull('assigned_user_id')
+                        ->whereIn('status', ['WAITING_FOR_PAYMENT', 'READY_FOR_PRINT', 'PRINTING'])))
                 ->whereIn('status', ['WAITING_FOR_PAYMENT', 'READY_FOR_PRINT', 'PRINTING', 'PRINTED'])
                 ->select(['id', 'order_id', 'status', 'assigned_user_id', 'assigned_at', 'started_at'])]);
         }
 
-        $perPage = 10;
+        $perPage = $workstream === 'design' ? 30 : 10;
 
         $orders = $query
             ->latest('id')
@@ -89,6 +108,91 @@ class StaffOrderController extends Controller
                 ->orderBy('status')
                 ->pluck('status'),
         ]);
+    }
+
+    public function bulkStart(
+        Request $request,
+        StartDesignJobService $startDesign,
+        ResumeDesignAfterCorrectionService $resumeDesign,
+        SyncOrderDesignStatusService $syncDesign,
+        StartPrintingService $startPrinting,
+        SyncOrderPrintStatusService $syncPrinting,
+    ): JsonResponse|RedirectResponse {
+        /** @var User $user */
+        $user = $request->user();
+        abort_unless(in_array($user->role, [User::ROLE_DESIGNER, User::ROLE_PRODUCTION], true), 403);
+
+        $validated = $request->validate([
+            'order_ids' => ['required', 'array', 'min:1', 'max:30'],
+            'order_ids.*' => ['required', 'integer', 'distinct', 'exists:orders,id'],
+        ]);
+        $orderIds = collect($validated['order_ids'])->map(fn ($id): int => (int) $id)->sort()->values();
+
+        try {
+            DB::transaction(function () use ($orderIds, $user, $startDesign, $resumeDesign, $syncDesign, $startPrinting, $syncPrinting): void {
+                $orders = Order::query()->whereKey($orderIds->all())->orderBy('id')->lockForUpdate()->get();
+                abort_unless($orders->count() === $orderIds->count(), 404);
+
+                foreach ($orders as $order) {
+                    if ($order->isAssignmentLocked()) {
+                        throw new RuntimeException('A selected order is already closed. Refresh the list and try again.');
+                    }
+
+                    if ($user->role === User::ROLE_DESIGNER) {
+                        $jobs = $order->designJobs()->orderBy('id')->lockForUpdate()->get();
+                        abort_unless($jobs->count() === (int) $order->package_count
+                            && $jobs->every(fn (DesignJob $job): bool => $job->assigned_user_id === $user->id), 404);
+                        if (! $jobs->contains(fn (DesignJob $job): bool => in_array($job->status, ['READY_FOR_DESIGN', 'CORRECTION_REQUESTED'], true))
+                            || ! $jobs->every(fn (DesignJob $job): bool => in_array($job->status, ['READY_FOR_DESIGN', 'CORRECTION_REQUESTED', 'DESIGN_IN_PROGRESS', 'DESIGN_APPROVED'], true))) {
+                            throw new RuntimeException('Each selected order needs assigned design work ready to start.');
+                        }
+
+                        foreach ($jobs as $job) {
+                            if ($job->status === 'READY_FOR_DESIGN') {
+                                $startDesign->start($job, $user);
+                            } elseif ($job->status === 'CORRECTION_REQUESTED') {
+                                $resumeDesign->resume($job, $user);
+                            }
+                        }
+
+                        $syncDesign->sync($order);
+
+                        continue;
+                    }
+
+                    $jobs = $order->printJobs()->orderBy('id')->lockForUpdate()->get();
+                    abort_unless($jobs->count() === (int) $order->package_count
+                        && $jobs->every(fn (PrintJob $job): bool => $job->assigned_user_id === $user->id), 404);
+                    if (! $jobs->contains(fn (PrintJob $job): bool => $job->status === 'READY_FOR_PRINT')
+                        || ! $jobs->every(fn (PrintJob $job): bool => in_array($job->status, ['READY_FOR_PRINT', 'PRINTING', 'PRINTED'], true))) {
+                        throw new RuntimeException('Each selected order needs assigned production work ready to start.');
+                    }
+
+                    foreach ($jobs as $job) {
+                        if ($job->status === 'READY_FOR_PRINT') {
+                            $startPrinting->start($job, $user);
+                        }
+                    }
+
+                    $syncPrinting->sync($order);
+                }
+            }, 3);
+        } catch (HttpExceptionInterface $exception) {
+            throw $exception;
+        } catch (RuntimeException $exception) {
+            if ($request->expectsJson()) {
+                return response()->json(['message' => $exception->getMessage()], 422);
+            }
+
+            return back()->withErrors(['orders' => $exception->getMessage()]);
+        }
+
+        $work = $user->role === User::ROLE_DESIGNER ? 'Design' : 'Printing';
+        $message = $work.' started for '.$orderIds->count().' selected '.($orderIds->count() === 1 ? 'order' : 'orders').'.';
+
+        return $request->expectsJson()
+            ? response()->json(['message' => $message, 'started_order_ids' => $orderIds])
+            : back()->with('status', $message);
     }
 
     public function bulkComplete(
@@ -215,7 +319,7 @@ class StaffOrderController extends Controller
         $page = max(1, (int) ($validated['page'] ?? 1));
         $orders = $query
             ->latest('id')
-            ->paginate(10, ['*'], 'page', $page)
+            ->paginate(30, ['*'], 'page', $page)
             ->getCollection();
 
         if ($orders->isEmpty()) {
@@ -346,7 +450,12 @@ class StaffOrderController extends Controller
         } elseif ($user->hasStaffRole(User::ROLE_PRODUCTION)) {
             $order->load([
                 'printJobs' => fn ($query) => $query
-                    ->where('assigned_user_id', $user->id)
+                    ->where(fn ($assignedQuery) => $assignedQuery
+                        ->where('assigned_user_id', $user->id)
+                        ->orWhere(fn ($unassignedQuery) => $unassignedQuery
+                            ->whereNull('assigned_user_id')
+                            ->whereIn('status', ['WAITING_FOR_PAYMENT', 'READY_FOR_PRINT', 'PRINTING'])))
+                    ->whereIn('status', ['WAITING_FOR_PAYMENT', 'READY_FOR_PRINT', 'PRINTING'])
                     ->with('assignedUser'),
             ]);
         }
@@ -419,7 +528,7 @@ class StaffOrderController extends Controller
             'packingStaff' => collect(),
         ];
 
-        if ($user->isOperationManagement() && ! $request->attributes->get('staff_overview_mode', false)) {
+        if ($user->isAdmin() && ! $request->attributes->get('staff_overview_mode', false)) {
             $assignmentOptions = [
                 'designStaff' => User::query()
                     ->where('role', User::ROLE_DESIGNER)
@@ -462,7 +571,8 @@ class StaffOrderController extends Controller
             'order' => $order,
             'orderProgress' => $progressBuilder->build($order),
             'timelineEvents' => $timelineEvents,
-            'packingChecklist' => in_array($order->packingJob?->status, ['READY_FOR_PACKING', 'PACKING'], true) && $user->isOperationManagement()
+            'packingChecklist' => in_array($order->packingJob?->status, ['READY_FOR_PACKING', 'PACKING'], true)
+                && $user->isOperationManagement()
                 ? $packingChecklist->build($order)
                 : [],
             'availableAddOns' => $user->isCustomerService()
@@ -546,6 +656,14 @@ class StaffOrderController extends Controller
                         fn (Builder $jobQuery) => $jobQuery
                             ->where('assigned_user_id', $user->id)
                     )
+                    ->orWhere(fn (Builder $unassignedQuery) => $unassignedQuery
+                        ->whereNull('printing_assigned_user_id')
+                        ->whereHas(
+                            'printJobs',
+                            fn (Builder $jobQuery) => $jobQuery
+                                ->whereNull('assigned_user_id')
+                                ->whereIn('status', ['WAITING_FOR_PAYMENT', 'READY_FOR_PRINT', 'PRINTING'])
+                        ))
             ),
 
             User::ROLE_OM => $query->where(

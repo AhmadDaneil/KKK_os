@@ -24,8 +24,7 @@ class StaffJobAssignmentController extends Controller
         AssignDesignJobService $service
     ): RedirectResponse|JsonResponse {
         $actor = $request->user();
-        abort_unless($actor->isOperationManagement()
-            || ($actor->isDesignLeader() && (int) $designJob->assigned_user_id === (int) $actor->id), 403);
+        abort_unless($actor->isAdmin(), 403);
         $this->ensureOrderIsAssignable($designJob->order);
         $assignee = $this->validatedAssignee(
             $request,
@@ -51,6 +50,7 @@ class StaffJobAssignmentController extends Controller
         PrintJob $printJob,
         AssignPrintJobService $service
     ): RedirectResponse|JsonResponse {
+        abort_unless($request->user()->isAdmin(), 403);
         $this->ensureOrderIsAssignable($printJob->order);
         $assignee = $this->validatedAssignee(
             $request,
@@ -71,6 +71,7 @@ class StaffJobAssignmentController extends Controller
         PackingJob $packingJob,
         AssignPackingJobService $service
     ): RedirectResponse|JsonResponse {
+        abort_unless($request->user()->isAdmin(), 403);
         $this->ensureOrderIsAssignable($packingJob->order);
         $assignee = $this->validatedAssignee($request, User::ROLE_OM);
 

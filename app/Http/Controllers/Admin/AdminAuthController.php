@@ -15,6 +15,13 @@ class AdminAuthController extends Controller
 {
     public function create(Request $request): View|RedirectResponse
     {
+        if (Auth::guard('staff')->user()?->isActiveStaff()) {
+            Auth::guard('admin')->logout();
+            $request->session()->forget('url.intended');
+
+            return redirect()->route('staff.dashboard');
+        }
+
         if (Auth::guard('admin')->user()?->isAdmin()) {
             return redirect()->route('admin.dashboard');
         }
@@ -24,6 +31,13 @@ class AdminAuthController extends Controller
 
     public function store(Request $request, RecordStaffAuditLogService $auditLog): RedirectResponse
     {
+        if (Auth::guard('staff')->user()?->isActiveStaff()) {
+            Auth::guard('admin')->logout();
+            $request->session()->forget('url.intended');
+
+            return redirect()->route('staff.dashboard');
+        }
+
         $credentials = $request->validate([
             'email' => ['required', 'email'],
             'password' => ['required', 'string'],
@@ -52,13 +66,15 @@ class AdminAuthController extends Controller
             ]);
         }
 
+        Auth::guard('staff')->logout();
+        $request->session()->forget('url.intended');
         $request->session()->regenerate();
 
         /** @var User $admin */
         $admin = Auth::guard('admin')->user();
         $auditLog->record($request, 'STAFF_LOGIN_SUCCEEDED', actor: $admin, target: $admin, metadata: ['portal' => 'admin']);
 
-        return redirect()->intended(route('admin.dashboard'));
+        return redirect()->route('admin.dashboard');
     }
 
     public function destroy(Request $request, RecordStaffAuditLogService $auditLog): RedirectResponse

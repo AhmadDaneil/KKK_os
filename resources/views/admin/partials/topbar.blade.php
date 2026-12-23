@@ -23,7 +23,12 @@
         <form class="js-logout-form admin-logout-profile" method="POST" action="{{ route($adminLogoutRoute) }}">
             @csrf
             <button type="submit" aria-label="{{ __('ui.logout') }}">
-                <span class="admin-topbar-avatar" aria-hidden="true"></span>
+                <span class="admin-topbar-logout-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" focusable="false">
+                        <path d="M10 17l5-5-5-5M15 12H3" />
+                        <path d="M12 3h6a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-6" />
+                    </svg>
+                </span>
                 <span>{{ __('ui.logout') }}</span>
             </button>
         </form>

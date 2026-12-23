@@ -3,16 +3,21 @@
 namespace App\Services\Orders;
 
 use Illuminate\Support\Facades\DB;
+use RuntimeException;
 
 class GenerateOrderIdService
 {
-    public function generate(): string
+    public function generate(string $prefix = 'KKK'): string
     {
+        if (! preg_match('/^[A-Z]{2,3}$/', $prefix)) {
+            throw new RuntimeException('The order ID prefix is invalid.');
+        }
+
         $malaysiaNow = now(config('app.display_timezone'));
         $date = $malaysiaNow->toDateString();
         $datePart = $malaysiaNow->format('ymd');
 
-        return DB::transaction(function () use ($date, $datePart) {
+        return DB::transaction(function () use ($date, $datePart, $prefix) {
             $sequence = DB::table('order_number_sequences')
                 ->where('sequence_date', $date)
                 ->lockForUpdate()
@@ -55,7 +60,7 @@ class GenerateOrderIdService
                     ]);
             }
 
-            return sprintf('KKK-%s-%04d', $datePart, $next);
+            return sprintf('%s-%s-%04d', $prefix, $datePart, $next);
         }, 3);
     }
 }

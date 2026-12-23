@@ -20,7 +20,7 @@ class PublicOrderJourneyTest extends TestCase
     {
         parent::setUp();
         $this->seed(KkkPackagePriceCatalogSeeder::class);
-        config()->set('app.url', 'https://167.71.196.30');
+        config()->set('app.url', 'https://order.kingkadkahwin.com');
         config()->set('services.billplz.enabled', true);
         config()->set('services.billplz.secret_key', 'sandbox-secret');
         config()->set('services.billplz.base_url', 'https://www.billplz-sandbox.com/api');
@@ -54,6 +54,31 @@ class PublicOrderJourneyTest extends TestCase
             ->assertSee(route('public.orders.create'))
             ->assertSee(route('public.orders.progress'))
             ->assertDontSee('Complete Order Details');
+    }
+
+    public function test_kingkadkahwin_domain_routes_book_now_to_its_booking_form(): void
+    {
+        config()->set('services.billplz.base_url', 'https://www.billplz.com/api');
+        $bookingUrl = 'https://order.kingkadkahwin.com/tempahan/kingkadkahwin';
+
+        $this->get('https://order.kingkadkahwin.com/')
+            ->assertOk()
+            ->assertSee('<span>Book Now</span>', false)
+            ->assertSee('href="'.$bookingUrl.'"', false);
+
+        $this->get($bookingUrl)
+            ->assertOk()
+            ->assertSee('KKK');
+    }
+
+    public function test_kingkadkahwin_domain_keeps_its_booking_form_in_sandbox(): void
+    {
+        $bookingUrl = 'https://order.kingkadkahwin.com/tempahan/kingkadkahwin';
+
+        $this->get('https://order.kingkadkahwin.com/')
+            ->assertOk()
+            ->assertSee('<span>Book Now</span>', false)
+            ->assertSee('href="'.$bookingUrl.'"', false);
     }
 
     public function test_landing_page_displays_all_four_animated_card_examples(): void
@@ -200,7 +225,6 @@ class PublicOrderJourneyTest extends TestCase
         $this->post(route('public.orders.test.store'), [
             'package_count' => 2,
             'package_type' => 'PUTERI_MANIS',
-            'payment_plan' => 'DEPOSIT',
             'package_format' => 'FOLDED',
             'first_event_side' => 'PEREMPUAN',
             'customer_name' => 'Folded Sandbox Customer',
@@ -245,7 +269,6 @@ class PublicOrderJourneyTest extends TestCase
         $this->post(route('public.orders.test.store'), [
             'package_count' => 2,
             'package_type' => 'PUTERI_MANIS',
-            'payment_plan' => 'DEPOSIT',
             'first_event_side' => 'PEREMPUAN',
             'customer_name' => 'Separate Sandbox Customer',
             'customer_email' => 'separate@example.test',

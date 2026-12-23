@@ -25,7 +25,7 @@ class WabotPaymentReminderTest extends TestCase
             'services.wabot.payment_reminders.enabled' => true,
             'services.wabot.payment_reminders.test_mode' => true,
             'services.wabot.payment_reminders.channel' => 'kingkadkahwin',
-            'services.wabot.payment_reminders.public_url' => 'https://167.71.196.30',
+            'services.wabot.payment_reminders.public_url' => 'https://order.kingkadkahwin.com',
             'services.wabot.payment_reminders.templates.royalicious' => 'payment_balance_reminder',
             'services.wabot.payment_reminders.templates.kingkadkahwin' => 'payment_balance_reminder',
             'services.wabot.base_url' => 'https://app.wabot.my',
@@ -52,7 +52,7 @@ class WabotPaymentReminderTest extends TestCase
             && $request['number'] === '60123456789'
             && $request['type'] === 'template'
             && $request['template'] === 'payment_balance_reminder'
-            && $request['variables'] === ['Reminder Customer', $order->displayCustomerReference(), '148.00', 'https://167.71.196.30/semak-progress?order_id='.$order->order_id]
+            && $request['variables'] === ['Reminder Customer', $order->displayCustomerReference(), '148.00', 'https://order.kingkadkahwin.com/p/'.$order->displayCustomerReference()]
             && ! isset($request['message']));
         $this->assertDatabaseHas('wabot_message_logs', ['order_id' => $order->id, 'status' => 'ACCEPTED', 'attempts' => 1]);
         $event = $order->statusEvents()->where('event_type', 'WABOT_PAYMENT_REMINDER_REQUESTED')->sole();
@@ -213,7 +213,7 @@ class WabotPaymentReminderTest extends TestCase
             ->assertSessionHas('status', 'Payment Reminder diterima oleh Wabot untuk penghantaran. Penerimaan oleh customer belum disahkan; semak Queue Message di Wabot.');
 
         Http::assertSentCount(1);
-        Http::assertSent(fn ($request): bool => $request['variables'][3] === 'https://167.71.196.30/semak-progress?order_id='.$order->order_id);
+        Http::assertSent(fn ($request): bool => $request['variables'][3] === 'https://order.kingkadkahwin.com/p/'.$order->displayCustomerReference());
         $this->assertDatabaseHas('wabot_message_logs', ['order_id' => $order->id, 'status' => 'ACCEPTED']);
         $this->assertDatabaseMissing('wabot_message_logs', ['order_id' => $order->id, 'status' => 'SENT']);
     }

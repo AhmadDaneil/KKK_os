@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Order;
 use App\Models\PaymentTransaction;
 use App\Services\Orders\CreateWabotDraftOrderService;
+use App\Services\Orders\CustomerOrderLinkService;
 use App\Services\Orders\WabotBookingConflictException;
 use App\Services\Payments\BillplzPaymentException;
 use Illuminate\Http\JsonResponse;
@@ -17,8 +18,11 @@ use Illuminate\Validation\ValidationException;
 
 class WabotOrderController extends Controller
 {
-    public function store(Request $request, CreateWabotDraftOrderService $orders): JsonResponse
-    {
+    public function store(
+        Request $request,
+        CreateWabotDraftOrderService $orders,
+        CustomerOrderLinkService $links,
+    ): JsonResponse {
         $canonical = $request->routeIs('api.booking-intents.store');
         if ($canonical && ! $request->isJson()) {
             $rawPayload = json_decode($request->getContent(), true);
@@ -46,7 +50,7 @@ class WabotOrderController extends Controller
             $rules['external_reference'] = ['nullable', 'string', 'max:128'];
             $rules['conversation_id'] = ['nullable', 'string', 'max:128', 'regex:/^[A-Za-z0-9._:-]+$/'];
             $rules['idempotency_key'] = ['nullable', 'string', 'max:160'];
-            $rules['business_unit'] = ['required', 'string', 'in:KKK,DRS,CK,RYC,RYL'];
+            $rules['business_unit'] = ['required', 'string', 'in:KKK,DRS,CK,CTK,RYC,RYL'];
             $rules['phone'] = ['required', 'string', 'max:32'];
             $rules['email'] = ['nullable', 'email', 'max:255'];
             $rules['package_code'] = ['nullable', 'string', 'max:64'];
@@ -70,7 +74,7 @@ class WabotOrderController extends Controller
         }
 
         if ($canonical) {
-            $channels = ['KKK' => 'kingkadkahwin', 'DRS' => 'destinasi-raja-sehari', 'CK' => 'cetaking', 'RYC' => 'royalicious', 'RYL' => 'royalicious'];
+            $channels = ['KKK' => 'kingkadkahwin', 'DRS' => 'destinasi-raja-sehari', 'CK' => 'cetaking', 'CTK' => 'cetaking', 'RYC' => 'royalicious', 'RYL' => 'royalicious'];
             $validated['wabot_conversation_id'] = $validated['conversation_id'] ?? null;
             $validated['brand'] = $channels[$validated['business_unit']];
             $validated['customer_phone'] = $validated['phone'];
@@ -114,7 +118,7 @@ class WabotOrderController extends Controller
             ];
 
             if ($payment->status === 'PAID') {
-                $response = array_merge($response, $this->paidOrderDetails($result['order']->fresh(), $payment));
+                $response = array_merge($response, $this->paidOrderDetails($result['order']->fresh(), $payment, $links));
             }
 
             return response()->json($response, $result['reused'] ? 200 : 201);
@@ -133,13 +137,13 @@ class WabotOrderController extends Controller
         ];
 
         if ($payment->status === 'PAID') {
-            $response = array_merge($response, $this->paidOrderDetails($result['order']->fresh(), $payment));
+            $response = array_merge($response, $this->paidOrderDetails($result['order']->fresh(), $payment, $links));
         }
 
         return response()->json($response, $result['reused'] ? 200 : 201);
     }
 
-    public function show(string $orderId): JsonResponse
+    public function show(string $orderId, CustomerOrderLinkService $links): JsonResponse
     {
         $order = Order::query()->where('source', 'WABOT')->where('order_id', $orderId)->firstOrFail();
         $payment = $this->bookingPayment($order);
@@ -158,7 +162,7 @@ class WabotOrderController extends Controller
         ];
 
         if ($payment?->status === 'PAID') {
-            $response = array_merge($response, $this->paidOrderDetails($order, $payment));
+            $response = array_merge($response, $this->paidOrderDetails($order, $payment, $links));
             $response['balance'] = $this->balancePaymentDetails($order);
         }
 
@@ -166,16 +170,20 @@ class WabotOrderController extends Controller
     }
 
     /** @return array{order_reference: string|null, payment_status: string, customer_reference: string|null, invoice_number: string|null, dashboard_url: string|null, receipt_url: string} */
-    private function paidOrderDetails(Order $order, PaymentTransaction $payment): array
-    {
+    private function paidOrderDetails(
+        Order $order,
+        PaymentTransaction $payment,
+        CustomerOrderLinkService $links,
+    ): array {
         $encryptedUrl = $payment->metadata['customer_access']['dashboard_url_encrypted'] ?? null;
+        $dashboardUrl = is_string($encryptedUrl) ? Crypt::decryptString($encryptedUrl) : null;
 
         return [
             'order_reference' => $order->displayCustomerReference(),
             'payment_status' => 'PAID',
             'customer_reference' => $order->displayCustomerReference(),
             'invoice_number' => $order->invoice()->value('invoice_number'),
-            'dashboard_url' => is_string($encryptedUrl) ? Crypt::decryptString($encryptedUrl) : null,
+            'dashboard_url' => $dashboardUrl === null ? null : $links->shortFormUrl($dashboardUrl),
             'receipt_url' => URL::temporarySignedRoute(
                 'payments.receipt.show',
                 now()->addDays(7),

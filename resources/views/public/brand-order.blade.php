@@ -1,144 +1,146 @@
+@php
+    $usesBookingDesign = in_array($brand, ['royalicious', 'kingkadkahwin', 'destinasi-raja-sehari', 'cetaking'], true);
+@endphp
 <!doctype html>
-<html lang="{{ $brand === 'royalicious' ? 'ms' : 'en' }}" class="brand-customer-page">
+<html lang="{{ $usesBookingDesign ? 'ms' : 'en' }}" class="brand-customer-page">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Place an order — {{ $brandName }}</title>
+    <title>{{ $usesBookingDesign ? 'Buat tempahan' : 'Place an order' }} — {{ $brandName }}</title>
     <link rel="stylesheet" href="{{ asset('css/landing.css') }}?v={{ filemtime(public_path('css/landing.css')) }}">
     <link rel="stylesheet" href="{{ asset('css/customer-theme.css') }}?v={{ filemtime(public_path('css/customer-theme.css')) }}">
     <link rel="stylesheet" href="{{ asset('css/customer-service.css') }}?v={{ filemtime(public_path('css/customer-service.css')) }}">
     <link rel="stylesheet" href="{{ asset('css/customer-brand.css') }}?v={{ filemtime(public_path('css/customer-brand.css')) }}">
-    @if ($brand === 'royalicious')
+    @if ($usesBookingDesign)
         <link rel="stylesheet" href="{{ asset('css/royalicious-order.css') }}?v={{ filemtime(public_path('css/royalicious-order.css')) }}">
     @endif
 </head>
-<body class="utility-page brand-start-order{{ $brand === 'royalicious' ? ' brand-order-royalicious' : '' }}">
-    <header class="site-header compact-header{{ $brand === 'royalicious' ? ' royalicious-order-header' : '' }}">
+<body class="utility-page brand-start-order{{ $usesBookingDesign ? ' brand-order-booking brand-order-'.$brand : '' }}">
+    <header class="site-header compact-header{{ $usesBookingDesign ? ' royalicious-order-header' : '' }}">
         <a class="brand" href="{{ route('home', ['brand' => $brand]) }}">
-            @if ($brand === 'royalicious')
-                <img class="brand-logo-image" src="{{ asset('images/brands/royalicious-logo.png') }}" alt="" width="62" height="62" decoding="async"><span><b>Royalicious</b></span>
-            @else
-                <span><b>{{ $brandName }}</b><small>Beautiful cards, meaningful memories</small></span>
-            @endif
+            <img class="brand-logo-image" src="{{ asset($brandLogo) }}" alt="" width="52" height="52" decoding="async">
+            <span><b>{{ $brandName }}</b>@if (filled($brandTagline))<small>{{ $brandTagline }}</small>@endif</span>
         </a>
-        <nav aria-label="Order page navigation">
-            <a class="header-link nav-progress" href="{{ route('home', ['brand' => $brand]) }}">← {{ $brand === 'royalicious' ? 'Kembali ke laman utama' : 'Back to home' }}</a>
+        <nav aria-label="{{ $usesBookingDesign ? 'Navigasi halaman tempahan' : 'Order page navigation' }}">
+            <a class="header-link nav-progress" href="{{ route('home', ['brand' => $brand]) }}">{{ $usesBookingDesign ? '← Kembali ke laman utama' : '← Back to home' }}</a>
         </nav>
     </header>
 
-    <main class="{{ $brand === 'royalicious' ? 'royalicious-order-page' : 'form-page' }}">
-        @if ($brand === 'royalicious')
-            @include('public.partials.royalicious-booking-intro')
+    <main class="{{ $usesBookingDesign ? 'royalicious-order-page' : 'form-page' }}">
+        @if ($usesBookingDesign)
+            @include('public.partials.royalicious-booking-intro', ['bookingDisplayName' => $brandName, 'bookingHeroImage' => $bookingHeroImage])
         @else
-        <section class="form-intro">
-            <p class="eyebrow">{{ $brandName }}</p>
-            <h1>{{ $quantityStep ? 'Choose card quantity' : 'Place your order' }}</h1>
-            <p>Choose your package and enter your details to begin your order.</p>
-            @include('public.partials.booking-benefits')
-            @if ($isSandbox)
-            <div class="landing-resume-order" role="note">
-                <strong>Test payment environment</strong>
-                <p>Payments on this page are processed through Billplz Sandbox.</p>
-            </div>
-            @endif
-        </section>
+            <section class="form-intro">
+                <p class="eyebrow">{{ $brandName }}</p>
+                <h1>{{ $usesBookingDesign ? ($quantityStep ? 'Pilih kuantiti kad' : 'Buat tempahan') : ($quantityStep ? 'Choose card quantity' : 'Place your order') }}</h1>
+                <p>{{ $usesBookingDesign ? 'Pilih pakej dan isi maklumat anda untuk memulakan tempahan.' : 'Choose your package and enter your details to begin your order.' }}</p>
+                @include('public.partials.booking-benefits')
+                @if ($isSandbox)
+                <div class="landing-resume-order" role="note">
+                    <strong>{{ $usesBookingDesign ? 'Persekitaran pembayaran ujian' : 'Test payment environment' }}</strong>
+                    <p>{{ $usesBookingDesign ? 'Bayaran di halaman ini diproses melalui Billplz Sandbox.' : 'Payments on this page are processed through Billplz Sandbox.' }}</p>
+                </div>
+                @endif
+            </section>
         @endif
 
-        <form class="public-form{{ $brand === 'royalicious' ? ' royalicious-form-card' : '' }}" method="POST" action="{{ route($quantityStep ? 'public.orders.brand-booking.checkout' : 'public.orders.brand-booking.store', ['brand' => $brand]) }}">
+        <form id="package-form" class="public-form{{ $usesBookingDesign ? ' royalicious-form-card' : '' }}" method="POST" action="{{ route($quantityStep ? 'public.orders.brand-booking.checkout' : 'public.orders.brand-booking.store', ['brand' => $brand]) }}">
             @csrf
-            <p class="field-help"><span class="required-marker" aria-hidden="true">*</span> {{ $brand === 'royalicious' ? 'Medan bertanda * wajib diisi.' : 'Fields marked * must be completed.' }}</p>
+            <p class="field-help"><span class="required-marker" aria-hidden="true">*</span> {{ $usesBookingDesign ? 'Medan bertanda * wajib diisi.' : 'Fields marked * must be completed.' }}</p>
             @if ($errors->any())
-                <div class="form-alert" role="alert">Please review the information below.</div>
+                <div class="form-alert" role="alert">{{ $usesBookingDesign ? 'Sila semak maklumat di bawah.' : 'Please review the information below.' }}</div>
             @endif
 
             @unless ($quantityStep)
             <fieldset>
-                <legend>{{ $brand === 'royalicious' ? 'Bilangan pakej' : 'Number of packages' }} <span class="required-marker" aria-hidden="true">*</span></legend>
+                <legend>{{ $usesBookingDesign ? 'Bilangan pakej' : 'Number of packages' }} <span class="required-marker" aria-hidden="true">*</span></legend>
                 <div class="choice-grid">
                     <label class="choice-card">
                         <input type="radio" name="package_count" value="1" @checked(old('package_count', '1') == '1')>
-                        <span><b>{{ $brand === 'royalicious' ? 'Satu pakej' : 'One package' }}</b><small>{{ $brand === 'royalicious' ? 'Pilih satu pihak' : 'Choose one side' }}</small></span>
+                        <span><b>{{ $usesBookingDesign ? 'Satu pakej' : 'One package' }}</b><small>{{ $usesBookingDesign ? 'Pilih satu pihak' : 'Choose one side' }}</small></span>
                     </label>
                     <label class="choice-card">
                         <input type="radio" name="package_count" value="2" @checked(old('package_count') == '2')>
-                        <span><b>{{ $brand === 'royalicious' ? 'Dua pakej' : 'Two packages' }}</b><small>{{ $brand === 'royalicious' ? 'Untuk kedua-dua pihak' : 'For both sides' }}</small></span>
+                        <span><b>{{ $usesBookingDesign ? 'Dua pakej' : 'Two packages' }}</b><small>{{ $usesBookingDesign ? 'Untuk kedua-dua pihak' : 'For both sides' }}</small></span>
                     </label>
                 </div>
-                @error('package_count')<p class="field-error">{{ $message }}</p>@enderror
+                @error('package_count')<p class="field-error">{{ $usesBookingDesign ? 'Sila semak maklumat ini.' : $message }}</p>@enderror
             </fieldset>
 
             <fieldset>
-                <label for="package-type">Card package <span class="required-marker" aria-hidden="true">*</span></label>
+                <label for="package-type">{{ $usesBookingDesign ? 'Pakej kad' : 'Card package' }} <span class="required-marker" aria-hidden="true">*</span></label>
                 <select id="package-type" name="package_type" required>
-                    <option value="">Choose a package</option>
-                    <option value="PUTERI_MANIS" @selected(old('package_type') === 'PUTERI_MANIS')>Puteri Manis (Full package)</option>
-                    <option value="JELATA" @selected(old('package_type') === 'JELATA')>Jelata (card and envelope only)</option>
+                    <option value="">{{ $usesBookingDesign ? 'Pilih pakej' : 'Choose a package' }}</option>
+                    <option value="PUTERI_MANIS" @selected(old('package_type') === 'PUTERI_MANIS')>{{ $usesBookingDesign ? 'Puteri Manis (Pakej penuh)' : 'Puteri Manis (Full package)' }}</option>
+                    <option value="JELATA" @selected(old('package_type') === 'JELATA')>{{ $usesBookingDesign ? 'Jelata (kad dan sampul sahaja)' : 'Jelata (card and envelope only)' }}</option>
                 </select>
-                @error('package_type')<p class="field-error">{{ $message }}</p>@enderror
+                @error('package_type')<p class="field-error">{{ $usesBookingDesign ? 'Sila semak maklumat ini.' : $message }}</p>@enderror
             </fieldset>
 
             <fieldset id="test-side-field">
-                <label for="test-side">Package side <span class="required-marker" aria-hidden="true">*</span></label>
+                <label for="test-side">{{ $usesBookingDesign ? 'Pihak pengantin' : 'Package side' }} <span class="required-marker" aria-hidden="true">*</span></label>
                 <select id="test-side" name="side">
-                    <option value="LELAKI" @selected(old('side', 'LELAKI') === 'LELAKI')>Groom's side</option>
-                    <option value="PEREMPUAN" @selected(old('side') === 'PEREMPUAN')>Bride's side</option>
+                    <option value="LELAKI" @selected(old('side', 'LELAKI') === 'LELAKI')>{{ $usesBookingDesign ? 'Pihak pengantin lelaki' : "Groom's side" }}</option>
+                    <option value="PEREMPUAN" @selected(old('side') === 'PEREMPUAN')>{{ $usesBookingDesign ? 'Pihak pengantin perempuan' : "Bride's side" }}</option>
                 </select>
-                @error('side')<p class="field-error">{{ $message }}</p>@enderror
+                @error('side')<p class="field-error">{{ $usesBookingDesign ? 'Sila semak maklumat ini.' : $message }}</p>@enderror
             </fieldset>
 
-            <fieldset>
-                <label for="test-payment-plan">Payment</label>
-                <select id="test-payment-plan" name="payment_plan" required>
-                    <option value="DEPOSIT" @selected(old('payment_plan', 'DEPOSIT') === 'DEPOSIT')>Deposit payment</option>
-                    <option value="FULL" @selected(old('payment_plan') === 'FULL')>Full card package payment</option>
-                </select>
-                <p class="field-help" id="booking-payment-help">Pay RM50 for one package or RM100 for two packages now. Any remaining card balance is due after design approval. Postage and add-ons are excluded from this checkout.</p>
-                @error('payment_plan')<p class="field-error">{{ $message }}</p>@enderror
-            </fieldset>
+            @unless ($usesBookingDesign)
+                <fieldset>
+                    <label for="test-payment-plan">{{ $usesBookingDesign ? 'Bayaran' : 'Payment' }}</label>
+                    <select id="test-payment-plan" name="payment_plan" required>
+                        <option value="DEPOSIT" @selected(old('payment_plan', 'DEPOSIT') === 'DEPOSIT')>{{ $usesBookingDesign ? 'Bayaran deposit' : 'Deposit payment' }}</option>
+                        <option value="FULL" @selected(old('payment_plan') === 'FULL')>{{ $usesBookingDesign ? 'Bayaran penuh pakej kad' : 'Full card package payment' }}</option>
+                    </select>
+                    <p class="field-help" id="booking-payment-help">Pay RM50 for one package or RM100 for two packages now. Any remaining card balance is due after design approval. Postage and add-ons are excluded from this checkout.</p>
+                    @error('payment_plan')<p class="field-error">{{ $usesBookingDesign ? 'Sila semak maklumat ini.' : $message }}</p>@enderror
+                </fieldset>
+            @endunless
 
-            <label for="test-customer-name">Customer name <span class="required-marker" aria-hidden="true">*</span></label>
+            <label for="test-customer-name">{{ $usesBookingDesign ? 'Nama pelanggan' : 'Customer name' }} <span class="required-marker" aria-hidden="true">*</span></label>
             <input id="test-customer-name" name="customer_name" value="{{ old('customer_name') }}" autocomplete="name" required>
-            @error('customer_name')<p class="field-error">{{ $message }}</p>@enderror
+            @error('customer_name')<p class="field-error">{{ $usesBookingDesign ? 'Sila semak maklumat ini.' : $message }}</p>@enderror
 
             <div class="two-columns">
                 <div>
-                    <label for="test-customer-email">Email <span class="required-marker" aria-hidden="true">*</span></label>
+                    <label for="test-customer-email">{{ $usesBookingDesign ? 'E-mel' : 'Email' }} <span class="required-marker" aria-hidden="true">*</span></label>
                     <input id="test-customer-email" type="email" name="customer_email" value="{{ old('customer_email') }}" autocomplete="email" required>
-                    @error('customer_email')<p class="field-error">{{ $message }}</p>@enderror
+                    @error('customer_email')<p class="field-error">{{ $usesBookingDesign ? 'Sila semak maklumat ini.' : $message }}</p>@enderror
                 </div>
                 <div>
-                    <label for="test-customer-phone">Phone number <span class="required-marker" aria-hidden="true">*</span></label>
+                    <label for="test-customer-phone">{{ $usesBookingDesign ? 'Nombor telefon' : 'Phone number' }} <span class="required-marker" aria-hidden="true">*</span></label>
                     <input id="test-customer-phone" type="tel" name="customer_phone" value="{{ old('customer_phone') }}" placeholder="0123456789" pattern="01[0-9]{8,9}" inputmode="numeric" minlength="10" maxlength="11" autocomplete="tel" required>
-                    @error('customer_phone')<p class="field-error">{{ $message }}</p>@enderror
+                    @error('customer_phone')<p class="field-error">{{ $usesBookingDesign ? 'Sila semak maklumat ini.' : $message }}</p>@enderror
                 </div>
             </div>
 
             @else
-            <p>{{ $bookingDetails['package_type'] === 'PUTERI_MANIS' ? 'Puteri Manis' : 'Jelata' }} · {{ $bookingDetails['package_count'] }} package(s)</p>
-            <a href="{{ route('public.orders.brand-booking.create', ['brand' => $brand]) }}">← Back to booking details</a>
+            <p>{{ $bookingDetails['package_type'] === 'PUTERI_MANIS' ? 'Puteri Manis' : 'Jelata' }} · {{ $bookingDetails['package_count'] }} {{ $usesBookingDesign ? 'pakej' : 'package(s)' }}</p>
+            <a href="{{ route('public.orders.brand-booking.create', ['brand' => $brand]) }}">{{ $usesBookingDesign ? '← Kembali ke butiran tempahan' : '← Back to booking details' }}</a>
             <fieldset id="test-two-package-options" hidden>
                 <div class="dropdown-field">
-                    <label for="test-package-format">Package format <span class="required-marker" aria-hidden="true">*</span></label>
+                    <label for="test-package-format">{{ $usesBookingDesign ? 'Format pakej' : 'Package format' }} <span class="required-marker" aria-hidden="true">*</span></label>
                     <select id="test-package-format" name="package_format">
-                        <option value="SEPARATE" @selected(old('package_format', 'SEPARATE') === 'SEPARATE')>Separate packages</option>
-                        <option value="FOLDED" @selected(old('package_format') === 'FOLDED')>Combined package — folded card</option>
+                        <option value="SEPARATE" @selected(old('package_format', 'SEPARATE') === 'SEPARATE')>{{ $usesBookingDesign ? 'Pakej berasingan' : 'Separate packages' }}</option>
+                        <option value="FOLDED" @selected(old('package_format') === 'FOLDED')>{{ $usesBookingDesign ? 'Pakej gabungan — kad lipat' : 'Combined package — folded card' }}</option>
                     </select>
-                    @error('package_format')<p class="field-error">{{ $message }}</p>@enderror
+                    @error('package_format')<p class="field-error">{{ $usesBookingDesign ? 'Sila semak maklumat ini.' : $message }}</p>@enderror
                 </div>
                 <div class="dropdown-field">
-                    <label for="test-first-event-side">Whose event is first? <span class="required-marker" aria-hidden="true">*</span></label>
+                    <label for="test-first-event-side">{{ $usesBookingDesign ? 'Majlis pihak mana berlangsung dahulu?' : 'Whose event is first?' }} <span class="required-marker" aria-hidden="true">*</span></label>
                     <select id="test-first-event-side" name="first_event_side">
-                        <option value="LELAKI" @selected(old('first_event_side', 'LELAKI') === 'LELAKI')>Groom's side</option>
-                        <option value="PEREMPUAN" @selected(old('first_event_side') === 'PEREMPUAN')>Bride's side</option>
+                        <option value="LELAKI" @selected(old('first_event_side', 'LELAKI') === 'LELAKI')>{{ $usesBookingDesign ? 'Pihak pengantin lelaki' : "Groom's side" }}</option>
+                        <option value="PEREMPUAN" @selected(old('first_event_side') === 'PEREMPUAN')>{{ $usesBookingDesign ? 'Pihak pengantin perempuan' : "Bride's side" }}</option>
                     </select>
-                    @error('first_event_side')<p class="field-error">{{ $message }}</p>@enderror
+                    @error('first_event_side')<p class="field-error">{{ $usesBookingDesign ? 'Sila semak maklumat ini.' : $message }}</p>@enderror
                 </div>
             </fieldset>
 
             <fieldset id="test-single-quantity-field" hidden>
-                <label for="test-card-quantity">Card quantity <span class="required-marker" aria-hidden="true">*</span></label>
+                <label for="test-card-quantity">{{ $usesBookingDesign ? 'Kuantiti kad' : 'Card quantity' }} <span class="required-marker" aria-hidden="true">*</span></label>
                 <select id="test-card-quantity" name="card_quantity">
-                    <option value="">Choose card quantity</option>
+                    <option value="">{{ $usesBookingDesign ? 'Pilih kuantiti kad' : 'Choose card quantity' }}</option>
                     @foreach ($quantityOptions as $packageType => $options)
                         @foreach ($options['single'] as $quantityOption)
                             <option
@@ -146,18 +148,18 @@
                                 data-package-type="{{ $packageType }}"
                                 @selected((string) old('card_quantity') === (string) $quantityOption['quantity'] && old('package_type') === $packageType)
                             >
-                                {{ $quantityOption['quantity'] }} cards — RM {{ number_format((float) $quantityOption['amount'], 2) }}
+                                {{ $quantityOption['quantity'] }} {{ $usesBookingDesign ? 'kad' : 'cards' }} — RM {{ number_format((float) $quantityOption['amount'], 2) }}
                             </option>
                         @endforeach
                     @endforeach
                 </select>
-                @error('card_quantity')<p class="field-error">{{ $message }}</p>@enderror
+                @error('card_quantity')<p class="field-error">{{ $usesBookingDesign ? 'Sila semak maklumat ini.' : $message }}</p>@enderror
             </fieldset>
 
             <fieldset id="test-two-quantity-field" hidden>
-                <label for="test-two-package-quantities">Card quantities for both sides <span class="required-marker" aria-hidden="true">*</span></label>
+                <label for="test-two-package-quantities">{{ $usesBookingDesign ? 'Kuantiti kad untuk kedua-dua pihak' : 'Card quantities for both sides' }} <span class="required-marker" aria-hidden="true">*</span></label>
                 <select id="test-two-package-quantities" name="two_package_quantities" disabled>
-                    <option value="">Choose quantities</option>
+                    <option value="">{{ $usesBookingDesign ? 'Pilih kuantiti' : 'Choose quantities' }}</option>
                     @foreach ($quantityOptions as $packageType => $options)
                         @foreach ($options['pairs'] as $quantityOption)
                             <option
@@ -165,30 +167,27 @@
                                 data-package-type="{{ $packageType }}"
                                 @selected(old('two_package_quantities') === $quantityOption['value'] && old('package_type') === $packageType)
                             >
-                                Groom {{ $quantityOption['groom'] }} + Bride {{ $quantityOption['bride'] }} cards ({{ $quantityOption['total'] }} total) — RM {{ number_format((float) $quantityOption['amount'], 2) }}
+                                @if ($usesBookingDesign){{ $quantityOption['groom'] }} kad pihak lelaki + {{ $quantityOption['bride'] }} kad pihak perempuan ({{ $quantityOption['total'] }} semuanya)@else Groom {{ $quantityOption['groom'] }} + Bride {{ $quantityOption['bride'] }} cards ({{ $quantityOption['total'] }} total)@endif — RM {{ number_format((float) $quantityOption['amount'], 2) }}
                             </option>
                         @endforeach
                     @endforeach
                 </select>
-                @error('two_package_quantities')<p class="field-error">{{ $message }}</p>@enderror
+                @error('two_package_quantities')<p class="field-error">{{ $usesBookingDesign ? 'Sila semak maklumat ini.' : $message }}</p>@enderror
             </fieldset>
 
             @endunless
 
-            @error('payment')<p class="field-error" role="alert">{{ $message }}</p>@enderror
-            @if ($brand === 'royalicious' && $isSandbox)
-                <div class="royalicious-sandbox-note" role="note"><strong>Test payment environment</strong><span>Bayaran pada halaman ini diproses melalui Billplz Sandbox.</span></div>
-            @endif
+            @error('payment')<p class="field-error" role="alert">{{ $usesBookingDesign ? 'Sila semak maklumat ini.' : $message }}</p>@enderror
             <button class="button button-primary submit-button" type="submit" data-booking-submit>
                 @if ($quantityStep)
-                    {{ $brand === 'royalicious' && $bookingDetails['payment_plan'] === 'FULL' ? 'Pay & Create Order →' : 'Continue to payment →' }}
-                @elseif ($brand === 'royalicious')
-                    {{ old('payment_plan', 'DEPOSIT') === 'DEPOSIT' ? 'Pay & Create Order →' : 'Continue to card quantities →' }}
+                    {{ $usesBookingDesign ? 'Bayar deposit & buat pesanan →' : 'Pay Deposit & Create Order →' }}
+                @elseif ($usesBookingDesign)
+                    Bayar deposit & buat pesanan →
                 @else
                     Continue →
                 @endif
             </button>
-            <p class="privacy-note">Your confirmed order reference will begin with {{ $referencePrefix }}. Postage and add-ons are calculated separately.</p>
+            <p class="privacy-note">{{ $usesBookingDesign ? 'Rujukan tempahan anda selepas disahkan akan bermula dengan' : 'Your confirmed order reference will begin with' }} {{ $referencePrefix }}. {{ $usesBookingDesign ? 'Caj pos dan tambahan dikira secara berasingan.' : 'Postage and add-ons are calculated separately.' }}</p>
         </form>
     </main>
 
@@ -208,21 +207,15 @@
             packageInputs.forEach((input) => input.addEventListener('change', updatePackageFields));
             updatePackageFields();
             const paymentPlan = document.getElementById('test-payment-plan');
-            function updatePaymentHelp() {
-                document.getElementById('booking-payment-help').textContent = paymentPlan.value === 'FULL'
-                    ? 'Choose card quantity on the next page, then pay the full card package price. Postage and add-ons are excluded from this checkout.'
-                    : (@json($brand === 'royalicious')
-                        ? 'Pay RM50 for one package or RM100 for two packages now. After payment, complete your card quantity and order details. Any remaining balance is due after design approval.'
-                        : 'Pay RM50 for one package or RM100 for two packages now. Any remaining card balance is due after design approval. Postage and add-ons are excluded from this checkout.');
-                const submitButton = document.querySelector('[data-booking-submit]');
-                if (submitButton && @json($brand === 'royalicious')) {
-                    submitButton.textContent = paymentPlan.value === 'DEPOSIT'
-                        ? 'Pay & Create Order →'
-                        : 'Continue to card quantities →';
+            if (paymentPlan) {
+                function updatePaymentHelp() {
+                    document.getElementById('booking-payment-help').textContent = paymentPlan.value === 'FULL'
+                        ? 'Choose card quantity on the next page, then pay the full card package price. Postage and add-ons are excluded from this checkout.'
+                        : 'Pay RM50 for one package or RM100 for two packages now. Any remaining card balance is due after design approval. Postage and add-ons are excluded from this checkout.';
                 }
+                paymentPlan.addEventListener('change', updatePaymentHelp);
+                updatePaymentHelp();
             }
-            paymentPlan.addEventListener('change', updatePaymentHelp);
-            updatePaymentHelp();
         } else {
             const details = @json($bookingDetails ?? []);
             const twoPackagesSelected = Number(details.package_count) === 2;
@@ -241,7 +234,7 @@
             });
         }
     </script>
-    @include('public.partials.theme-toggle')
+    @include('public.partials.theme-toggle', ['themeToggleInMalay' => $usesBookingDesign])
 </body>
 </html>
 

@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ms" class="brand-customer-page">
+<html lang="ms" class="brand-customer-page customer-legal-root">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -10,12 +10,15 @@
     <link rel="stylesheet" href="{{ asset('css/customer-theme.css') }}?v={{ filemtime(public_path('css/customer-theme.css')) }}">
     <link rel="stylesheet" href="{{ asset('css/customer-service.css') }}?v={{ filemtime(public_path('css/customer-service.css')) }}">
     <link rel="stylesheet" href="{{ asset('css/customer-brand.css') }}?v={{ filemtime(public_path('css/customer-brand.css')) }}">
+    <link rel="stylesheet" href="{{ asset('css/customer-order-design.css') }}?v={{ filemtime(public_path('css/customer-order-design.css')) }}">
+    <link rel="stylesheet" href="{{ asset('css/customer-legal-mobile.css') }}?v={{ filemtime(public_path('css/customer-legal-mobile.css')) }}">
+    <script src="{{ asset('js/customer-legal.js') }}?v={{ filemtime(public_path('js/customer-legal.js')) }}" defer></script>
 </head>
-<body class="brand-landing brand-terms">
+<body class="brand-landing brand-terms customer-order-design">
     <header class="site-header compact-header">
         <a class="brand" href="{{ route('home') }}" aria-label="KingKadKahwin home">
             <img class="brand-logo-image" src="{{ asset('images/landing/kingkadkahwin-logo.png') }}" alt="" width="62" height="62" decoding="async">
-            <span><b>KingKadKahwin</b><small>Beautiful cards, meaningful memories</small></span>
+            <span><b>KingKadKahwin</b><small>Kad indah, kenangan bermakna</small></span>
         </a>
         <nav aria-label="Order terms navigation">
             <a class="header-link nav-progress" href="{{ route('home') }}">← Back to Home</a>
@@ -34,6 +37,12 @@
                 <a href="#order-terms-en">English</a>
             </nav>
         </header>
+
+        <nav class="customer-legal-language-nav customer-legal-mobile-language-nav" aria-label="Choose language / Pilih bahasa">
+            <a href="#terma-pesanan-ms">Bahasa Melayu</a>
+            <a href="#order-terms-en">English</a>
+            <button type="button" class="customer-legal-back-to-top" data-legal-back-to-top hidden>↑ Top</button>
+        </nav>
 
         <article class="customer-legal-document" id="terma-pesanan-ms" lang="ms" aria-labelledby="terms-title-ms">
             <header>

@@ -6,6 +6,7 @@ use App\Models\Order;
 use App\Models\User;
 use App\Models\WabotMessageLog;
 use App\Services\Orders\AddStaffOrderAddOnService;
+use App\Services\Orders\CustomerOrderLinkService;
 use App\Services\Orders\NormalizeCustomerPhoneService;
 use App\Services\Payments\SynchronizeOrderFinancialsService;
 use Carbon\CarbonImmutable;
@@ -20,6 +21,7 @@ class SendCustomerPaymentReminderService
         private NormalizeCustomerPhoneService $phones,
         private SynchronizeOrderFinancialsService $financials,
         private AddStaffOrderAddOnService $addOns,
+        private CustomerOrderLinkService $links,
     ) {}
 
     public function send(Order $order, User $actor, string $requestId): WabotMessageLog
@@ -136,7 +138,7 @@ class SendCustomerPaymentReminderService
                 $amountForTemplate .= ' (termasuk Add-On: '.Str::limit($addOnSummary, 260).')';
             }
             $reference = $order->displayCustomerReference() ?: $order->order_id;
-            $url = $publicUrl.route('public.orders.progress', ['order_id' => $order->order_id], false);
+            $url = $this->links->shortProgressUrl($reference, $publicUrl);
             $variables = [(string) $order->customer_name, $reference, $amountForTemplate, $url];
             $log = WabotMessageLog::create([
                 'order_id' => $order->id, 'payment_transaction_id' => $paymentTransaction->id, 'phone' => $phone,
@@ -155,17 +157,37 @@ class SendCustomerPaymentReminderService
                 ],
             ]);
 
-            return ['log' => $log, 'send' => true, 'channel' => $channel, 'template' => $template, 'variables' => $variables];
+            return ['log' => $log, 'send' => true, 'channel' => $channel, 'template' => $template,
+                'button_template' => trim((string) config("services.wabot.payment_reminders.button_templates.{$channel}")),
+                'url' => $url, 'public_url' => $publicUrl, 'variables' => $variables];
         });
 
         $log = $prepared['log'];
         if (! $prepared['send']) {
             return $log;
         }
-        $result = $this->wabot->sendTemplate($prepared['channel'], $log->phone, $prepared['template'], $prepared['variables']);
+        if ($prepared['channel'] === 'royalicious' && $prepared['button_template'] !== '') {
+            $result = $this->wabot->sendTemplateWithUrlButton(
+                $prepared['channel'],
+                $log->phone,
+                $prepared['button_template'],
+                'ms',
+                array_slice($prepared['variables'], 0, 3),
+                $prepared['url'],
+                $prepared['public_url'].'/',
+            );
+
+            if (! $result['success'] && ! $result['retryable']) {
+                $result = $this->wabot->sendTemplate($prepared['channel'], $log->phone, $prepared['template'], $prepared['variables']);
+            }
+        } else {
+            $result = $this->wabot->sendTemplate($prepared['channel'], $log->phone, $prepared['template'], $prepared['variables']);
+        }
         $body = json_decode((string) $result['response'], true);
         $accepted = $result['success'] && is_array($body)
-            && (in_array($body['status'] ?? null, ['success', true], true) || ($body['success'] ?? null) === true);
+            && (in_array($body['status'] ?? null, ['success', true], true)
+                || ($body['success'] ?? null) === true
+                || filled($body['messages'][0]['id'] ?? null));
         $rejected = is_array($body) && (in_array($body['status'] ?? null, ['error', 'failed', false], true) || ($body['success'] ?? null) === false);
         $unknown = $result['retryable'] || ($result['success'] && ! $accepted && ! $rejected);
         $log->update([
@@ -183,4 +205,3 @@ class SendCustomerPaymentReminderService
         throw ValidationException::withMessages([$field => $message]);
     }
 }
-

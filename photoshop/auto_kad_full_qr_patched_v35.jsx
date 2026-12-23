@@ -41,6 +41,17 @@ function kkkCustomerFolderInfo(noInvoice, side, quantity, groomShort, brideShort
         (t(quantity) !== "" ? (" " + t(quantity) + " PCS") : "");
     return {namesShort: namesShort, folderName: safeName(folderName)};
 }
+function kkkCustomerFolderInfo(noInvoice, side, quantity, groomShort, brideShort){
+    var isBrideSide = side === "PEREMPUAN";
+    var firstShort = t(isBrideSide ? brideShort : groomShort);
+    var secondShort = t(isBrideSide ? groomShort : brideShort);
+    var namesShort = firstShort;
+    if(secondShort !== "") namesShort += (namesShort !== "" ? " & " : "") + secondShort;
+    var folderName = noInvoice + " " + side +
+        (namesShort !== "" ? (" " + namesShort) : "") +
+        (t(quantity) !== "" ? (" " + t(quantity) + " PCS") : "");
+    return {namesShort: namesShort, folderName: safeName(folderName)};
+}
 function ensureFolderObj(path){ var f = new Folder(path); if(!f.exists) f.create(); return f; }
 function logAppend(path, line){ try{ var f = new File(path); f.open("a"); f.write(line + "\r\n"); f.close(); }catch(e){} }
 function logBoth(globalPath, custPath, line){
@@ -2056,7 +2067,34 @@ try{
         return exportCekHantaranRow(brideFolder, outputId, amount, bride, groom, day, date, logPath);
     }
 
-    KKK_REVIEW_PORTRAIT_CROP = confirm("V35: Semak crop POTRAIT sebelum eksport?\n\nOK = semak dan laras kedudukan supaya kedua-dua pengantin kelihatan.\nCancel = crop tengah automatik (tanpa pengesanan muka).");
+    var brideFolderNamesByInvoice = {};
+    for(var brideRowIndex = 1; brideRowIndex < rows.length; brideRowIndex++){
+        var brideRow = rows[brideRowIndex];
+        var brideInvoice = t(brideRow[iNoInv]);
+        var brideSide = t(brideRow[iMajlis]).toUpperCase();
+        if(brideInvoice === "" || brideSide !== "PEREMPUAN") continue;
+        var brideFolderInfo = kkkCustomerFolderInfo(
+            brideInvoice,
+            brideSide,
+            iQty >= 0 ? t(brideRow[iQty]) : "",
+            iSingL >= 0 ? t(brideRow[iSingL]) : "",
+            iSingP >= 0 ? t(brideRow[iSingP]) : ""
+        );
+        brideFolderNamesByInvoice[brideInvoice] = brideFolderInfo.folderName;
+    }
+
+    function exportCekHantaranForBride(noInvoice, outputId, amount, bride, groom, day, date){
+        var brideFolderName = brideFolderNamesByInvoice[noInvoice];
+        if(!brideFolderName){
+            logAppend(logPath, "[CEK HANTARAN FAIL] " + outputId + " | baris pihak perempuan tidak ditemui");
+            return 0;
+        }
+        var brideFolder = ensureFolderObj(customerParent.fsName + "/" + brideFolderName);
+        return exportCekHantaranRow(brideFolder, outputId, amount, bride, groom, day, date, logPath);
+    }
+
+    KKK_REVIEW_PORTRAIT_CROP = false;
+    var portraitCropReviewAsked = false;
     var portraitFailCount = 0;
     var exportSuccessCount = 0;
     var templateMissingCount = 0;
@@ -2138,6 +2176,11 @@ try{
         if(majlis !== "LELAKI" && majlis !== "PEREMPUAN"){
             logAppend(logPath, "[SKIP] " + NoInv + " | majlis tidak sah: " + majlis);
             continue;
+        }
+
+        if(gambarPath !== "" && !portraitCropReviewAsked){
+            KKK_REVIEW_PORTRAIT_CROP = confirm("V35: Semak crop POTRAIT sebelum eksport?\n\nOK = semak dan laras kedudukan supaya kedua-dua pengantin kelihatan.\nCancel = crop tengah automatik (tanpa pengesanan muka).");
+            portraitCropReviewAsked = true;
         }
 
         var namaL = t(g(iNamaL));
@@ -2263,24 +2306,27 @@ try{
             // "namapengantinperempuan" / "singkatanperempuan" = BOTTOM position
             // Values are swapped only for PEREMPUAN.
             //
-            // Capture original name anchors before replacing customer text so the
-            // product layout can select the matching visible ampersand.
+            // For Portrait Banner/Banting we need one extra rule:
+            // keep template layout, BUT if one short name is visually short,
+            // center that individual name on its own original template anchor.
             var singAtasAnchorBefore  = getTextLayerAnchorInfo(doc, "singkatanlelaki");
             var singBawahAnchorBefore = getTextLayerAnchorInfo(doc, "singkatanperempuan");
 
+            // Update short names, then arrange them around the template's ampersand.
             setTextIfExistsInDoc(doc, "namapengantinlelaki", namaAtas);
             setTextIfExistsInDoc(doc, "namapengantinperempuan", namaBawah);
             setTextIfExistsInDoc(doc, "singkatanlelaki", singAtas);
             setTextIfExistsInDoc(doc, "singkatanperempuan", singBawah);
 
             var currentTplNameForLayout = (new File(tplPath)).name.toLowerCase();
-            try { currentTplNameForLayout = decodeURI(currentTplNameForLayout); } catch (layoutNameDecodeErr) {}
-            var isKadDepanLayout = currentTplNameForLayout.indexOf("kad depan") >= 0;
-            var isBannerLayout = currentTplNameForLayout.indexOf("banner") >= 0;
-            var isProductPairLayout = isBannerLayout || currentTplNameForLayout.indexOf("banting") >= 0 ||
-                currentTplNameForLayout.indexOf("bunting") >= 0 || currentTplNameForLayout.indexOf("arrow") >= 0 ||
-                currentTplNameForLayout.indexOf("sticker") >= 0 || currentTplNameForLayout.indexOf("hanger") >= 0;
-            if (isKadDepanLayout) {
+            try{ currentTplNameForLayout = decodeURI(currentTplNameForLayout); }catch(layoutNameDecodeErr){}
+
+            var isKadDepanLayout = (currentTplNameForLayout.indexOf("kad depan") >= 0);
+            var isBannerLayout   = (currentTplNameForLayout.indexOf("banner") >= 0);
+            var isBantingLayout  = (currentTplNameForLayout.indexOf("banting") >= 0);
+            var isPortraitLayout = isPortraitDesign(tema, tplPath, currentTplNameForLayout);
+
+            if(isKadDepanLayout){
                 centerShortNamesAroundAmpersand(doc);
             } else if (isProductPairLayout) {
                 var pairAligned = kkkAlignProductNamesToAmpersand(

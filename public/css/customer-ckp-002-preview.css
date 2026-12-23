@@ -1,0 +1,47 @@
+@font-face {
+    font-family: "CKP002 Century Gothic Bold";
+    src: local("Century Gothic Bold"), local("CenturyGothic-Bold");
+    font-style: normal;
+    font-weight: 700;
+    font-display: swap;
+}
+
+/* CKP-002 uses the PSD canvas ratio and a single responsive SVG coordinate system. */
+.live-product[data-ckp002-layout-active] {
+    aspect-ratio: var(--ckp002-aspect-ratio) !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    padding: 0 !important;
+}
+
+.live-product[data-ckp002-layout-active] > .desa-product-name-overlay {
+    display: none !important;
+}
+
+.live-product[data-ckp002-layout-active] > .desa-product-artwork {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    object-fit: contain;
+}
+
+.ckp002-layout {
+    position: absolute;
+    inset: 0;
+    z-index: 4;
+    display: block;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    max-height: none;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.ckp002-layout text {
+    text-transform: none;
+    stroke: none;
+}

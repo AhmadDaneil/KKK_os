@@ -56,18 +56,10 @@ class BuildOrderPricingService
         $packageCents = $this->toCents((string) $package['amount']);
         $addOnItems = $order->items()->where('item_type', 'ADDON')->get(['description', 'quantity', 'unit_price', 'line_total']);
         $addOnCents = $addOnItems->sum(fn (OrderItem $item): int => $this->toCents((string) $item->line_total));
-        $delivery = $order->source === 'TEST'
-            ? [
-                'amount' => '0.00',
-                'region' => null,
-                'region_label' => 'Test order — card package only',
-                'description' => '',
-            ]
-            : $this->postageCalculator->quote($order);
+        $delivery = $this->postageCalculator->quote($order);
         $postageCents = $this->toCents($delivery['amount']);
-        $depositCents = in_array($order->source, ['TEST', 'WABOT'], true) && $order->payment_plan === 'FULL'
-            ? $packageCents
-            : $this->toCents((string) $profile->deposit_value);
+        $depositCents = $order->source === 'WABOT' && $order->payment_plan === 'FULL'
+            ? $packageCents : $this->toCents((string) $profile->deposit_value);
 
         if ($depositCents > ($packageCents + $addOnCents + $postageCents)) {
             throw ValidationException::withMessages([
@@ -134,7 +126,6 @@ class BuildOrderPricingService
                     'postage_region' => $quote['delivery']['region'],
                     'deposit_profile_code' => $quote['profile']->code,
                     'deposit_amount' => $quote['deposit_amount'],
-                    'payment_plan' => $lockedOrder->payment_plan,
                 ],
             ]);
 

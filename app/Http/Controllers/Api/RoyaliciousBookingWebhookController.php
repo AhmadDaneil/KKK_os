@@ -103,12 +103,26 @@ class RoyaliciousBookingWebhookController extends Controller
             return response()->json(['success' => false, 'code' => 'NON_SANDBOX_PAYMENT_URL'], 409);
         }
 
-        $delivery = $wabot->sendText(
-            'royalicious',
-            $phone,
-            "Pautan ujian Billplz Sandbox untuk tempahan Royalicious: {$result['payment_url']}\n\n"
-                .'Ini pautan ujian sahaja. Jangan buat bayaran.',
-        );
+        $paymentMessage = "Pautan ujian Billplz Sandbox untuk tempahan Royalicious: {$result['payment_url']}\n\n"
+            .'Ini pautan ujian sahaja. Jangan buat bayaran.';
+        $paymentButtonTemplate = trim((string) config('services.wabot.royalicious_booking.payment_button_template'));
+        if ($paymentButtonTemplate !== '') {
+            $delivery = $wabot->sendTemplateWithUrlButton(
+                'royalicious',
+                $phone,
+                $paymentButtonTemplate,
+                'ms',
+                [$result['order']->displayCustomerReference() ?? $result['order']->order_id],
+                $result['payment_url'],
+                (string) config('services.wabot.royalicious_booking.payment_button_url_prefix'),
+            );
+
+            if (! $delivery['success'] && ! $delivery['retryable']) {
+                $delivery = $wabot->sendText('royalicious', $phone, $paymentMessage);
+            }
+        } else {
+            $delivery = $wabot->sendText('royalicious', $phone, $paymentMessage);
+        }
 
         if (! $delivery['success']) {
             Log::warning('Royalicious sandbox payment link could not be delivered through Wabot.', [

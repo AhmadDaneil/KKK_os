@@ -1,0 +1,191 @@
+html.customer-legal-root {
+    scroll-behavior: smooth;
+}
+
+body:is(.brand-privacy, .brand-terms) .customer-legal-mobile-language-nav,
+body:is(.brand-privacy, .brand-terms) .customer-legal-back-to-top {
+    display: none;
+}
+
+@media (max-width: 767px) {
+    body:is(.brand-privacy, .brand-terms).customer-order-design .site-header {
+        width: calc(100% - 32px);
+        min-height: 0;
+        padding: 14px 0 8px;
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    body:is(.brand-privacy, .brand-terms).customer-order-design .site-header .brand {
+        min-width: 0;
+        gap: 10px;
+    }
+
+    body:is(.brand-privacy, .brand-terms).customer-order-design .site-header .brand-logo-image {
+        width: 44px;
+        height: 44px;
+        flex: 0 0 44px;
+    }
+
+    body:is(.brand-privacy, .brand-terms).customer-order-design .site-header .brand b {
+        font-size: 1.125rem;
+    }
+
+    body:is(.brand-privacy, .brand-terms).customer-order-design .site-header .brand small {
+        display: block;
+        font-size: .6875rem;
+        line-height: 1.4;
+    }
+
+    body:is(.brand-privacy, .brand-terms).customer-order-design .site-header nav {
+        display: grid;
+        width: 100%;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+    }
+
+    body:is(.brand-privacy, .brand-terms).customer-order-design .site-header .header-link {
+        min-height: 40px;
+        padding: 8px 14px;
+        font-size: .8125rem;
+        line-height: 1.3;
+        text-align: center;
+    }
+
+    body:is(.brand-privacy, .brand-terms).customer-order-design .customer-legal-page {
+        display: block;
+        width: calc(100% - 32px);
+        margin: 16px auto 32px;
+    }
+
+    body:is(.brand-privacy, .brand-terms).customer-order-design .customer-legal-page-heading {
+        padding: 24px 18px;
+        border-radius: 16px;
+    }
+
+    body:is(.brand-privacy, .brand-terms).customer-order-design .customer-legal-page-heading h1 {
+        font-size: clamp(1.6rem, 6.5vw, 2.5rem);
+        line-height: 1.15;
+        overflow-wrap: anywhere;
+    }
+
+    body:is(.brand-privacy, .brand-terms) .customer-legal-page-heading .customer-legal-language-nav {
+        display: none;
+    }
+
+    body:is(.brand-privacy, .brand-terms) .customer-legal-mobile-language-nav {
+        position: sticky;
+        top: 8px;
+        z-index: 20;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+        margin: 12px 0 16px;
+        padding: 6px;
+        border: 1px solid var(--brand-line);
+        border-radius: 999px;
+        background: var(--brand-surface);
+        box-shadow: 0 4px 16px rgba(63, 47, 17, .12);
+    }
+
+    @supports (backdrop-filter: blur(10px)) {
+        body:is(.brand-privacy, .brand-terms) .customer-legal-mobile-language-nav {
+            background: color-mix(in srgb, var(--brand-surface) 92%, transparent);
+            backdrop-filter: blur(10px);
+        }
+    }
+
+    body:is(.brand-privacy, .brand-terms) .customer-legal-mobile-language-nav a {
+        min-height: 44px;
+        padding: 8px 10px;
+        justify-content: center;
+        text-align: center;
+    }
+
+    body:is(.brand-privacy, .brand-terms) .customer-legal-mobile-language-nav a[aria-current="location"] {
+        border-color: var(--brand-green);
+        color: var(--brand-ink);
+        background: var(--brand-soft);
+    }
+
+    body:is(.brand-privacy, .brand-terms) .customer-legal-document {
+        min-width: 0;
+        margin-top: 16px;
+        padding: 20px 18px;
+        font-size: 1rem;
+        line-height: 1.68;
+        overflow-wrap: anywhere;
+        scroll-margin-top: 76px;
+    }
+
+    body:is(.brand-privacy, .brand-terms) .customer-legal-document :is(p, li) {
+        font-size: inherit;
+        line-height: 1.68;
+    }
+
+    body:is(.brand-privacy, .brand-terms) .customer-legal-document section + section {
+        margin-top: 20px;
+    }
+
+    body:is(.brand-privacy, .brand-terms) .customer-legal-document ul {
+        display: block;
+        padding-left: 1.2rem;
+    }
+
+    body:is(.brand-privacy, .brand-terms) .customer-legal-document li {
+        margin-bottom: 8px;
+    }
+
+    body:is(.brand-privacy, .brand-terms) .customer-legal-mobile-language-nav:has(.customer-legal-back-to-top:not([hidden])) {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) 44px;
+    }
+
+    body:is(.brand-privacy, .brand-terms) .customer-legal-back-to-top:not([hidden]) {
+        display: inline-flex;
+        min-height: 44px;
+        padding: 4px;
+        align-items: center;
+        justify-content: center;
+        border: 1px solid var(--brand-line);
+        border-radius: 999px;
+        color: var(--brand-green);
+        background: var(--brand-surface);
+        font: inherit;
+        font-size: .75rem;
+        font-weight: 700;
+        cursor: pointer;
+    }
+
+    body:is(.brand-privacy, .brand-terms).customer-order-design .site-header .brand {
+        max-width: calc(100% - 56px);
+    }
+
+    body:is(.brand-privacy, .brand-terms).customer-order-design .customer-theme-toggle {
+        position: absolute !important;
+        top: 14px;
+        right: max(16px, env(safe-area-inset-right, 0px));
+        bottom: auto;
+        width: 44px;
+        height: 44px;
+    }
+
+    body:is(.brand-privacy, .brand-terms) .site-footer {
+        padding-bottom: calc(25px + env(safe-area-inset-bottom, 0px));
+    }
+    body:is(.brand-privacy, .brand-terms) :is(.customer-legal-language-nav a, .customer-legal-back-to-top):focus-visible {
+        outline: 3px solid var(--brand-green);
+        outline-offset: 3px;
+    }
+}
+
+@media (max-width: 360px) {
+    body:is(.brand-privacy, .brand-terms) .customer-legal-mobile-language-nav:has(.customer-legal-back-to-top:not([hidden])) a {
+        padding: 8px 2px;
+        font-size: .75rem;
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    html.customer-legal-root {
+        scroll-behavior: auto;
+    }
+}

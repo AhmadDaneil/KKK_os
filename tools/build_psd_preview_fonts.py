@@ -240,12 +240,19 @@ def build(catalog: dict[str, Any]) -> tuple[str, str, list[dict[str, Any]]]:
             slot = SLOTS[item]
             fields = fields_for_item(product["selected"], slot)
             if code == "CKN-001" and slot == "bunting" and len(fields) < 2:
-                # The first Nostalgia bunting has rasterized lettering in its
-                # PSD. Its exported Master uses the same text layout and fonts
-                # as CKN-002, so reuse that text geometry for the live copy.
-                reference = catalog.get("CKN-002", {}).get("items", {}).get("banting")
-                if reference:
-                    fields = fields_for_item(reference["selected"], slot)
+                # This master intentionally hides its variable text layers.
+                # Recover their own fonts and positions for the live copy.
+                variable_layers = dict(product["selected"])
+                for layer in product.get("layers", []):
+                    name = layer["name"].strip().lower()
+                    if name in {"walimatul urus", "hari", "tarikh", "singkatanlelaki", "singkatanperempuan"} and len(layer.get("fonts", {})) == 1:
+                        variable_layers[name] = {"font": next(iter(layer["fonts"])), "layer": layer["index"],
+                                                 "rect": layer["rect"], "groups": layer.get("groups", []), "runs": layer["runs"]}
+                fields = fields_for_item(variable_layers, slot)
+                if len(fields) < 2:
+                    reference = catalog.get("CKN-002", {}).get("items", {}).get("banting")
+                    if reference:
+                        fields = fields_for_item(reference["selected"], slot)
             name_fields = [field for field in ("groom_display", "bride_display") if field in fields]
             name_sizes = [run.get("pixel_size", 0) for field in name_fields for run in fields[field].get("runs", []) if run.get("pixel_size", 0) > 0]
             shared_size = min(name_sizes) if name_sizes else 0

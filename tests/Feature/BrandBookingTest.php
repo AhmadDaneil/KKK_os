@@ -57,6 +57,9 @@ class BrandBookingTest extends TestCase
         ])->assertRedirect('https://www.billplz-sandbox.com/bills/brand-booking-bill');
         $order = Order::query()->sole();
         $this->assertSame($brand, $order->wabot_channel);
+        if ($brand === 'kingkadkahwin') {
+            $this->assertStringStartsWith('KKK-', $order->order_id);
+        }
         $this->assertSame($number, $order->serving_phone_number);
         $this->assertSame('WABOT', $order->source);
         $this->assertSame('DEPOSIT', $order->payment_plan);
@@ -123,6 +126,40 @@ class BrandBookingTest extends TestCase
         $this->post('/tempahan/royalicious', $this->payload())->assertStatus(503);
         Http::assertNothingSent();
         $this->assertDatabaseCount('orders', 0);
+    }
+
+    public function test_kingkadkahwin_form_uses_six_fields_and_continues_directly_to_billplz(): void
+    {
+        $this->seed(KkkPackagePriceCatalogSeeder::class);
+        Http::preventStrayRequests();
+        Http::fake(['www.billplz-sandbox.com/*' => Http::response([
+            'id' => 'kingkadkahwin-booking-bill', 'collection_id' => 'sandbox-collection',
+            'amount' => 5000, 'url' => 'https://www.billplz-sandbox.com/bills/kingkadkahwin-booking-bill',
+        ])]);
+
+        $this->get('/tempahan/kingkadkahwin')
+            ->assertOk()
+            ->assertSeeInOrder([
+                'Number of packages', 'Card package', 'Package side',
+                'Customer name', 'Email', 'Phone number', 'Pay Deposit & Create Order →',
+            ])
+            ->assertDontSee('<select id="test-payment-plan"', false)
+            ->assertDontSee('Card quantity');
+
+        $this->post('/tempahan/kingkadkahwin', [
+            'package_count' => 1,
+            'package_type' => 'PUTERI_MANIS',
+            'side' => 'PEREMPUAN',
+            'customer_name' => 'Pelanggan Ujian',
+            'customer_email' => 'test@example.com',
+            'customer_phone' => '0123456789',
+        ])->assertRedirect('https://www.billplz-sandbox.com/bills/kingkadkahwin-booking-bill');
+
+        $order = Order::query()->sole();
+        $this->assertStringStartsWith('KKK-', $order->order_id);
+        $this->assertSame('DEPOSIT', $order->payment_plan);
+        $this->assertSame('50.00', (string) $order->payments()->sole()->amount);
+        Http::assertSentCount(1);
     }
 
     public function test_live_checkout_form_does_not_claim_to_use_sandbox(): void
@@ -236,6 +273,10 @@ class BrandBookingTest extends TestCase
 
     private function submitBooking(string $brand, array $payload): TestResponse
     {
+        if ($brand === 'kingkadkahwin') {
+            return $this->post('/tempahan/'.$brand, $payload);
+        }
+
         $this->post('/tempahan/'.$brand, $payload)->assertRedirect('/tempahan/'.$brand.'/kuantiti');
 
         return $this->post('/tempahan/'.$brand.'/bayar', $payload);

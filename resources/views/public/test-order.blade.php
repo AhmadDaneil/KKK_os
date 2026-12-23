@@ -10,15 +10,18 @@
     <link rel="stylesheet" href="{{ asset('css/customer-brand.css') }}?v={{ filemtime(public_path('css/customer-brand.css')) }}">
     <link rel="stylesheet" href="{{ asset('css/royalicious-order.css') }}?v={{ filemtime(public_path('css/royalicious-order.css')) }}">
 </head>
-<body class="utility-page brand-start-order brand-order-royalicious booking-test-page">
+<body class="utility-page brand-start-order brand-order-booking brand-order-royalicious booking-test-page">
     <header class="site-header compact-header royalicious-order-header">
         <a class="brand" href="{{ route('home', ['brand' => 'royalicious']) }}">
             <img class="brand-logo-image" src="{{ asset('images/brands/royalicious-logo.png') }}" alt="" width="62" height="62" decoding="async">
             <span><b>Royalicious</b></span>
         </a>
-        <nav aria-label="Order page navigation">
-            <a class="header-link nav-progress" href="{{ route('home', ['brand' => 'royalicious']) }}">← Kembali ke laman utama</a>
-        </nav>
+        <div class="royalicious-order-header-actions">
+            <nav aria-label="Order page navigation">
+                <a class="header-link nav-progress" href="{{ route('home', ['brand' => 'royalicious']) }}">← Kembali ke laman utama</a>
+            </nav>
+            @include('public.partials.theme-toggle')
+        </div>
     </header>
 
     <main class="royalicious-order-page">
@@ -58,16 +61,22 @@
             </fieldset>
 
             <fieldset id="test-side-field">
-                <label for="test-side">Package side <span class="required-marker" aria-hidden="true">*</span></label>
-                <select id="test-side" name="side">
-                    <option value="LELAKI" @selected(old('side', 'LELAKI') === 'LELAKI')>Groom's side</option>
-                    <option value="PEREMPUAN" @selected(old('side') === 'PEREMPUAN')>Bride's side</option>
-                </select>
+                <legend>Package side <span class="required-marker" aria-hidden="true">*</span></legend>
+                <div class="royalicious-side-options">
+                    <label class="choice-card royalicious-side-card">
+                        <input id="test-side" type="radio" name="side" value="LELAKI" @checked(old('side', 'LELAKI') === 'LELAKI')>
+                        <span><b>Groom's side</b><small>Majlis pihak pengantin lelaki</small></span>
+                    </label>
+                    <label class="choice-card royalicious-side-card">
+                        <input type="radio" name="side" value="PEREMPUAN" @checked(old('side') === 'PEREMPUAN')>
+                        <span><b>Bride's side</b><small>Majlis pihak pengantin perempuan</small></span>
+                    </label>
+                </div>
                 @error('side')<p class="field-error">{{ $message }}</p>@enderror
             </fieldset>
 
             <label for="test-customer-name">Customer name <span class="required-marker" aria-hidden="true">*</span></label>
-            <input id="test-customer-name" name="customer_name" value="{{ old('customer_name') }}" autocomplete="name" required>
+            <input id="test-customer-name" type="text" name="customer_name" value="{{ old('customer_name') }}" autocomplete="name" required>
             @error('customer_name')<p class="field-error">{{ $message }}</p>@enderror
 
             <div class="two-columns">
@@ -78,14 +87,16 @@
                 </div>
                 <div>
                     <label for="test-customer-phone">Phone number <span class="required-marker" aria-hidden="true">*</span></label>
-                    <input id="test-customer-phone" type="tel" name="customer_phone" value="{{ old('customer_phone') }}" placeholder="0123456789" pattern="01[0-9]{8,9}" inputmode="numeric" minlength="10" maxlength="11" autocomplete="tel" required>
+                    <input id="test-customer-phone" type="tel" name="customer_phone" value="{{ old('customer_phone') }}" placeholder="0123456789" pattern="01[0-9]{8,9}" inputmode="tel" minlength="10" maxlength="11" autocomplete="tel" required>
                     @error('customer_phone')<p class="field-error">{{ $message }}</p>@enderror
                 </div>
             </div>
 
             @error('payment')<p class="field-error" role="alert">{{ $message }}</p>@enderror
-            <div class="royalicious-sandbox-note" role="note"><strong>Test payment environment</strong><span>Bayaran pada halaman ini diproses melalui Billplz Sandbox.</span></div>
-            <button class="button button-primary submit-button" type="submit">Create Test Order &amp; Open Sandbox →</button>
+            <div class="royalicious-sticky-actions">
+                <div class="royalicious-sandbox-note" role="note"><strong>Test payment environment</strong><span>Bayaran pada halaman ini diproses melalui Billplz Sandbox.</span></div>
+                <button class="button button-primary submit-button" type="submit">Create Test Order &amp; Open Sandbox →</button>
+            </div>
             <p class="privacy-note">Testing route is available only while Billplz Sandbox is enabled.</p>
         </form>
     </main>
@@ -98,12 +109,13 @@
             const twoPackagesSelected = selected?.value === '2';
 
             sideField.hidden = twoPackagesSelected;
-            sideField.querySelector('select').disabled = twoPackagesSelected;
+            sideField.querySelectorAll('input[name="side"]').forEach((input) => {
+                input.disabled = twoPackagesSelected;
+            });
         }
 
         packageInputs.forEach((input) => input.addEventListener('change', updatePackageFields));
         updatePackageFields();
     </script>
-    @include('public.partials.theme-toggle')
 </body>
 </html>

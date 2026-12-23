@@ -20,9 +20,14 @@ class BuildFinalReviewService
             'fulfilment',
         ]);
 
+        return $this->buildFromQuote($order, $this->pricing->quote($order));
+    }
+
+    /** @param array<string, mixed> $pricing */
+    public function buildFromQuote(Order $order, array $pricing): array
+    {
         $couple = $order->couples->firstWhere('couple_number', 1);
         $secondCouple = $order->couples->firstWhere('couple_number', 2);
-        $pricing = $this->pricing->quote($order);
 
         return [
             'order_id' => $order->order_id,

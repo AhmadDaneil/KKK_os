@@ -44,14 +44,20 @@
     <link rel="stylesheet" href="{{ asset('css/customer-service.css') }}?v={{ filemtime(public_path('css/customer-service.css')) }}">
     <link rel="stylesheet" href="{{ asset('css/customer-brand.css') }}?v={{ filemtime(public_path('css/customer-brand.css')) }}">
     <link rel="stylesheet" href="{{ asset('css/order-summary.css') }}?v={{ filemtime(public_path('css/order-summary.css')) }}">
+    <link rel="stylesheet" href="{{ asset('css/order-summary-mobile.css') }}?v={{ filemtime(public_path('css/order-summary-mobile.css')) }}">
+    <link rel="stylesheet" href="{{ asset('css/customer-order-design.css') }}?v={{ filemtime(public_path('css/customer-order-design.css')) }}">
 </head>
-<body class="brand-customer-flow">
+<body class="brand-customer-flow customer-order-design">
+    @include('public.partials.customer-order-header')
     <main class="order-summary-page">
+        @if ($isAdminPreview ?? false)
+            <p class="summary-alert" role="status">Admin preview · Sample data only. Payments and confirmation are disabled.</p>
+        @endif
         <p class="summary-eyebrow">Please check your package and payment details</p>
         <section class="summary-document" aria-labelledby="order-summary-title">
             <header class="summary-header">
                 <div>
-                    <div class="summary-brand">{{ config('invoice.business_name') }}</div>
+                    <div class="summary-brand">{{ $previewBrandName ?? config('invoice.business_name') }}</div>
                     <div class="summary-company-details">
                         @if (config('invoice.registration_number'))<div>Registration No.: {{ config('invoice.registration_number') }}</div>@endif
                         @if (config('invoice.business_address'))<div>{{ config('invoice.business_address') }}</div>@endif
@@ -66,6 +72,21 @@
                 </div>
             </header>
 
+            <div class="summary-status-card" role="group" aria-label="Order status" data-copy-scope>
+                <div class="summary-status-primary">
+                    <span>Order reference</span>
+                    <strong class="summary-order-reference">{{ $reference }}</strong>
+                </div>
+                <button type="button" class="summary-copy-button" data-copy-order-id="{{ $reference }}">Copy ID</button>
+                <div class="summary-status-payment">
+                    <span>Payment status</span>
+                    <strong class="summary-payment-badge" data-payment-state="{{ strtolower(str_replace(' ', '-', $paymentStatus)) }}">{{ $paymentStatus }}</strong>
+                </div>
+                <span data-copy-feedback role="status" aria-live="polite"></span>
+                @unless ($isAdminPreview ?? false)
+                    <a class="summary-dashboard-link" href="{{ route('orders.dashboard', ['orderId' => $order->order_id]) }}">Open order dashboard</a>
+                @endunless
+            </div>
             <div class="summary-status"><strong>Customer Reference:</strong> {{ $reference }} <span aria-hidden="true">|</span> <strong>Status:</strong> {{ $paymentStatus }}</div>
 
             @if ($errors->any())
@@ -75,7 +96,9 @@
                 </section>
             @endif
 
-            <div class="summary-columns">
+            <details class="summary-accordion" data-mobile-collapse open>
+                <summary>Customer and event details</summary>
+                <div class="summary-columns">
                 <section aria-labelledby="bill-to-title">
                     <h2 id="bill-to-title" class="summary-section-label">Bill To</h2>
                     <dl class="summary-facts">
@@ -97,7 +120,8 @@
                         <dt>Delivery</dt><dd>{{ $deliveryLabel }}</dd>
                     </dl>
                 </section>
-            </div>
+                </div>
+            </details>
 
             <div class="summary-table-scroll">
                 <table class="summary-lines">
@@ -107,9 +131,9 @@
                             <tr>
                                 <td>{{ $loop->iteration }}</td>
                                 <td>{{ $item['description'] }}@if ($item['side']) <span class="summary-muted">({{ $item['side'] === 'LELAKI' ? 'Groom' : 'Bride' }})</span>@endif</td>
-                                <td>{{ number_format($item['quantity']) }}</td>
-                                <td>{{ number_format($item['unit_price'], 2) }}</td>
-                                <td>{{ number_format($item['line_total'], 2) }}</td>
+                                <td data-label="Qty">{{ number_format($item['quantity']) }}</td>
+                                <td data-label="Unit price">{{ number_format($item['unit_price'], 2) }}</td>
+                                <td data-label="Subtotal">{{ number_format($item['line_total'], 2) }}</td>
                             </tr>
                         @endforeach
                     </tbody>
@@ -192,20 +216,20 @@
         </section>
 
         @unless ($depositConfirmed)
-            <section class="summary-action-panel" aria-labelledby="deposit-payment-title">
+            <section id="deposit-payment-panel" class="summary-action-panel" aria-labelledby="deposit-payment-title">
                 <h2 id="deposit-payment-title">Deposit Payment</h2>
                 <p>Pay the booking deposit of <strong>{{ $money($review['pricing']['deposit_amount']) }}</strong> to continue. The remaining balance is due later in the order process.</p>
                 <div class="summary-payment-actions">
                     <form method="POST" action="{{ route('orders.booking-payment.store', ['orderId' => $order->order_id]) }}">
                         @csrf
                         <input type="hidden" name="payment_method" value="BILLPLZ">
-                        <button type="submit" class="summary-primary-button">Continue to Payment {{ $money($review['pricing']['deposit_amount']) }} · Online Banking</button>
+                        <button type="submit" class="summary-primary-button" @disabled($isAdminPreview ?? false)>Continue to Payment {{ $money($review['pricing']['deposit_amount']) }} · Online Banking</button>
                     </form>
                     @if (config('services.billplz.duitnow_qr_enabled'))
                         <form method="POST" action="{{ route('orders.booking-payment.store', ['orderId' => $order->order_id]) }}">
                             @csrf
                             <input type="hidden" name="payment_method" value="DUITNOW_QR">
-                            <button type="submit" class="summary-primary-button">Continue to Payment {{ $money($review['pricing']['deposit_amount']) }} · DuitNow QR</button>
+                            <button type="submit" class="summary-primary-button" @disabled($isAdminPreview ?? false)>Continue to Payment {{ $money($review['pricing']['deposit_amount']) }} · DuitNow QR</button>
                         </form>
                     @endif
                 </div>
@@ -214,7 +238,7 @@
             <p class="summary-payment-confirmed">Booking payment has been confirmed.</p>
         @endunless
 
-        <section class="summary-action-panel" aria-labelledby="confirm-details-title">
+        <section id="order-confirmation" class="summary-action-panel" aria-labelledby="confirm-details-title">
             <h2 id="confirm-details-title">Confirm Order Details</h2>
             <p>These details will be locked from customer edits after confirmation. Check the summary and the full details above before continuing.</p>
             @unless ($hasConfirmedAcknowledgements)
@@ -225,11 +249,14 @@
                 <input type="hidden" name="responsibility_acknowledged" value="{{ ($confirmationAcknowledgements['responsibility_acknowledged'] ?? false) ? '1' : '0' }}">
                 <input type="hidden" name="post_confirmation_liability_acknowledged" value="{{ ($confirmationAcknowledgements['post_confirmation_liability_acknowledged'] ?? false) ? '1' : '0' }}">
                 <div class="summary-actions">
-                    <a href="{{ route('orders.dashboard', ['orderId' => $order->order_id]) }}">Back &amp; Edit Details</a>
-                    <button id="final-confirmation-submit" type="submit" class="summary-primary-button" @disabled(! $hasConfirmedAcknowledgements || ! $depositConfirmed)>Confirm Order Details</button>
+                    @unless ($isAdminPreview ?? false)
+                        <a href="{{ route('orders.dashboard', ['orderId' => $order->order_id]) }}">Back &amp; Edit Details</a>
+                    @endunless
+                    <button id="final-confirmation-submit" type="submit" class="summary-primary-button" @disabled(($isAdminPreview ?? false) || ! $hasConfirmedAcknowledgements || ! $depositConfirmed)>Confirm Order Details</button>
                 </div>
             </form>
         </section>
+
     </main>
 
     <dialog id="final-confirmation-dialog" class="summary-confirmation-dialog" aria-labelledby="final-confirmation-dialog-title">
@@ -270,6 +297,7 @@
             });
         });
     </script>
+    <script src="{{ asset('js/customer-order-mobile.js') }}?v={{ filemtime(public_path('js/customer-order-mobile.js')) }}" defer></script>
     @include('public.partials.customer-service')
     @include('public.partials.theme-toggle')
     @include('partials.malay-validation')

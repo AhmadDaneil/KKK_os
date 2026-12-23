@@ -16,12 +16,16 @@ class CreateOrderService
     {
         return DB::transaction(function () use ($data) {
             $channel = $data['wabot_channel'] ?? 'kingkadkahwin';
+            $source = $data['source'] ?? 'DIRECT';
+            $orderIdPrefix = $source === 'WABOT'
+                ? (string) config("kingkadkahwin.booking.order_id_prefixes.{$channel}", 'KKK')
+                : 'KKK';
             $servingPhone = $data['serving_phone_number']
                 ?? config("kingkadkahwin.booking.whatsapp_channels.{$channel}.number");
 
             $order = Order::create([
-                'order_id' => $this->orderIdGenerator->generate(),
-                'source' => $data['source'] ?? 'DIRECT',
+                'order_id' => $this->orderIdGenerator->generate($orderIdPrefix),
+                'source' => $source,
                 'source_reference' => $data['source_reference'] ?? null,
                 'wabot_conversation_id' => $data['wabot_conversation_id'] ?? null,
                 'wabot_active_booking_key' => $data['wabot_active_booking_key'] ?? null,

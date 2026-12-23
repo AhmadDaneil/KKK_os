@@ -1210,25 +1210,25 @@ button {
 @media(max-width:520px){.live-product.live-product--hanger{grid-column:auto;min-height:220px;padding:42px 12px 14px}.hanger-couple-names{font-size:22px}.hanger-event-date{font-size:10px}}
 
 
-/* Puteri Manis preview layout: place the hanger above the final sticker slot. */
-.live-product-grid--puteri-manis .live-product--banner{grid-column:1/span 8;grid-row:1}
-.live-product-grid--puteri-manis .live-product--hanger{grid-column:9/span 4;grid-row:1}
-.live-product-grid--puteri-manis .live-product--banting{grid-column:1/span 3;grid-row:2}
-.live-product-grid--puteri-manis .live-product--arrow-left{grid-column:4/span 3;grid-row:2}
-.live-product-grid--puteri-manis .live-product--arrow-right{grid-column:7/span 3;grid-row:2}
-.live-product-grid--puteri-manis .live-product--sticker{grid-column:10/span 3;grid-row:2;width:min(100%,240px);height:auto;min-height:0;aspect-ratio:1;justify-self:center;align-self:center;padding:14px}
-.live-product-grid--puteri-manis .live-product--sticker .live-product-label{top:8px;left:8px;padding:3px 6px;font-size:.58rem}
-.live-product-grid--puteri-manis .live-product--sticker p{font-size:.86rem}
-.live-product-grid--puteri-manis .live-product--sticker strong{font-size:1.1rem}
-.live-product-grid--puteri-manis .live-product--sticker strong i{font-size:.95rem}
-.live-product-grid--puteri-manis .live-product--sticker small{margin-top:6px;font-size:.58rem}
+/* Keep all design item previews in the same hanger-aware layout. */
+.live-product-grid--with-hanger .live-product--banner{grid-column:1/span 8;grid-row:1}
+.live-product-grid--with-hanger .live-product--hanger{grid-column:9/span 4;grid-row:1}
+.live-product-grid--with-hanger .live-product--banting{grid-column:1/span 3;grid-row:2}
+.live-product-grid--with-hanger .live-product--arrow-left{grid-column:4/span 3;grid-row:2}
+.live-product-grid--with-hanger .live-product--arrow-right{grid-column:7/span 3;grid-row:2}
+.live-product-grid--with-hanger .live-product--sticker{grid-column:10/span 3;grid-row:2;width:min(100%,240px);height:auto;min-height:0;aspect-ratio:1;justify-self:center;align-self:center;padding:14px}
+.live-product-grid--with-hanger .live-product--sticker .live-product-label{top:8px;left:8px;padding:3px 6px;font-size:.58rem}
+.live-product-grid--with-hanger .live-product--sticker p{font-size:.86rem}
+.live-product-grid--with-hanger .live-product--sticker strong{font-size:1.1rem}
+.live-product-grid--with-hanger .live-product--sticker strong i{font-size:.95rem}
+.live-product-grid--with-hanger .live-product--sticker small{margin-top:6px;font-size:.58rem}
 @media(max-width:760px){
- .live-product-grid--puteri-manis .live-product--banner,.live-product-grid--puteri-manis .live-product--hanger{grid-column:1/-1;grid-row:auto}
- .live-product-grid--puteri-manis .live-product--banting,.live-product-grid--puteri-manis .live-product--arrow-left,.live-product-grid--puteri-manis .live-product--arrow-right,.live-product-grid--puteri-manis .live-product--sticker{grid-column:span 1;grid-row:auto}
- .live-product-grid--puteri-manis .live-product--sticker{width:100%;height:auto;min-height:0;aspect-ratio:1;align-self:center;border-radius:20px}
+ .live-product-grid--with-hanger .live-product--banner,.live-product-grid--with-hanger .live-product--hanger{grid-column:1/-1;grid-row:auto}
+ .live-product-grid--with-hanger .live-product--banting,.live-product-grid--with-hanger .live-product--arrow-left,.live-product-grid--with-hanger .live-product--arrow-right,.live-product-grid--with-hanger .live-product--sticker{grid-column:span 1;grid-row:auto}
+ .live-product-grid--with-hanger .live-product--sticker{width:100%;height:auto;min-height:0;aspect-ratio:1;align-self:center;border-radius:20px}
 }
 @media(max-width:520px){
- .live-product-grid--puteri-manis .live-product--sticker{width:100%;min-height:220px;aspect-ratio:auto}
+ .live-product-grid--with-hanger .live-product--sticker{width:100%;min-height:220px;aspect-ratio:auto}
 }
 
 /* Customer form and live-preview switcher. */
@@ -1300,6 +1300,19 @@ button {
         height: 60px;
     }
 }
+
+.brand-order-dashboard .live-preview :is(.wedding-card, .live-product[data-preview-artwork-slot]),
+.brand-order-dashboard .live-preview-lightbox-item {
+    border-radius: 0;
+    filter: none;
+}
+
+.brand-order-dashboard .live-preview img,
+.brand-order-dashboard .live-preview-lightbox-item img {
+    filter: none;
+    image-rendering: auto;
+}
+
 .customer-add-on-list {
     display: grid;
     gap: 12px;
@@ -1360,4 +1373,135 @@ button {
 
 @media (max-width: 440px) {
     .customer-add-on-item { grid-template-columns: 1fr; }
+}
+
+/* Exact MASTER artwork with dynamic text layers aligned from Photoshop metadata. */
+.wedding-card--master {
+    display: block;
+    padding: 0;
+    aspect-ratio: auto;
+    overflow: hidden;
+    border: 0;
+    background: transparent;
+    container-type: inline-size;
+    box-shadow: 0 5px 15px rgba(15, 23, 42, 0.12);
+    text-align: initial;
+}
+
+.wedding-card--master > .master-card-artwork {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.wedding-card--master > .master-card-overlays {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.master-preview-qr {
+    position: absolute;
+    z-index: 1;
+    display: block;
+    max-width: none;
+    background: #fff;
+    object-fit: contain;
+    image-rendering: pixelated;
+}
+
+.master-preview-qr[hidden] {
+    display: none !important;
+}
+
+/* Portrait master cards show the customer photo through their design-specific mask. */
+.wedding-card--master > :not(.master-card-artwork):not(.master-card-overlays):not(.catalog-preview-photo):not([data-preview-zoom-trigger]) {
+    display: none !important;
+}
+
+.master-preview-text {
+    position: absolute;
+    display: block;
+    box-sizing: border-box;
+    overflow: visible;
+    margin: 0;
+    padding: 0;
+    white-space: nowrap;
+    line-height: 1.1;
+    text-transform: none;
+    transform: translate(-50%, -100%);
+    transform-origin: center bottom;
+}
+
+.master-preview-text[data-master-text-type="paragraph"] {
+    white-space: pre-line;
+    overflow-wrap: anywhere;
+    transform: none;
+    line-height: 1.15;
+}
+
+.master-preview-point-text {
+    line-height: 1;
+    transform: translate(-50%, 0);
+}
+
+.master-preview-point-text[data-master-align="left"] { transform: none; }
+.master-preview-point-text[data-master-align="right"] { transform: translate(-100%, 0); }
+
+.master-preview-text[data-master-align="left"] { text-align: left; }
+.master-preview-text[data-master-align="right"] { text-align: right; }
+.master-preview-text[data-master-align="center"] { text-align: center; }
+.master-preview-text[data-master-fit="true"] { overflow: visible; }
+
+
+.wedding-card--master.wedding-card-front {
+    background: transparent;
+    color: inherit;
+}
+
+.wedding-card--master.wedding-card-front::before,
+.wedding-card--master.wedding-card-front::after {
+    display: none;
+    content: none;
+}
+
+/* Let the masked CKP-001 customer photo cover the frame while overlays stay above both. */
+.wedding-card--master.wedding-card-front[data-preview-design-code="CKP-001"] > .master-card-artwork {
+    position: relative;
+    z-index: 0;
+    pointer-events: none;
+}
+
+.wedding-card--master.wedding-card-front[data-preview-design-code="CKP-001"] > .master-card-overlays {
+    z-index: 3;
+}
+/* Keep the CKP-001 master front at its exported 2:3 portrait ratio. */
+.brand-order-dashboard .live-preview .wedding-card--master.wedding-card-front[data-preview-design-code="CKP-001"] {
+    aspect-ratio: 2 / 3;
+    overflow: hidden;
+}
+
+.brand-order-dashboard .live-preview .wedding-card--master.wedding-card-front[data-preview-design-code="CKP-001"] > .master-card-artwork {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-width: 100%;
+    object-fit: contain;
+    object-position: center;
+}
+/* Keep the CKP-002 master card fully visible at its exported 2:3 ratio. */
+.brand-order-dashboard .live-preview .wedding-card--master.wedding-card-front[data-preview-design-code="CKP-002"] {
+    aspect-ratio: 2 / 3;
+    overflow: hidden;
+}
+
+.brand-order-dashboard .live-preview .wedding-card--master.wedding-card-front[data-preview-design-code="CKP-002"] > .master-card-artwork {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-width: 100%;
+    object-fit: contain;
+    object-position: center;
 }

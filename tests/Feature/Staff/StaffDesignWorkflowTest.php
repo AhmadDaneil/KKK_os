@@ -1144,13 +1144,20 @@ class StaffDesignWorkflowTest extends TestCase
             ->assertSessionHasNoErrors()
             ->assertSessionHas(
                 'status',
-                'Hasil design telah diluluskan secara dalaman.'
+                'Design marked as done.'
             );
 
         $job->refresh();
 
         $this->assertSame('DESIGN_APPROVED', $job->status);
         $this->assertNotNull($job->design_ready_at);
+
+        $order = $job->order()->firstOrFail();
+        $printJob = $order->printJobs()->sole();
+
+        $this->assertSame($production->id, $order->printing_assigned_user_id);
+        $this->assertSame($production->id, $printJob->assigned_user_id);
+        $this->assertSame('WAITING_FOR_PAYMENT', $printJob->status);
 
         $event = $job->events()
             ->where('event_type', 'DESIGN_APPROVED')

@@ -19,7 +19,13 @@ class PublicOrderController extends Controller
 {
     public function landing(Request $request, CustomerOrderSessionAccessService $sessionAccess): Response
     {
-        $brand = $request->query('brand', $request->session()->get('customer_booking_brand'));
+        $brand = $request->query('brand');
+        if ($brand === null) {
+            $brand = strtolower($request->getHost()) === 'order.kingkadkahwin.com'
+                ? 'kingkadkahwin'
+                : $request->session()->get('customer_booking_brand');
+        }
+
         if ($brand !== null) {
             abort_unless(is_string($brand) && array_key_exists($brand, config('kingkadkahwin.booking.whatsapp_channels', [])), 404);
             $request->session()->put('customer_booking_brand', $brand);
@@ -53,7 +59,6 @@ class PublicOrderController extends Controller
         CreateOrderService $createOrder,
         NormalizeCustomerPhoneService $phones,
         CreateBillplzBookingPaymentService $bookingPayment,
-        CustomerOrderSessionAccessService $sessionAccess,
     ): RedirectResponse {
         abort_unless($this->sandboxCheckoutEnabled(), 404);
 
@@ -61,32 +66,19 @@ class PublicOrderController extends Controller
             'package_count' => ['required', 'integer', 'in:1,2'],
             'side' => ['nullable', 'string', 'in:LELAKI,PEREMPUAN', 'required_if:package_count,1'],
             'package_type' => ['required', 'string', 'in:PUTERI_MANIS,JELATA'],
-            'payment_plan' => ['sometimes', 'in:DEPOSIT,FULL'],
             'package_format' => ['nullable', 'string', 'in:SEPARATE'],
             'customer_name' => ['required', 'string', 'max:255'],
             'customer_email' => ['required', 'email', 'max:255'],
-            'customer_phone' => ['required', 'string', 'regex:/^01\\d{8,9}$/'],
+            'customer_phone' => ['required', 'string', 'regex:/^01\d{8,9}$/'],
         ]);
-
-        $validated['payment_plan'] ??= 'DEPOSIT';
 
         if ((int) $validated['package_count'] === 2) {
             $validated['first_event_side'] = 'PEREMPUAN';
         }
 
         $validated['customer_phone'] = $phones->normalize($validated['customer_phone']);
-        $validated['source'] = 'TEST';
 
         $order = $createOrder->create($validated);
-
-        if ($validated['payment_plan'] === 'FULL') {
-            $sessionAccess->establishForTestOrderCompletion($request, $order);
-
-            return redirect()->route('orders.dashboard', [
-                'orderId' => $order->order_id,
-            ]);
-        }
-
         $checkout = $bookingPayment->create($order);
 
         return redirect()->away($checkout['payment_url']);
@@ -103,7 +95,7 @@ class PublicOrderController extends Controller
         $orderId = strtoupper(trim((string) $request->query('order_id', '')));
         $isSupport = $request->query('purpose') === 'support';
         $message = $isSupport
-            ? (preg_match('/^KKK-\d{6}-\d{4}$/', $orderId) === 1
+            ? (preg_match('/^[A-Z]{2,3}-\d{6}-\d{4}$/', $orderId) === 1
                 ? "Hello {$brand}, I need help with order {$orderId}."
                 : "Hello {$brand}, I would like help with a wedding card order.")
             : "Hello {$brand}, I would like to book a wedding card package.";
@@ -133,7 +125,7 @@ class PublicOrderController extends Controller
         ]);
 
         $validated = $request->validate([
-            'order_id' => ['required', 'string', 'max:32', 'regex:/^(?:KKK-\d{6}-\d{4}|[A-Z]{2,3}\d{6}-\d{3})$/'],
+            'order_id' => ['required', 'string', 'max:32', 'regex:/^(?:[A-Z]{2,3}-\d{6}-\d{4}|[A-Z]{2,3}\d{6}-\d{3})$/'],
         ], [
             'order_id.required' => 'Please enter your order ID.',
             'order_id.regex' => 'Invalid order ID format.',

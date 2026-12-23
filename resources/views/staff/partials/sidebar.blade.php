@@ -2,7 +2,7 @@
     $staffUser = auth()->user();
     $activeWorkstream = request()->query('workstream');
     $isOverview = request()->attributes->get('staff_overview_mode', false);
-    $isAdminPortal = request()->routeIs('admin.orders.*');
+    $isAdminPortal = request()->routeIs('admin.orders.*') || request()->routeIs('admin.digital-designer.orders.*');
     $ordersIndexRoute = $isAdminPortal ? 'admin.orders.index' : 'staff.orders.index';
     $canMonitorOperations = $staffUser->canMonitorAllDepartments();
     $canViewDesignQueue = $canMonitorOperations || $staffUser->hasStaffRole(\App\Models\User::ROLE_DESIGNER);
@@ -18,10 +18,13 @@
 @endphp
 
 <aside class="staff-sidebar" id="staff-sidebar">
-    <a href="{{ $staffUser->isAdmin() ? route('admin.dashboard') : route('staff.dashboard') }}" class="staff-sidebar-brand">
-        <img class="staff-brand-logo" src="{{ asset('images/landing/kingkadkahwin-logo.png') }}" alt="" width="44" height="44" decoding="async">
-        <span><strong>KKK OS</strong><small>{{ $staffUser->isAdmin() ? __('ui.operations') : __('ui.staff_operations') }}</small></span>
-    </a>
+    <div class="staff-sidebar-header">
+        <a href="{{ $staffUser->isAdmin() ? route('admin.dashboard') : route('staff.dashboard') }}" class="staff-sidebar-brand">
+            <img class="staff-brand-logo" src="{{ asset('images/landing/kingkadkahwin-logo.png') }}" alt="" width="44" height="44" decoding="async">
+            <span><strong>KKK OS</strong><small>{{ $staffUser->isAdmin() ? __('ui.operations') : __('ui.staff_operations') }}</small></span>
+        </a>
+        <button class="staff-sidebar-close" type="button" aria-label="Close navigation" data-staff-nav-close>×</button>
+    </div>
 
     <nav class="staff-nav" aria-label="Staff navigation">
         @if ($isAdminPortal)
@@ -39,6 +42,10 @@
                 <a href="{{ route('admin.orders.index', ['workstream' => 'printing']) }}" @class(['staff-nav-link', 'is-active' => $activeWorkstream === 'printing'])><span class="staff-nav-icon" aria-hidden="true">CT</span>{{ __('ui.production_queue') }}</a>
                 <a href="{{ route('admin.orders.index', ['workstream' => 'packing']) }}" @class(['staff-nav-link', 'is-active' => $activeWorkstream === 'packing'])><span class="staff-nav-icon" aria-hidden="true">PK</span>{{ __('ui.packing_queue') }}</a>
             </section>
+            <section class="staff-nav-section">
+                <h2>Work Queue</h2>
+                <a href="{{ route('admin.digital-designer.orders.index') }}" @class(['staff-nav-link', 'is-active' => request()->routeIs('admin.digital-designer.orders.*')])><span class="staff-nav-icon" aria-hidden="true">DA</span>Motion Video &amp; Alive Card Premium</a>
+            </section>
         @else
             <section class="staff-nav-section">
                 <h2>{{ $canViewDigitalDesignerQueue ? 'Digital Designer' : __('ui.operation_management') }}</h2>
@@ -51,7 +58,7 @@
         @if ($canViewDigitalDesignerQueue)
             <section class="staff-nav-section">
                 <h2>Work Queue</h2>
-                <a href="{{ route('staff.digital-designer.orders.index') }}" @class(['staff-nav-link', 'is-active' => request()->routeIs('staff.digital-designer.orders.*')])><span class="staff-nav-icon" aria-hidden="true">DA</span>Motion Video & Alive Card Premium</a>
+                <a href="{{ route('staff.digital-designer.orders.index') }}" @class(['staff-nav-link', 'is-active' => request()->routeIs('staff.digital-designer.orders.*')])><span class="staff-nav-icon" aria-hidden="true">DA</span>Motion Video &amp; Alive Card Premium</a>
             </section>
         @endif
 
@@ -88,3 +95,4 @@
         </div>
     @endunless
 </aside>
+<button class="staff-nav-backdrop" type="button" aria-label="Close navigation" aria-hidden="true" tabindex="-1" data-staff-nav-backdrop></button>

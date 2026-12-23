@@ -4,3 +4,188 @@
     outline: 3px solid #1c1b19;
     outline-offset: -3px;
 }
+
+/* CKD-004 sticker couple and date typography follow the approved master. */
+.live-product--sticker[data-design-artwork][data-design-code="CKD-004"][data-preview-artwork-slot="sticker"] {
+    --desa-sticker-couple-y: 34.5%;
+    --desa-master-name-color: #5b371f;
+    --desa-master-outline-color: #fff;
+    --desa-master-title-color: #5b371f;
+    --desa-master-date-color: #5b371f;
+}
+
+.live-product--sticker[data-design-code="CKD-004"][data-preview-artwork-slot="sticker"] .desa-product-copy-couple {
+    top: var(--desa-sticker-couple-y);
+}
+
+.live-product--sticker[data-preview-artwork-slot="sticker"][data-font-design-code="CKD-004"][data-design-artwork]:not(.has-live-customer-photo) .desa-product-copy-couple > span:first-child,
+.live-product--sticker[data-preview-artwork-slot="sticker"][data-font-design-code="CKD-004"][data-design-artwork]:not(.has-live-customer-photo) .desa-product-copy-couple > span:last-child {
+    top: 35% !important;
+}
+
+.live-product--sticker[data-design-code="CKD-004"][data-preview-artwork-slot="sticker"] .desa-product-copy-couple > span {
+    font-size: 10.25cqw;
+    -webkit-text-stroke: .07em #fff !important;
+    paint-order: stroke fill;
+    text-shadow: 0 1px 1px rgba(75, 45, 27, .22) !important;
+}
+
+.live-product--sticker[data-design-code="CKD-004"][data-preview-artwork-slot="sticker"] .desa-product-copy-date > span {
+    -webkit-text-stroke: .1em #fff !important;
+    paint-order: stroke fill;
+    text-shadow: 0 1px 1px rgba(75, 45, 27, .22) !important;
+}
+
+/* CKP-001 source artwork has no extra black frame; keep its internal artwork lines intact. */
+.brand-order-dashboard .live-preview :is(.wedding-card, .live-product[data-preview-artwork-slot])[data-design-code="CKP-001"] {
+    outline: 0 !important;
+    outline-offset: 0 !important;
+}
+
+/* CKP-001 dynamic text follows the master ink without the generic white halo. */
+.brand-order-dashboard .live-preview :is(.wedding-card-front, .live-product)[data-design-code="CKP-001"][data-preview-artwork-slot] :is(.desa-card-custom-copy, .desa-product-custom-copy),
+.brand-order-dashboard .live-preview :is(.wedding-card-front, .live-product)[data-design-code="CKP-001"][data-preview-artwork-slot] :is(.desa-card-custom-copy, .desa-product-custom-copy) *,
+.brand-order-dashboard .live-preview .wedding-card[data-design-code="CKP-001"] .master-preview-text {
+    -webkit-text-stroke: 0 !important;
+    text-shadow: none !important;
+}
+
+.brand-order-dashboard .live-preview :is(.wedding-card-front, .live-product[data-preview-artwork-slot="banner"], .live-product[data-preview-artwork-slot="bunting"], .live-product[data-preview-artwork-slot^="arrow-"], .live-product[data-preview-artwork-slot="sticker"])[data-design-code="CKP-001"] :is(.desa-card-custom-copy, .desa-product-custom-copy) [data-preview-field="event_date"] {
+    text-transform: none !important;
+}
+
+/* These masters keep a white edge on the day/date printed across the brush. */
+.brand-order-dashboard .live-preview :is(.live-product[data-preview-artwork-slot="banner"], .live-product[data-preview-artwork-slot="bunting"])[data-design-code="CKP-001"] [data-preview-field="day_name_malay"],
+.brand-order-dashboard .live-preview .live-product[data-preview-artwork-slot^="arrow-"][data-design-code="CKP-001"] :is([data-preview-field="day_name_malay"], [data-preview-field="event_date"]),
+.brand-order-dashboard .live-preview .live-product[data-preview-artwork-slot="sticker"][data-design-code="CKP-001"] :is([data-preview-field="day_name_malay"], [data-preview-field="event_date"]) {
+    -webkit-text-stroke: .08em #fff !important;
+    paint-order: stroke fill;
+}
+
+/* Keep CKP-001 front-card and bunting variable type close to the other portrait previews. */
+.brand-order-dashboard .live-preview .wedding-card-front.wedding-card--master[data-preview-design-code="CKP-001"] .master-preview-text:is([data-master-preview-field="groom_display"], [data-master-preview-field="bride_display"]) {
+    font-size: 9.1022612cqw !important;
+}
+
+.brand-order-dashboard .live-preview .wedding-card-front.wedding-card--master[data-preview-design-code="CKP-001"] .master-preview-text:is([data-master-preview-field="day_name"], [data-master-preview-field="event_date"]) {
+    font-size: 3.2254966cqw !important;
+}
+
+.brand-order-dashboard .live-preview .live-product[data-preview-artwork-slot="bunting"][data-font-design-code="CKP-001"][data-design-artwork] .desa-product-copy-couple > span {
+    --psd-font-size: 9.1022612;
+}
+
+.brand-order-dashboard .live-preview .live-product[data-preview-artwork-slot="bunting"][data-font-design-code="CKP-001"][data-design-artwork] :is([data-preview-field="day_name_malay"], [data-preview-field="event_date"]) {
+    font-size: 3.2254966cqw !important;
+}
+/* Move the zoom label away from the CKP-001 card's bottom date. */
+.brand-order-dashboard .live-preview .wedding-card--master.wedding-card-front[data-preview-design-code="CKP-001"] > .live-preview-zoom-trigger::after {
+    top: .45rem;
+    bottom: auto;
+}
+/* CKP-002 follows the portrait master without a UI frame or text halo. */
+.brand-order-dashboard .live-preview :is(.wedding-card, .live-product[data-preview-artwork-slot])[data-design-code="CKP-002"] {
+    border: 0 !important;
+    outline: 0 !important;
+    outline-offset: 0 !important;
+}
+
+.brand-order-dashboard .live-preview :is(.wedding-card-front, .live-product)[data-design-code="CKP-002"][data-preview-artwork-slot] :is(.desa-card-custom-copy, .desa-product-custom-copy) :is([data-preview-field="groom_display"], [data-preview-field="bride_display"], [data-preview-field="card_title_malay"], [data-preview-field="day_name_malay"], [data-preview-field="event_date"]),
+.brand-order-dashboard .live-preview .wedding-card[data-design-code="CKP-002"] .master-preview-text {
+    -webkit-text-stroke: 0 !important;
+    text-shadow: none !important;
+}
+
+.brand-order-dashboard .live-preview :is(.wedding-card-front, .live-product[data-preview-artwork-slot="banner"], .live-product[data-preview-artwork-slot="bunting"], .live-product[data-preview-artwork-slot^="arrow-"], .live-product[data-preview-artwork-slot="sticker"])[data-design-code="CKP-002"] :is(.desa-card-custom-copy, .desa-product-custom-copy) [data-preview-field="event_date"] {
+    text-transform: none !important;
+}
+
+/* Banner and bunting names use the Santillana master lettering at PSD-derived scale. */
+.brand-order-dashboard .live-preview .live-product[data-preview-artwork-slot="banner"][data-font-design-code="CKP-002"][data-design-artwork] .desa-product-copy-couple > span:first-child {
+    --psd-font-size: 8.79086628;
+    font-family: "PSD SantillanaDaughter-Regular", serif !important;
+    font-size: 8.79086628cqw;
+    font-weight: 400;
+    letter-spacing: 0;
+}
+
+.brand-order-dashboard .live-preview .live-product[data-preview-artwork-slot="banner"][data-font-design-code="CKP-002"][data-design-artwork] .desa-product-copy-couple > span:last-child {
+    --psd-font-size: 8.79086628;
+    font-family: "PSD SantillanaDaughter-Regular", serif !important;
+    font-size: 8.79086628cqw;
+    font-weight: 400;
+    letter-spacing: 0;
+}
+
+.brand-order-dashboard .live-preview .live-product[data-preview-artwork-slot="bunting"][data-font-design-code="CKP-002"][data-design-artwork] .desa-product-copy-couple > span:first-child {
+    --psd-font-size: 15.48347222;
+    font-family: "PSD SantillanaDaughter-Regular", serif !important;
+    font-size: 15.48347222cqw;
+    font-weight: 400;
+    letter-spacing: 0;
+}
+
+.brand-order-dashboard .live-preview .live-product[data-preview-artwork-slot="bunting"][data-font-design-code="CKP-002"][data-design-artwork] .desa-product-copy-couple > span:last-child {
+    --psd-font-size: 15.48347222;
+    font-family: "PSD SantillanaDaughter-Regular", serif !important;
+    font-size: 15.48347222cqw;
+    font-weight: 400;
+    letter-spacing: 0;
+}
+
+/* Exact CKP-002 banner and bunting typography from the master PSD runs. */
+.brand-order-dashboard .live-preview .live-product[data-preview-artwork-slot="banner"][data-design-code="CKP-002"] .desa-product-copy-subtitle,
+.brand-order-dashboard .live-preview .live-product[data-preview-artwork-slot="banner"][data-design-code="CKP-002"] .desa-product-copy-subtitle [data-preview-field="card_title_malay"] {
+    color: var(--portrait-title-color) !important;
+    font-family: "PSD TimesNewRomanPSMT", "Times New Roman", serif !important;
+    font-size: 1.91517773cqw !important;
+    font-weight: 700 !important;
+    letter-spacing: .2em !important;
+    text-transform: none !important;
+}
+
+.brand-order-dashboard .live-preview .live-product[data-preview-artwork-slot="bunting"][data-design-code="CKP-002"] .desa-product-copy-kicker {
+    color: var(--portrait-title-color) !important;
+    font-family: "PSD PalatinoLinotype-Roman", "Palatino Linotype", serif !important;
+    font-size: 4.16781807cqw !important;
+    font-weight: 700 !important;
+    letter-spacing: 0 !important;
+}
+
+.brand-order-dashboard .live-preview .live-product[data-preview-artwork-slot="banner"][data-design-code="CKP-002"] .desa-product-copy-date > span:first-child {
+    font-family: "PSD Montserrat-Regular", Arial, sans-serif !important;
+    font-size: 2.16377424cqw !important;
+    font-weight: 600 !important;
+    letter-spacing: 0 !important;
+}
+
+.brand-order-dashboard .live-preview .live-product[data-preview-artwork-slot="banner"][data-design-code="CKP-002"] .desa-product-copy-date > span:last-child {
+    font-family: "PSD Montserrat-Regular", Arial, sans-serif !important;
+    font-size: 2.16377424cqw !important;
+    font-weight: 400 !important;
+    letter-spacing: 0 !important;
+}
+
+.brand-order-dashboard .live-preview .live-product[data-preview-artwork-slot="bunting"][data-design-code="CKP-002"] .desa-product-copy-date > span:first-child {
+    font-family: "PSD Montserrat-Regular", Arial, sans-serif !important;
+    font-size: 3.30100845cqw !important;
+    font-weight: 600 !important;
+    letter-spacing: 0 !important;
+}
+
+.brand-order-dashboard .live-preview .live-product[data-preview-artwork-slot="bunting"][data-design-code="CKP-002"] .desa-product-copy-date > span:last-child {
+    font-family: "PSD Montserrat-Regular", Arial, sans-serif !important;
+    font-size: 3.30100845cqw !important;
+    font-weight: 400 !important;
+    letter-spacing: 0 !important;
+}
+
+.brand-order-dashboard .live-preview .wedding-card-front[data-preview-design-code="CKP-002"] .master-preview-text[data-master-preview-field="event_date"] {
+    text-transform: none !important;
+}
+
+/* Keep the zoom control clear of CKP-002's bottom date. */
+.brand-order-dashboard .live-preview .wedding-card--master.wedding-card-front[data-preview-design-code="CKP-002"] > .live-preview-zoom-trigger::after {
+    top: .45rem;
+    bottom: auto;
+}

@@ -5,6 +5,7 @@ use App\Http\Controllers\Admin\AdminDashboardController;
 use App\Http\Controllers\Admin\AdminInvoiceController;
 use App\Http\Controllers\Admin\AdminPasswordResetController;
 use App\Http\Controllers\Admin\AdminStaffController;
+use App\Http\Controllers\Admin\CustomerFormPreviewController;
 use App\Http\Controllers\BalancePaymentReturnController;
 use App\Http\Controllers\BookingPaymentReturnController;
 use App\Http\Controllers\BrandBookingController;
@@ -32,6 +33,7 @@ use App\Http\Controllers\DevPackingJobController;
 use App\Http\Controllers\DevPrintJobController;
 use App\Http\Controllers\PublicCalendarController;
 use App\Http\Controllers\PublicOrderController;
+use App\Http\Controllers\ShortCustomerOrderLinkController;
 use App\Http\Controllers\Staff\StaffArtworkProofController;
 use App\Http\Controllers\Staff\StaffAuthController;
 use App\Http\Controllers\Staff\StaffBalancePaymentController;
@@ -117,6 +119,16 @@ Route::post('/semak-progress', [PublicOrderController::class, 'lookupProgress'])
     ->middleware('throttle:10,1')
     ->name('public.orders.progress.lookup');
 
+Route::get('/p/{reference}', [ShortCustomerOrderLinkController::class, 'progress'])
+    ->where('reference', '[A-Za-z]{2,3}[0-9]{6}-[0-9]{3}')
+    ->middleware('throttle:60,1')
+    ->name('orders.short-progress');
+
+Route::get('/f/{token}', [ShortCustomerOrderLinkController::class, 'form'])
+    ->where('token', '[A-Za-z0-9]{40,64}')
+    ->middleware('throttle:30,1')
+    ->name('orders.short-form');
+
 Route::post('/order/{orderId}/balance-receipt', [CustomerBalanceReceiptController::class, 'store'])
     ->middleware('throttle:10,1')
     ->name('orders.balance-receipt.store');
@@ -149,11 +161,14 @@ Route::middleware('guest:admin')->prefix('admin')->name('admin.password.')->grou
         ->name('update');
 });
 
-Route::middleware(['auth:admin', 'active.staff', 'staff.role:ADMIN'])
+Route::middleware(['portal.session:admin', 'auth:admin', 'active.staff', 'staff.role:ADMIN'])
     ->prefix('admin')
     ->name('admin.')
     ->group(function () {
         Route::get('/', [AdminDashboardController::class, 'index'])->name('dashboard');
+        Route::get('/customer-form-preview', [CustomerFormPreviewController::class, 'show'])->name('customer-form-preview');
+        Route::get('/customer-form-preview/document', [CustomerFormPreviewController::class, 'document'])->name('customer-form-preview.document');
+        Route::get('/customer-form-preview/summary', [CustomerFormPreviewController::class, 'summary'])->name('customer-form-preview.summary');
         Route::get('/invoices', [AdminInvoiceController::class, 'index'])->name('invoices.index');
         Route::post('/logout', [AdminAuthController::class, 'destroy'])->name('logout');
 
@@ -330,7 +345,7 @@ Route::post('/staff/login', [StaffAuthController::class, 'store'])
     ->middleware('throttle:10,1')
     ->name('staff.login.store');
 
-Route::middleware(['auth:staff', 'active.staff'])
+Route::middleware(['portal.session:staff', 'auth:staff', 'active.staff'])
     ->prefix('staff')
     ->name('staff.')
     ->group(function () {
@@ -360,12 +375,15 @@ Route::middleware(['auth:staff', 'active.staff'])
         Route::post('/orders/bulk-complete', [StaffOrderController::class, 'bulkComplete'])
             ->middleware('staff.role:'.User::ROLE_DESIGNER.','.User::ROLE_PRODUCTION)
             ->name('orders.bulk-complete');
+        Route::post('/orders/bulk-start', [StaffOrderController::class, 'bulkStart'])
+            ->middleware('staff.role:'.User::ROLE_DESIGNER.','.User::ROLE_PRODUCTION)
+            ->name('orders.bulk-start');
 
+        Route::get('/orders/{orderId}', [StaffOrderController::class, 'show'])
+            ->name('orders.show');
         Route::post('/orders/{order}/post-order-add-ons', [StaffPostOrderAddOnController::class, 'store'])
             ->middleware('staff.role:'.User::ROLE_CUSTOMER_SERVICE)
             ->name('orders.post-order-add-ons.store');
-        Route::get('/orders/{orderId}', [StaffOrderController::class, 'show'])
-            ->name('orders.show');
         Route::get('/orders/{orderId}/gambar-pengantin/{side}', [StaffOrderController::class, 'downloadCustomerPhoto'])
             ->name('orders.customer-photo');
         Route::get('/progress-updates/{progressUpdate}/attachment', [StaffOrderProgressUpdateController::class, 'attachment'])
@@ -377,10 +395,10 @@ Route::middleware(['auth:staff', 'active.staff'])
             ->name('design-jobs.assign');
 
         Route::get('/invoices/{invoice}/print', [StaffInvoiceController::class, 'print'])
-            ->middleware('staff.role:ADMIN,'.User::ROLE_OM.','.User::ROLE_PRODUCTION)
+            ->middleware('staff.role:ADMIN,'.User::ROLE_CUSTOMER_SERVICE.','.User::ROLE_PRODUCTION)
             ->name('invoices.print');
         Route::get('/invoices/{invoice}/download', [StaffInvoiceController::class, 'download'])
-            ->middleware('staff.role:ADMIN,'.User::ROLE_OM.','.User::ROLE_PRODUCTION)
+            ->middleware('staff.role:ADMIN,'.User::ROLE_CUSTOMER_SERVICE.','.User::ROLE_PRODUCTION)
             ->name('invoices.download');
         Route::post('/orders/{order}/assign-printing', [StaffOrderProductionAssignmentController::class, 'assignPrinting'])
             ->middleware('staff.role:ADMIN,'.User::ROLE_OM.','.User::ROLE_PRODUCTION)

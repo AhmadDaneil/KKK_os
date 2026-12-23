@@ -52,7 +52,7 @@ class StaffOrderProductionAssignmentController extends Controller
 
     private function authorizeManager(Request $request): void
     {
-        abort_unless($request->user()?->isOperationManagement(), 403);
+        abort_unless($request->user()?->isAdmin(), 403);
     }
 
     private function ensureDesignIsApproved(Order $order): void

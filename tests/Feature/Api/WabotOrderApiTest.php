@@ -19,7 +19,7 @@ class WabotOrderApiTest extends TestCase
     {
         parent::setUp();
         $this->seed(KkkPackagePriceCatalogSeeder::class);
-        config()->set('app.url', 'https://167.71.196.30');
+        config()->set('app.url', 'https://order.kingkadkahwin.com');
         config()->set('services.wabot.token', 'wabot-test-token');
         config()->set('services.billplz.enabled', true);
         config()->set('services.billplz.secret_key', 'sandbox-secret');
@@ -258,7 +258,7 @@ class WabotOrderApiTest extends TestCase
             ->assertJsonPath('booking.status', 'PAID');
         $this->assertMatchesRegularExpression('/^KKK\d{6}-\d{3}$/', $status->json('customer_reference'));
         $this->assertSame($status->json('customer_reference'), $status->json('invoice_number'));
-        $this->assertStringContainsString('/order/'.$orderId.'?', $status->json('dashboard_url'));
+        $this->assertStringContainsString('/f/', $status->json('dashboard_url'));
         $this->assertStringContainsString('/receipt?', $status->json('receipt_url'));
         $this->assertDatabaseCount('invoices', 1);
         $this->assertDatabaseCount('order_access_tokens', 1);

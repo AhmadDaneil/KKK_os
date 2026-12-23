@@ -15,10 +15,43 @@
     <link rel="stylesheet" href="{{ asset('css/customer-rusty-layout.css') }}?v={{ filemtime(public_path('css/customer-rusty-layout.css')) }}">
     <link rel="stylesheet" href="{{ asset('css/customer-event-titles.css') }}?v={{ filemtime(public_path('css/customer-event-titles.css')) }}">
     <link rel="stylesheet" href="{{ asset('css/printing-day-progress.css') }}?v={{ filemtime(public_path('css/printing-day-progress.css')) }}">
+    <link rel="stylesheet" href="{{ asset('css/customer-preview-font-consistency.css') }}?v={{ filemtime(public_path('css/customer-preview-font-consistency.css')) }}">
     <link rel="stylesheet" href="{{ asset('css/customer-preview-outline.css') }}?v={{ filemtime(public_path('css/customer-preview-outline.css')) }}">
+    <link rel="stylesheet" href="{{ asset('css/customer-songket-font-overrides.css') }}?v={{ filemtime(public_path('css/customer-songket-font-overrides.css')) }}">
+    <link rel="stylesheet" href="{{ asset('css/customer-uploaded-photo-font.css') }}?v={{ filemtime(public_path('css/customer-uploaded-photo-font.css')) }}">
+    <link rel="stylesheet" href="{{ asset('css/customer-desa-quality-overrides.css') }}?v={{ filemtime(public_path('css/customer-desa-quality-overrides.css')) }}">
+    <link rel="stylesheet" href="{{ asset('css/order-dashboard-mobile.css') }}?v={{ filemtime(public_path('css/order-dashboard-mobile.css')) }}">
+    <link rel="stylesheet" href="{{ asset('css/customer-order-design.css') }}?v={{ filemtime(public_path('css/customer-order-design.css')) }}">
+    <link rel="stylesheet" href="{{ asset('css/customer-ckp-002-preview.css') }}?v={{ filemtime(public_path('css/customer-ckp-002-preview.css')) }}">
 </head>
-<body class="brand-order-dashboard">
+<body class="brand-order-dashboard customer-order-design">
+@php
+    $dashboardReference = $order->displayCustomerReference() ?: $order->order_id;
+    $mobileBalanceDue = $order->invoice?->balance_due ?? $order->pricingSnapshot?->outstanding_amount;
+    $mobileBalanceDue = $mobileBalanceDue === null ? 0.0 : max(0, (float) $mobileBalanceDue);
+    $mobileProofNeedsReview = preg_match('/proof|revision/i', (string) ($progress['label'] ?? '')) === 1;
+    $showMobileDashboardAction = $mobileBalanceDue > 0 || $mobileProofNeedsReview;
+@endphp
+@include('public.partials.customer-order-header')
 <main>
+    <section class="mobile-order-status" aria-label="Order status" data-copy-scope>
+        <div class="mobile-order-status-primary">
+            <span>Current order status</span>
+            <strong>{{ $progress['label'] }}</strong>
+            <span>{{ $progress['percentage'] }}% complete</span>
+        </div>
+        <div class="mobile-order-status-reference">
+            <span>{{ $order->displayCustomerReference() ? 'Customer Reference' : 'Order ID' }}</span>
+            <div>
+                <strong>{{ $dashboardReference }}</strong>
+                <button type="button" class="mobile-order-status-copy" data-copy-order-id="{{ $dashboardReference }}">Copy ID</button>
+            </div>
+            <span class="mobile-copy-feedback" data-copy-feedback role="status" aria-live="polite"></span>
+        </div>
+        <div class="mobile-order-progress-track" role="progressbar" aria-label="{{ __('ui.order_progress') }}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{ $progress['percentage'] }}">
+            <span style="width: {{ $progress['percentage'] }}%"></span>
+        </div>
+    </section>
 <header class="order-summary">
     <div class="order-summary-heading">
         <div>
@@ -43,7 +76,9 @@
         </div>
     </div>
 
-    <div class="order-summary-grid">
+    <details class="dashboard-mobile-accordion" data-mobile-collapse open>
+        <summary>Customer and order details</summary>
+        <div class="order-summary-grid">
         <div>
             <span class="summary-label">{{ $order->displayCustomerReference() ? 'Customer Reference' : 'Order ID' }}</span>
             <strong>{{ $order->displayCustomerReference() ?: $order->order_id }}</strong>
@@ -77,7 +112,8 @@
                 <strong>{{ $order->customer_email }}</strong>
             </div>
         @endif
-    </div>
+        </div>
+    </details>
 
     <section class="progress-panel" data-progress-tone="{{ $progress['tone'] }}">
         <div class="progress-heading">
@@ -157,13 +193,15 @@
             ->sum(fn ($payment) => (float) $payment->amount);
         $hasFinalOrderTotal = $order->pricingSnapshot !== null;
     @endphp
-    <section class="deposit-status-card" aria-label="Financial summary">
+    <details class="dashboard-mobile-accordion" data-mobile-collapse open>
+        <summary>Payments, totals and history</summary>
+        <section class="deposit-status-card" aria-label="Financial summary">
         <div><span>{{ $order->displayCustomerReference() ? 'Customer Reference' : 'Order ID' }}</span><strong>{{ $order->displayCustomerReference() ?: $order->order_id }}</strong></div>
         <div><span>Booking Paid</span><strong>RM {{ number_format($bookingPaidAmount, 2) }}</strong></div>
         @if ($hasFinalOrderTotal)
             <div><span>Order Total</span><strong>RM {{ number_format((float) $order->pricingSnapshot->total_amount, 2) }}</strong></div>
             <div><span>Total Payments</span><strong>RM {{ number_format((float) ($order->invoice?->amount_paid ?? $paidPayments->sum(fn ($payment) => (float) $payment->amount)), 2) }}</strong></div>
-            <div><span>Balance Due</span><strong>RM {{ number_format((float) ($order->invoice?->balance_due ?? $order->pricingSnapshot->outstanding_amount), 2) }}</strong></div>
+            <div class="dashboard-balance-row"><span>Balance Due</span><strong class="dashboard-balance-value">RM {{ number_format($mobileBalanceDue, 2) }} <span class="dashboard-balance-badge" data-balance-state="{{ $mobileBalanceDue > 0 ? 'due' : 'paid' }}">{{ $mobileBalanceDue > 0 ? 'Due' : 'Paid' }}</span></strong></div>
         @else
             <div><span>Order Total</span><strong>Pending / To Be Calculated</strong></div>
             <div><span>Balance</span><strong>Pending / To Be Calculated</strong></div>
@@ -176,7 +214,8 @@
                 @endforeach
             </ul>
         @endif
-    </section>
+        </section>
+    </details>
 @endif
 
 @php
@@ -283,7 +322,7 @@
         </div>
     @endif
 
-    <section class="customer-view-switcher" aria-label="Choose view">
+    <section id="customer-view-switcher" class="customer-view-switcher" aria-label="Choose view" data-customer-mobile-default="{{ $order->status === 'DETAILS_INCOMPLETE' ? 'form' : 'preview' }}">
         <button type="button" class="customer-view-switcher-button is-active" data-customer-view-button="form" aria-pressed="true">
             Order Form
         </button>
@@ -849,14 +888,14 @@
 
 @if ($isEditable)
     <div class="form-actions">
-        <button type="submit">{{ $needsSinglePackageSide ? 'Continue to event details' : 'Save Draft' }}</button>
+        <button type="submit" @disabled($isAdminPreview ?? false)>{{ $needsSinglePackageSide ? 'Continue to event details' : 'Save Draft' }}</button>
 
         <span id="autosave-status" class="autosave-status" data-state="saved" role="status" aria-live="polite">
             <span class="autosave-indicator" aria-hidden="true"></span>
-            <span id="autosave-message">All changes saved</span>
+            <span id="autosave-message">{{ ($isAdminPreview ?? false) ? 'Preview only — changes are not saved' : 'All changes saved' }}</span>
         </span>
 
-        @unless ($needsSinglePackageSide)
+        @unless ($needsSinglePackageSide || ($isAdminPreview ?? false))
             <a
                 id="review-order-link"
                 href="{{ route('orders.review.show', ['orderId' => $order->order_id]) }}"
@@ -870,9 +909,28 @@
         </form>
     </section>
 
-    <section data-customer-view-panel="preview" hidden>
+    <section id="customer-design-proofs" data-customer-view-panel="preview" hidden>
         @include('orders.partials.card-preview')
     </section>
+
+    @if ($showMobileDashboardAction)
+        <aside class="dashboard-mobile-action" aria-label="Order action">
+            <div class="dashboard-mobile-action-copy">
+                @if ($mobileBalanceDue > 0)
+                    <span>Outstanding balance</span>
+                    <strong>RM {{ number_format($mobileBalanceDue, 2) }}</strong>
+                @else
+                    <span>Design update</span>
+                    <strong>A proof or revision is ready</strong>
+                @endif
+            </div>
+            @if ($mobileBalanceDue > 0)
+                <a href="{{ route('public.orders.progress', ['order_id' => $dashboardReference]) }}#balance-payment">View payment details</a>
+            @else
+                <button type="button" data-open-customer-preview>Review design</button>
+            @endif
+        </aside>
+    @endif
 </main>
 <script type="application/json" id="valid-package-quantity-pairs">@json($validQuantityPairs)</script>
 <script>
@@ -1304,43 +1362,49 @@ document.addEventListener('DOMContentLoaded', function () {
         const form = document.getElementById('customer-order-form');
         const reviewLink = document.getElementById('review-order-link');
         const status = document.getElementById('autosave-status');
-
-        if (!form || !status) {
+        if (!form) {
             return;
         }
 
         form.querySelectorAll('[name$="[groom_abbreviation]"], [name$="[bride_abbreviation]"]').forEach(function (input) {
-            function uppercaseInitial() {
+            function formatShortName(value) {
+                return value.replace(/^(\s*)(\S)([\s\S]*)$/u, function (_, whitespace, initial, remainder) {
+                    return whitespace + initial.toUpperCase() + remainder.toLowerCase();
+                });
+            }
+
+            function normalizeShortName() {
+                const originalValue = input.value;
+                const formattedValue = formatShortName(originalValue);
+
+                if (originalValue === formattedValue) {
+                    return;
+                }
+
                 const selectionStart = input.selectionStart;
                 const selectionEnd = input.selectionEnd;
-                const initialMatch = input.value.match(/^(\s*)(\S)/u);
-
-                if (!initialMatch) {
-                    return;
-                }
-
-                const initialEnd = initialMatch[0].length;
-                const formattedValue = initialMatch[1] + initialMatch[2].toUpperCase() + input.value.slice(initialEnd);
-
-                if (input.value === formattedValue) {
-                    return;
-                }
-
-                const positionChange = formattedValue.length - input.value.length;
                 input.value = formattedValue;
 
                 if (selectionStart !== null && selectionEnd !== null) {
                     input.setSelectionRange(
-                        selectionStart >= initialEnd ? selectionStart + positionChange : selectionStart,
-                        selectionEnd >= initialEnd ? selectionEnd + positionChange : selectionEnd,
+                        formatShortName(originalValue.slice(0, selectionStart)).length,
+                        formatShortName(originalValue.slice(0, selectionEnd)).length,
                     );
                 }
             }
 
-            uppercaseInitial();
-            input.addEventListener('input', uppercaseInitial);
+            normalizeShortName();
+            input.addEventListener('input', function (event) {
+                if (!event.isComposing) {
+                    normalizeShortName();
+                }
+            });
+            input.addEventListener('compositionend', normalizeShortName);
         });
 
+        if (@json($isAdminPreview ?? false) || !status) {
+            return;
+        }
         let autosaveTimer;
         let saveQueue = Promise.resolve();
         let draftRevision = 0;
@@ -1612,6 +1676,7 @@ document.addEventListener('DOMContentLoaded', function () {
 <script src="{{ asset('js/qrcode-generator-core.js') }}?v={{ filemtime(public_path('js/qrcode-generator-core.js')) }}"></script>
 <script src="{{ asset('js/qrcode-generator-utf8.js') }}?v={{ filemtime(public_path('js/qrcode-generator-utf8.js')) }}"></script>
 <script src="{{ asset('js/customer-event-title-locations.js') }}?v={{ filemtime(public_path('js/customer-event-title-locations.js')) }}"></script>
+<script src="{{ asset('js/customer-ckp-002-preview.js') }}?v={{ filemtime(public_path('js/customer-ckp-002-preview.js')) }}"></script>
 <script src="{{ asset('js/customer-event-title-artwork.js') }}?v={{ filemtime(public_path('js/customer-event-title-artwork.js')) }}"></script>
 <script>
     document.addEventListener('DOMContentLoaded', function () {
@@ -1638,10 +1703,10 @@ document.addEventListener('DOMContentLoaded', function () {
         }
 
         viewButtons.forEach(function (button) {
-            button.addEventListener('click', function () {
+            button.addEventListener('click', function (event) {
                 showCustomerView(button.dataset.customerViewButton);
 
-                if (button.dataset.customerViewButton === 'preview') {
+                if (button.dataset.customerViewButton === 'preview' && event.isTrusted) {
                     preview.scrollIntoView({ behavior: 'smooth', block: 'start' });
                 }
             });
@@ -1650,6 +1715,7 @@ document.addEventListener('DOMContentLoaded', function () {
         let activeSide = preview.querySelector('[data-card-preview]:not(.is-hidden)')?.dataset.cardPreview;
         let activeFace = 'front';
         let isFoldedCardPreview = preview.dataset.foldedCardPreview === 'true';
+        const masterPreviewMetadata = new Map();
         const locationQrDataUrls = new Map();
 
         function makeLocationQrDataUrl(rawUrl) {
@@ -1687,7 +1753,7 @@ document.addEventListener('DOMContentLoaded', function () {
         }
 
         function syncLocationQr(scope, mapUrl) {
-            const qrImages = scope.querySelectorAll('[data-preview-map-qr]');
+            const qrImages = scope.querySelectorAll('[data-preview-map-qr], [data-master-preview-map-qr]');
             if (!qrImages.length) {
                 return;
             }
@@ -1727,6 +1793,689 @@ document.addEventListener('DOMContentLoaded', function () {
             });
         }
 
+        function setMasterText(card, key, text) {
+            card.querySelectorAll('[data-master-preview-field="' + key + '"]').forEach(function (node) {
+                if (node.matches('text[data-ckp002-field]')) node.dataset.layoutText = text;
+                node.textContent = text;
+            });
+        }
+
+        function setMasterCoupleOrder(card, fields, firstName, secondName) {
+            const names = fields.map(function (field) {
+                return card.querySelector('[data-master-preview-field="' + field + '"]');
+            }).filter(Boolean);
+
+            if (names.length !== 2) return;
+
+            names.sort(function (first, second) {
+                const topDifference = Number(first.dataset.masterSourceTop) - Number(second.dataset.masterSourceTop);
+                const sameRow = Math.abs(topDifference) < Math.max(
+                    Number(first.dataset.masterSourceHeight), Number(second.dataset.masterSourceHeight)
+                ) * 0.5;
+                return sameRow
+                    ? Number(first.dataset.masterSourceLeft) - Number(second.dataset.masterSourceLeft)
+                    : topDifference;
+            });
+            names[0].textContent = firstName;
+            names[1].textContent = secondName;
+        }
+
+        function masterFontFamily(fontName) {
+            const font = String(fontName || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+
+            if (font.includes('greatvibes')) return '"PSD GreatVibes-Regular", cursive';
+            if (font.includes('montserrat')) return '"PSD Montserrat-Regular", Arial, sans-serif';
+            if (font.includes('weddingnight')) return '"PSD WeddingNightRegular", cursive';
+            if (font.includes('centurygothic')) return '"PSD CenturyGothic", "Century Gothic", Arial, sans-serif';
+            if (font.includes('constantia')) return 'Constantia, "PSD Baskervville", Georgia, serif';
+            if (font.includes('baskervville')) return '"PSD Baskervville", Baskerville, Georgia, serif';
+            if (font.includes('baskoldface')) return '"PSD BaskOldFace", "Baskerville Old Face", Baskerville, Georgia, serif';
+            if (font.includes('baskerville') && font.includes('semibold')) return '"PSD Baskerville-SemiBold", Baskerville, Georgia, serif';
+            if (font.includes('baskerville')) return '"PSD Baskerville-Regular", Baskerville, Georgia, serif';
+            if (font.includes('mongolianbaiti')) return '"Mongolian Baiti", "PSD Perpetua", serif';
+            if (font.includes('amalficoast')) return '"PSD AmalfiCoast", cursive';
+            if (font.includes('berastagi')) return '"PSD BerastagiDEMO-Regular", cursive';
+            if (font.includes('breathing')) return '"Breathing Personal Use Only", "PSD WeddingNightRegular", cursive';
+            if (font.includes('belladonia')) return '"PSD Belladonia", cursive';
+            if (font.includes('chopinscript')) return '"PSD ChopinScript", cursive';
+            if (font.includes('heartway')) return 'Heartway, "PSD Belladonia", cursive';
+            if (font.includes('momshand')) return '"PSD MomsHand", cursive';
+            if (font.includes('handboys')) return '"PSD HandBoys", cursive';
+            if (font.includes('santillanadaughter')) return '"PSD SantillanaDaughter-Regular", cursive';
+            if (font.includes('specialnight')) return '"PSD SpecialNightDemoRegular", cursive';
+            if (font.includes('myriadprobold')) return '"PSD MyriadPro-Bold", Arial, sans-serif';
+            if (font.includes('myriadpro')) return '"PSD MyriadPro-Regular", Arial, sans-serif';
+
+            return 'Georgia, serif';
+        }
+
+        function masterTitleFontFamily(fontName) {
+            const font = String(fontName || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+
+            if (font.includes('agencyfb')) return '"PSD AgencyFB-Reg", Arial, sans-serif';
+            if (font.includes('allustdemo')) return '"PSD AllustDEMO-Regular", cursive';
+            if (font.includes('palatinolinotype')) return '"PSD PalatinoLinotype-Roman", serif';
+
+            return masterFontFamily(fontName);
+        }
+
+        function masterFontWeight(fontName) {
+            const font = String(fontName || '').toLowerCase();
+
+            if (font.includes('black')) return '900';
+            if (font.includes('semibold') || font.includes('demibold')) return '600';
+            if (font.includes('bold')) return '700';
+            if (font.includes('medium')) return '500';
+            if (font.includes('light')) return '300';
+
+            return '400';
+        }
+
+        function masterAlignment(alignment) {
+            const value = String(alignment || '').toLowerCase();
+
+            if (value.includes('left')) return 'left';
+            if (value.includes('right')) return 'right';
+
+            return 'center';
+        }
+
+        let ckm002ProductLayoutRequest = null;
+        const ckm002ProductLayoutOriginals = new WeakMap();
+
+        function loadCkm002ProductLayout(base) {
+            if (!ckm002ProductLayoutRequest) {
+                const layoutBase = String(base || '/images/card-previews').replace(/\/+$/, '');
+                ckm002ProductLayoutRequest = fetch(layoutBase + '/CKM-002-products.json?v=20261216-ckm002-layout-1', { cache: 'no-cache' })
+                    .then(function (response) {
+                        if (!response.ok) throw new Error('CKM-002 product layout metadata not found');
+                        return response.json();
+                    })
+                    .catch(function () {
+                        ckm002ProductLayoutRequest = null;
+                        return null;
+                    });
+            }
+
+            return ckm002ProductLayoutRequest;
+        }
+
+        function rememberCkm002ProductStyle(element) {
+            let state = ckm002ProductLayoutOriginals.get(element);
+            if (state) return state;
+
+            state = { styles: new Map(), hidden: null };
+            ckm002ProductLayoutOriginals.set(element, state);
+            return state;
+        }
+
+        function setCkm002ProductStyle(element, property, value) {
+            const state = rememberCkm002ProductStyle(element);
+            if (!state.styles.has(property)) {
+                state.styles.set(property, {
+                    value: element.style.getPropertyValue(property),
+                    priority: element.style.getPropertyPriority(property),
+                });
+            }
+            element.style.setProperty(property, value, 'important');
+            element.dataset.ckm002PsdLayout = 'true';
+        }
+
+        function setCkm002ProductHidden(element, hidden) {
+            const state = rememberCkm002ProductStyle(element);
+            if (state.hidden === null) state.hidden = element.hidden;
+            element.hidden = hidden;
+            element.dataset.ckm002PsdLayout = 'true';
+        }
+
+        function restoreCkm002ProductLayout(scope) {
+            scope.querySelectorAll('[data-ckm002-psd-layout]').forEach(function (element) {
+                const state = ckm002ProductLayoutOriginals.get(element);
+                if (!state) return;
+
+                state.styles.forEach(function (original, property) {
+                    if (original.value) {
+                        element.style.setProperty(property, original.value, original.priority);
+                    } else {
+                        element.style.removeProperty(property);
+                    }
+                });
+                if (state.hidden !== null) element.hidden = state.hidden;
+                delete element.dataset.ckm002PsdLayout;
+                ckm002ProductLayoutOriginals.delete(element);
+            });
+        }
+
+        function fitCkm002ProductText(element, field) {
+            const baseFontCqw = Number(field.fontSizeCqw || 0);
+            if (!baseFontCqw) return;
+
+            const measureAndFit = function () {
+                if (!element.isConnected || element.clientWidth <= 0 || element.clientHeight <= 0) return;
+
+                setCkm002ProductStyle(element, 'font-size', baseFontCqw + 'cqw');
+                const widthScale = element.scrollWidth > element.clientWidth
+                    ? element.clientWidth / element.scrollWidth
+                    : 1;
+                const heightScale = element.scrollHeight > element.clientHeight
+                    ? element.clientHeight / element.scrollHeight
+                    : 1;
+                const fitScale = Math.min(1, widthScale, heightScale);
+                if (fitScale >= 0.999 || fitScale <= 0) return;
+
+                const currentFontSize = parseFloat(window.getComputedStyle(element).fontSize);
+                setCkm002ProductStyle(element, 'font-size', Math.max(1, currentFontSize * fitScale) + 'px');
+            };
+
+            window.requestAnimationFrame(measureAndFit);
+            if (document.fonts && document.fonts.ready) {
+                document.fonts.ready.then(function () {
+                    window.requestAnimationFrame(measureAndFit);
+                });
+            }
+        }
+
+        function applyCkm002ProductLayout(scope, designCode, base) {
+            const normalizedDesignCode = String(designCode || '').trim().toUpperCase();
+            scope.dataset.previewDesignCode = normalizedDesignCode;
+            if (normalizedDesignCode !== 'CKM-002') {
+                restoreCkm002ProductLayout(scope);
+                return;
+            }
+
+            loadCkm002ProductLayout(base).then(function (configuration) {
+                if (!configuration || scope.dataset.previewDesignCode !== 'CKM-002') return;
+
+                scope.querySelectorAll('.live-product[data-preview-artwork-slot]').forEach(function (product) {
+                    const item = configuration.items[product.dataset.previewArtworkSlot];
+                    const customCopy = product.querySelector('[data-desa-product-custom-copy]');
+                    if (!item || !customCopy) return;
+
+                    setCkm002ProductStyle(product, 'container-type', 'inline-size');
+                    [customCopy, customCopy.querySelector('.desa-product-copy-couple'), customCopy.querySelector('.desa-product-copy-date')]
+                        .filter(Boolean)
+                        .forEach(function (container) {
+                            setCkm002ProductStyle(container, 'position', 'absolute');
+                            setCkm002ProductStyle(container, 'inset', '0');
+                            setCkm002ProductStyle(container, 'left', '0');
+                            setCkm002ProductStyle(container, 'right', 'auto');
+                            setCkm002ProductStyle(container, 'top', '0');
+                            setCkm002ProductStyle(container, 'bottom', 'auto');
+                            setCkm002ProductStyle(container, 'width', '100%');
+                            setCkm002ProductStyle(container, 'height', '100%');
+                            setCkm002ProductStyle(container, 'display', 'block');
+                            setCkm002ProductStyle(container, 'margin', '0');
+                            setCkm002ProductStyle(container, 'padding', '0');
+                            setCkm002ProductStyle(container, 'transform', 'none');
+                            setCkm002ProductStyle(container, 'translate', 'none');
+                        });
+
+                    customCopy.querySelectorAll('[data-preview-field]').forEach(function (element) {
+                        const field = item.fields[element.dataset.previewField];
+                        if (!field) {
+                            setCkm002ProductHidden(element, true);
+                            return;
+                        }
+
+                        setCkm002ProductHidden(element, false);
+                        const bounds = field.boundsPercent;
+                        [
+                            ['position', 'absolute'],
+                            ['left', bounds.left + '%'],
+                            ['right', 'auto'],
+                            ['top', bounds.top + '%'],
+                            ['bottom', 'auto'],
+                            ['width', bounds.width + '%'],
+                            ['height', bounds.height + '%'],
+                            ['display', 'flex'],
+                            ['align-items', 'center'],
+                            ['justify-content', field.paragraphAlignment === 'left' ? 'flex-start' : field.paragraphAlignment === 'right' ? 'flex-end' : 'center'],
+                            ['box-sizing', 'border-box'],
+                            ['min-width', '0'],
+                            ['max-width', bounds.width + '%'],
+                            ['margin', '0'],
+                            ['padding', '0'],
+                            ['transform', 'none'],
+                            ['translate', 'none'],
+                            ['overflow', 'hidden'],
+                            ['white-space', 'nowrap'],
+                            ['text-overflow', 'clip'],
+                            ['line-height', '1'],
+                            ['text-align', field.paragraphAlignment || 'center'],
+                            ['font-size', Number(field.fontSizeCqw || 0) + 'cqw'],
+                            ['font-family', field.field === 'card_title_malay' ? masterTitleFontFamily(field.font) : masterFontFamily(field.font)],
+                            ['font-weight', masterFontWeight(field.font)],
+                            ['font-style', String(field.font || '').toLowerCase().includes('italic') ? 'italic' : 'normal'],
+                            ['letter-spacing', (Number(field.trackingThousandthsEm || 0) / 1000) + 'em'],
+                            ['color', field.colorHex || '#3A1F0F'],
+                        ].forEach(function (style) {
+                            setCkm002ProductStyle(element, style[0], style[1]);
+                        });
+                        fitCkm002ProductText(element, field);
+                    });
+
+                    customCopy.querySelectorAll('.desa-couple-ampersand-spacer').forEach(function (element) {
+                        setCkm002ProductHidden(element, true);
+                    });
+                    if (product.dataset.previewArtworkSlot === 'banner') {
+                        customCopy.querySelectorAll('.desa-product-copy-subtitle').forEach(function (element) {
+                            setCkm002ProductHidden(element, true);
+                        });
+                    }
+                });
+            });
+        }
+
+        function masterFieldWidth(field, metadata) {
+            const sourceWidth = Math.max(1, field.right - field.left);
+            if (['CKM-001', 'CKM-002'].includes(metadata.designCode) && (metadata.face === 'front' || metadata.assetKind === 'front')) return sourceWidth;
+            const longNameFields = ['groom_name', 'bride_name', 'groom_display', 'bride_display', 'father_name', 'mother_name'];
+            const contactFields = ['contact_1_name', 'contact_1_phone', 'contact_2_name', 'contact_2_phone', 'contact_3_name', 'contact_3_phone'];
+
+            if (field.textType && field.textType.includes('PARAGRAPH')) {
+                const paragraphWidth = Number(field.boxWidth) * Number(metadata.resolution || 300) / 72;
+                return Math.min(metadata.width * 0.55, Math.max(sourceWidth, paragraphWidth || sourceWidth));
+            }
+
+            if (longNameFields.includes(field.field)) return metadata.width * 0.8;
+            if (field.field === 'event_date') return metadata.width * 0.72;
+            if (contactFields.includes(field.field)) return Math.min(metadata.width * 0.22, Math.max(sourceWidth * 1.5, metadata.width * 0.15));
+            if (field.field === 'meal_time' || field.field === 'bersanding_time') return Math.min(metadata.width * 0.42, Math.max(sourceWidth * 1.5, metadata.width * 0.24));
+
+            return Math.min(metadata.width * 0.7, Math.max(sourceWidth * 1.45, metadata.width * 0.18));
+        }
+
+        let masterCoupleNameFontSizes = null;
+
+        function getMasterCoupleNameFontSizes() {
+            if (masterCoupleNameFontSizes) return masterCoupleNameFontSizes;
+
+            masterCoupleNameFontSizes = new Map();
+            const visitRules = function (rules) {
+                Array.from(rules || []).forEach(function (rule) {
+                    if (rule.cssRules) {
+                        visitRules(rule.cssRules);
+                        return;
+                    }
+
+                    if (!rule.selectorText || !rule.style) return;
+                    const sizeMatch = rule.style.getPropertyValue('font-size').match(/([0-9.]+)cqw/);
+                    if (!sizeMatch) return;
+
+                    rule.selectorText.split(',').forEach(function (selector) {
+                        const fieldMatch = selector.trim().match(/^(.+?)\s+\[data-preview-field=["']?([a-z_]+)["']?\]$/);
+                        if (!fieldMatch) return;
+
+                        const cardSelector = fieldMatch[1].trim();
+                        const faceMatch = cardSelector.match(/\.wedding-card-(front|back)/);
+                        const codeMatch = cardSelector.match(/\[data-(?:font-)?design-code=["']([A-Z0-9-]+)["']\]/);
+                        if (!faceMatch || !codeMatch) return;
+
+                        const key = faceMatch[1] + ':' + codeMatch[1] + ':' + fieldMatch[2];
+                        masterCoupleNameFontSizes.set(key, Number(sizeMatch[1]));
+                    });
+                });
+            };
+
+            Array.from(document.styleSheets).forEach(function (styleSheet) {
+                try {
+                    visitRules(styleSheet.cssRules);
+                } catch (error) {
+                    // Cross-origin stylesheets do not expose their rules.
+                }
+            });
+
+            return masterCoupleNameFontSizes;
+        }
+
+        function masterCoupleNameFontSizeCqw(card, fieldName) {
+            const face = card.classList.contains('wedding-card-front') ? 'front' : 'back';
+            const code = String(card.dataset.previewDesignCode || card.dataset.designCode || '').trim().toUpperCase();
+            return getMasterCoupleNameFontSizes().get(face + ':' + code + ':' + fieldName) || null;
+        }
+
+        function renderMasterTextLayers(card, metadata) {
+            const overlay = card.querySelector('[data-preview-master-overlays]');
+            if (!overlay) return;
+
+            overlay.replaceChildren();
+            const designWidth = Number(metadata.width || 1);
+            const designHeight = Number(metadata.height || 1);
+            const resolution = Number(metadata.resolution || 300);
+            const designCode = String(metadata.designCode || card.dataset.previewDesignCode || '').trim().toUpperCase();
+            const isCkm001Front = designCode === 'CKM-001' && (metadata.face === 'front' || metadata.assetKind === 'front');
+            const isCkm002Front = designCode === 'CKM-002' && (metadata.face === 'front' || metadata.assetKind === 'front');
+            card.dataset.previewDesignCode = designCode;
+            card.dataset.fontDesignCode = designCode;
+            card.dataset.designCode = designCode;
+            const coupleNameFieldKeys = ['groom_display', 'bride_display', 'groom_name', 'bride_name'];
+            const coupleNameFields = (metadata.fields || []).filter(function (field) {
+                return coupleNameFieldKeys.includes(field.field);
+            });
+            const coupleNameSizeScale = designCode === 'CKC-004' && metadata.face === 'front' ? 0.72 : 1;
+            const portraitNameSizeOverrideCqw = designCode === 'CKP-003' && metadata.face === 'front' ? 5.25 : null;
+            const ckm001FrontNameHeight = coupleNameFields.length
+                ? Math.min.apply(null, coupleNameFields.map(function (field) {
+                    return Math.max(0, Number(field.bottom || 0) - Number(field.top || 0));
+                }))
+                : 0;
+            const sharedCoupleNameSizeCqw = isCkm001Front && ckm001FrontNameHeight > 0
+                ? ckm001FrontNameHeight * 0.62 / designWidth * 100
+                : portraitNameSizeOverrideCqw ?? coupleNameFields.reduce(function (size, field) {
+                    const mappedSize = masterCoupleNameFontSizeCqw(card, field.field);
+                    if (mappedSize) return Math.max(size, mappedSize);
+
+                    const sourceHeight = Math.max(0, Number(field.bottom || 0) - Number(field.top || 0));
+                    const fallbackScale = field.field.endsWith('_display') ? 0.9 : 1.326;
+                    const sourceSize = sourceHeight > 0 ? sourceHeight * fallbackScale / designWidth * 100 : 0;
+                    const fontSize = Number(field.fontSizePt || 0) * resolution / 72 / designWidth * 100;
+                    return Math.max(size, sourceSize, fontSize);
+                }, 0) * coupleNameSizeScale;
+            const qrBounds = metadata.face === 'back' ? metadata.qr : null;
+            if (qrBounds) {
+                const qrWidth = Number(qrBounds.right) - Number(qrBounds.left);
+                const qrHeight = Number(qrBounds.bottom) - Number(qrBounds.top);
+                if (qrWidth > 0 && qrHeight > 0) {
+                    const qrImage = document.createElement('img');
+                    qrImage.className = 'master-preview-qr';
+                    qrImage.dataset.masterPreviewMapQr = '';
+                    qrImage.alt = 'QR code for the wedding venue Google Maps location';
+                    qrImage.hidden = true;
+                    qrImage.style.left = (Number(qrBounds.left) / designWidth * 100) + '%';
+                    qrImage.style.top = (Number(qrBounds.top) / designHeight * 100) + '%';
+                    qrImage.style.width = (qrWidth / designWidth * 100) + '%';
+                    qrImage.style.height = (qrHeight / designHeight * 100) + '%';
+                    overlay.appendChild(qrImage);
+                }
+            }
+
+            (metadata.fields || []).forEach(function (field) {
+                const isParagraph = String(field.textType || '').includes('PARAGRAPH');
+                const element = document.createElement('div');
+                const alignment = masterAlignment(field.alignment);
+                const fontSizePt = Number(field.fontSizePt || 0);
+                const fontSizePx = Number(field.fontSizePxEffective)
+                    || Number(field.fontSizePxAtCanvasResolution) * Number(field.fontTransformScale || 1)
+                    || fontSizePt * resolution / 72;
+                const sourceHeight = Math.max(0, Number(field.bottom || 0) - Number(field.top || 0));
+                const isCoupleName = coupleNameFieldKeys.includes(field.field);
+                const baseFontCqw = fontSizePx / designWidth * 100;
+                const pointFontSizeCqw = isCkm002Front ? baseFontCqw : isCoupleName ? sharedCoupleNameSizeCqw : (sourceHeight > 0
+                    ? sourceHeight * 1.1 / designWidth * 100
+                    : baseFontCqw);
+                const fitBaseFontCqw = isCkm002Front && field.field === 'card_title_malay'
+                    ? pointFontSizeCqw * 0.66
+                    : pointFontSizeCqw;
+                const leadingPt = Number(field.leadingPt || 0);
+                const leadingRatio = fontSizePt > 0 ? leadingPt / fontSizePt : 0;
+                const width = masterFieldWidth(field, metadata);
+                const color = field.colorHex || (field.color
+                    ? 'rgb(' + [field.color.red, field.color.green, field.color.blue].map(function (channel) {
+                        return Math.max(0, Math.min(255, Math.round(Number(channel) || 0)));
+                    }).join(', ') + ')'
+                    : '#111111');
+
+                if (isParagraph) {
+                    element.className = 'master-preview-text';
+                    element.dataset.masterPreviewField = field.field;
+                    element.dataset.masterTextType = 'paragraph';
+                    element.dataset.masterAlign = alignment;
+                    element.dataset.masterBaseFontCqw = String(baseFontCqw);
+                    element.style.left = (Number(field.x) / designWidth * 100) + '%';
+                    element.style.top = (Number(field.y) / designHeight * 100) + '%';
+                    element.style.width = (width / designWidth * 100) + '%';
+                    element.style.fontSize = baseFontCqw + 'cqw';
+                    element.style.fontFamily = field.field === 'card_title_malay'
+                        ? masterTitleFontFamily(field.font)
+                        : masterFontFamily(field.font);
+                    element.style.fontWeight = masterFontWeight(field.font);
+                    element.style.fontStyle = String(field.font || '').toLowerCase().includes('italic') ? 'italic' : 'normal';
+                    element.style.lineHeight = leadingRatio >= 0.8 && leadingRatio <= 2.5 ? String(leadingRatio) : '1.15';
+                    element.style.letterSpacing = (Number(field.tracking || 0) / 1000) + 'em';
+                    element.style.color = color;
+                    const remainingHeight = Math.max(48, designHeight - Number(field.y) - 24);
+                    element.style.maxHeight = (remainingHeight / Number(metadata.height || 1) * 100) + '%';
+                    overlay.appendChild(element);
+                    return;
+                }
+
+                element.className = 'master-preview-text master-preview-point-text';
+                element.dataset.masterPreviewField = field.field;
+                if (isCoupleName || field.field === 'card_title_malay') element.dataset.previewField = field.field;
+                element.dataset.masterBaseFontCqw = String(fitBaseFontCqw);
+                element.dataset.masterAlign = alignment;
+                element.dataset.masterSourceTop = String(Number(field.top || 0));
+                element.dataset.masterSourceLeft = String(Number(field.left || 0));
+                element.dataset.masterSourceHeight = String(sourceHeight);
+                const sourceLeft = Number(field.left || 0);
+                const sourceRight = Number(field.right || 0);
+                const sourceWidth = Math.max(0, sourceRight - sourceLeft);
+                const exportedAnchorX = Number(field.x);
+                const alignedBoundsAnchorX = alignment === 'center'
+                    ? (sourceLeft + sourceRight) / 2
+                    : alignment === 'right' ? sourceRight : sourceLeft;
+                const anchorMismatch = Math.abs(exportedAnchorX - alignedBoundsAnchorX);
+                const positionX = isCkm002Front ? sourceLeft : designCode.startsWith('CKP-')
+                    && sourceWidth > 0
+                    && anchorMismatch > sourceWidth * 0.25
+                    ? alignedBoundsAnchorX
+                    : exportedAnchorX;
+                const setPointStyle = function (property, value) {
+                    element.style.setProperty(property, value, isCkm002Front ? 'important' : '');
+                };
+                setPointStyle('position', 'absolute');
+                setPointStyle('left', (positionX / designWidth * 100) + '%');
+                setPointStyle('top', (Number(field.top) / designHeight * 100) + '%');
+                setPointStyle('width', (width / designWidth * 100) + '%');
+                if ((isCkm001Front || isCkm002Front) && sourceHeight > 0) setPointStyle('height', (sourceHeight / designHeight * 100) + '%');
+                setPointStyle('font-size', fitBaseFontCqw + 'cqw');
+                setPointStyle('font-family', field.field === 'card_title_malay'
+                    ? masterTitleFontFamily(field.font)
+                    : masterFontFamily(field.font));
+                setPointStyle('font-weight', masterFontWeight(field.font));
+                setPointStyle('font-style', String(field.font || '').toLowerCase().includes('italic') ? 'italic' : 'normal');
+                setPointStyle('letter-spacing', (Number(field.tracking || 0) / 1000) + 'em');
+                setPointStyle('color', color);
+                if (isCkm002Front) {
+                    setPointStyle('box-sizing', 'border-box');
+                    setPointStyle('display', 'flex');
+                    setPointStyle('align-items', 'center');
+                    setPointStyle('justify-content', alignment === 'left' ? 'flex-start' : alignment === 'right' ? 'flex-end' : 'center');
+                    setPointStyle('overflow', 'hidden');
+                    setPointStyle('white-space', 'nowrap');
+                    setPointStyle('line-height', '1');
+                    setPointStyle('text-align', alignment);
+                    setPointStyle('transform', 'none');
+                    setPointStyle('translate', 'none');
+                    setPointStyle('margin', '0');
+                    setPointStyle('padding', '0');
+                }
+                overlay.appendChild(element);
+            });
+        }
+
+        function fitMasterText(card) {
+            if (card && card.querySelector('.ckp002-layout') && window.Ckp002PreviewLayout) {
+                window.Ckp002PreviewLayout.fit(card);
+                return;
+            }
+            if (!card || !card.clientWidth) return;
+            const isCkm001Front = card.matches('.wedding-card-front[data-preview-design-code="CKM-001"]');
+            const isCkm002Front = card.matches('.wedding-card-front[data-preview-design-code="CKM-002"]');
+            const hasPsdBoundedNames = isCkm001Front || isCkm002Front;
+            const setTextFontSize = function (element, value) {
+                element.style.setProperty('font-size', value, isCkm002Front ? 'important' : '');
+            };
+
+            card.querySelectorAll('.master-preview-text').forEach(function (element) {
+                const baseFontCqw = Number(element.dataset.masterBaseFontCqw || 0);
+                setTextFontSize(element, baseFontCqw + 'cqw');
+
+                if (!hasPsdBoundedNames && ['groom_display', 'bride_display', 'groom_name', 'bride_name'].includes(element.dataset.masterPreviewField)) return;
+
+                if (element.classList.contains('master-preview-point-text') && element.scrollWidth > element.clientWidth && element.clientWidth > 0) {
+                    const currentFontSize = parseFloat(window.getComputedStyle(element).fontSize);
+                    setTextFontSize(element, Math.max(5, currentFontSize * element.clientWidth / element.scrollWidth) + 'px');
+                }
+
+                if (element.scrollHeight > element.clientHeight && element.clientHeight > 0) {
+                    const currentFontSize = parseFloat(window.getComputedStyle(element).fontSize);
+                    setTextFontSize(element, Math.max(5, currentFontSize * element.clientHeight / element.scrollHeight) + 'px');
+                }
+            });
+
+            [
+                ['groom_display', 'bride_display'],
+                ['groom_name', 'bride_name'],
+            ].forEach(function (fields) {
+                const names = Array.from(card.querySelectorAll(fields.map(function (field) {
+                    return '.master-preview-point-text[data-master-preview-field="' + field + '"]';
+                }).join(', ')));
+                if (names.length !== 2) return;
+
+                const sharedSizeCqw = Math.max.apply(null, names.map(function (name) {
+                    return Number(name.dataset.masterBaseFontCqw || 0);
+                }));
+                names.forEach(function (name) {
+                    setTextFontSize(name, sharedSizeCqw + 'cqw');
+                    if (!hasPsdBoundedNames) return;
+
+                    for (let attempt = 0; attempt < 5; attempt += 1) {
+                        const widthScale = name.clientWidth > 0 && name.scrollWidth > name.clientWidth
+                            ? name.clientWidth / name.scrollWidth
+                            : 1;
+                        const heightScale = name.clientHeight > 0 && name.scrollHeight > name.clientHeight
+                            ? name.clientHeight / name.scrollHeight
+                            : 1;
+                        const fitScale = Math.min(widthScale, heightScale);
+                        if (fitScale >= 0.999 || fitScale <= 0) break;
+
+                        const currentFontSize = parseFloat(window.getComputedStyle(name).fontSize);
+                        setTextFontSize(name, Math.max(5, currentFontSize * fitScale) + 'px');
+                    }
+                });
+            });
+
+            if (isCkm002Front) {
+                const measurementCanvas = document.createElement('canvas');
+                const measurementContext = measurementCanvas.getContext('2d');
+                if (!measurementContext) return;
+
+                card.querySelectorAll('.master-preview-point-text').forEach(function (element) {
+                    const text = element.textContent.trim();
+                    if (!text || element.clientWidth <= 0 || element.clientHeight <= 0) return;
+
+                    const style = window.getComputedStyle(element);
+                    const fontSize = parseFloat(style.fontSize);
+                    if (!Number.isFinite(fontSize) || fontSize <= 0) return;
+
+                    measurementContext.font = [style.fontStyle, style.fontWeight, fontSize + 'px', style.fontFamily].join(' ');
+                    const metrics = measurementContext.measureText(text);
+                    const inkWidth = Math.max(
+                        metrics.width,
+                        Math.abs(metrics.actualBoundingBoxLeft || 0) + Math.abs(metrics.actualBoundingBoxRight || 0)
+                    );
+                    const letterSpacing = style.letterSpacing === 'normal' ? 0 : parseFloat(style.letterSpacing) || 0;
+                    const textWidth = inkWidth + Math.max(0, text.length - 1) * letterSpacing;
+                    const textHeight = Math.max(
+                        fontSize,
+                        (metrics.actualBoundingBoxAscent || fontSize) + (metrics.actualBoundingBoxDescent || 0)
+                    );
+                    const widthScale = textWidth > 0 ? Math.max(1, element.clientWidth - 2) / textWidth : 1;
+                    const heightScale = textHeight > 0 ? Math.max(1, element.clientHeight - 2) / textHeight : 1;
+                    const fitScale = Math.min(1, widthScale, heightScale);
+
+                    if (fitScale < 0.999) {
+                        setTextFontSize(element, Math.max(1, fontSize * fitScale) + 'px');
+                    }
+                });
+            }
+        }
+
+        function loadMasterPreview(card, code, face) {
+            const base = preview.dataset.previewMasterBase;
+            const key = code + '-' + face;
+            const requestKey = key;
+            const imageUrl = base + '/' + key + '.webp';
+            const metadataVersion = code === 'CKM-001' && face === 'front'
+                ? '?v=20261216-ckm001-front-2'
+                : code === 'CKM-002' && face === 'front' ? '?v=20261216-ckm002-front-1' : '';
+            const metadataUrl = base + '/' + key + '.json' + metadataVersion;
+            const image = card.querySelector('[data-preview-master-image]');
+            const overlay = card.querySelector('[data-preview-master-overlays]');
+
+            card.dataset.previewRequestKey = requestKey;
+            if (!masterPreviewMetadata.has(key)) {
+                const request = fetch(metadataUrl, { cache: 'no-cache' }).then(function (response) {
+                    if (!response.ok) throw new Error('MASTER preview metadata not found');
+                    return response.json();
+                });
+                masterPreviewMetadata.set(key, request);
+                request.catch(function () { masterPreviewMetadata.delete(key); });
+            }
+
+            const imageReady = new Promise(function (resolve, reject) {
+                const probe = new Image();
+                probe.onload = function () { resolve(imageUrl); };
+                probe.onerror = reject;
+                probe.src = imageUrl;
+            });
+
+            const layoutReady = code === 'CKP-002' && window.Ckp002PreviewLayout
+                ? window.Ckp002PreviewLayout.loadLayout(base) : Promise.resolve(null);
+            Promise.all([masterPreviewMetadata.get(key), imageReady, layoutReady]).then(function (results) {
+                if (card.dataset.previewRequestKey !== requestKey || card.dataset.previewDesignCode !== code) return;
+
+                image.src = results[1];
+                image.alt = 'Wedding card design ' + code + ', ' + face;
+                image.hidden = false;
+                if (!(results[2] && window.Ckp002PreviewLayout.renderCard(card, face, results[2], results[0]))) {
+                    renderMasterTextLayers(card, results[0]);
+                }
+                card.classList.add('wedding-card--master');
+                card.dataset.previewLoadedCode = requestKey;
+                syncPreviewScope(card.closest('[data-card-preview]'), card.closest('[data-card-preview]').dataset.cardPreview, true);
+                fitMasterText(card);
+                if (document.fonts && document.fonts.ready) {
+                    document.fonts.ready.then(function () {
+                        if (card.dataset.previewRequestKey === requestKey) {
+                            fitMasterText(card);
+                        }
+                    });
+                }
+            }).catch(function () {
+                if (card.dataset.previewRequestKey !== requestKey) return;
+
+                card.classList.remove('wedding-card--master');
+                image.hidden = true;
+                overlay.replaceChildren();
+                card.dataset.previewLoadedCode = '';
+            });
+        }
+
+        function syncMasterArtwork(scope, side) {
+            scope.querySelectorAll('[data-preview-design-face]').forEach(function (card) {
+                const control = field('sides[' + side + '][design][design_code]');
+                const code = String(control && control.value ? control.value : card.dataset.previewDesignCode || '').trim().toUpperCase();
+                const face = card.dataset.previewDesignFace;
+                const requestKey = code + '-' + face;
+                const image = card.querySelector('[data-preview-master-image]');
+
+                card.dataset.previewDesignCode = code;
+                if (!/^CK[A-Z]-\d{3}$/.test(code)) {
+                    card.dataset.previewRequestKey = '';
+                    card.dataset.previewLoadedCode = '';
+                    card.classList.remove('wedding-card--master');
+                    image.hidden = true;
+                    card.querySelector('[data-preview-master-overlays]').replaceChildren();
+                    return;
+                }
+
+                if (card.dataset.previewLoadedCode === requestKey || card.dataset.previewRequestKey === requestKey) return;
+                loadMasterPreview(card, code, face);
+            });
+        }
+
         function formatTime12Hour(raw) {
             const value = String(raw || '').trim();
             const match = value.match(/^(\d{1,2}):(\d{2})(?::\d{2})?$/);
@@ -1758,6 +2507,35 @@ document.addEventListener('DOMContentLoaded', function () {
             }).format(date);
         }
 
+        function masterDateParts(raw) {
+            const monthNames = ['JANUARI', 'FEBRUARI', 'MAC', 'APRIL', 'MEI', 'JUN', 'JULAI', 'OGOS', 'SEPTEMBER', 'OKTOBER', 'NOVEMBER', 'DISEMBER'];
+            const date = raw ? new Date(raw + 'T00:00:00') : null;
+
+            if (!date || Number.isNaN(date.getTime())) {
+                return { full: 'TARIKH', day: 'TARIKH', monthYear: 'BULAN TAHUN' };
+            }
+
+            const day = String(date.getDate());
+            const month = monthNames[date.getMonth()];
+            const year = String(date.getFullYear());
+
+            return { full: day + ' ' + month + ' ' + year, day: day, monthYear: month + ' ' + year };
+        }
+
+        function formatMasterTime(raw) {
+            const time = String(raw || '').trim();
+            const match = time.match(/^(\d{1,2}):(\d{2})/);
+
+            if (!match || /\b(?:AM|PM)\b/i.test(time)) return time || '-';
+
+            const hour = Number(match[1]);
+            const minute = match[2];
+            const suffix = hour >= 12 ? 'PM' : 'AM';
+            const displayHour = hour % 12 || 12;
+
+            return displayHour + ':' + minute + ' ' + suffix;
+        }
+
         function formatBackCardMonthYear(date) {
             const monthAbbreviations = [
                 'JAN.', 'FEB.', 'MAR.', 'APR.', 'MAY', 'JUN.',
@@ -1787,7 +2565,8 @@ document.addEventListener('DOMContentLoaded', function () {
                 filemtime(public_path('css/customer-preview-layout.css')),
                 filemtime(public_path('css/customer-rusty-layout.css')),
                 filemtime(public_path('images/designs/rusty/CKR-003/arrow-right.webp')),
-                filemtime(public_path('images/designs/arch/CKA-004/sticker.webp'))
+                filemtime(public_path('images/designs/arch/CKA-004/sticker.webp')),
+                filemtime(public_path('images/designs/desa/CKD-002/arrow-right.webp'))
             );
         @endphp
         const artworkAssetVersion = @json($artworkAssetVersion);
@@ -1798,6 +2577,15 @@ document.addEventListener('DOMContentLoaded', function () {
             const product = image.matches('[data-desa-product-artwork]') ? image.parentElement : null;
             if (product && (product.classList.contains('live-product--banner') || product.classList.contains('live-product--banting'))) {
                 product.querySelector('.live-product-signature-overlay')?.remove();
+            }
+
+            if (product) {
+                if (source) {
+                    const escapedSource = source.replaceAll('\\', '\\\\').replaceAll('"', '\\"');
+                    product.style.setProperty('--desa-product-artwork-image', 'url("' + escapedSource + '")');
+                } else {
+                    product.style.removeProperty('--desa-product-artwork-image');
+                }
             }
 
             image.hidden = !source;
@@ -1900,9 +2688,11 @@ document.addEventListener('DOMContentLoaded', function () {
                 placeholder.hidden = shouldShowArtwork || isUnavailable;
                 const artworkVersion = ['arch', 'minimalist', 'portrait', 'rusty'].includes(theme)
                     ? '?v=' + artworkAssetVersion
-                    : (normalizedCode === 'CKS-209' && type === 'sticker'
-                        ? '?v=7ea10273d5954369'
-                        : (normalizedCode === 'CKI-814' && type === 'banner' ? '?v=4ec40cdb53e9a385' : ''));
+                    : (theme === 'desa' && normalizedCode === 'CKD-002' && type === 'arrow-right'
+                        ? '?v=' + artworkAssetVersion
+                        : (normalizedCode === 'CKS-209' && type === 'sticker'
+                            ? '?v=7ea10273d5954369'
+                            : (normalizedCode === 'CKI-814' && type === 'banner' ? '?v=4ec40cdb53e9a385' : '')));
                 const artworkSource = shouldShowArtwork ? assetBase + type + '.webp' + artworkVersion : '';
                 product.dataset.themeArtworkSrc = artworkSource;
                 syncArtworkImage(artwork, artworkSource, normalizedCode + ' ' + themeName + ' ' + type.replaceAll('-', ' ') + ' design');
@@ -1918,7 +2708,7 @@ document.addEventListener('DOMContentLoaded', function () {
             }
         }
 
-        function syncPreviewScope(scope, side) {
+        function syncPreviewScope(scope, side, skipMasterArtwork) {
             if (!scope) {
                 return;
             }
@@ -1928,24 +2718,14 @@ document.addEventListener('DOMContentLoaded', function () {
             const brideName = value('couple[bride_name]', 'BRIDE NAME');
             const groomDisplay = value('couple[groom_abbreviation]', groomName);
             const brideDisplay = value('couple[bride_abbreviation]', brideName);
+            const hostIsGroom = side === 'LELAKI';
+            const theme = value(prefix + '[design][theme]', 'songket').toLowerCase();
+            const designCode = value(prefix + '[design][design_code]', '');
 
             setText(scope, 'groom_name', groomName);
             setText(scope, 'bride_name', brideName);
             setText(scope, 'groom_display', groomDisplay);
             setText(scope, 'bride_display', brideDisplay);
-            const hostIsGroom = side === 'LELAKI';
-            scope.querySelectorAll('.wedding-card-front .desa-card-generic-copy, .wedding-card-front .desa-card-custom-couple, .wedding-card-back .desa-card-back-generic-copy').forEach(function (couple) {
-                const names = couple.querySelectorAll('[data-preview-field="groom_display"], [data-preview-field="bride_display"]');
-                if (names.length !== 2) return;
-                names[0].textContent = hostIsGroom ? groomDisplay : brideDisplay;
-                names[1].textContent = hostIsGroom ? brideDisplay : groomDisplay;
-            });
-            scope.querySelectorAll('.wedding-card-back .desa-card-back-custom-copy').forEach(function (couple) {
-                const names = couple.querySelectorAll('[data-preview-field="groom_name"], [data-preview-field="bride_name"]');
-                if (names.length !== 2) return;
-                names[0].textContent = hostIsGroom ? groomName : brideName;
-                names[1].textContent = hostIsGroom ? brideName : groomName;
-            });
             const cardTitle = value(prefix + '[design][card_title]', 'MAJLIS PERKAHWINAN');
             setText(scope, 'card_title', designCardTitle(cardTitle));
             setText(scope, 'card_title_jawi', designCardTitle(cardTitle));
@@ -1982,12 +2762,54 @@ document.addEventListener('DOMContentLoaded', function () {
                 setText(scope, 'contact_' + number + '_phone', value(contactPrefix + '[contact_phone]', '-'));
             }
 
-            const theme = value(prefix + '[design][theme]', 'songket').toLowerCase();
-            const designCode = value(prefix + '[design][design_code]', '');
+            const masterDate = masterDateParts(rawEventDate);
+            const masterEventDate = ['CKP-001', 'CKP-002'].includes(designCode.trim().toUpperCase())
+                ? formatDate(rawEventDate)
+                : masterDate.full;
+            setMasterText(scope, 'card_title_malay', designCardTitle(cardTitle));
+            setMasterText(scope, 'groom_name', groomName);
+            setMasterText(scope, 'bride_name', brideName);
+            setMasterText(scope, 'groom_display', groomDisplay);
+            setMasterText(scope, 'bride_display', brideDisplay);
+            // Portrait PSD fields keep each short name at its role-specific anchor.
+            if (theme !== 'portrait') {
+                scope.querySelectorAll('[data-preview-design-face="front"]').forEach(function (card) {
+                    setMasterCoupleOrder(card, ['groom_display', 'bride_display'],
+                        hostIsGroom ? groomDisplay : brideDisplay, hostIsGroom ? brideDisplay : groomDisplay);
+                });
+            }
+            scope.querySelectorAll('[data-preview-design-face="back"]').forEach(function (card) {
+                setMasterCoupleOrder(card, ['groom_name', 'bride_name'],
+                    hostIsGroom ? groomName : brideName, hostIsGroom ? brideName : groomName);
+            });
+            setMasterText(scope, 'father_name', value(prefix + '[parents][father_name]', 'NAMA BAPA'));
+            setMasterText(scope, 'mother_name', value(prefix + '[parents][mother_name]', 'NAMA IBU'));
+            setMasterText(scope, 'day_name', eventDay ? eventDay.toUpperCase() : 'HARI');
+            setMasterText(scope, 'event_date', masterEventDate);
+            setMasterText(scope, 'event_day', masterDate.day);
+            setMasterText(scope, 'month_year', masterDate.monthYear);
+            setMasterText(scope, 'hijri_date', value(prefix + '[event][hijri_date]', '').toUpperCase());
+            const masterMealStart = rawMealStart ? formatMasterTime(rawMealStart) : '';
+            const masterMealEnd = rawMealEnd ? formatMasterTime(rawMealEnd) : '';
+            setMasterText(scope, 'meal_time', masterMealStart && masterMealEnd ? masterMealStart + ' - ' + masterMealEnd : (masterMealStart || '-'));
+            const rawBersandingTime = value(prefix + '[event][bersanding_time]', '');
+            setMasterText(scope, 'bersanding_time', rawBersandingTime ? formatMasterTime(rawBersandingTime) : '-');
+            setMasterText(scope, 'full_address', value(prefix + '[event][full_address]', 'ALAMAT MAJLIS'));
+
+            for (let number = 1; number <= 3; number += 1) {
+                const contactPrefix = prefix + '[event][contacts][' + number + ']';
+                setMasterText(scope, 'contact_' + number + '_name', value(contactPrefix + '[contact_name]', 'NAMA ' + number));
+                setMasterText(scope, 'contact_' + number + '_phone', value(contactPrefix + '[contact_phone]', '-'));
+            }
+
             scope.querySelectorAll('[data-live-product-theme], .wedding-card-front').forEach(function (item) {
                 item.setAttribute('data-theme', theme);
             });
             syncDesignArtwork(scope, theme, designCode);
+            applyCkm002ProductLayout(scope, designCode, preview.dataset.previewMasterBase);
+            if (window.Ckp002PreviewLayout) {
+                window.Ckp002PreviewLayout.syncProducts(scope, preview.dataset.previewMasterBase);
+            }
             syncCustomerEventTitleArtwork(scope, designCardTitle(cardTitle));
 
             // CKS-209 has a two-letter monogram inside its wreath in the master.
@@ -2017,6 +2839,11 @@ document.addEventListener('DOMContentLoaded', function () {
                     }) || '';
                 });
             });
+
+            if (!skipMasterArtwork) {
+                syncMasterArtwork(scope, side);
+            }
+            scope.querySelectorAll('[data-preview-design-face]').forEach(fitMasterText);
         }
 
         function syncCard(side) {
@@ -2043,6 +2870,9 @@ document.addEventListener('DOMContentLoaded', function () {
                     tab.dataset.previewFoldedSide === activeSide
                         && tab.dataset.previewFoldedFace === activeFace
                 );
+            });
+            window.requestAnimationFrame(function () {
+                preview.querySelectorAll('.wedding-card--master').forEach(fitMasterText);
             });
         }
 
@@ -2250,6 +3080,9 @@ document.addEventListener('DOMContentLoaded', function () {
 
         preview.querySelectorAll('[data-card-preview]').forEach(function (card) {
             syncCard(card.dataset.cardPreview);
+        });
+        window.addEventListener('resize', function () {
+            preview.querySelectorAll('.wedding-card--master').forEach(fitMasterText);
         });
         updatePackageFormatPreview();
         updatePortraitImageFields();
@@ -2638,6 +3471,16 @@ document.addEventListener('DOMContentLoaded', function () {
             const itemLabel = previewItemLabels[surface.dataset.previewArtworkSlot] || 'Preview item';
             const enlargedItem = surface.cloneNode(true);
             enlargedItem.classList.add('live-preview-lightbox-item');
+            if (['CKP-001', 'CKP-002'].includes(surface.dataset.designCode)) {
+                const sourceElements = [surface, ...surface.querySelectorAll('*')];
+                const clonedElements = [enlargedItem, ...enlargedItem.querySelectorAll('*')];
+                sourceElements.forEach(function (element, index) {
+                    const style = window.getComputedStyle(element);
+                    clonedElements[index].style.setProperty('font-size', style.fontSize, 'important');
+                    clonedElements[index].style.setProperty('line-height', style.lineHeight, 'important');
+                    clonedElements[index].style.setProperty('letter-spacing', style.letterSpacing, 'important');
+                });
+            }
             enlargedItem.querySelectorAll('img').forEach(function (image) {
                 image.draggable = false;
             });
@@ -2860,6 +3703,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
                 if (product) {
                     product.classList.toggle('has-live-customer-photo', showProductPhoto);
+                    product.classList.toggle('has-customer-uploaded-photo', isBannerOrBunting && Boolean(photoUrl));
                     if (isBannerOrBunting && theme !== 'PORTRAIT' && theme !== 'POTRAIT') {
                         const item = product.classList.contains('live-product--banner') ? 'banner' : 'bunting';
                         const artwork = product.querySelector('[data-desa-product-artwork]');
@@ -2983,9 +3827,10 @@ document.addEventListener('DOMContentLoaded', function () {
                 return;
             }
             document.querySelectorAll('.live-product--banner, .wedding-card-front, .wedding-card-back, .live-product--sticker, .live-product--arrow, .live-product--hanger, .live-product--banting').forEach(function (banner) {
-                if (banner.getBoundingClientRect().width === 0
-                    || banner.classList.contains('wedding-card-front')
-                    || banner.classList.contains('wedding-card-back')) {
+                if (['CKP-001', 'CKP-002'].includes(banner.dataset.designCode) && banner.classList.contains('live-preview-lightbox-item')) {
+                    return;
+                }
+                if (banner.getBoundingClientRect().width === 0) {
                     return;
                 }
                 const isCardFace = banner.classList.contains('wedding-card-front')
@@ -3000,9 +3845,10 @@ document.addEventListener('DOMContentLoaded', function () {
                     const style = getComputedStyle(name);
                     const isPortraitMaster = banner.dataset.fontDesignCode?.startsWith('CKP-');
                     const isDesaMaster = banner.dataset.designCode?.startsWith('CKD-');
+                    const hasFixedPortraitLayout = ['CKP-001', 'CKP-002'].includes(banner.dataset.designCode);
                     const availableWidth = (name.clientWidth
                         - parseFloat(style.paddingLeft || 0)
-                        - parseFloat(style.paddingRight || 0)) * (isPortraitMaster ? 1.3 : 1);
+                        - parseFloat(style.paddingRight || 0)) * (isPortraitMaster && !hasFixedPortraitLayout ? 1.3 : 1);
                     if (availableWidth <= 0 || !name.textContent.trim()) {
                         return;
                     }
@@ -3013,13 +3859,13 @@ document.addEventListener('DOMContentLoaded', function () {
                         && banner.classList.contains('has-live-customer-photo');
                     const fittedMaximumSize = isPhotoBunting
                         ? Math.min(maximumSize * 0.9, banner.getBoundingClientRect().width * 0.12)
-                        : maximumSize * (isCardFace ? cardNameScale : 1);
+                        : maximumSize * (isCardFace ? cardNameScale : isDesaMaster ? 1.06 : 1);
                     const heightRatio = banner.classList.contains('wedding-card-front') ? 0.10
                         : banner.classList.contains('live-product--arrow') ? 0.12
                         : banner.classList.contains('live-product--hanger') ? 0.24
                         : banner.classList.contains('live-product--sticker') ? 0.20 : 0.16;
                     const sourceHeight = parseFloat(style.getPropertyValue('--psd-name-height'));
-                    const maximumHeight = banner.getBoundingClientRect().height * (sourceHeight > 0 ? sourceHeight / 100 * (isPortraitMaster ? 1.35 : isDesaMaster ? 1.05 : 1) : stackedHeight > 0 ? stackedHeight / 100 : heightRatio);
+                    const maximumHeight = banner.getBoundingClientRect().height * (sourceHeight > 0 ? sourceHeight / 100 * (isPortraitMaster ? 1.35 : isDesaMaster ? 1.10 : 1) : stackedHeight > 0 ? stackedHeight / 100 : heightRatio);
                     const fittedMaximumHeight = isPhotoBunting
                         ? Math.min(maximumHeight, banner.getBoundingClientRect().height * 0.08)
                         : isCardFace && sourceHeight > 0
@@ -3029,7 +3875,7 @@ document.addEventListener('DOMContentLoaded', function () {
                     // of its PSD placeholder text boxes, especially CKP-001.
                     const widthFitRatio = isCardFace
                         ? (banner.classList.contains('wedding-card-front') && name.textContent.trim().length <= 3 ? 1.15 : 1)
-                        : isPortraitMaster || isDesaMaster ? 0.98 : 0.88;
+                        : isPortraitMaster ? 0.98 : isDesaMaster ? 1.01 : 0.88;
                     let low = 0.1;
                     let high = fittedMaximumSize;
                     for (let step = 0; step < 16; step++) {
@@ -3042,26 +3888,28 @@ document.addEventListener('DOMContentLoaded', function () {
                             + (metrics.actualBoundingBoxDescent || 0);
                         const spacing = (parseFloat(style.letterSpacing) || 0) * size / parseFloat(style.fontSize);
                         const totalWidth = inkWidth + Math.max(0, name.textContent.trim().length - 1) * spacing;
-                        if (totalWidth <= availableWidth * widthFitRatio && inkHeight <= fittedMaximumHeight) {
+                        const outlineWidth = isDesaMaster ? size * 0.22 : 0;
+                        if (totalWidth + outlineWidth <= availableWidth * widthFitRatio && inkHeight <= fittedMaximumHeight) {
                             low = size;
                         } else {
                             high = size;
                         }
                     }
-                    name.style.setProperty('font-size', Math.max(0.1, Math.floor(low * 10) / 10) + 'px', isCardFace ? 'important' : '');
+                    name.style.setProperty('font-size', Math.max(0.1, Math.floor(low * 10) / 10) + 'px', isCardFace || isDesaMaster ? 'important' : '');
                     const fittedStyle = getComputedStyle(name);
                     context.font = fittedStyle.fontStyle + ' ' + fittedStyle.fontWeight + ' ' + fittedStyle.fontSize + ' ' + fittedStyle.fontFamily;
                     const fittedMetrics = context.measureText(name.textContent.trim());
                     const fittedWidth = Math.max(fittedMetrics.width,
                         Math.abs(fittedMetrics.actualBoundingBoxLeft || 0) + Math.abs(fittedMetrics.actualBoundingBoxRight || 0))
                         + Math.max(0, name.textContent.trim().length - 1) * (parseFloat(fittedStyle.letterSpacing) || 0);
+                    const outlinedFittedWidth = fittedWidth + (isDesaMaster ? parseFloat(fittedStyle.fontSize) * 0.22 : 0);
                     if (stackedHeight > 0 && fittedMetrics.fontBoundingBoxAscent !== undefined) {
                         const inkOffset = (fittedMetrics.fontBoundingBoxAscent - fittedMetrics.fontBoundingBoxDescent
                             - fittedMetrics.actualBoundingBoxAscent + fittedMetrics.actualBoundingBoxDescent) / 2;
                         name.style.translate = '0 ' + (-inkOffset) + 'px';
                     }
-                    if (fittedWidth > availableWidth * widthFitRatio) {
-                        name.style.scale = String(availableWidth * widthFitRatio / fittedWidth);
+                    if (outlinedFittedWidth > availableWidth * widthFitRatio) {
+                        name.style.scale = String(availableWidth * widthFitRatio / outlinedFittedWidth);
                     }
                 });
                 const fittedNames = names.filter(name => name.textContent.trim() && parseFloat(name.style.fontSize) > 0);
@@ -3070,14 +3918,16 @@ document.addEventListener('DOMContentLoaded', function () {
                 }
                 const sharedSize = Math.min(...fittedNames.map(name => parseFloat(name.style.fontSize)));
                 fittedNames.forEach(function (name) {
-                    name.style.setProperty('font-size', sharedSize + 'px', isCardFace ? 'important' : '');
+                    name.style.setProperty('font-size', sharedSize + 'px', isCardFace || banner.dataset.designCode?.startsWith('CKD-') ? 'important' : '');
                     name.style.removeProperty('scale');
                     const style = getComputedStyle(name);
                     context.font = style.fontStyle + ' ' + style.fontWeight + ' ' + style.fontSize + ' ' + style.fontFamily;
                     const metrics = context.measureText(name.textContent.trim());
                     const alignment = style.getPropertyValue('--psd-name-align').trim();
                     const verticalAlignment = style.getPropertyValue('--psd-name-vertical-align').trim();
-                    const horizontalOffset = alignment === 'right'
+                    const horizontalOffset = ['CKP-001', 'CKP-002'].includes(banner.dataset.designCode)
+                        ? (metrics.width + metrics.actualBoundingBoxLeft - metrics.actualBoundingBoxRight) / 2
+                        : alignment === 'right'
                         ? metrics.width - metrics.actualBoundingBoxRight
                         : alignment === 'left' ? metrics.actualBoundingBoxLeft
                         : verticalAlignment ? (metrics.width + metrics.actualBoundingBoxLeft - metrics.actualBoundingBoxRight) / 2 : 0;
@@ -3101,6 +3951,9 @@ document.addEventListener('DOMContentLoaded', function () {
                 return;
             }
             document.querySelectorAll('[data-design-code]').forEach(function (preview) {
+                if (['CKP-001', 'CKP-002'].includes(preview.dataset.designCode) && preview.classList.contains('live-preview-lightbox-item')) {
+                    return;
+                }
                 const title = preview.querySelector('.desa-card-custom-title, .desa-product-copy-subtitle, .desa-product-copy-kicker');
                 if (!title) {
                     return;
@@ -3156,7 +4009,7 @@ document.addEventListener('DOMContentLoaded', function () {
             attributeFilter: ['class', 'data-font-design-code', 'data-design-code', 'data-photo-design-code'],
         });
         const previewResizeObserver = new ResizeObserver(schedulePreviewNameFit);
-        document.querySelectorAll('.live-product--banner, .wedding-card-front, .live-product--sticker, .live-product--arrow, .live-product--hanger, .live-product--banting').forEach(function (banner) {
+        document.querySelectorAll('.live-product--banner, .wedding-card-front, .wedding-card-back, .live-product--sticker, .live-product--arrow, .live-product--hanger, .live-product--banting').forEach(function (banner) {
             previewResizeObserver.observe(banner);
         });
         window.addEventListener('resize', schedulePreviewNameFit);
@@ -3168,6 +4021,7 @@ document.addEventListener('DOMContentLoaded', function () {
         updateAllPhotoPreviews();
     });
 </script>
+<script src="{{ asset('js/customer-order-mobile.js') }}?v={{ filemtime(public_path('js/customer-order-mobile.js')) }}" defer></script>
 @include('public.partials.customer-service')
 @include('public.partials.theme-toggle')
 </body>

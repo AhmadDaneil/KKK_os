@@ -26,7 +26,7 @@ class CustomerProgressWabotTest extends TestCase
             'queue.default' => 'sync',
             'services.wabot.base_url' => 'https://wabot.example.test',
             'services.wabot.progress_notifications.enabled' => true,
-            'services.wabot.progress_notifications.public_url' => 'https://167.71.196.30',
+            'services.wabot.progress_notifications.public_url' => 'https://order.kingkadkahwin.com',
             'services.wabot.progress_notifications.templates.royalicious' => 'order_progress_update',
             'services.wabot.channels.royalicious.instance_id' => 'test-instance',
             'services.wabot.channels.royalicious.access_token' => 'test-token',
@@ -61,7 +61,7 @@ class CustomerProgressWabotTest extends TestCase
             && $request['number'] === '60123456789'
             && $request['instance_id'] === 'test-instance'
             && $request['variables'][1] === 'RYL261201-001'
-            && str_contains($request['variables'][3], 'order_id=RYL261201-001')
+            && $request['variables'][3] === 'https://order.kingkadkahwin.com/p/RYL261201-001'
             && count($request['variables']) === 4);
     }
 

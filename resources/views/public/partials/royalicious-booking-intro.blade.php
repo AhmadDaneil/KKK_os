@@ -1,17 +1,18 @@
+@php
+    $bookingDisplayName = $bookingDisplayName ?? 'Royalicious';
+    $bookingHeroImage = $bookingHeroImage ?? 'images/landing/royalicious-booking-hero.webp';
+@endphp
+
 <section class="royalicious-order-hero">
     <div class="royalicious-order-hero-copy">
-        <p class="royalicious-order-eyebrow"><span>Sistem tempahan Royalicious</span></p>
+        <p class="royalicious-order-eyebrow"><span>Sistem Tempahan {{ $bookingDisplayName }}</span></p>
         <h1>Tempahan kad kahwin kini lebih mudah, cepat &amp; tersusun</h1>
-        <p class="royalicious-order-hero-text">Pilih pakej anda, isi maklumat tempahan, lihat live preview dan semak progress pesanan — semuanya dalam satu sistem yang mudah digunakan.</p>
+        <p class="royalicious-order-hero-text">Pilih pakej, isi maklumat tempahan, lihat pratonton reka bentuk dan semak kemajuan pesanan — semuanya dalam satu sistem yang mudah digunakan.</p>
     </div>
     <div class="royalicious-order-hero-art" aria-hidden="true">
-        <span class="royalicious-silk-ribbon royalicious-silk-ribbon-back"></span>
-        <span class="royalicious-silk-ribbon royalicious-silk-ribbon-front"></span>
         <div class="royalicious-order-card">
-            <img src="{{ asset('images/landing/card-garden-purple.png') }}" alt="" decoding="async">
-            <span class="royalicious-order-card-label">Kad<br>Kahwin</span>
+            <img src="{{ asset($bookingHeroImage) }}" alt="" width="1086" height="1448" decoding="async" fetchpriority="high">
         </div>
-        <span class="royalicious-order-card-glow"></span>
     </div>
 </section>
 

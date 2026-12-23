@@ -2,7 +2,7 @@
     $isFoldedCard = $order->package_count === 2 && $order->package_format === 'FOLDED';
 @endphp
 
-<section class="live-preview" aria-labelledby="live-preview-title" data-live-preview data-folded-card-preview="{{ $isFoldedCard ? 'true' : 'false' }}" data-preview-watermark="{{ $order->displayCustomerReference() ?: $order->order_id }}">
+<section class="live-preview" aria-labelledby="live-preview-title" data-live-preview data-folded-card-preview="{{ $isFoldedCard ? 'true' : 'false' }}" data-preview-watermark="{{ $order->displayCustomerReference() ?: $order->order_id }}" data-preview-master-base="{{ asset('images/card-previews') }}">
     <div class="live-preview-body" id="live-preview-panel" data-live-preview-body>
         <div class="live-preview-heading">
             <div>
@@ -62,9 +62,12 @@
             $previewTheme = array_key_exists($previewTheme, config('kingkadkahwin.design_codes', []))
                 ? strtolower($previewTheme)
                 : 'songket';
+            $designCode = strtoupper(trim((string) $packageSide->design?->design_code));
         @endphp
         <div class="card-preview-wrap @if (! $loop->first) is-hidden @endif" data-card-preview="{{ $packageSide->side }}">
-            <article class="wedding-card wedding-card-front" data-card-face="front" data-preview-artwork-slot="card-front" data-theme="{{ $previewTheme }}">
+            <article class="wedding-card wedding-card-front" data-card-face="front" data-preview-artwork-slot="card-front" data-preview-design-face="front" data-preview-design-code="{{ $designCode }}" data-theme="{{ $previewTheme }}">
+                <img class="master-card-artwork" data-preview-master-image alt="" hidden>
+                <div class="master-card-overlays" data-preview-master-overlays></div>
                 <img class="desa-card-artwork" data-desa-card-artwork alt="" hidden>
                 <img class="catalog-preview-photo" data-live-photo-preview="artwork" alt="Couple photo preview" hidden>
                 <div class="desa-card-name-overlay" data-desa-card-name-overlay hidden>
@@ -108,7 +111,9 @@
                 <div class="card-ornament ornament-bottom" aria-hidden="true"></div>
             </article>
 
-            <article class="wedding-card wedding-card-back is-hidden" data-card-face="back" data-preview-artwork-slot="card-back" data-back-reference-layout>
+            <article class="wedding-card wedding-card-back is-hidden" data-card-face="back" data-preview-artwork-slot="card-back" data-preview-design-face="back" data-preview-design-code="{{ $designCode }}" data-back-reference-layout>
+                <img class="master-card-artwork" data-preview-master-image alt="" hidden>
+                <div class="master-card-overlays" data-preview-master-overlays></div>
                 <img class="desa-card-back-artwork" data-desa-card-back-artwork alt="" hidden>
                 <div class="desa-card-back-live-names" data-desa-card-back-live-names hidden>
                     <div class="desa-card-back-generic-copy" data-desa-generic-copy>
@@ -142,7 +147,6 @@
                         <span aria-hidden="true"></span>
                     </div>
                     <div class="desa-back-custom-venue">
-                        <strong data-preview-field="venue_name">LOKASI MAJLIS</strong>
                         <p data-preview-field="full_address">ALAMAT MAJLIS</p>
                     </div>
                     </div>
@@ -186,19 +190,17 @@
                 default => 'MAJLIS PERKAHWINAN',
             };
             $hangerHostIsGroom = $packageSide->side === 'LELAKI';
-            $hasIncludedWoodenHanger = ($order->package_type ?: $order->wabot_package_code) === 'PUTERI_MANIS'
-                || strtoupper((string) $packageSide->design?->theme) === 'PORTRAIT';
         @endphp
         <section class="live-product-previews @if (! $loop->first) is-hidden @endif" data-live-product-preview="{{ $packageSide->side }}">
             <div class="live-product-heading">
                 <div>
-                    <p class="eyebrow">Included in your package</p>
-                    <h3>{{ $hasIncludedWoodenHanger ? 'Banner, Bunting, Arrow Posters, Sticker & Wooden Hanger' : 'Banner, Bunting, Arrow Posters & Sticker' }}</h3>
+                    <p class="eyebrow">Product previews</p>
+                    <h3>Banner, Bunting, Arrow Posters, Sticker &amp; Wooden Hanger</h3>
                 </div>
                 <span>{{ $packageSide->side === 'LELAKI' ? "Groom's Side" : "Bride's Side" }}</span>
             </div>
 
-            <div class="live-product-grid{{ $hasIncludedWoodenHanger ? ' live-product-grid--puteri-manis' : '' }}">
+            <div class="live-product-grid live-product-grid--with-hanger">
                 <article class="live-product live-product--banner" data-live-product-theme data-desa-product="banner" data-preview-artwork-slot="banner">
                     <p class="artwork-unavailable-message" data-artwork-unavailable-message hidden role="status">Banner preview is not available for this design yet.</p>
                     <img class="desa-product-artwork" data-desa-product-artwork alt="" hidden>
@@ -312,7 +314,6 @@
                     </div>
                 </article>
 
-                @if ($hasIncludedWoodenHanger)
                     <article class="live-product live-product--hanger" data-live-product-theme data-desa-product="wooden-hanger" data-preview-artwork-slot="wooden-hanger">
                         <img class="desa-product-artwork" data-desa-product-artwork alt="" hidden>
                                                                         <div class="desa-product-name-overlay" data-desa-product-name-overlay hidden>
@@ -368,7 +369,6 @@
                             </svg>
                         </div>
                     </article>
-                @endif
             </div>
         </section>
     @endforeach

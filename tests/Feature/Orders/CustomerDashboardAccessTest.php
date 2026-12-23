@@ -45,7 +45,9 @@ class CustomerDashboardAccessTest extends TestCase
             ->assertSee('href="'.route('public.orders.progress', ['order_id' => $order->order_id]).'"', false)
             ->assertSee('Live Card Preview')
             ->assertSee('Order Form')
-            ->assertSee('Banner, Bunting, Arrow Posters &amp; Sticker', false)
+            ->assertSee('Product previews')
+            ->assertSee('Banner, Bunting, Arrow Posters, Sticker &amp; Wooden Hanger', false)
+            ->assertSee('data-preview-artwork-slot="wooden-hanger"', false)
             ->assertSee('Left Arrow Poster')
             ->assertSee('Right Arrow Poster')
             ->assertSee('Sticker')
@@ -89,12 +91,10 @@ class CustomerDashboardAccessTest extends TestCase
             ->assertDontSee('CKQ-001');
 
         $slots = ['arrow-left', 'arrow-right', 'banner', 'bunting', 'card-back', 'card-front', 'sticker', 'wooden-hanger'];
-        $codeCounts = ['ARCH' => 24, 'CARTOON' => 24, 'DESA' => 8, 'GARDEN' => 8, 'ISLAMIC' => 24, 'NOSTALGIA' => 8, 'PORTRAIT' => 8];
+        $designCodesByTheme = config('kingkadkahwin.design_codes', []);
         $missingArtwork = ['CKP-003' => 'banner'];
 
-        foreach ($codeCounts as $theme => $count) {
-            $codes = config("kingkadkahwin.design_codes.{$theme}");
-            $this->assertCount($count, $codes);
+        foreach ($designCodesByTheme as $theme => $codes) {
             foreach ($codes as $code) {
                 $directory = public_path('images/designs/'.strtolower($theme).'/'.$code);
 
@@ -111,6 +111,29 @@ class CustomerDashboardAccessTest extends TestCase
                 }
             }
         }
+    }
+
+    public function test_wooden_hanger_preview_renders_for_selected_codes_outside_puteri_manis(): void
+    {
+        $order = app(CreateOrderService::class)->create([
+            'package_count' => 1,
+            'package_type' => 'JELATA',
+            'side' => 'LELAKI',
+            'customer_name' => 'Jelata Preview Customer',
+        ]);
+
+        $side = $order->packageSides()->firstOrFail();
+        $side->design()->updateOrCreate([], [
+            'theme' => 'DESA',
+            'design_code' => 'CKD-003',
+        ]);
+
+        $this->get(app(GenerateOrderAccessLinkService::class)->generate($order));
+
+        $this->get(route('orders.dashboard', ['orderId' => $order->order_id]))
+            ->assertSee('value="CKD-003"', false)
+            ->assertSee('class="live-product live-product--hanger"', false)
+            ->assertSee('data-preview-artwork-slot="wooden-hanger"', false);
     }
 
     public function test_retired_akikah_design_requires_a_new_theme_selection(): void

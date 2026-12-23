@@ -7,6 +7,7 @@ use App\Models\Order;
 use App\Models\OrderItem;
 use App\Models\PaymentTransaction;
 use App\Models\User;
+use App\Services\Workflow\ResolveAutomaticAssigneeService;
 use Carbon\CarbonImmutable;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Hash;
@@ -32,6 +33,19 @@ class AdminDashboardTest extends TestCase
             ->assertSee('Switch to dark mode');
     }
 
+    public function test_admin_operations_navigation_includes_the_combined_motion_and_alive_card_queue(): void
+    {
+        $admin = $this->staff(User::ROLE_ADMIN);
+
+        $this->actingAs($admin, 'admin')
+            ->get(route('admin.dashboard'))
+            ->assertSee('Work Queue')
+            ->assertSee('Motion Video & Alive Card Premium')
+            ->assertSee(route('admin.digital-designer.orders.index'), false)
+            ->assertDontSee(route('admin.orders.index', ['workstream' => 'motion-card']), false)
+            ->assertDontSee(route('admin.orders.index', ['workstream' => 'alive-card']), false);
+    }
+
     public function test_only_active_admin_can_open_admin_dashboard(): void
     {
         $admin = $this->staff(User::ROLE_ADMIN);
@@ -41,7 +55,7 @@ class AdminDashboardTest extends TestCase
         auth('admin')->logout();
         $this->actingAs($designer)
             ->get(route('admin.dashboard'))
-            ->assertRedirect(route('admin.login'));
+            ->assertRedirect(route('staff.dashboard'));
     }
 
     public function test_dashboard_exposes_actionable_admin_work_queues(): void
@@ -233,7 +247,7 @@ class AdminDashboardTest extends TestCase
             ->assertRedirect(route('admin.login'));
     }
 
-    public function test_admin_operations_keep_using_admin_session_when_staff_session_also_exists(): void
+    public function test_staff_session_cannot_open_admin_operations_when_both_sessions_exist(): void
     {
         $admin = $this->staff(User::ROLE_ADMIN);
         $designer = $this->staff(User::ROLE_DESIGNER);
@@ -241,15 +255,9 @@ class AdminDashboardTest extends TestCase
         $this->actingAs($admin, 'admin');
 
         $this->get(route('admin.orders.index'))
-            ->assertOk()
-            ->assertSee('Operasi Admin')
-            ->assertSee(route('admin.dashboard'), false)
-            ->assertSee('Staf &amp; Akses', false)
-            ->assertSee(route('admin.staff.index'), false)
-            ->assertSee(route('admin.logout'), false)
-            ->assertDontSee(route('staff.logout'), false);
+            ->assertRedirect(route('staff.dashboard'));
 
-        $this->assertAuthenticatedAs($admin, 'admin');
+        $this->assertGuest('admin');
         $this->assertAuthenticatedAs($designer, 'staff');
     }
 
@@ -281,7 +289,7 @@ class AdminDashboardTest extends TestCase
         $this->assertGuest('staff');
     }
 
-    public function test_staff_operations_keep_using_staff_session_when_admin_session_also_exists(): void
+    public function test_staff_operations_clear_an_existing_admin_session(): void
     {
         $admin = $this->staff(User::ROLE_ADMIN);
         $designer = $this->staff(User::ROLE_DESIGNER);
@@ -290,11 +298,10 @@ class AdminDashboardTest extends TestCase
 
         $this->get(route('staff.orders.index'))
             ->assertOk()
-            ->assertSee('Operasi Staf')
             ->assertSee(route('staff.logout'), false)
             ->assertDontSee('Admin Operations');
 
-        $this->assertAuthenticatedAs($admin, 'admin');
+        $this->assertGuest('admin');
         $this->assertAuthenticatedAs($designer, 'staff');
     }
 
@@ -323,7 +330,7 @@ class AdminDashboardTest extends TestCase
         $this->assertGuest('admin');
     }
 
-    public function test_admin_and_staff_can_keep_separate_sessions_in_one_browser(): void
+    public function test_staff_login_clears_admin_session_and_ignores_admin_intended_url(): void
     {
         $admin = $this->staff(User::ROLE_ADMIN, [
             'password' => Hash::make('admin-password'),
@@ -332,25 +339,32 @@ class AdminDashboardTest extends TestCase
             'password' => Hash::make('staff-password'),
         ]);
 
-        $this->post(route('staff.login.store'), [
-            'email' => $designer->email,
-            'password' => 'staff-password',
-        ])->assertRedirect(route('staff.dashboard'));
+        $this->actingAs($admin, 'admin')
+            ->withSession(['url.intended' => route('admin.orders.show', 'KKK-STAFF-SESSION-TEST')])
+            ->post(route('staff.login.store'), [
+                'email' => $designer->email,
+                'password' => 'staff-password',
+            ])->assertRedirect(route('staff.dashboard'));
+
+        $this->get(route('staff.dashboard'))->assertOk();
 
         $this->post(route('admin.login.store'), [
             'email' => $admin->email,
             'password' => 'admin-password',
-        ])->assertRedirect(route('admin.dashboard'));
+        ])->assertRedirect(route('staff.dashboard'));
 
-        $this->get(route('admin.dashboard'))->assertOk();
+        $this->assertGuest('admin');
+        $this->assertAuthenticatedAs($designer, 'staff');
         $this->get(route('staff.dashboard'))->assertOk();
-
-        $this->post(route('admin.logout'))
-            ->assertRedirect(route('admin.login'));
 
         $this->get(route('admin.dashboard'))
-            ->assertRedirect(route('admin.login'));
-        $this->get(route('staff.dashboard'))->assertOk();
+            ->assertRedirect(route('staff.dashboard'));
+        $this->get(route('admin.login'))
+            ->assertRedirect(route('staff.dashboard'));
+
+        $this->assertGuest('admin');
+        $this->assertAuthenticatedAs($designer, 'staff');
+        $this->assertFalse($this->app['session.store']->has('url.intended'));
     }
 
     public function test_admin_can_create_and_manage_staff_account(): void
@@ -401,7 +415,47 @@ class AdminDashboardTest extends TestCase
 
         $designer = User::where('email', 'digital-designer@kkk.local')->firstOrFail();
         $this->assertSame(User::ROLE_DIGITAL_DESIGNER, $designer->role);
-        $this->assertTrue($designer->is_design_lead);
+        $this->assertFalse($designer->is_design_lead);
+    }
+
+    public function test_leader_options_are_removed_and_legacy_leader_flags_have_no_effect(): void
+    {
+        $admin = $this->staff(User::ROLE_ADMIN);
+        $this->actingAs($admin)->get(route('admin.staff.index'))
+            ->assertOk()->assertDontSee('Lead Designer')->assertDontSee('Lead Production Staff');
+
+        foreach ([User::ROLE_DESIGNER, User::ROLE_DIGITAL_DESIGNER, User::ROLE_PRODUCTION] as $role) {
+            $staff = User::factory()->create([
+                'role' => $role,
+                'is_active' => true,
+                'is_design_lead' => true,
+                'is_primary_production' => true,
+            ]);
+            $this->assertFalse($staff->isDesignLeader());
+            $this->assertFalse($staff->isProductionLeader());
+            $this->actingAs($admin)->put(route('admin.staff.update', $staff), [
+                'name' => $staff->name,
+                'email' => $staff->email,
+                'role' => $role,
+                'is_active' => '1',
+                'is_design_lead' => '1',
+                'is_primary_production' => '1',
+            ])->assertRedirect()->assertSessionHas('admin_success');
+            $this->assertFalse($staff->fresh()->is_design_lead);
+            $this->assertFalse($staff->fresh()->is_primary_production);
+        }
+    }
+
+    public function test_automatic_assignment_does_not_prioritise_legacy_leaders(): void
+    {
+        $designer = $this->staff(User::ROLE_DESIGNER);
+        User::factory()->create(['role' => User::ROLE_DESIGNER, 'is_active' => true, 'is_design_lead' => true]);
+        $production = $this->staff(User::ROLE_PRODUCTION);
+        User::factory()->create(['role' => User::ROLE_PRODUCTION, 'is_active' => true, 'is_primary_production' => true]);
+        $assignees = app(ResolveAutomaticAssigneeService::class);
+
+        $this->assertSame($designer->id, $assignees->designLead()->id);
+        $this->assertSame($production->id, $assignees->productionStaff()->id);
     }
 
     public function test_admin_cannot_deactivate_own_account(): void

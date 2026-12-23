@@ -6,7 +6,7 @@ return [
         '601165656968' => 'KKK',
         '60177197596' => 'DRS',
         '601135623239' => 'RYL',
-        '60175863239' => 'CK',
+        '60175863239' => 'CTK',
     ],
     'business_name' => env('INVOICE_BUSINESS_NAME', 'MASSA EMPIRE'),
     'registration_number' => env('INVOICE_REGISTRATION_NUMBER') ?: 'TR0271374-H',

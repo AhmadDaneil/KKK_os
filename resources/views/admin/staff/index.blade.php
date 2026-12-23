@@ -57,15 +57,12 @@
 
     <section class="admin-panel" id="create-staff">
         <div class="admin-panel-heading"><div><p class="admin-eyebrow">New Account</p><h2>Add Staff</h2></div></div>
-        <form class="admin-form admin-create-form" method="POST" action="{{ route('admin.staff.store') }}" data-staff-workflow-form>
+        <form class="admin-form admin-create-form" method="POST" action="{{ route('admin.staff.store') }}">
             @csrf
             <div><label for="new-name">Full Name</label><input id="new-name" name="name" value="{{ old('name') }}" placeholder="Example: Nur Aisyah" required></div>
             <div><label for="new-email">Email</label><input id="new-email" type="email" name="email" value="{{ old('email') }}" placeholder="Example: aisyah@kkk.local" required></div>
-            <div><label for="new-role">Department / Role</label><select id="new-role" name="role" required data-workflow-role-select>@foreach ($roleLabels as $value => $label)<option value="{{ $value }}" @selected(old('role') === $value)>{{ $label }}</option>@endforeach</select></div>
-            <div class="admin-workflow-options">
-                <label class="admin-workflow-option" data-workflow-role="{{ implode(',', \App\Models\User::DESIGNER_ROLES) }}"><input type="checkbox" name="is_design_lead" value="1" @checked(old('is_design_lead'))><span><strong>Lead Designer</strong><small>Receive design tasks automatically</small></span></label>
-                <label class="admin-workflow-option" data-workflow-role="PRODUCTION"><input type="checkbox" name="is_primary_production" value="1" @checked(old('is_primary_production'))><span><strong>Lead Production Staff</strong><small>Receive printing tasks automatically</small></span></label>
-            </div>
+            <div><label for="new-role">Department / Role</label><select id="new-role" name="role" required>@foreach ($roleLabels as $value => $label)<option value="{{ $value }}" @selected(old('role') === $value)>{{ $label }}</option>@endforeach</select></div>
+
             <div><label for="new-password">Temporary Password</label><input id="new-password" type="password" name="password" minlength="8" required></div>
             <div><label for="new-password-confirmation">Repeat Password</label><input id="new-password-confirmation" type="password" name="password_confirmation" minlength="8" required></div>
             <div class="admin-form-submit"><button class="admin-button admin-button-primary admin-staff-create-submit" type="submit">Create Account</button></div>
@@ -88,16 +85,13 @@
 
                     <details>
                         <summary>Manage Account</summary>
-                        <form class="admin-form admin-edit-form" method="POST" action="{{ route('admin.staff.update', $staff) }}" data-staff-workflow-form>
+                        <form class="admin-form admin-edit-form" method="POST" action="{{ route('admin.staff.update', $staff) }}">
                             @csrf @method('PUT')
                             <div><label>Full Name</label><input name="name" value="{{ $staff->name }}" required></div>
                             <div><label>Email</label><input type="email" name="email" value="{{ $staff->email }}" required></div>
-                            <div><label>Department / Role</label><select name="role" data-workflow-role-select @disabled(auth()->user()->is($staff))>@foreach ($roleLabels as $value => $label)<option value="{{ $value }}" @selected($staff->role === $value)>{{ $label }}</option>@endforeach</select>@if (auth()->user()->is($staff))<input type="hidden" name="role" value="ADMIN">@endif</div>
+                            <div><label>Department / Role</label><select name="role" @disabled(auth()->user()->is($staff))>@foreach ($roleLabels as $value => $label)<option value="{{ $value }}" @selected($staff->role === $value)>{{ $label }}</option>@endforeach</select>@if (auth()->user()->is($staff))<input type="hidden" name="role" value="ADMIN">@endif</div>
                             <div><label>Account Status</label><select name="is_active" @disabled(auth()->user()->is($staff))><option value="1" @selected($staff->is_active)>Active</option><option value="0" @selected(! $staff->is_active)>Inactive</option></select>@if (auth()->user()->is($staff))<input type="hidden" name="is_active" value="1">@endif</div>
-                            <div class="admin-workflow-options">
-                                <label class="admin-workflow-option" data-workflow-role="{{ implode(',', \App\Models\User::DESIGNER_ROLES) }}"><input type="checkbox" name="is_design_lead" value="1" @checked($staff->is_design_lead)><span><strong>Lead Designer</strong><small>Receive design tasks automatically</small></span></label>
-                                <label class="admin-workflow-option" data-workflow-role="PRODUCTION"><input type="checkbox" name="is_primary_production" value="1" @checked($staff->is_primary_production)><span><strong>Lead Production Staff</strong><small>Receive printing tasks automatically</small></span></label>
-                            </div>
+
                             <div class="admin-form-submit"><button class="admin-button admin-button-primary admin-action-hover" type="submit">Save Changes</button></div>
                         </form>
 
@@ -129,23 +123,3 @@
         <div id="admin-staff-pagination">{{ $staffMembers->links() }}</div>
     </section>
 @endsection
-
-@push('scripts')
-<script>
-    document.querySelectorAll('[data-staff-workflow-form]').forEach(function (form) {
-        const role = form.querySelector('[data-workflow-role-select]');
-        const options = form.querySelectorAll('[data-workflow-role]');
-
-        function syncWorkflowOptions() {
-            options.forEach(function (option) {
-                const isRelevant = role && option.dataset.workflowRole.split(',').includes(role.value);
-                option.hidden = !isRelevant;
-                option.querySelector('input').disabled = !isRelevant;
-            });
-        }
-
-        role?.addEventListener('change', syncWorkflowOptions);
-        syncWorkflowOptions();
-    });
-</script>
-@endpush

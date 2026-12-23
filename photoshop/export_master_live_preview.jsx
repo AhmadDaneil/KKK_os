@@ -171,11 +171,94 @@ function collectDynamicText(container, result) {
     }
 }
 
+function collectWeddingTitle(container, result) {
+    for (var index = 0; index < container.layers.length; index++) {
+        var layer = container.layers[index];
+        if (!layer.visible) {
+            continue;
+        }
+        if (layer.typename === "LayerSet") {
+            collectWeddingTitle(layer, result);
+            continue;
+        }
+        var key = normalizedName(layer.name);
+        if (layer.kind !== LayerKind.TEXT || (key !== "walimatulurus" && key !== "majlisperkahwinan")) {
+            continue;
+        }
+        // CKN-003's JPG reference uses the later HandBoys title layer.
+        // Keep one dynamic title when a master contains alternate copies.
+        var existingIndex = -1;
+        for (var fieldIndex = 0; fieldIndex < result.length; fieldIndex++) {
+            if (result[fieldIndex].field === "card_title_malay") {
+                existingIndex = fieldIndex;
+            }
+        }
+        var title = textLayerMetadata(layer, "card_title_malay");
+        if (existingIndex < 0) {
+            result.push(title);
+        } else {
+            result[existingIndex] = title;
+        }
+        layer.visible = false;
+    }
+}
+
+function appendCkm014TitleFallback(code, result) {
+    if (code !== "CKM-014") {
+        return;
+    }
+    for (var index = 0; index < result.length; index++) {
+        if (result[index].field === "card_title_malay") {
+            return;
+        }
+    }
+    result.push({
+        field: "card_title_malay",
+        layer: "Walimatul Urus (dynamic title position)",
+        left: 394,
+        top: 190,
+        right: 806,
+        bottom: 270,
+        x: 600,
+        y: 270,
+        boxWidth: null,
+        boxHeight: null,
+        font: "AgencyFB-Reg",
+        fontSizePt: 21,
+        tracking: 0,
+        leadingPt: null,
+        alignment: "Justification.CENTER",
+        textType: "TextType.POINTTEXT",
+        color: { red: 26.02294921875, green: 24.0774536132812, blue: 22.3965454101562 }
+    });
+}
+
 function saveText(file, contents) {
     file.encoding = "UTF8";
     file.open("w");
     file.write(contents);
     file.close();
+}
+
+function findLayerByNormalizedName(container, expectedName) {
+    for (var index = 0; index < container.layers.length; index++) {
+        var layer = container.layers[index];
+        if (normalizedName(layer.name) === expectedName) {
+            return layer;
+        }
+        if (layer.typename === "LayerSet") {
+            var nestedLayer = findLayerByNormalizedName(layer, expectedName);
+            if (nestedLayer) {
+                return nestedLayer;
+            }
+        }
+    }
+    return null;
+}
+
+function qrLocationMetadata(document) {
+    var layer = findLayerByNormalizedName(document, "qrlocation");
+    return layer ? boundsInPixels(layer) : null;
 }
 
 function exportCard(sourceFile, designOnlyFile, code, theme, face) {
@@ -193,12 +276,23 @@ function exportCard(sourceFile, designOnlyFile, code, theme, face) {
             fields: []
         };
 
+        if (face === "back") {
+            metadata.qr = qrLocationMetadata(sourceDocument);
+        }
+
         collectDynamicText(sourceDocument, metadata.fields);
+        if (String(theme).toUpperCase() !== "AKIKAH" && face === "front") {
+            collectWeddingTitle(sourceDocument, metadata.fields);
+            appendCkm014TitleFallback(code, metadata.fields);
+        }
         sourceDocument.close(SaveOptions.DONOTSAVECHANGES);
         sourceDocument = null;
 
         artworkDocument = app.open(designOnlyFile);
         collectDynamicText(artworkDocument, []);
+        if (String(theme).toUpperCase() !== "AKIKAH" && face === "front") {
+            collectWeddingTitle(artworkDocument, []);
+        }
         var artworkWidth = artworkDocument.width.as("px");
         var artworkHeight = artworkDocument.height.as("px");
         if (artworkWidth !== metadata.width || artworkHeight !== metadata.height) {

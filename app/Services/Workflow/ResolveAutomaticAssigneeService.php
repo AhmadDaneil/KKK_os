@@ -11,7 +11,6 @@ class ResolveAutomaticAssigneeService
     public function designLead(): User
     {
         return $this->activeStaff(User::ROLE_DESIGNER)
-            ->orderByDesc('is_design_lead')
             ->orderBy('id')
             ->first()
             ?? throw new RuntimeException('Please activate at least one designer to receive automatically assigned design jobs.');
@@ -21,7 +20,6 @@ class ResolveAutomaticAssigneeService
     {
         $backupDesigner = $this->activeStaff(User::ROLE_DESIGNER)
             ->when($previousDesignerId, fn ($query) => $query->where('id', '!=', $previousDesignerId))
-            ->orderBy('is_design_lead')
             ->orderBy('id')
             ->first();
 
@@ -30,16 +28,28 @@ class ResolveAutomaticAssigneeService
 
     public function productionStaff(): User
     {
-        return $this->activeStaff(User::ROLE_PRODUCTION)
-            ->orderByDesc('is_primary_production')
-            ->orderBy('id')
-            ->first()
+        return $this->firstActiveStaff(User::ROLE_PRODUCTION)
             ?? throw new RuntimeException('Please activate a production staff member to receive automatically assigned print jobs.');
     }
 
     public function firstActiveStaff(string|array $roles): ?User
     {
-        return $this->activeStaff($roles)->orderBy('id')->first();
+        return $this->activeStaff($roles)
+            ->orderBy('id')
+            ->first();
+    }
+
+    public function soleActiveStaff(string|array $roles): ?User
+    {
+        $activeStaff = $this->activeStaff($roles)
+            ->limit(2)
+            ->get();
+
+        if ($activeStaff->count() !== 1) {
+            return null;
+        }
+
+        return $activeStaff->first();
     }
 
     private function activeStaff(string|array $roles): Builder
