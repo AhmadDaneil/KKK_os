@@ -170,7 +170,7 @@ class StaffOrderVisibilityTest extends TestCase
 
         $response = $this
             ->actingAs($designer)
-            ->get(route('staff.orders.index'));
+            ->get(route('staff.orders.index', ['workstream' => 'design']));
 
         $response->assertOk();
         $response->assertSee($mine->order_id);
@@ -202,7 +202,7 @@ class StaffOrderVisibilityTest extends TestCase
 
         $response = $this
             ->actingAs($production)
-            ->get(route('staff.orders.index'));
+            ->get(route('staff.orders.index', ['workstream' => 'printing']));
 
         $response->assertOk();
         $response->assertSee($mine->order_id);
@@ -232,7 +232,7 @@ class StaffOrderVisibilityTest extends TestCase
 
         $response = $this
             ->actingAs($operationManagement)
-            ->get(route('staff.orders.index'));
+            ->get(route('staff.orders.index', ['workstream' => 'packing']));
 
         $response->assertOk();
         $response->assertSee($mine->order_id);
@@ -253,13 +253,58 @@ class StaffOrderVisibilityTest extends TestCase
 
         $response = $this
             ->actingAs($designer)
-            ->get(route('staff.orders.index'));
+            ->get(route('staff.orders.index', ['workstream' => 'design']));
 
         $response->assertOk();
         $response->assertSee($order->order_id);
         $this->get(route('staff.orders.show', $order->order_id))
             ->assertOk()
             ->assertSee('Claim Design Task');
+    }
+
+    public function test_all_orders_shows_every_stage_while_department_queues_only_show_their_stage(): void
+    {
+        $designer = $this->staff(User::ROLE_DESIGNER);
+        $production = $this->staff(User::ROLE_PRODUCTION);
+        $operationManagement = $this->staff(User::ROLE_OM);
+
+        $designOrder = $this->confirmedOrder(1, 'LELAKI', 'All Orders Design Stage');
+        $this->initializeDesignJobs($designOrder);
+
+        $productionOrder = $this->paidOrder('All Orders Production Stage');
+        $packingOrder = $this->printedOrder('All Orders Packing Stage');
+        app(InitializePackingJobForOrderService::class)->initialize($packingOrder);
+
+        foreach ([$designer, $production, $operationManagement] as $staffMember) {
+            $response = $this->actingAs($staffMember, 'staff')
+                ->get(route('staff.orders.index'));
+
+            $response->assertOk()
+                ->assertSee($designOrder->order_id)
+                ->assertSee($productionOrder->order_id)
+                ->assertSee($packingOrder->order_id);
+        }
+
+        $this->actingAs($designer, 'staff')
+            ->get(route('staff.orders.index', ['workstream' => 'design']))
+            ->assertOk()
+            ->assertSee($designOrder->order_id)
+            ->assertDontSee($productionOrder->order_id)
+            ->assertDontSee($packingOrder->order_id);
+
+        $this->actingAs($production, 'staff')
+            ->get(route('staff.orders.index', ['workstream' => 'printing']))
+            ->assertOk()
+            ->assertSee($productionOrder->order_id)
+            ->assertDontSee($designOrder->order_id)
+            ->assertDontSee($packingOrder->order_id);
+
+        $this->actingAs($operationManagement, 'staff')
+            ->get(route('staff.orders.index', ['workstream' => 'packing']))
+            ->assertOk()
+            ->assertSee($packingOrder->order_id)
+            ->assertDontSee($designOrder->order_id)
+            ->assertDontSee($productionOrder->order_id);
     }
 
     public function test_two_package_order_appears_only_once_for_assigned_designer(): void

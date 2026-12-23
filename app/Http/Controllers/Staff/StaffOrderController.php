@@ -44,7 +44,7 @@ class StaffOrderController extends Controller
 
         $workstream = $this->allowedWorkstream($user, $request->string('workstream')->toString());
 
-        $query = $this->visibleOrdersFor($user);
+        $query = $this->allOrdersFor($user);
         if ($user->isProductionLeader()) {
             $query->with('invoice');
         }
@@ -84,10 +84,6 @@ class StaffOrderController extends Controller
 
         $statusOptions = Order::query()->whereNotNull('status');
         $statusOptions->where('status', '!=', 'DESIGN_READY');
-
-        if (! $user->canMonitorAllDepartments() && ! $user->isProductionLeader()) {
-            $statusOptions->where('status', '!=', 'DETAILS_INCOMPLETE');
-        }
 
         return view('staff.orders.index', [
             'orders' => $orders,
@@ -386,7 +382,7 @@ class StaffOrderController extends Controller
         /** @var User $user */
         $user = $request->user();
 
-        $order = $this->visibleOrdersFor($user)
+        $order = $this->allOrdersFor($user)
             ->where('order_id', $orderId)
             ->with([
                 'packageSides.design',
@@ -588,6 +584,15 @@ class StaffOrderController extends Controller
 
             default => $query->whereRaw('1 = 0'),
         };
+    }
+
+    private function allOrdersFor(User $user): Builder
+    {
+        if ($user->role === User::ROLE_DIGITAL_DESIGNER) {
+            return $this->visibleOrdersFor($user);
+        }
+
+        return Order::query();
     }
 
     private function allowedWorkstream(User $user, string $requested): ?string
