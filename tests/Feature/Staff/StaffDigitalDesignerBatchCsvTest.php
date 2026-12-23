@@ -123,7 +123,7 @@ class StaffDigitalDesignerBatchCsvTest extends TestCase
 
         $this->actingAs($digitalDesigner, 'staff')
             ->get(route('admin.digital-designer.orders.index'))
-            ->assertRedirect(route('admin.login'));
+            ->assertRedirect(route('staff.dashboard'));
     }
 
     public function test_other_staff_roles_cannot_download_digital_designer_page_csv(): void

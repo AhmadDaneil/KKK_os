@@ -7,10 +7,13 @@ use App\Models\MergeJob;
 use App\Models\Order;
 use App\Models\PrintJob;
 use App\Models\User;
-use App\Services\DigitalDesigner\AssignDigitalDesignerForOrderService;
 use App\Services\Orders\CreateOrderService;
+use App\Services\Packing\InitializePackingJobForOrderService;
+use App\Services\Printing\InitializePrintJobsForOrderService;
 use App\Services\Workflow\ResolveAutomaticAssigneeService;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Route;
+use Illuminate\Testing\TestResponse;
 use Tests\TestCase;
 
 class StaffBulkOrderCompletionTest extends TestCase
@@ -20,7 +23,7 @@ class StaffBulkOrderCompletionTest extends TestCase
     public function test_designer_completes_selected_orders_and_hands_them_to_production(): void
     {
         $designer = $this->staff(User::ROLE_DESIGNER);
-        $production = $this->staff(User::ROLE_PRODUCTION);
+        $this->staff(User::ROLE_PRODUCTION);
         $first = $this->orderWithJob($designer, 'DESIGN_IN_PROGRESS');
         $second = $this->orderWithJob($designer, 'DESIGN_IN_PROGRESS');
 
@@ -39,15 +42,14 @@ class StaffBulkOrderCompletionTest extends TestCase
         foreach ([$first, $second] as $order) {
             $this->assertSame('READY_FOR_PRINT', $order->fresh()->status);
             $this->assertSame('DESIGN_APPROVED', $order->designJobs()->sole()->status);
-            $this->assertSame($production->id, $order->fresh()->printing_assigned_user_id);
-            $this->assertSame($production->id, $order->printJobs()->sole()->assigned_user_id);
+            $this->assertNull($order->fresh()->printing_assigned_user_id);
+            $this->assertNull($order->printJobs()->sole()->assigned_user_id);
         }
     }
 
-    public function test_production_completes_selected_orders_and_auto_assigns_packing(): void
+    public function test_production_completes_selected_orders_and_opens_packing_queue(): void
     {
         $production = $this->staff(User::ROLE_PRODUCTION);
-        $firstOm = $this->staff(User::ROLE_OM);
         $this->staff(User::ROLE_OM);
         $first = $this->orderWithJob($production, 'PRINTING');
         $second = $this->orderWithJob($production, 'PRINTING');
@@ -67,8 +69,8 @@ class StaffBulkOrderCompletionTest extends TestCase
         foreach ([$first, $second] as $order) {
             $this->assertSame('PRINTED', $order->fresh()->status);
             $this->assertSame('PRINTED', $order->printJobs()->sole()->status);
-            $this->assertSame($firstOm->id, $order->fresh()->packing_assigned_user_id);
-            $this->assertSame($firstOm->id, $order->packingJob()->sole()->assigned_user_id);
+            $this->assertNull($order->fresh()->packing_assigned_user_id);
+            $this->assertNull($order->packingJob()->sole()->assigned_user_id);
         }
     }
 
@@ -217,10 +219,11 @@ class StaffBulkOrderCompletionTest extends TestCase
         $this->assertSame('PRINTED', $order->fresh()->status);
         $this->assertSame(0, $alreadyPrinted->events()->where('event_type', 'PRINTING_COMPLETED')->count());
         $this->assertSame(1, $order->printJobs()->orderByDesc('id')->firstOrFail()->events()->where('event_type', 'PRINTING_COMPLETED')->count());
-        $this->assertNotNull($order->fresh()->packing_assigned_user_id);
+        $this->assertNull($order->fresh()->packing_assigned_user_id);
+        $this->assertNull($order->packingJob()->sole()->assigned_user_id);
     }
 
-    public function test_digital_designer_can_complete_only_their_automatically_assigned_paid_orders(): void
+    public function test_digital_designer_can_claim_and_complete_only_their_paid_orders(): void
     {
         $digitalDesigner = $this->staff(User::ROLE_DIGITAL_DESIGNER);
         $other = $this->staff(User::ROLE_DIGITAL_DESIGNER);
@@ -234,8 +237,14 @@ class StaffBulkOrderCompletionTest extends TestCase
             ->assertOk()
             ->assertSee($first->order_id)
             ->assertSee($second->order_id)
-            ->assertDontSee($otherOrder->order_id)
-            ->assertSee('Select');
+            ->assertSee($otherOrder->order_id)
+            ->assertSee('Claim Task');
+
+        foreach ([$first, $second] as $order) {
+            $this->actingAs($digitalDesigner, 'staff')
+                ->post(route('staff.digital-designer.orders.claim', $order))
+                ->assertRedirect();
+        }
 
         $this->assertSame($digitalDesigner->id, $first->fresh()->digital_designer_assigned_user_id);
         $this->postJson(route('staff.digital-designer.orders.bulk-complete'), [
@@ -252,19 +261,133 @@ class StaffBulkOrderCompletionTest extends TestCase
         ])->assertNotFound();
     }
 
-    public function test_digital_assignment_is_idempotent_and_physical_design_goes_to_physical_designer(): void
+    public function test_digital_claim_is_idempotent_and_does_not_auto_assign_physical_design(): void
     {
         $digitalDesigner = $this->staff(User::ROLE_DIGITAL_DESIGNER);
         $physicalDesigner = $this->staff(User::ROLE_DESIGNER);
         $order = $this->paidOrder();
 
-        $service = app(AssignDigitalDesignerForOrderService::class);
-        $service->assign($order);
-        $service->assign($order);
+        $this->actingAs($digitalDesigner, 'staff')
+            ->post(route('staff.digital-designer.orders.claim', $order))
+            ->assertRedirect();
+        $this->actingAs($digitalDesigner, 'staff')
+            ->post(route('staff.digital-designer.orders.claim', $order))
+            ->assertRedirect();
 
         $this->assertSame($digitalDesigner->id, $order->fresh()->digital_designer_assigned_user_id);
-        $this->assertSame(1, $order->statusEvents()->where('event_type', 'DIGITAL_DESIGNER_AUTO_ASSIGNED')->count());
+        $this->assertSame(1, $order->statusEvents()->where('event_type', 'DIGITAL_DESIGNER_CLAIMED')->count());
         $this->assertSame($physicalDesigner->id, app(ResolveAutomaticAssigneeService::class)->designLead()->id);
+    }
+
+    public function test_open_design_work_is_visible_and_claimed_by_only_one_designer(): void
+    {
+        $designer = $this->staff(User::ROLE_DESIGNER);
+        $otherDesigner = $this->staff(User::ROLE_DESIGNER);
+        $order = $this->orderWithJob($designer, 'DESIGN_IN_PROGRESS');
+        $order->designJobs()->update([
+            'assigned_user_id' => null,
+            'assigned_at' => null,
+            'status' => 'READY_FOR_DESIGN',
+        ]);
+        $order->update(['status' => 'READY_FOR_DESIGN']);
+
+        $this->actingAs($designer, 'staff')
+            ->get(route('staff.orders.index', ['workstream' => 'design']))
+            ->assertOk()
+            ->assertSee($order->order_id);
+
+        $this->postAs($designer, route('staff.design-jobs.claim', $order->designJobs()->sole()))
+            ->assertRedirect();
+
+        $this->assertSame($designer->id, $order->designJobs()->sole()->fresh()->assigned_user_id);
+        $this->assertSame(1, $order->designJobs()->sole()->events()->where('event_type', 'DESIGNER_CLAIMED')->count());
+
+        $this->postAs($otherDesigner, route('staff.design-jobs.claim', $order->designJobs()->sole()))
+            ->assertSessionHasErrors('claim');
+
+        $this->assertSame($designer->id, $order->designJobs()->sole()->fresh()->assigned_user_id);
+    }
+
+    public function test_paid_production_and_ready_packing_work_can_be_claimed_by_the_department(): void
+    {
+        $production = $this->staff(User::ROLE_PRODUCTION);
+        $otherProduction = $this->staff(User::ROLE_PRODUCTION);
+        $order = $this->orderWithJob($production, 'PRINTING');
+        $printJob = $order->printJobs()->sole();
+        $printJob->update(['assigned_user_id' => null, 'assigned_at' => null, 'status' => 'READY_FOR_PRINT']);
+        $order->update(['status' => 'READY_FOR_PRINT']);
+
+        $this->actingAs($production, 'staff')
+            ->get(route('staff.orders.index', ['workstream' => 'printing']))
+            ->assertOk()
+            ->assertSee($order->order_id);
+
+        $this->postAs($production, route('staff.print-jobs.claim', $printJob))->assertRedirect();
+        $this->assertSame($production->id, $printJob->fresh()->assigned_user_id);
+
+        $this->postAs($otherProduction, route('staff.print-jobs.claim', $printJob))
+            ->assertSessionHasErrors('claim');
+        $this->assertSame($production->id, $printJob->fresh()->assigned_user_id);
+
+        $printJob->update(['status' => 'PRINTED']);
+        $order->update(['status' => 'PRINTED']);
+        $packingJob = app(InitializePackingJobForOrderService::class)->initialize($order->fresh());
+        $operationManager = $this->staff(User::ROLE_OM);
+
+        $this->actingAs($operationManager, 'staff')
+            ->get(route('staff.orders.index', ['workstream' => 'packing']))
+            ->assertOk()
+            ->assertSee($order->order_id);
+
+        $this->postAs($operationManager, route('staff.packing-jobs.claim', $packingJob))->assertRedirect();
+        $this->assertSame($operationManager->id, $packingJob->fresh()->assigned_user_id);
+        $this->assertSame($operationManager->id, $order->fresh()->packing_assigned_user_id);
+    }
+
+    public function test_manual_assignment_routes_are_removed(): void
+    {
+        foreach ([
+            'admin.design-jobs.assign',
+            'admin.orders.assign-printing',
+            'admin.orders.assign-packing-fulfilment',
+            'staff.design-jobs.assign',
+            'staff.print-jobs.assign',
+            'staff.packing-jobs.assign',
+            'staff.orders.assign-printing',
+            'staff.orders.assign-packing-fulfilment',
+        ] as $routeName) {
+            $this->assertNull(Route::getRoutes()->getByName($routeName));
+        }
+    }
+
+    public function test_existing_order_level_assignments_are_preserved_when_jobs_are_initialized(): void
+    {
+        $production = $this->staff(User::ROLE_PRODUCTION);
+        $operationManager = $this->staff(User::ROLE_OM);
+        $order = $this->orderWithJob($production, 'PRINTING');
+        $printJob = $order->printJobs()->sole();
+
+        $order->update(['status' => 'PAID', 'printing_assigned_user_id' => $production->id]);
+        $printJob->update(['status' => 'WAITING_FOR_PAYMENT', 'assigned_user_id' => null, 'assigned_at' => null]);
+        app(InitializePrintJobsForOrderService::class)->initialize($order->fresh());
+
+        $this->assertSame($production->id, $printJob->fresh()->assigned_user_id);
+        $this->assertSame('READY_FOR_PRINT', $printJob->fresh()->status);
+
+        $printJob->update(['status' => 'PRINTED']);
+        $order->update([
+            'status' => 'PRINTED',
+            'packing_assigned_user_id' => $operationManager->id,
+        ]);
+        $packingJob = app(InitializePackingJobForOrderService::class)->initialize($order->fresh());
+
+        $this->assertSame($operationManager->id, $packingJob->assigned_user_id);
+        $this->assertSame($operationManager->id, $order->fresh()->packing_assigned_user_id);
+    }
+
+    private function postAs(User $user, string $uri): TestResponse
+    {
+        return $this->actingAs($user, 'staff')->post($uri);
     }
 
     private function staff(string $role): User

@@ -89,14 +89,20 @@
                                     <h2>{{ $order->displayCustomerReference() ?: $order->order_id }}</h2>
                                     <p>{{ $order->customer_name ?: 'Customer name unavailable' }}</p>
                                     <p>{{ $order->package_count }} {{ $order->package_count === 1 ? 'package' : 'packages' }} · Deposit {{ $order->booking_payment_status === 'PAID' ? 'Paid' : 'Pending' }}</p>
+                                    <p>{{ $order->digitalDesignerAssignedUser ? 'Claimed by '.$order->digitalDesignerAssignedUser->name : 'Open queue · ready to claim' }}</p>
                                     <p>Order date: {{ $order->created_at?->timezone(config('app.display_timezone'))->format('d/m/Y, g:i A') ?: '-' }}</p>
                                 </div>
                                 <div class="digital-designer-order-actions">
-                                    @if (! $isAdminPortal)
+                                    @if (! $isAdminPortal && $order->digital_designer_assigned_user_id === auth()->id())
                                         <label class="staff-bulk-select">
                                             <input type="checkbox" name="order_ids[]" value="{{ $order->id }}" form="digital-bulk-complete-form" data-bulk-choice data-order-reference="{{ $order->displayCustomerReference() ?: $order->order_id }}">
                                             <span>Select</span>
                                         </label>
+                                    @elseif (! $isAdminPortal && ($order->digital_designer_assigned_user_id === null || ! $order->digitalDesignerAssignedUser?->is_active))
+                                        <form method="POST" action="{{ route('staff.digital-designer.orders.claim', $order) }}">
+                                            @csrf
+                                            <button type="submit" class="staff-button staff-button-primary">Claim Task</button>
+                                        </form>
                                     @endif
                                     <a href="{{ route($orderShowRoute, $order->order_id) }}" class="staff-button">View Order</a>
                                     <a href="{{ route($orderCsvRoute, $order) }}" class="staff-button staff-button-primary">Download Digital Designer CSV</a>

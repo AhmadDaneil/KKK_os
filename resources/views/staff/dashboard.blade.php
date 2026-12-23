@@ -52,10 +52,10 @@
                         </div>
                         <div class="staff-attention-grid">
                             @foreach ([
-                                ['key' => 'pending_orders', 'label' => 'Pending Orders', 'description' => 'Orders awaiting designer assignment', 'icon' => 'PO', 'params' => ['attention' => 'pending_orders'], 'pulse' => $attentionPulse['pending_orders']],
-                                ['key' => 'design_queue', 'label' => 'Design Tasks', 'description' => 'Automatically assigned to the lead designer', 'icon' => 'RB', 'params' => ['workstream' => 'design'], 'pulse' => $attentionPulse['design_queue']],
-                                ['key' => 'printing_queue', 'label' => 'Production Tasks', 'description' => 'Automatically assigned to the lead production staff', 'icon' => 'CT', 'params' => ['workstream' => 'printing'], 'pulse' => $attentionPulse['printing_queue']],
-                                ['key' => 'unassigned_packing', 'label' => 'Unassigned Packing', 'description' => 'Assign Operations Management to packing and fulfilment', 'icon' => 'PK', 'params' => ['workstream' => 'packing', 'attention' => 'unassigned_packing'], 'pulse' => false],
+                                ['key' => 'pending_orders', 'label' => 'Pending Orders', 'description' => 'Confirmed customer orders waiting in the design queue', 'icon' => 'PO', 'params' => ['attention' => 'pending_orders'], 'pulse' => $attentionPulse['pending_orders']],
+                                ['key' => 'design_queue', 'label' => 'Design Tasks', 'description' => 'Open, claimed or in-progress design work', 'icon' => 'RB', 'params' => ['workstream' => 'design'], 'pulse' => $attentionPulse['design_queue']],
+                                ['key' => 'printing_queue', 'label' => 'Production Tasks', 'description' => 'Paid jobs ready for or undergoing production', 'icon' => 'CT', 'params' => ['workstream' => 'printing'], 'pulse' => $attentionPulse['printing_queue']],
+                                ['key' => 'unassigned_packing', 'label' => 'Packing Queue', 'description' => 'Printed orders ready for or undergoing packing', 'icon' => 'PK', 'params' => ['workstream' => 'packing', 'attention' => 'unassigned_packing'], 'pulse' => false],
                             ] as $item)
                                 <a href="{{ route('staff.orders.index', $item['params']) }}" @class(['staff-attention-card', 'has-alert' => $attention[$item['key']] > 0, 'is-clear' => $attention[$item['key']] === 0, 'is-pulsing' => $item['pulse']])>
                                     <span class="staff-attention-icon">{{ $item['icon'] }}</span><span><strong>{{ $item['label'] }}</strong><small>{{ $item['description'] }}</small></span><b>{{ $attention[$item['key']] }}</b>
@@ -84,10 +84,9 @@
                     <section class="staff-attention-panel staff-production-attention" aria-labelledby="production-attention-title">
                         <div class="staff-attention-heading">
                             <div><p class="staff-kicker">Production Actions</p><h2 id="production-attention-title">Needs Attention</h2></div>
-                            <span class="staff-attention-total @if ($productionTotal > 0) has-alert @endif @if ($productionAttention['awaiting_payment'] > 0 || $productionAttention['ready'] > 0) is-pulsing @endif">{{ $productionTotal > 0 ? $productionTotal.' tasks' : 'No action required' }}</span>
+                            <span class="staff-attention-total @if ($productionTotal > 0) has-alert @endif @if ($productionAttention['ready'] > 0) is-pulsing @endif">{{ $productionTotal > 0 ? $productionTotal.' tasks' : 'No action required' }}</span>
                         </div>
                         <div class="staff-attention-grid">
-                            <a href="{{ route('staff.orders.index', ['workstream' => 'printing']) }}" @class(['staff-attention-card', 'has-alert' => $productionAttention['awaiting_payment'] > 0, 'is-clear' => $productionAttention['awaiting_payment'] === 0, 'is-pulsing' => $productionAttention['awaiting_payment'] > 0])><span class="staff-attention-icon">NEW</span><span><strong>Design Complete</strong><small>Waiting for full payment before production</small></span><b>{{ $productionAttention['awaiting_payment'] }}</b></a>
                             <a href="{{ route('staff.orders.index', ['workstream' => 'printing', 'status' => 'READY_FOR_PRINT']) }}" @class(['staff-attention-card', 'has-alert' => $productionAttention['ready'] > 0, 'is-clear' => $productionAttention['ready'] === 0, 'is-pulsing' => $productionAttention['ready'] > 0])><span class="staff-attention-icon">CT</span><span><strong>Printing Not Started</strong><small>Printing work ready to begin</small></span><b>{{ $productionAttention['ready'] }}</b></a>
                             <a href="{{ route('staff.orders.index', ['workstream' => 'printing', 'status' => 'PRINTING']) }}" @class(['staff-attention-card', 'has-alert' => $productionAttention['printing'] > 0, 'is-clear' => $productionAttention['printing'] === 0, 'is-pulsing' => $productionAttention['printing'] > 0])><span class="staff-attention-icon">CT</span><span><strong>Printing in Progress</strong><small>Upload progress and mark printing complete</small></span><b>{{ $productionAttention['printing'] }}</b></a>
                         </div>

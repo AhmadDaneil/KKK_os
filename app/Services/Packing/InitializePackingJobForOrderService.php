@@ -4,15 +4,11 @@ namespace App\Services\Packing;
 
 use App\Models\Order;
 use App\Models\PackingJob;
-use App\Models\User;
-use App\Services\Workflow\ResolveAutomaticAssigneeService;
 use Illuminate\Support\Facades\DB;
 use RuntimeException;
 
 class InitializePackingJobForOrderService
 {
-    public function __construct(private ResolveAutomaticAssigneeService $assignees) {}
-
     public function initialize(Order $order): PackingJob
     {
         return DB::transaction(function () use ($order) {
@@ -35,27 +31,6 @@ class InitializePackingJobForOrderService
                 throw new RuntimeException(
                     "All print jobs for order {$order->order_id} must be PRINTED before packing."
                 );
-            }
-
-            $operationManager = null;
-
-            if ($order->packing_assigned_user_id === null) {
-                $operationManager = $this->assignees->firstActiveStaff(User::ROLE_OM);
-
-                if ($operationManager) {
-                    $order->update(['packing_assigned_user_id' => $operationManager->id]);
-                    $order->statusEvents()->create([
-                        'event_type' => 'PACKING_FULFILMENT_STAFF_AUTO_ASSIGNED',
-                        'from_status' => $order->status,
-                        'to_status' => $order->status,
-                        'occurred_at' => now(),
-                        'metadata' => [
-                            'assigned_user_id' => $operationManager->id,
-                            'assignment_mode' => 'AUTOMATIC_PACKING_HANDOFF',
-                        ],
-                    ]);
-                    $order->refresh();
-                }
             }
 
             $packingJob = PackingJob::firstOrCreate(
@@ -85,18 +60,19 @@ class InitializePackingJobForOrderService
                         'item_count' => $order->printJobs->count(),
                     ],
                 ]);
-            } elseif ($operationManager && $packingJob->assigned_user_id === null) {
+            } elseif ($order->packing_assigned_user_id !== null && $packingJob->assigned_user_id === null) {
                 $packingJob->update([
-                    'assigned_user_id' => $operationManager->id,
+                    'assigned_user_id' => $order->packing_assigned_user_id,
                     'assigned_at' => now(),
                 ]);
                 $packingJob->events()->create([
-                    'event_type' => 'PACKING_JOB_AUTO_ASSIGNED',
+                    'event_type' => 'PACKING_JOB_LEGACY_ASSIGNMENT_RESTORED',
+                    'actor_user_id' => null,
                     'to_status' => $packingJob->status,
                     'occurred_at' => now(),
                     'metadata' => [
-                        'assigned_user_id' => $operationManager->id,
-                        'assignment_mode' => 'AUTOMATIC_PACKING_HANDOFF',
+                        'assigned_user_id' => $order->packing_assigned_user_id,
+                        'assignment_mode' => 'LEGACY_ORDER_ASSIGNMENT',
                     ],
                 ]);
             }

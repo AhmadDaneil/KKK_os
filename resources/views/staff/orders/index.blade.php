@@ -26,14 +26,14 @@
     $attentionLabels = [
         'pending_payment' => 'Pending Payments',
         'pending_orders' => 'Pending Orders',
-        'unassigned_design' => 'Unassigned Design Work',
-        'unassigned_printing' => 'Unassigned Production Work',
-        'unassigned_packing' => 'Unassigned Packing Work',
+        'unassigned_design' => 'Design Queue',
+        'unassigned_printing' => 'Production Queue',
+        'unassigned_packing' => 'Packing Queue',
         'packing_fulfilment' => 'Packing & Fulfilment Needs Attention',
     ];
     $attentionDescriptions = [
         'pending_payment' => 'Deposits and balance payments awaiting confirmation.',
-        'pending_orders' => 'Review orders that are waiting for designer assignment.',
+        'pending_orders' => 'Review confirmed customer orders waiting in the design queue.',
         'packing_fulfilment' => 'Review orders requiring packing, courier handover or pickup preparation.',
     ];
     $attention = request('attention');
@@ -74,7 +74,7 @@
     $nextActions = [
         'DETAILS_INCOMPLETE' => 'Collect missing customer details',
         'BOOKED', 'DEPOSIT_PAID' => 'Review customer order details',
-        'DETAILS_CONFIRMED', 'READY_FOR_DESIGN' => 'Start or assign design work',
+        'DETAILS_CONFIRMED', 'READY_FOR_DESIGN' => 'Claim or start design work',
         'DESIGN_IN_PROGRESS' => 'Continue design work',
         'DESIGN_READY' => 'Complete internal review of the design',
         'CORRECTION_REQUESTED' => 'Complete design corrections',
@@ -160,9 +160,9 @@
                         @if (auth()->user()->canMonitorAllDepartments())
                             {{ $attentionDescriptions[$attention] ?? $workstreamDescriptions[$workstream] ?? 'Monitor all orders and operational work in KKK OS.' }}
                         @elseif (auth()->user()->isProductionLeader())
-                            {{ $workstream === 'printing' ? 'View production work assigned to you.' : 'View all orders in read-only mode and access their available invoices.' }}
+                            {{ $workstream === 'printing' ? 'View paid production work in your department queue.' : 'View all orders in read-only mode and access their available invoices.' }}
                         @else
-                            View orders with work assigned to you.
+                            View active work in your department queue.
                         @endif
                     </p>
                 </div>
@@ -218,7 +218,7 @@
                         <span>Select all available</span>
                     </label>
                     <span data-bulk-count>0 orders selected</span>
-                    <span class="staff-bulk-help">Select assigned orders with work ready to start or finish.</span>
+                    <span class="staff-bulk-help">Select orders you have claimed with work ready to start or finish.</span>
                     <button class="staff-button staff-button-primary" type="submit" formaction="{{ route('staff.orders.bulk-start') }}" data-bulk-action="start" disabled>{{ auth()->user()->role === \App\Models\User::ROLE_DESIGNER ? 'Start Design' : 'Start Printing' }}</button>
                     <button class="staff-button staff-button-primary" type="submit" data-bulk-action="complete" disabled>Mark as done</button>
                     <span class="staff-bulk-message" data-bulk-message role="status" aria-live="polite"></span>
@@ -371,7 +371,7 @@
                         @elseif (auth()->user()->canMonitorAllDepartments() || auth()->user()->isProductionLeader())
                             No orders available.
                         @else
-                            No orders assigned to you.
+                            No active work is available in your department queue.
                         @endif
                     </div>
                 @endforelse

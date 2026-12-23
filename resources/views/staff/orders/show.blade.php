@@ -65,7 +65,7 @@
     };
     $nextActions = [
         'DETAILS_INCOMPLETE' => 'Collect missing customer details',
-        'READY_FOR_DESIGN' => 'Start or assign design work', 'DESIGN_IN_PROGRESS' => 'Continue design work',
+        'READY_FOR_DESIGN' => 'Claim or start design work', 'DESIGN_IN_PROGRESS' => 'Continue design work',
         'DESIGN_READY' => 'Complete internal review of the design', 'CORRECTION_REQUESTED' => 'Complete design corrections',
         'DESIGN_APPROVED' => 'Await balance payment', 'BALANCE_PENDING' => 'Await balance payment',
         'READY_FOR_PRINT' => 'Start production', 'PRINTING' => 'Update or complete production',
@@ -238,8 +238,9 @@
                     : null;
                 $topConfirmedPackingChecklist = $topPackingStart?->metadata['package_checklist'] ?? [];
             @endphp
-            @if (auth()->user()->isOperationManagement()
+            @if (auth()->user()->role === \App\Models\User::ROLE_OM
                 && $order->packingJob
+                && $order->packingJob->assigned_user_id === auth()->id()
                 && ($order->packingJob->status === 'READY_FOR_PACKING'
                     || ($order->packingJob->status === 'PACKING' && $topConfirmedPackingChecklist === [])))
                 <section class="staff-card staff-om-packing-checklist" aria-labelledby="om-packing-checklist-heading">
@@ -801,17 +802,10 @@
                                     </div>
                                 </dl>
 
-                                @if (auth()->user()->isAdmin() && \App\Services\Design\AssignDesignJobService::canAssign($job, $order) && ! request()->attributes->get('staff_overview_mode', false))
-                                    <form method="POST" action="{{ route($operationRoutePrefix.'design-jobs.assign', $job) }}" class="staff-form">
+                                @if (! $isAdminPortal && auth()->user()->role === \App\Models\User::ROLE_DESIGNER && ($job->assigned_user_id === null || ! $job->assignedUser?->is_active) && in_array($job->status, ['READY_FOR_DESIGN', 'DESIGN_IN_PROGRESS', 'CORRECTION_REQUESTED'], true))
+                                    <form method="POST" action="{{ route('staff.design-jobs.claim', $job) }}" class="staff-form">
                                         @csrf
-                                        <label for="design-assignee-{{ $job->id }}">Assign design to</label>
-                                        <select id="design-assignee-{{ $job->id }}" name="assigned_user_id" required>
-                                            @foreach ($designStaff as $designer)
-                                                <option value="{{ $designer->id }}" @selected((int) $job->assigned_user_id === (int) $designer->id)>{{ $designer->name }}{{ $designer->is_design_lead ? ' — Leader Designer' : ' — Designer' }}</option>
-                                            @endforeach
-                                        </select>
-                                        <button class="staff-button" type="submit" @disabled($designStaff->isEmpty())>Assign Design</button>
-                                        @if ($designStaff->isEmpty())<p class="staff-muted-text">No active designers are available. Contact Admin to activate a designer account.</p>@endif
+                                        <button class="staff-button staff-button-primary" type="submit">Claim Design Task</button>
                                     </form>
                                 @endif
                                 @php
@@ -1122,65 +1116,6 @@
             </section>
             @endif
 
-            @if (($canAssignProduction ?? false) && ! $order->isAssignmentLocked() && auth()->user()->isAdmin() && ! request()->attributes->get('staff_overview_mode', false))
-                @php
-                    $canAssignPrintingStage = \App\Services\Orders\AssignOrderProductionStaffService::canAssignPrinting($order);
-                    $canAssignPackingStage = auth()->user()->isAdmin() && \App\Services\Orders\AssignOrderProductionStaffService::canAssignPackingAndFulfilment($order);
-                @endphp
-                @if ($canAssignPrintingStage || $canAssignPackingStage)
-                <section class="staff-section">
-                    @if ($canAssignPrintingStage)
-                    <h2 class="staff-section-title">Production Assignment</h2>
-
-                    <div class="staff-work-grid">
-                        <form method="POST" action="{{ route($operationRoutePrefix.'orders.assign-printing', $order) }}" class="staff-card staff-assignment-form js-staff-confirmation-form {{ auth()->user()->isProductionLeader() ? '' : 'js-async-assignment' }}" data-confirm-assignment="Production Staff" data-confirm-mode="{{ $order->printing_assigned_user_id ? 'reassign' : 'assign' }}">
-                            @csrf
-                            <div class="staff-card-heading">
-                                <h3>Production Staff</h3>
-                                <span class="staff-status">{{ $order->printingAssignedUser ? 'ASSIGNED' : 'UNASSIGNED' }}</span>
-                            </div>
-                            <label for="order-printing-assignee">{{ $order->printing_assigned_user_id ? 'Reassign Production Staff' : 'Assign Production Staff' }}</label>
-                            <div class="staff-assignment-controls">
-                                <select id="order-printing-assignee" name="assigned_user_id" required>
-                                    <option value="">Select Production Staff</option>
-                                    @foreach ($productionStaff as $staff)
-                                        <option value="{{ $staff->id }}" @selected($order->printing_assigned_user_id === $staff->id)>{{ $staff->name }}</option>
-                                    @endforeach
-                                </select>
-                                <button type="submit" class="staff-button staff-button-small" @disabled($productionStaff->isEmpty())>{{ $order->printing_assigned_user_id ? 'Reassign' : 'Assign' }}</button>
-                            </div>
-                        </form>
-                    </div>
-
-                    @endif
-
-                    @if ($canAssignPackingStage)
-                    <h2 class="staff-section-title">Assign Operations Management to Packing</h2>
-
-                    <div class="staff-work-grid">
-                        <form method="POST" action="{{ route($operationRoutePrefix.'orders.assign-packing-fulfilment', $order) }}" class="staff-card staff-assignment-form js-staff-confirmation-form js-async-assignment" data-confirm-assignment="OM (Packing & Order Fulfilment)" data-confirm-mode="{{ $order->packing_assigned_user_id ? 'reassign' : 'assign' }}">
-                            @csrf
-                            <div class="staff-card-heading">
-                                <h3>OM: Packing &amp; Order Fulfilment</h3>
-                                <span class="staff-status">{{ $order->packingAssignedUser ? 'ASSIGNED' : 'UNASSIGNED' }}</span>
-                            </div>
-                            <label for="order-packing-assignee">{{ $order->packing_assigned_user_id ? 'Reassign OM' : 'Assign OM' }}</label>
-                            <div class="staff-assignment-controls">
-                                <select id="order-packing-assignee" name="assigned_user_id" required>
-                                    <option value="">Select OM (Packing &amp; Order Fulfilment)</option>
-                                    @foreach ($packingStaff as $staff)
-                                        <option value="{{ $staff->id }}" @selected($order->packing_assigned_user_id === $staff->id)>{{ $staff->name }}</option>
-                                    @endforeach
-                                </select>
-                                <button type="submit" class="staff-button staff-button-small">{{ $order->packing_assigned_user_id ? 'Reassign' : 'Assign' }}</button>
-                            </div>
-                        </form>
-                    </div>
-                    @endif
-                </section>
-                @endif
-            @endif
-
             @if ($order->relationLoaded('printJobs'))
                 <section id="production" class="staff-section">
                     <h2 class="staff-section-title">Production</h2>
@@ -1222,7 +1157,7 @@
 
                                     <div>
                                         <dt>Assigned</dt>
-                                        <dd>{{ $job->assignedUser?->name ?? 'Not assigned yet' }}</dd>
+                                        <dd>{{ $job->assignedUser?->name ?? $order->printingAssignedUser?->name ?? 'Not assigned yet' }}</dd>
                                     </div>
 
                                     <div>
@@ -1240,6 +1175,13 @@
                                         <dd>{{ $job->progress_updated_at?->timezone(config('app.display_timezone'))->format('Y-m-d H:i') ?? '-' }}</dd>
                                     </div>
                                 </dl>
+
+                                @if (auth()->user()->role === \App\Models\User::ROLE_PRODUCTION && ($job->assigned_user_id === null || ! $job->assignedUser?->is_active) && ($order->printing_assigned_user_id === null || $order->printing_assigned_user_id === auth()->id() || ! $order->printingAssignedUser?->is_active) && in_array($job->status, ['READY_FOR_PRINT', 'PRINTING'], true))
+                                    <form method="POST" action="{{ route('staff.print-jobs.claim', $job) }}" class="staff-form">
+                                        @csrf
+                                        <button type="submit" class="staff-button staff-button-primary">Claim Production Task</button>
+                                    </form>
+                                @endif
 
                                 @if (filled($job->progress_files))
                                     <div class="staff-detail-group">
@@ -1280,11 +1222,11 @@
                                     @elseif ($job->status === 'PRINTED')
                                         <p class="staff-work-message">Printing for this package is complete.</p>
                                     @endif
-                                @elseif (auth()->user()->hasStaffRole(\App\Models\User::ROLE_PRODUCTION) && $job->assigned_user_id === null)
+                        @elseif (auth()->user()->hasStaffRole(\App\Models\User::ROLE_PRODUCTION) && $job->assigned_user_id === null)
                                     @if ($job->status === 'WAITING_FOR_PAYMENT')
-                                        <p class="staff-work-message">Design is complete. This order is awaiting full payment and production assignment.</p>
+                                        <p class="staff-work-message">Design is complete. Production work will open after full payment is confirmed.</p>
                                     @else
-                                        <p class="staff-work-message">New production work is ready. Awaiting assignment by an admin before printing can begin.</p>
+                                        <p class="staff-work-message">New production work is ready. Claim this task to begin printing.</p>
                                     @endif
                                 @endif
                             </article>
@@ -1324,7 +1266,7 @@
                         <dl class="staff-detail-list">
                             <div>
                                 <dt>Assigned</dt>
-                                <dd>{{ $order->packingJob->assignedUser?->name ?? 'Not assigned yet' }}</dd>
+                                <dd>{{ $order->packingJob->assignedUser?->name ?? $order->packingAssignedUser?->name ?? 'Not assigned yet' }}</dd>
                             </div>
 
                             <div>
@@ -1337,6 +1279,12 @@
                                 <dd>{{ $order->packingJob->packed_at?->timezone(config('app.display_timezone'))->format('Y-m-d H:i') ?? '-' }}</dd>
                             </div>
                         </dl>
+                        @if (auth()->user()->role === \App\Models\User::ROLE_OM && ($order->packingJob->assigned_user_id === null || ! $order->packingJob->assignedUser?->is_active) && ($order->packing_assigned_user_id === null || $order->packing_assigned_user_id === auth()->id() || ! $order->packingAssignedUser?->is_active) && in_array($order->packingJob->status, ['READY_FOR_PACKING', 'PACKING'], true))
+                            <form method="POST" action="{{ route('staff.packing-jobs.claim', $order->packingJob) }}" class="staff-form">
+                                @csrf
+                                <button type="submit" class="staff-button staff-button-primary">Claim Packing Task</button>
+                            </form>
+                        @endif
                         @php
                             $packingStart = $order->packingJob->events->whereIn('event_type', ['PACKING_STARTED', 'PACKING_CHECKLIST_CONFIRMED'])->sortByDesc('id')->first();
                             $confirmedPackingChecklist = $packingStart?->metadata['package_checklist'] ?? [];
@@ -1373,7 +1321,7 @@
                             </div>
                         @endif
 
-                        @if (auth()->user()->isOperationManagement())
+                        @if (auth()->user()->role === \App\Models\User::ROLE_OM && $order->packingJob->assigned_user_id === auth()->id())
                             @if ($order->packingJob->status === 'PACKING')
                                 @if ($confirmedPackingChecklist !== [] || $order->packingJob->items->every(fn ($item) => $item->verified_present))
                                     <form method="POST" enctype="multipart/form-data" action="{{ route($operationRoutePrefix.'packing-jobs.mark-packed', $order->packingJob) }}" class="staff-packing-complete-form js-staff-confirmation-form" data-confirm-title="Upload proof and mark packing complete?" data-confirm-message="{{ $order->fulfilment?->method === 'COURIER' ? 'Check that the packing photo, courier name and tracking number are correct. Packing will be marked complete after dispatch.' : 'Check that the photo shows all items packed. Packing will be marked complete for self pickup.' }}" data-confirm-button="Yes, mark packing complete">
@@ -1476,8 +1424,7 @@
                             @endif
                             @if (
                                 $order->packingJob
-                                && ($order->packingJob->assigned_user_id === auth()->id()
-                                    || ($order->packingJob->assigned_user_id === null && auth()->user()->isOperationManagement()))
+                                && $order->packingJob->assigned_user_id === auth()->id()
                                 && $order->fulfilmentJob->status === 'READY'
                             )
                                 <div class="staff-detail-group">
@@ -1823,15 +1770,6 @@
                     title.textContent = 'Confirm handover to ' + courierName + '?';
                     message.textContent = 'Tracking number ' + trackingNumber + ' will be shown to the customer and the parcel marked as handed over. Check that the proof and tracking details are correct.';
                     confirmButton.textContent = 'Yes, confirm handover';
-                } else if (form.dataset.confirmAssignment) {
-                    const assignee = form.querySelector('[name="assigned_user_id"]');
-                    const assigneeName = assignee.options[assignee.selectedIndex].text.trim();
-                    const isReassignment = form.dataset.confirmMode === 'reassign';
-                    const actionLabel = isReassignment ? 'Change' : 'Assign';
-
-                    title.textContent = actionLabel + ' staff ' + form.dataset.confirmAssignment + '?';
-                    message.textContent = 'This task will be assigned to ' + assigneeName + '. Make sure the selected staff member is correct.';
-                    confirmButton.textContent = 'Ya, ' + actionLabel.toLowerCase() + ' staff';
                 } else {
                     title.textContent = form.dataset.confirmTitle;
                     message.textContent = form.dataset.confirmMessage;
@@ -1848,66 +1786,6 @@
             pendingForm = null;
             dialog.close();
         });
-
-        function showAssignmentNotice(form, message, isError) {
-            let notice = form.querySelector('.staff-assignment-notice');
-
-            if (!notice) {
-                notice = document.createElement('p');
-                notice.className = 'staff-assignment-notice';
-                notice.setAttribute('role', 'status');
-                form.appendChild(notice);
-            }
-
-            notice.textContent = message;
-            notice.classList.toggle('is-error', isError);
-        }
-
-        async function submitAssignment(form) {
-            const submitButton = form.querySelector('[type="submit"]');
-            const originalButtonText = submitButton.textContent;
-
-            submitButton.disabled = true;
-            submitButton.textContent = 'Saving...';
-
-            try {
-                const response = await fetch(form.action, {
-                    method: 'POST',
-                    body: new FormData(form),
-                    credentials: 'same-origin',
-                    headers: {
-                        Accept: 'application/json',
-                        'X-Requested-With': 'XMLHttpRequest',
-                    },
-                });
-                const payload = await response.json().catch(function () { return {}; });
-
-                if (!response.ok) {
-                    const errors = payload.errors ? Object.values(payload.errors).flat().join(' ') : null;
-                    throw new Error(errors || payload.message || 'The assignment could not be saved.');
-                }
-
-                form.dataset.confirmMode = 'reassign';
-                const label = form.querySelector('label');
-                const status = form.querySelector('.staff-status');
-
-                if (label) {
-                        label.textContent = label.textContent.replace(/^Assign\b/i, 'Change assignment');
-                }
-
-                if (status) {
-                    status.textContent = 'ASSIGNED';
-                }
-
-                    submitButton.textContent = 'Change Assignment';
-                showAssignmentNotice(form, payload.message || 'Staff member assigned successfully.', false);
-            } catch (error) {
-                submitButton.textContent = originalButtonText;
-                showAssignmentNotice(form, error.message || 'The assignment could not be saved.', true);
-            } finally {
-                submitButton.disabled = false;
-            }
-        }
 
         function showUploadNotice(form, message, isError) {
             const notice = form.querySelector('.staff-upload-notice');
@@ -2016,16 +1894,6 @@
 
             confirmButton.disabled = true;
             confirmButton.textContent = 'Processing...';
-
-            if (pendingForm.classList.contains('js-async-assignment')) {
-                const form = pendingForm;
-                pendingForm = null;
-                dialog.close();
-                confirmButton.disabled = false;
-                confirmButton.textContent = 'Yes, continue';
-                submitAssignment(form);
-                return;
-            }
 
             if (pendingForm.classList.contains('js-async-artwork-upload')) {
                 const form = pendingForm;

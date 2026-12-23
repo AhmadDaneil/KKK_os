@@ -4,16 +4,12 @@ namespace App\Services\Printing;
 
 use App\Models\Order;
 use App\Models\PrintJob;
-use App\Models\User;
-use App\Services\Workflow\ResolveAutomaticAssigneeService;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
 use RuntimeException;
 
 class InitializePrintJobsForOrderService
 {
-    public function __construct(private ResolveAutomaticAssigneeService $assignees) {}
-
     public function initialize(Order $order): Collection
     {
         return DB::transaction(function () use ($order) {
@@ -22,13 +18,13 @@ class InitializePrintJobsForOrderService
                 'designJobs.artworkVersions',
             ]);
 
-            if (! in_array($order->status, ['DESIGN_APPROVED', 'BALANCE_PENDING', 'PAID'], true)) {
+            if (! in_array($order->status, ['DESIGN_APPROVED', 'BALANCE_PENDING', 'PAID', 'READY_FOR_PRINT', 'PRINTING'], true)) {
                 throw new RuntimeException(
                     "Order {$order->order_id} must have approved artwork before print jobs can be initialized."
                 );
             }
 
-            $initialStatus = $order->status === 'PAID'
+            $initialStatus = in_array($order->status, ['PAID', 'READY_FOR_PRINT', 'PRINTING'], true)
                 ? 'READY_FOR_PRINT'
                 : 'WAITING_FOR_PAYMENT';
 
@@ -36,27 +32,6 @@ class InitializePrintJobsForOrderService
                 throw new RuntimeException(
                     "Order {$order->order_id} does not have the expected number of design jobs."
                 );
-            }
-
-            $productionStaff = null;
-
-            if ($order->printing_assigned_user_id === null) {
-                $productionStaff = $this->assignees->firstActiveStaff(User::ROLE_PRODUCTION);
-
-                if ($productionStaff) {
-                    $order->update(['printing_assigned_user_id' => $productionStaff->id]);
-                    $order->statusEvents()->create([
-                        'event_type' => 'PRINTING_STAFF_AUTO_ASSIGNED',
-                        'from_status' => $order->status,
-                        'to_status' => $order->status,
-                        'occurred_at' => now(),
-                        'metadata' => [
-                            'assigned_user_id' => $productionStaff->id,
-                            'assignment_mode' => 'AUTOMATIC_PRODUCTION_HANDOFF',
-                        ],
-                    ]);
-                    $order->refresh();
-                }
             }
 
             $jobs = collect();
@@ -101,32 +76,25 @@ class InitializePrintJobsForOrderService
                         ],
                     ]);
 
-                    if ($productionStaff) {
-                        $printJob->events()->create([
-                            'event_type' => 'PRINT_JOB_AUTO_ASSIGNED',
-                            'to_status' => $printJob->status,
-                            'occurred_at' => now(),
-                            'metadata' => [
-                                'assigned_user_id' => $productionStaff->id,
-                                'assignment_mode' => 'AUTOMATIC_PRODUCTION_HANDOFF',
-                            ],
-                        ]);
-                    }
-                } elseif ($productionStaff && $printJob->assigned_user_id === null) {
+                } elseif ($order->printing_assigned_user_id !== null && $printJob->assigned_user_id === null) {
                     $printJob->update([
-                        'assigned_user_id' => $productionStaff->id,
+                        'assigned_user_id' => $order->printing_assigned_user_id,
                         'assigned_at' => now(),
                     ]);
                     $printJob->events()->create([
-                        'event_type' => 'PRINT_JOB_AUTO_ASSIGNED',
+                        'event_type' => 'PRINT_JOB_LEGACY_ASSIGNMENT_RESTORED',
+                        'actor_user_id' => null,
                         'to_status' => $printJob->status,
                         'occurred_at' => now(),
                         'metadata' => [
-                            'assigned_user_id' => $productionStaff->id,
-                            'assignment_mode' => 'AUTOMATIC_PRODUCTION_HANDOFF',
+                            'assigned_user_id' => $order->printing_assigned_user_id,
+                            'assignment_mode' => 'LEGACY_ORDER_ASSIGNMENT',
                         ],
                     ]);
-                } elseif ($order->status === 'PAID' && $printJob->status === 'WAITING_FOR_PAYMENT') {
+                }
+
+                if (in_array($order->status, ['PAID', 'READY_FOR_PRINT', 'PRINTING'], true)
+                    && $printJob->status === 'WAITING_FOR_PAYMENT') {
                     $printJob->update(['status' => 'READY_FOR_PRINT']);
                     $printJob->events()->create([
                         'event_type' => 'PAYMENT_CLEARED_FOR_PRINTING',

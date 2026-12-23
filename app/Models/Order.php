@@ -88,6 +88,14 @@ class Order extends Model
         return $this->status === 'COMPLETED' || $this->isTerminalOperationalStatus();
     }
 
+    public function scopeAwaitingDesignQueue(Builder $query): Builder
+    {
+        return $query
+            ->where('status', 'DETAILS_CONFIRMED')
+            ->where('booking_payment_status', 'PAID')
+            ->whereDoesntHave('designJobs');
+    }
+
     public function scopeAwaitingDesignerAssignment(Builder $query): Builder
     {
         return $query
@@ -229,6 +237,11 @@ class Order extends Model
     public function packingAssignedUser()
     {
         return $this->belongsTo(User::class, 'packing_assigned_user_id');
+    }
+
+    public function digitalDesignerAssignedUser()
+    {
+        return $this->belongsTo(User::class, 'digital_designer_assigned_user_id');
     }
 
     public function packingJob()

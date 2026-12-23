@@ -141,7 +141,7 @@ class StaffOrderVisibilityTest extends TestCase
             ->assertDontSee($other->order_id);
     }
 
-    public function test_designer_only_sees_orders_assigned_to_them(): void
+    public function test_designer_queue_shows_active_work_across_the_department(): void
     {
         $designer = $this->staff(User::ROLE_DESIGNER);
         $otherDesigner = $this->staff(User::ROLE_DESIGNER);
@@ -174,10 +174,10 @@ class StaffOrderVisibilityTest extends TestCase
 
         $response->assertOk();
         $response->assertSee($mine->order_id);
-        $response->assertDontSee($other->order_id);
+        $response->assertSee($other->order_id);
     }
 
-    public function test_production_only_sees_orders_assigned_to_them(): void
+    public function test_production_queue_shows_active_work_across_the_department(): void
     {
         $production = $this->staff(User::ROLE_PRODUCTION);
         $otherProduction = $this->staff(User::ROLE_PRODUCTION);
@@ -206,7 +206,7 @@ class StaffOrderVisibilityTest extends TestCase
 
         $response->assertOk();
         $response->assertSee($mine->order_id);
-        $response->assertDontSee($other->order_id);
+        $response->assertSee($other->order_id);
     }
 
     public function test_operation_management_sees_all_packing_orders(): void
@@ -239,7 +239,7 @@ class StaffOrderVisibilityTest extends TestCase
         $response->assertSee($other->order_id);
     }
 
-    public function test_unassigned_work_is_not_visible_to_operational_staff(): void
+    public function test_unassigned_design_work_is_visible_and_can_be_claimed(): void
     {
         $designer = $this->staff(User::ROLE_DESIGNER);
 
@@ -256,7 +256,10 @@ class StaffOrderVisibilityTest extends TestCase
             ->get(route('staff.orders.index'));
 
         $response->assertOk();
-        $response->assertDontSee($order->order_id);
+        $response->assertSee($order->order_id);
+        $this->get(route('staff.orders.show', $order->order_id))
+            ->assertOk()
+            ->assertSee('Claim Design Task');
     }
 
     public function test_two_package_order_appears_only_once_for_assigned_designer(): void
@@ -388,7 +391,7 @@ class StaffOrderVisibilityTest extends TestCase
             ->assertNotFound();
     }
 
-    public function test_designer_gets_404_for_order_assigned_to_another_designer(): void
+    public function test_designer_can_monitor_an_order_claimed_by_another_designer(): void
     {
         $designer = $this->staff(User::ROLE_DESIGNER);
         $otherDesigner = $this->staff(User::ROLE_DESIGNER);
@@ -407,7 +410,9 @@ class StaffOrderVisibilityTest extends TestCase
 
         $this->actingAs($designer)
             ->get(route('staff.orders.show', $order->order_id))
-            ->assertNotFound();
+            ->assertOk()
+            ->assertSee($otherDesigner->name)
+            ->assertDontSee('Claim Design Task');
     }
 
     public function test_designer_can_open_two_package_order_when_only_one_side_is_assigned_to_them(): void
@@ -464,7 +469,7 @@ class StaffOrderVisibilityTest extends TestCase
             ->assertSee($order->order_id);
     }
 
-    public function test_production_gets_404_for_order_assigned_to_another_production_staff(): void
+    public function test_production_can_monitor_an_order_claimed_by_another_production_staff(): void
     {
         $production = $this->staff(User::ROLE_PRODUCTION);
         $otherProduction = $this->staff(User::ROLE_PRODUCTION);
@@ -481,7 +486,9 @@ class StaffOrderVisibilityTest extends TestCase
 
         $this->actingAs($production)
             ->get(route('staff.orders.show', $order->order_id))
-            ->assertNotFound();
+            ->assertOk()
+            ->assertSee($otherProduction->name)
+            ->assertDontSee('Claim Production Task');
     }
 
     public function test_operation_management_can_open_order_with_packing_assignment(): void
@@ -536,7 +543,7 @@ class StaffOrderVisibilityTest extends TestCase
             ->assertRedirect(route('staff.login'));
     }
 
-    public function test_designer_only_receives_their_assigned_side_on_two_package_order_detail(): void
+    public function test_designer_can_monitor_both_sides_on_two_package_order_detail(): void
     {
         $designer = $this->staff(User::ROLE_DESIGNER);
         $otherDesigner = $this->staff(User::ROLE_DESIGNER);
@@ -566,10 +573,10 @@ class StaffOrderVisibilityTest extends TestCase
         $this->actingAs($designer)
             ->get(route('staff.orders.show', $order->order_id))
             ->assertOk()
-            ->assertViewHas('order', function (Order $viewOrder) use ($designer): bool {
-                return $viewOrder->designJobs->count() === 1
-                    && $viewOrder->designJobs->first()->side === 'LELAKI'
-                    && $viewOrder->designJobs->first()->assigned_user_id === $designer->id;
+            ->assertViewHas('order', function (Order $viewOrder) use ($designer, $otherDesigner): bool {
+                return $viewOrder->designJobs->count() === 2
+                    && $viewOrder->designJobs->firstWhere('side', 'LELAKI')->assigned_user_id === $designer->id
+                    && $viewOrder->designJobs->firstWhere('side', 'PEREMPUAN')->assigned_user_id === $otherDesigner->id;
             });
     }
 

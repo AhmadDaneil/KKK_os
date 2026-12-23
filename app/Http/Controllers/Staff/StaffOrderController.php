@@ -47,16 +47,6 @@ class StaffOrderController extends Controller
         $query = $this->visibleOrdersFor($user);
         if ($user->isProductionLeader()) {
             $query->with('invoice');
-            if ($workstream === 'printing') {
-                $query->where(fn (Builder $assignedQuery) => $assignedQuery
-                    ->where('printing_assigned_user_id', $user->id)
-                    ->orWhereHas('printJobs', fn (Builder $jobQuery) => $jobQuery->where('assigned_user_id', $user->id))
-                    ->orWhere(fn (Builder $unassignedQuery) => $unassignedQuery
-                        ->whereNull('printing_assigned_user_id')
-                        ->whereHas('printJobs', fn (Builder $jobQuery) => $jobQuery
-                            ->whereNull('assigned_user_id')
-                            ->whereIn('status', ['WAITING_FOR_PAYMENT', 'READY_FOR_PRINT', 'PRINTING']))));
-            }
         }
         $this->applyWorkstream($query, $workstream);
         $this->applyFilters($query, $request, $user);
@@ -72,7 +62,6 @@ class StaffOrderController extends Controller
             ]);
         } elseif ($user->hasStaffRole(User::ROLE_DESIGNER)) {
             $query->with(['designJobs' => fn (HasMany $jobQuery) => $jobQuery
-                ->where('assigned_user_id', $user->id)
                 ->whereIn('status', ['READY_FOR_DESIGN', 'DESIGN_IN_PROGRESS', 'CORRECTION_REQUESTED', 'DESIGN_APPROVED'])
                 ->select(['id', 'order_id', 'status', 'assigned_user_id', 'assigned_at', 'started_at'])]);
         } elseif ($user->hasStaffRole(User::ROLE_PRODUCTION)) {
@@ -440,23 +429,19 @@ class StaffOrderController extends Controller
         } elseif ($user->hasStaffRole(User::ROLE_DESIGNER)) {
             $order->load([
                 'designJobs' => fn ($query) => $query
-                    ->where('assigned_user_id', $user->id)
+                    ->whereIn('status', ['READY_FOR_DESIGN', 'DESIGN_IN_PROGRESS', 'DESIGN_READY', 'CORRECTION_REQUESTED', 'DESIGN_APPROVED'])
                     ->with([
                         'assignedUser',
                         'artworkVersions',
                         'reviewActions',
+                        'events.actor',
                     ]),
             ]);
         } elseif ($user->hasStaffRole(User::ROLE_PRODUCTION)) {
             $order->load([
                 'printJobs' => fn ($query) => $query
-                    ->where(fn ($assignedQuery) => $assignedQuery
-                        ->where('assigned_user_id', $user->id)
-                        ->orWhere(fn ($unassignedQuery) => $unassignedQuery
-                            ->whereNull('assigned_user_id')
-                            ->whereIn('status', ['WAITING_FOR_PAYMENT', 'READY_FOR_PRINT', 'PRINTING'])))
-                    ->whereIn('status', ['WAITING_FOR_PAYMENT', 'READY_FOR_PRINT', 'PRINTING'])
-                    ->with('assignedUser'),
+                    ->whereIn('status', ['WAITING_FOR_PAYMENT', 'READY_FOR_PRINT', 'PRINTING', 'PRINTED'])
+                    ->with(['assignedUser', 'events.actor']),
             ]);
         }
 
@@ -522,51 +507,6 @@ class StaffOrderController extends Controller
             ])->sortByDesc('occurred_at')->values();
         }
 
-        $assignmentOptions = [
-            'designStaff' => collect(),
-            'productionStaff' => collect(),
-            'packingStaff' => collect(),
-        ];
-
-        if ($user->isAdmin() && ! $request->attributes->get('staff_overview_mode', false)) {
-            $assignmentOptions = [
-                'designStaff' => User::query()
-                    ->where('role', User::ROLE_DESIGNER)
-                    ->where('is_active', true)
-                    ->orderByDesc('is_design_lead')
-                    ->orderBy('name')
-                    ->get(['id', 'name', 'is_design_lead']),
-                'productionStaff' => User::query()
-                    ->where('role', User::ROLE_PRODUCTION)
-                    ->where('is_active', true)
-                    ->orderBy('name')
-                    ->get(['id', 'name']),
-                'packingStaff' => User::query()
-                    ->where('role', User::ROLE_OM)
-                    ->where('is_active', true)
-                    ->orderBy('name')
-                    ->get(['id', 'name']),
-            ];
-        }
-
-        if ($user->isDesignLeader() && ! $request->attributes->get('staff_overview_mode', false)) {
-            $assignmentOptions['designStaff'] = User::query()
-                ->where('role', User::ROLE_DESIGNER)
-                ->where('is_active', true)
-                ->where('is_design_lead', false)
-                ->orderBy('name')
-                ->get(['id', 'name', 'is_design_lead']);
-        }
-
-        if ($user->isProductionLeader() && ! $request->attributes->get('staff_overview_mode', false)) {
-            $assignmentOptions['productionStaff'] = User::query()
-                ->where('role', User::ROLE_PRODUCTION)
-                ->where('is_active', true)
-                ->where('is_primary_production', false)
-                ->orderBy('name')
-                ->get(['id', 'name']);
-        }
-
         return view('staff.orders.show', [
             'order' => $order,
             'orderProgress' => $progressBuilder->build($order),
@@ -582,11 +522,6 @@ class StaffOrderController extends Controller
                     ->orderBy('name')
                     ->get()
                 : collect(),
-            'canAssignProduction' => $order->designJobs()->exists()
-                && $order->designJobs()
-                    ->where('status', '!=', 'DESIGN_APPROVED')
-                    ->doesntExist(),
-            ...$assignmentOptions,
         ]);
     }
 
@@ -642,39 +577,14 @@ class StaffOrderController extends Controller
         return match ($user->role) {
             User::ROLE_ADMIN => $query,
 
-            User::ROLE_DESIGNER => $query->whereHas(
-                'designJobs',
-                fn (Builder $jobQuery) => $jobQuery
-                    ->where('assigned_user_id', $user->id)
-            ),
+            User::ROLE_DESIGNER => $query->whereHas('designJobs', fn (Builder $jobQuery) => $jobQuery
+                ->whereIn('status', ['READY_FOR_DESIGN', 'DESIGN_IN_PROGRESS', 'CORRECTION_REQUESTED'])),
 
-            User::ROLE_PRODUCTION => $query->where(
-                fn (Builder $printingQuery) => $printingQuery
-                    ->where('printing_assigned_user_id', $user->id)
-                    ->orWhereHas(
-                        'printJobs',
-                        fn (Builder $jobQuery) => $jobQuery
-                            ->where('assigned_user_id', $user->id)
-                    )
-                    ->orWhere(fn (Builder $unassignedQuery) => $unassignedQuery
-                        ->whereNull('printing_assigned_user_id')
-                        ->whereHas(
-                            'printJobs',
-                            fn (Builder $jobQuery) => $jobQuery
-                                ->whereNull('assigned_user_id')
-                                ->whereIn('status', ['WAITING_FOR_PAYMENT', 'READY_FOR_PRINT', 'PRINTING'])
-                        ))
-            ),
+            User::ROLE_PRODUCTION => $query->whereHas('printJobs', fn (Builder $jobQuery) => $jobQuery
+                ->whereIn('status', ['READY_FOR_PRINT', 'PRINTING'])),
 
-            User::ROLE_OM => $query->where(
-                fn (Builder $packingQuery) => $packingQuery
-                    ->where('packing_assigned_user_id', $user->id)
-                    ->orWhereHas(
-                        'packingJob',
-                        fn (Builder $jobQuery) => $jobQuery
-                            ->where('assigned_user_id', $user->id)
-                    )
-            ),
+            User::ROLE_OM => $query->whereHas('packingJob', fn (Builder $jobQuery) => $jobQuery
+                ->whereIn('status', ['READY_FOR_PACKING', 'PACKING'])),
 
             default => $query->whereRaw('1 = 0'),
         };
@@ -685,7 +595,7 @@ class StaffOrderController extends Controller
         $allowed = $user->canMonitorAllDepartments()
             ? ['design', 'printing', 'packing', 'fulfilment']
             : match ($user->role) {
-                User::ROLE_DESIGNER, User::ROLE_DIGITAL_DESIGNER => ['design'],
+                User::ROLE_DESIGNER => ['design'],
                 User::ROLE_PRODUCTION => ['printing'],
                 default => [],
             };
@@ -709,26 +619,16 @@ class StaffOrderController extends Controller
                     ->where('status', '!=', 'DESIGN_APPROVED')
             ),
             'printing' => $query->where(
-                fn (Builder $printingQuery) => $printingQuery
-                    ->where(fn (Builder $assignedQuery) => $assignedQuery
-                        ->whereNotNull('printing_assigned_user_id')
-                        ->whereDoesntHave('printJobs'))
-                    ->orWhereHas(
-                        'printJobs',
-                        fn (Builder $jobQuery) => $jobQuery
-                            ->where('status', '!=', 'PRINTED')
-                    )
+                fn (Builder $printingQuery) => $printingQuery->whereHas(
+                    'printJobs',
+                    fn (Builder $jobQuery) => $jobQuery->whereIn('status', ['READY_FOR_PRINT', 'PRINTING'])
+                )
             ),
             'packing' => $query->where(
-                fn (Builder $packingQuery) => $packingQuery
-                    ->where(fn (Builder $assignedQuery) => $assignedQuery
-                        ->whereNotNull('packing_assigned_user_id')
-                        ->whereDoesntHave('packingJob'))
-                    ->orWhereHas(
-                        'packingJob',
-                        fn (Builder $jobQuery) => $jobQuery
-                            ->where('status', '!=', 'PACKED')
-                    )
+                fn (Builder $packingQuery) => $packingQuery->whereHas(
+                    'packingJob',
+                    fn (Builder $jobQuery) => $jobQuery->whereIn('status', ['READY_FOR_PACKING', 'PACKING'])
+                )
             ),
             'fulfilment' => $query->whereHas(
                 'fulfilmentJob',
@@ -789,24 +689,21 @@ class StaffOrderController extends Controller
                 'payments',
                 fn (Builder $payment) => $payment->where('status', 'PENDING')
             ),
-            'pending_orders' => $query->awaitingDesignerAssignment(),
+            'pending_orders' => $query->awaitingDesignQueue(),
             'unassigned_design' => $query->whereHas(
                 'designJobs',
                 fn (Builder $job) => $job
-                    ->whereNull('assigned_user_id')
-                    ->whereIn('status', ['READY_FOR_DESIGN', 'CORRECTION_REQUESTED'])
+                    ->whereIn('status', ['READY_FOR_DESIGN', 'DESIGN_IN_PROGRESS', 'CORRECTION_REQUESTED'])
             ),
             'unassigned_printing' => $query->whereHas(
                 'printJobs',
                 fn (Builder $job) => $job
-                    ->whereNull('assigned_user_id')
-                    ->where('status', 'READY_FOR_PRINT')
+                    ->whereIn('status', ['READY_FOR_PRINT', 'PRINTING'])
             ),
             'unassigned_packing' => $query->whereHas(
                 'packingJob',
                 fn (Builder $job) => $job
-                    ->whereNull('assigned_user_id')
-                    ->where('status', 'READY_FOR_PACKING')
+                    ->whereIn('status', ['READY_FOR_PACKING', 'PACKING'])
             ),
             'packing_fulfilment' => $query->where(
                 fn (Builder $attentionQuery) => $attentionQuery

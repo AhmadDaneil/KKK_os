@@ -63,7 +63,7 @@ class StaffPackingWorkflowTest extends TestCase
         $this->assertSame('PACKING', $event->to_status);
     }
 
-    public function test_operation_management_can_start_any_packing_job(): void
+    public function test_operation_management_cannot_start_a_packing_job_claimed_by_another_manager(): void
     {
         $admin = $this->admin();
         $operationManagement = $this->staff(User::ROLE_OM);
@@ -76,19 +76,16 @@ class StaffPackingWorkflowTest extends TestCase
 
         $this->actingAs($operationManagement)
             ->post(route('staff.packing-jobs.start', $job), $this->prePackingChecks($job))
-            ->assertRedirect();
+            ->assertNotFound();
 
         $job->refresh();
 
-        $this->assertSame('PACKING', $job->status);
-        $this->assertSame(
-            $operationManagement->id,
-            $job->events()
-                ->where('event_type', 'PACKING_STARTED')
-                ->latest('id')
-                ->firstOrFail()
-                ->actor_user_id
-        );
+        $this->assertSame('READY_FOR_PACKING', $job->status);
+        $this->assertDatabaseMissing('packing_job_events', [
+            'packing_job_id' => $job->id,
+            'event_type' => 'PACKING_STARTED',
+            'actor_user_id' => $operationManagement->id,
+        ]);
     }
 
     public function test_assigned_operation_management_staff_can_verify_item(): void
@@ -460,7 +457,7 @@ class StaffPackingWorkflowTest extends TestCase
         );
     }
 
-    public function test_operation_management_can_operate_a_job_assigned_to_another_manager(): void
+    public function test_operation_management_cannot_start_a_job_claimed_by_another_manager(): void
     {
         $admin = $this->admin();
         $assigned = $this->staff(User::ROLE_OM);
@@ -473,12 +470,9 @@ class StaffPackingWorkflowTest extends TestCase
 
         $this->actingAs($other, 'staff')
             ->post(route('staff.packing-jobs.start', $job), $this->prePackingChecks($job))
-            ->assertRedirect();
+            ->assertNotFound();
 
-        $this->assertSame(
-            'PACKING',
-            $job->fresh()->status
-        );
+        $this->assertSame('READY_FOR_PACKING', $job->fresh()->status);
     }
 
     public function test_admin_cannot_operate_job_assigned_to_operation_management_staff(): void
@@ -1400,6 +1394,7 @@ class StaffPackingWorkflowTest extends TestCase
     {
         $manager = $this->staff(User::ROLE_OM);
         [$order, $job] = $this->packingJob(1, 'Packing Form');
+        $this->actingAs($manager, 'staff')->post(route('staff.packing-jobs.claim', $job))->assertRedirect();
         $this->actingAs($manager, 'staff')->post(route('staff.packing-jobs.start', $job), $this->prePackingChecks($job))->assertRedirect();
         $this->post(route('staff.packing-jobs.items.verify', [
             'packingJob' => $job,
@@ -1410,7 +1405,6 @@ class StaffPackingWorkflowTest extends TestCase
         $response->assertOk()
             ->assertDontSee('<<<<<<<', false)
             ->assertDontSee('>>>>>>>', false)
-            ->assertDontSee(route('staff.packing-jobs.assign', $job))
             ->assertSee('aria-controls="packing-proof"', false);
         $this->assertSame(1, substr_count($response->getContent(), 'id="packing-proof"'));
         $this->assertSame(1, substr_count($response->getContent(), 'Upload Proof &amp; Complete Packing') + substr_count($response->getContent(), 'Upload Proof & Complete Packing'));

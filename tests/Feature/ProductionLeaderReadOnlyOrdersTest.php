@@ -53,7 +53,9 @@ class ProductionLeaderReadOnlyOrdersTest extends TestCase
         $this->actingAs($leader, 'staff')->post(route('staff.print-jobs.start', $job))->assertNotFound();
         $this->post(route('staff.print-jobs.mark-printed', $job))->assertNotFound();
         $this->post(route('staff.orders.print-jobs.mark-both-printed', $order))->assertNotFound();
-        $this->post(route('staff.orders.assign-printing', $order), ['assigned_user_id' => $worker->id])->assertForbidden();
+        $this->post(route('staff.print-jobs.claim', $order->printJobs()->firstOrFail()))
+            ->assertRedirect()
+            ->assertSessionHasErrors('claim');
         $this->post(route('staff.orders.progress-updates.store', $order), ['message' => 'Not allowed'])->assertNotFound();
         $this->post(route('staff.orders.add-ons.store', $order), ['code' => 'BANTING_2X4', 'quantity' => 1, 'request_id' => (string) Str::uuid()])->assertForbidden();
 
@@ -64,18 +66,24 @@ class ProductionLeaderReadOnlyOrdersTest extends TestCase
         $this->assertSame('188.00', $order->invoice()->value('total_amount'));
     }
 
-    public function test_regular_production_retains_ownership_scoped_order_and_invoice_access(): void
+    public function test_regular_production_can_monitor_claimed_department_work_without_invoice_access(): void
     {
         [$order] = $this->orderWithPrintJobs();
         $regular = User::factory()->create(['role' => User::ROLE_PRODUCTION, 'is_active' => true, 'is_primary_production' => false]);
 
-        $this->actingAs($regular, 'staff')->get(route('staff.orders.index'))->assertDontSee($order->order_id);
-        $this->get(route('staff.orders.show', $order->order_id))->assertNotFound();
+        $this->actingAs($regular, 'staff')->get(route('staff.orders.index', ['workstream' => 'printing']))
+            ->assertOk()
+            ->assertSee($order->order_id);
+        $this->get(route('staff.orders.show', $order->order_id))
+            ->assertOk()
+            ->assertSee($order->order_id)
+            ->assertDontSee('Claim Production Task')
+            ->assertDontSee('Start Printing');
         $this->get(route('staff.invoices.print', $order->invoice))->assertNotFound();
         $this->get(route('staff.invoices.download', $order->invoice))->assertNotFound();
     }
 
-    public function test_production_queue_still_only_contains_the_leaders_assigned_work(): void
+    public function test_production_leader_can_monitor_all_department_work_but_only_operate_claimed_jobs(): void
     {
         [$foreign] = $this->orderWithPrintJobs();
         $leader = $this->leader();
@@ -84,7 +92,7 @@ class ProductionLeaderReadOnlyOrdersTest extends TestCase
         $own->printJobs()->update(['assigned_user_id' => $leader->id]);
 
         $this->actingAs($leader, 'staff')->get(route('staff.orders.index', ['workstream' => 'printing']))
-            ->assertSee($own->order_id)->assertDontSee($foreign->order_id);
+            ->assertSee($own->order_id)->assertSee($foreign->order_id);
         $this->get(route('staff.orders.index'))->assertSee($foreign->order_id)->assertSee($own->order_id);
         $this->get(route('staff.orders.show', $own->order_id))->assertSee('Start Printing');
     }

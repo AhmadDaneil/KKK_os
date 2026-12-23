@@ -5,8 +5,8 @@ namespace App\Http\Controllers\Staff;
 use App\Http\Controllers\Controller;
 use App\Models\Order;
 use App\Models\User;
-use App\Services\DigitalDesigner\AssignDigitalDesignerForOrderService;
 use App\Services\DigitalDesigner\GenerateDigitalDesignerCsvForOrderService;
+use App\Services\Workflow\ClaimOperationalWorkService;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Collection as EloquentCollection;
 use Illuminate\Http\JsonResponse;
@@ -24,8 +24,6 @@ class StaffDigitalDesignerController extends Controller
 {
     private const PAGE_SIZE = 20;
 
-    public function __construct(private AssignDigitalDesignerForOrderService $assignments) {}
-
     public function index(): View
     {
         $orders = $this->paidOrdersQuery()
@@ -33,6 +31,21 @@ class StaffDigitalDesignerController extends Controller
             ->withQueryString();
 
         return view('staff.digital-designer.orders.index', compact('orders'));
+    }
+
+    public function claim(Request $request, Order $order, ClaimOperationalWorkService $claims): RedirectResponse
+    {
+        /** @var User $user */
+        $user = $request->user();
+        abort_unless($user->role === User::ROLE_DIGITAL_DESIGNER, 403);
+
+        try {
+            $claims->claimDigitalOrder($order, $user);
+        } catch (RuntimeException $exception) {
+            return back()->withErrors(['orders' => $exception->getMessage()]);
+        }
+
+        return back()->with('status', 'Digital design task claimed successfully.');
     }
 
     public function bulkComplete(Request $request): RedirectResponse|JsonResponse
@@ -154,15 +167,12 @@ class StaffDigitalDesignerController extends Controller
 
     private function paidOrdersQuery(): Builder
     {
-        $this->assignments->assignPendingPaidOrders();
-
         return Order::query()
+            ->with('digitalDesignerAssignedUser:id,name')
             ->where('booking_payment_status', 'PAID')
             ->whereNull('digital_design_completed_at')
             ->where('status', '!=', 'COMPLETED')
             ->whereNotIn('status', Order::TERMINAL_OPERATIONAL_STATUSES)
-            ->when(request()->routeIs('staff.digital-designer.*'), fn (Builder $query) => $query
-                ->where('digital_designer_assigned_user_id', auth('staff')->id()))
             ->latest('id');
     }
 }
