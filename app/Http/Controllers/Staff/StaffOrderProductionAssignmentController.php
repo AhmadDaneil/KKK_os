@@ -18,7 +18,9 @@ class StaffOrderProductionAssignmentController extends Controller
         Order $order,
         AssignOrderProductionStaffService $service
     ): RedirectResponse|JsonResponse {
-        $this->authorizeManager($request);
+        abort_unless($request->user()->isOperationManagement()
+            || ($request->user()->isProductionLeader()
+                && (int) $order->printing_assigned_user_id === (int) $request->user()->id), 403);
         $this->ensureOrderIsAssignable($order);
         $this->ensureDesignIsApproved($order);
         $assignee = $this->validatedAssignee($request, User::ROLE_PRODUCTION);
