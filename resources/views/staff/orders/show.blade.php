@@ -444,7 +444,7 @@
             </section>
 
             @if (auth()->user()->isOperationManagement() && ! $order->isTerminalOperationalStatus())
-                <section class="staff-card" aria-labelledby="order-lifecycle-heading">
+                <section class="staff-card staff-order-cancellation" aria-labelledby="order-lifecycle-heading">
                     <h2 id="order-lifecycle-heading">Close Order Without Deleting Records</h2>
                     <p>Use this action only after an operational review. Order and audit records will be retained.</p>
 

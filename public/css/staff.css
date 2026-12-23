@@ -445,6 +445,10 @@ textarea {
     box-shadow: var(--staff-shadow);
 }
 
+.staff-order-cancellation {
+    margin-top: 32px;
+}
+
 a.staff-card {
     transition:
         border-color 120ms ease,
