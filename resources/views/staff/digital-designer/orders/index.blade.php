@@ -73,6 +73,10 @@
                         <form id="digital-bulk-complete-form" class="staff-bulk-complete" method="POST" action="{{ route('staff.digital-designer.orders.bulk-complete') }}" data-bulk-complete data-bulk-refresh="digital-designer-order-list,digital-designer-pagination" data-bulk-label="digital design">
                             @csrf
                             <span data-bulk-count>0 orders selected</span>
+                            <label class="staff-bulk-select staff-bulk-select-all">
+                                <input type="checkbox" data-bulk-select-all aria-label="Select all orders on this page" @disabled($orders->isEmpty())>
+                                <span>Select all</span>
+                            </label>
                             <button class="staff-button staff-button-primary" type="submit">Mark as done</button>
                             <span class="staff-bulk-message" data-bulk-message role="status" aria-live="polite"></span>
                         </form>

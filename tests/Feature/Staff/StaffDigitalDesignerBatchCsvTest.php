@@ -78,12 +78,15 @@ class StaffDigitalDesignerBatchCsvTest extends TestCase
         $this->actingAs($designer, 'staff')
             ->get(route('staff.digital-designer.orders.index'))
             ->assertSee('Showing 1–20 of 21 orders')
-            ->assertSee('Download CSV for 20 customers');
+            ->assertSee('Download CSV for 20 customers')
+            ->assertSee('Select all orders on this page')
+            ->assertSee('data-bulk-select-all', false);
 
         $this->actingAs($designer, 'staff')
             ->get(route('staff.digital-designer.orders.index', ['page' => 2]))
             ->assertSee('Showing 21–21 of 21 orders')
             ->assertSee('Download CSV for 20 customers')
+            ->assertSee('data-bulk-select-all', false)
             ->assertSee(route('staff.digital-designer.orders.page-csv', ['page' => 2]), false);
     }
 
@@ -103,7 +106,8 @@ class StaffDigitalDesignerBatchCsvTest extends TestCase
             ->assertSee($order->order_id)
             ->assertSee(route('admin.digital-designer.orders.page-csv', ['page' => 1]), false)
             ->assertSee(route('admin.digital-designer.orders.csv', $order), false)
-            ->assertSee(route('admin.orders.show', $order->order_id), false);
+            ->assertSee(route('admin.orders.show', $order->order_id), false)
+            ->assertDontSee('data-bulk-select-all', false);
 
         $this->actingAs($admin, 'admin')
             ->get(route('admin.digital-designer.orders.page-csv', ['page' => 1]))
