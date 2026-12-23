@@ -207,6 +207,17 @@ class PublicOrderJourneyTest extends TestCase
         $this->assertDatabaseCount('orders', 0);
     }
 
+    public function test_sandbox_booking_page_remains_accessible_after_repeated_views(): void
+    {
+        for ($attempt = 0; $attempt < 20; $attempt++) {
+            $this->get(route('public.orders.test.create'));
+        }
+
+        $this->get(route('public.orders.test.create'))
+            ->assertOk()
+            ->assertSee('Bilangan pakej');
+    }
+
     public function test_sandbox_order_rejects_folded_cards_before_starting_payment(): void
     {
         Http::preventStrayRequests();
