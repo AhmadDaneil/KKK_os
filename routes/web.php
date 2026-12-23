@@ -86,7 +86,6 @@ Route::get('/tempah/{brand}', [PublicOrderController::class, 'create'])
     ->whereIn('brand', ['kingkadkahwin', 'destinasi-raja-sehari', 'cetaking', 'royalicious'])
     ->name('public.orders.create.brand');
 Route::get('/tempah-ujian', [PublicOrderController::class, 'testOrder'])
-    ->middleware('throttle:20,1')
     ->name('public.orders.test.create');
 Route::post('/tempah-ujian', [PublicOrderController::class, 'storeTestOrder'])
     ->middleware('throttle:5,1')
