@@ -21,6 +21,7 @@ class StaffPostOrderAddOnController extends Controller
             'add_ons' => ['required', 'array', 'min:1', 'max:500'],
             'add_ons.*.selected' => ['sometimes', 'boolean'],
             'add_ons.*.quantity' => ['required', 'integer', 'min:1', 'max:100000'],
+            'request_notes' => ['nullable', 'string', 'max:500'],
         ], [
             'add_ons.required' => 'Select at least one add-on.',
             'add_ons.min' => 'Select at least one add-on.',
@@ -44,7 +45,7 @@ class StaffPostOrderAddOnController extends Controller
 
         /** @var User $actor */
         $actor = $request->user();
-        $result = $addPostOrderAddOns->add($order, $actor, $selectedAddOns);
+        $result = $addPostOrderAddOns->add($order, $actor, $selectedAddOns, $validated['request_notes'] ?? null);
 
         return back()->with(
             'status',

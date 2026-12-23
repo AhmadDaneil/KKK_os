@@ -243,7 +243,12 @@
                             <div class="staff-contact-list">
                                 @foreach ($order->items->where('item_type', 'ADDON') as $addOnItem)
                                     <div class="staff-contact-row">
-                                        <span>{{ $addOnItem->description }} · {{ $addOnItem->quantity }} × RM {{ number_format((float) $addOnItem->unit_price, 2) }}</span>
+                                        <span class="staff-post-order-addon-saved">
+                                            {{ $addOnItem->description }} · {{ $addOnItem->quantity }} × RM {{ number_format((float) $addOnItem->unit_price, 2) }}
+                                            @if (filled(data_get($addOnItem->metadata, 'customer_request_notes')))
+                                                <small class="staff-post-order-addon-saved-note">Customer request: {{ data_get($addOnItem->metadata, 'customer_request_notes') }}</small>
+                                            @endif
+                                        </span>
                                         <strong>RM {{ number_format((float) $addOnItem->line_total, 2) }}</strong>
                                     </div>
                                 @endforeach
@@ -282,6 +287,11 @@
                                 @endforeach
                             </div>
                             @error('add_ons')<p class="staff-upload-notice is-error">{{ $message }}</p>@enderror
+                            <div class="staff-post-order-addon-notes-field">
+                                <label for="post-order-addon-notes">Customer request notes (optional)</label>
+                                <textarea id="post-order-addon-notes" class="staff-post-order-addon-notes" name="request_notes" maxlength="500">{{ old('request_notes') }}</textarea>
+                            </div>
+                            @error('request_notes')<p class="staff-upload-notice is-error">{{ $message }}</p>@enderror
                             <button class="staff-button staff-button-primary" type="submit">Add Selected Add-ons</button>
                         </form>
                     @endif

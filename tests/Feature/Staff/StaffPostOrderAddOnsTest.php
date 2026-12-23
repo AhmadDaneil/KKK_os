@@ -21,6 +21,11 @@ class StaffPostOrderAddOnsTest extends TestCase
         $catalogItem = $this->addOn('GUEST_BOOK_A4', 'Guest Book A4', '12.50');
 
         $this->actingAs($customerService, 'staff')
+            ->get(route('staff.orders.show', $order->order_id))
+            ->assertSee('post-order-addon-notes')
+            ->assertSee('Customer request notes (optional)');
+
+        $this->actingAs($customerService, 'staff')
             ->post(route('staff.orders.post-order-add-ons.store', $order), [
                 'add_ons' => [
                     $catalogItem->id => [
@@ -28,6 +33,7 @@ class StaffPostOrderAddOnsTest extends TestCase
                         'quantity' => '3',
                     ],
                 ],
+                'request_notes' => 'Customer asked for a guest book with this add-on.',
                 'unit_price' => '0.01',
             ])
             ->assertRedirect()
@@ -38,6 +44,7 @@ class StaffPostOrderAddOnsTest extends TestCase
         $this->assertSame($catalogItem->id, $item->price_catalog_item_id);
         $this->assertSame('12.50', $item->unit_price);
         $this->assertSame('37.50', $item->line_total);
+        $this->assertSame('Customer asked for a guest book with this add-on.', $item->metadata['customer_request_notes']);
         $this->assertSame('137.50', $order->pricingSnapshot()->value('subtotal'));
         $this->assertSame('157.50', $order->pricingSnapshot()->value('total_amount'));
         $this->assertSame('50.00', $order->pricingSnapshot()->value('paid_amount'));
@@ -56,12 +63,29 @@ class StaffPostOrderAddOnsTest extends TestCase
         $this->assertSame('70.00', $event->metadata['outstanding_before']);
         $this->assertSame('107.50', $event->metadata['outstanding_after']);
         $this->assertSame($item->id, $event->metadata['order_item_id']);
+        $this->assertSame('Customer asked for a guest book with this add-on.', $event->metadata['customer_request_notes']);
         $this->assertStringContainsString('Guest Book A4 × 3 (RM 37.50)', $event->reason);
 
         $this->actingAs($customerService, 'staff')
             ->get(route('staff.orders.show', $order->order_id))
             ->assertSee('Order add-ons added')
-            ->assertSee('Guest Book A4 × 3 (RM 37.50)');
+            ->assertSee('Guest Book A4 × 3 (RM 37.50)')
+            ->assertSee('Customer request: Customer asked for a guest book with this add-on.');
+    }
+
+    public function test_customer_request_notes_over_500_characters_are_rejected(): void
+    {
+        [$order, $customerService] = $this->pricedOrder();
+        $catalogItem = $this->addOn('GUEST_BOOK_A4', 'Guest Book A4', '12.50');
+
+        $this->actingAs($customerService, 'staff')
+            ->post(route('staff.orders.post-order-add-ons.store', $order), [
+                'add_ons' => [$catalogItem->id => ['selected' => '1', 'quantity' => '1']],
+                'request_notes' => str_repeat('x', 501),
+            ])
+            ->assertSessionHasErrors('request_notes');
+
+        $this->assertSame(0, $order->items()->where('item_type', 'ADDON')->count());
     }
 
     public function test_inactive_or_non_add_on_catalog_items_cannot_be_added(): void

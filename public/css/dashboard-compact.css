@@ -115,3 +115,4 @@
     .staff-workspace .staff-main{width:min(100% - 20px,1280px)}.staff-dashboard-main{padding-top:12px}
     .staff-hero{padding:18px;align-items:flex-start;gap:15px}.staff-dashboard-group{padding:13px}.staff-feature-card{padding:11px}
 }
+.staff-post-order-addon-notes-field{display:grid;gap:6px;color:var(--staff-text);font-size:12px;font-weight:750}.staff-post-order-addon-notes{width:100%;min-height:88px;padding:9px 11px;border:1px solid var(--staff-border);border-radius:8px;background:var(--staff-surface);color:var(--staff-text);resize:vertical}.staff-post-order-addon-saved{display:grid;gap:4px;min-width:0}.staff-post-order-addon-saved-note{color:var(--staff-muted);font-size:11px;font-weight:500;white-space:normal}
