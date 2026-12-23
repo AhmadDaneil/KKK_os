@@ -8,6 +8,7 @@ use App\Models\User;
 use App\Services\Orders\CreateOrderService;
 use App\Services\Payments\SynchronizeOrderFinancialsService;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Str;
 use Tests\TestCase;
 
 class StaffPostOrderAddOnsTest extends TestCase
@@ -98,6 +99,31 @@ class StaffPostOrderAddOnsTest extends TestCase
             ->assertForbidden();
 
         $this->assertSame(0, $order->items()->where('item_type', 'ADDON')->count());
+    }
+
+    public function test_operation_management_cannot_see_or_use_the_legacy_add_on_controls(): void
+    {
+        [$order] = $this->pricedOrder();
+        $operationManagement = User::factory()->create([
+            'role' => User::ROLE_OM,
+            'is_active' => true,
+        ]);
+
+        $this->actingAs($operationManagement, 'staff')
+            ->get(route('staff.orders.show', $order->order_id))
+            ->assertOk()
+            ->assertDontSee('Post-order Add-ons')
+            ->assertDontSee('Add-On item')
+            ->assertDontSee('Add Add-On');
+
+        $this->post('/staff/orders/'.$order->order_id.'/add-ons', [
+            'code' => 'BANTING_2X4',
+            'quantity' => 1,
+            'request_id' => (string) Str::uuid(),
+        ])->assertNotFound();
+
+        $this->delete('/staff/orders/'.$order->order_id.'/add-ons/1')->assertNotFound();
+        $this->post('/admin/orders/'.$order->order_id.'/add-ons')->assertNotFound();
     }
 
     public function test_customer_service_sees_an_empty_state_when_the_active_add_on_catalog_is_empty(): void
