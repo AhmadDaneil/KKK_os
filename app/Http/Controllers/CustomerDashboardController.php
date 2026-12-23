@@ -155,6 +155,14 @@ class CustomerDashboardController extends Controller
                     'quantity' => $items->sum('quantity'),
                 ],
             ),
+            'customerServiceAddOns' => $order->items
+                ->where('item_type', 'ADDON')
+                ->filter(fn ($item): bool => in_array(
+                    data_get($item->metadata, 'source'),
+                    ['POST_ORDER_CS', 'POST_ORDER_CS_MANUAL'],
+                    true,
+                ))
+                ->values(),
             'confirmationAcknowledgements' => $request->session()->get(
                 'customer_order_confirmation_acknowledgements:'.$order->order_id,
                 [],

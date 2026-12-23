@@ -222,81 +222,117 @@
                 </section>
             @endif
 
-            @if (auth()->user()->isCustomerService())
-                <section class="staff-card staff-post-order-addons" aria-labelledby="post-order-addons-heading">
-                    <div class="staff-card-heading">
-                        <h2 id="post-order-addons-heading">Post-order Add-ons</h2>
-                        <span class="staff-status">{{ $order->items->where('item_type', 'ADDON')->count() }} added</span>
+            <section class="staff-card staff-post-order-addons" aria-labelledby="post-order-addons-heading">
+                <div class="staff-card-heading">
+                    <h2 id="post-order-addons-heading">Post-order Add-ons</h2>
+                    <span class="staff-status">{{ $order->items->where('item_type', 'ADDON')->count() }} added</span>
+                </div>
+
+                @if ($order->pricingSnapshot)
+                    <div class="staff-order-brief staff-order-addon-totals" aria-label="Updated order totals">
+                        <div><span>Total amount</span><strong>RM {{ number_format((float) $order->pricingSnapshot->total_amount, 2) }}</strong></div>
+                        <div><span>Paid</span><strong>RM {{ number_format((float) $order->pricingSnapshot->paid_amount, 2) }}</strong></div>
+                        <div><span>Balance due</span><strong>RM {{ number_format((float) $order->pricingSnapshot->outstanding_amount, 2) }}</strong></div>
                     </div>
+                @endif
 
-                    @if ($order->pricingSnapshot)
-                        <div class="staff-order-brief staff-order-addon-totals" aria-label="Updated order totals">
-                            <div><span>Total amount</span><strong>RM {{ number_format((float) $order->pricingSnapshot->total_amount, 2) }}</strong></div>
-                            <div><span>Paid</span><strong>RM {{ number_format((float) $order->pricingSnapshot->paid_amount, 2) }}</strong></div>
-                            <div><span>Balance due</span><strong>RM {{ number_format((float) $order->pricingSnapshot->outstanding_amount, 2) }}</strong></div>
+                @if ($order->items->where('item_type', 'ADDON')->isNotEmpty())
+                    <div class="staff-detail-group">
+                        <h3>Previously added</h3>
+                        <div class="staff-contact-list">
+                            @foreach ($order->items->where('item_type', 'ADDON') as $addOnItem)
+                                <div class="staff-contact-row">
+                                    <span class="staff-post-order-addon-saved">
+                                        {{ $addOnItem->description }} · {{ $addOnItem->quantity }} × RM {{ number_format((float) $addOnItem->unit_price, 2) }}
+                                        @if (filled(data_get($addOnItem->metadata, 'customer_request_notes')))
+                                            <small class="staff-post-order-addon-saved-note">Customer request: {{ data_get($addOnItem->metadata, 'customer_request_notes') }}</small>
+                                        @endif
+                                    </span>
+                                    <strong>RM {{ number_format((float) $addOnItem->line_total, 2) }}</strong>
+                                </div>
+                            @endforeach
                         </div>
-                    @endif
+                    </div>
+                @endif
 
-                    @if ($order->items->where('item_type', 'ADDON')->isNotEmpty())
-                        <div class="staff-detail-group">
-                            <h3>Previously added</h3>
-                            <div class="staff-contact-list">
-                                @foreach ($order->items->where('item_type', 'ADDON') as $addOnItem)
-                                    <div class="staff-contact-row">
-                                        <span class="staff-post-order-addon-saved">
-                                            {{ $addOnItem->description }} · {{ $addOnItem->quantity }} × RM {{ number_format((float) $addOnItem->unit_price, 2) }}
-                                            @if (filled(data_get($addOnItem->metadata, 'customer_request_notes')))
-                                                <small class="staff-post-order-addon-saved-note">Customer request: {{ data_get($addOnItem->metadata, 'customer_request_notes') }}</small>
-                                            @endif
-                                        </span>
-                                        <strong>RM {{ number_format((float) $addOnItem->line_total, 2) }}</strong>
-                                    </div>
-                                @endforeach
-                            </div>
-                        </div>
-                    @endif
-
+                @if (auth()->user()->isCustomerService())
                     @if (! $order->pricingSnapshot)
                         <div class="staff-empty">Add-ons are unavailable because this order has no pricing snapshot.</div>
                     @elseif ($order->status === 'DETAILS_INCOMPLETE' || $order->isAssignmentLocked() || in_array($order->status, ['PACKING', 'PACKED', 'READY_FOR_FULFILMENT', 'READY_FOR_PICKUP', 'SHIPPED'], true) || ($order->packingJob && $order->packingJob->status !== 'READY_FOR_PACKING'))
                         <div class="staff-empty">Add-ons can only be added to an active order before packing starts.</div>
-                    @elseif ($availableAddOns->isEmpty())
-                        <div class="staff-empty">No active add-ons are configured in the price catalog.</div>
                     @else
-                        <form method="POST" action="{{ route('staff.orders.post-order-add-ons.store', $order) }}" class="staff-post-order-addon-form">
-                            @csrf
-                            <p class="staff-muted-text">Choose an add-on and quantity. Prices come from the active price catalog.</p>
-                            <div class="staff-contact-list staff-post-order-addon-list">
-                                @foreach ($availableAddOns as $catalogItem)
-                                    <div class="staff-contact-row staff-post-order-addon-option">
-                                        <label class="staff-post-order-addon-choice" for="add-on-{{ $catalogItem->id }}">
-                                            <input id="add-on-{{ $catalogItem->id }}" type="checkbox" name="add_ons[{{ $catalogItem->id }}][selected]" value="1" @checked(old("add_ons.{$catalogItem->id}.selected"))>
-                                            <span>
-                                                <strong>{{ $catalogItem->name }}</strong>
-                                                @if ($catalogItem->description)
-                                                    <small>{{ $catalogItem->description }}</small>
-                                                @endif
-                                                <small>RM {{ number_format((float) $catalogItem->unit_price, 2) }} / {{ $catalogItem->unit_label }}</small>
-                                            </span>
+                        @if ($availableAddOns->isEmpty())
+                            <p class="staff-muted-text staff-post-order-addon-catalog-empty">No active catalog add-ons are available. You can still enter the customer's requested add-on manually.</p>
+                        @else
+                            <div class="staff-detail-group">
+                                <h3>From the price catalog</h3>
+                                <form method="POST" action="{{ route('staff.orders.post-order-add-ons.store', $order) }}" class="staff-post-order-addon-form">
+                                    @csrf
+                                    <input type="hidden" name="add_on_mode" value="catalog">
+                                    <div class="staff-post-order-addon-fields staff-post-order-addon-catalog-fields">
+                                        <label class="staff-post-order-addon-field" for="post-order-addon-catalog-item">
+                                            Add-on
+                                            <select id="post-order-addon-catalog-item" name="catalog_item_id" required>
+                                                <option value="">Select an add-on</option>
+                                                @foreach ($availableAddOns as $catalogItem)
+                                                    <option value="{{ $catalogItem->id }}" @selected((string) old('catalog_item_id') === (string) $catalogItem->id)>
+                                                        {{ $catalogItem->name }} — RM {{ number_format((float) $catalogItem->unit_price, 2) }} / {{ $catalogItem->unit_label }}
+                                                    </option>
+                                                @endforeach
+                                            </select>
+                                            @error('catalog_item_id')<small class="staff-upload-notice is-error">{{ $message }}</small>@enderror
                                         </label>
-                                        <label class="staff-post-order-addon-quantity" for="add-on-quantity-{{ $catalogItem->id }}">
+                                        <label class="staff-post-order-addon-field" for="post-order-addon-catalog-quantity">
                                             Quantity
-                                            <input id="add-on-quantity-{{ $catalogItem->id }}" type="number" name="add_ons[{{ $catalogItem->id }}][quantity]" value="{{ old("add_ons.{$catalogItem->id}.quantity", 1) }}" min="1" max="100000" required>
+                                            <input id="post-order-addon-catalog-quantity" type="number" name="catalog_quantity" value="{{ old('catalog_quantity', 1) }}" min="1" max="100000" step="1" required>
+                                            @error('catalog_quantity')<small class="staff-upload-notice is-error">{{ $message }}</small>@enderror
                                         </label>
+                                        <button class="staff-button staff-button-primary staff-post-order-addon-submit" type="submit">+ Tambah Add-on</button>
                                     </div>
-                                @endforeach
+                                    <div class="staff-post-order-addon-notes-field">
+                                        <label for="post-order-addon-catalog-notes">Customer request notes (optional)</label>
+                                        <textarea id="post-order-addon-catalog-notes" class="staff-post-order-addon-notes" name="request_notes" maxlength="500">{{ old('request_notes') }}</textarea>
+                                    </div>
+                                </form>
                             </div>
-                            @error('add_ons')<p class="staff-upload-notice is-error">{{ $message }}</p>@enderror
-                            <div class="staff-post-order-addon-notes-field">
-                                <label for="post-order-addon-notes">Customer request notes (optional)</label>
-                                <textarea id="post-order-addon-notes" class="staff-post-order-addon-notes" name="request_notes" maxlength="500">{{ old('request_notes') }}</textarea>
-                            </div>
-                            @error('request_notes')<p class="staff-upload-notice is-error">{{ $message }}</p>@enderror
-                            <button class="staff-button staff-button-primary" type="submit">Add Selected Add-ons</button>
-                        </form>
+                        @endif
+
+                        <div class="staff-detail-group staff-post-order-addon-manual-group">
+                            <h3>Custom / Manual Add-on</h3>
+                            <p class="staff-muted-text">Use this for a special add-on requested by the customer.</p>
+                            <form method="POST" action="{{ route('staff.orders.post-order-add-ons.store', $order) }}" class="staff-post-order-addon-form" data-staff-post-order-addon-form>
+                                @csrf
+                                <input type="hidden" name="add_on_mode" value="manual">
+                                <div class="staff-post-order-addon-fields staff-post-order-addon-manual-fields">
+                                    <label class="staff-post-order-addon-field" for="post-order-addon-name">
+                                        Item name or details
+                                        <input id="post-order-addon-name" type="text" name="manual_add_on[name]" value="{{ old('manual_add_on.name') }}" maxlength="160" required>
+                                        @error('manual_add_on.name')<small class="staff-upload-notice is-error">{{ $message }}</small>@enderror
+                                    </label>
+                                    <label class="staff-post-order-addon-field" for="post-order-addon-quantity">
+                                        Quantity
+                                        <input id="post-order-addon-quantity" type="number" name="manual_add_on[quantity]" value="{{ old('manual_add_on.quantity', 1) }}" min="1" max="100000" step="1" data-manual-addon-quantity required>
+                                        @error('manual_add_on.quantity')<small class="staff-upload-notice is-error">{{ $message }}</small>@enderror
+                                    </label>
+                                    <label class="staff-post-order-addon-field" for="post-order-addon-unit-price">
+                                        Unit price (RM)
+                                        <input id="post-order-addon-unit-price" type="number" name="manual_add_on[unit_price]" value="{{ old('manual_add_on.unit_price') }}" min="0.01" max="99999.99" step="0.01" inputmode="decimal" data-manual-addon-unit-price required>
+                                        @error('manual_add_on.unit_price')<small class="staff-upload-notice is-error">{{ $message }}</small>@enderror
+                                    </label>
+                                    <button class="staff-button staff-button-primary staff-post-order-addon-submit" type="submit">+ Tambah Add-on</button>
+                                </div>
+                                <p class="staff-post-order-addon-subtotal">Subtotal <output data-manual-addon-subtotal aria-live="polite">RM 0.00</output></p>
+                                <div class="staff-post-order-addon-notes-field">
+                                    <label for="post-order-addon-manual-notes">Customer request notes (optional)</label>
+                                    <textarea id="post-order-addon-manual-notes" class="staff-post-order-addon-notes" name="request_notes" maxlength="500">{{ old('request_notes') }}</textarea>
+                                </div>
+                                @error('add_ons')<p class="staff-upload-notice is-error">{{ $message }}</p>@enderror
+                            </form>
+                        </div>
+                        @error('request_notes')<p class="staff-upload-notice is-error">{{ $message }}</p>@enderror
                     @endif
-                </section>
-            @endif
+                @endif
+            </section>
 
             @if (auth()->user()->isOperationManagement() && ! $order->isTerminalOperationalStatus())
                 <section class="staff-card" aria-labelledby="order-lifecycle-heading">
@@ -1549,6 +1585,7 @@
         </main>
         </div>
     </div>
+    <script src="{{ asset('js/staff-post-order-addon.js') }}?v={{ filemtime(public_path('js/staff-post-order-addon.js')) }}" defer></script>
     <script src="{{ asset('js/admin-navigation.js') }}?v={{ filemtime(public_path('js/admin-navigation.js')) }}" defer></script>
 <script>
     document.addEventListener('DOMContentLoaded', function () {

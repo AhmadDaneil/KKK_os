@@ -8,6 +8,7 @@ use App\Models\PriceCatalogItem;
 use App\Models\User;
 use App\Services\Payments\SynchronizeOrderFinancialsService;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
 
 class AddPostOrderAddOnsService
@@ -18,18 +19,26 @@ class AddPostOrderAddOnsService
 
     /**
      * @param  list<array{catalog_item_id: int, quantity: int}>  $addOns
+     * @param  array{name: string, quantity: int, unit_price: string}|null  $manualAddOn
      * @return array{added_amount: string, total_amount: string, outstanding_amount: string}
      */
-    public function add(Order $order, User $actor, array $addOns, ?string $requestNotes = null): array
-    {
+    public function add(
+        Order $order,
+        User $actor,
+        array $addOns,
+        ?string $requestNotes = null,
+        ?array $manualAddOn = null,
+    ): array {
         $requestNotes = filled($requestNotes) ? trim($requestNotes) : null;
-        if ($addOns === []) {
+        $manualAddOn = $this->normalizeManualAddOn($manualAddOn);
+
+        if ($addOns === [] && $manualAddOn === null) {
             throw ValidationException::withMessages([
                 'add_ons' => 'Select at least one add-on.',
             ]);
         }
 
-        return DB::transaction(function () use ($order, $actor, $addOns, $requestNotes): array {
+        return DB::transaction(function () use ($order, $actor, $addOns, $requestNotes, $manualAddOn): array {
             $lockedOrder = Order::query()
                 ->whereKey($order->getKey())
                 ->lockForUpdate()
@@ -73,13 +82,15 @@ class AddPostOrderAddOnsService
                 })
                 ->values();
 
-            $catalogItems = PriceCatalogItem::query()
-                ->where('item_type', 'ADDON')
-                ->where('is_active', true)
-                ->whereIn('id', $normalizedAddOns->pluck('catalog_item_id')->all())
-                ->lockForUpdate()
-                ->get()
-                ->keyBy('id');
+            $catalogItems = $normalizedAddOns->isEmpty()
+                ? collect()
+                : PriceCatalogItem::query()
+                    ->where('item_type', 'ADDON')
+                    ->where('is_active', true)
+                    ->whereIn('id', $normalizedAddOns->pluck('catalog_item_id')->all())
+                    ->lockForUpdate()
+                    ->get()
+                    ->keyBy('id');
 
             if ($catalogItems->count() !== $normalizedAddOns->pluck('catalog_item_id')->unique()->count()) {
                 throw ValidationException::withMessages([
@@ -121,6 +132,38 @@ class AddPostOrderAddOnsService
                     'description' => $catalogItem->name,
                     'quantity' => $quantity,
                     'unit_price' => $this->fromCents($unitPriceCents),
+                    'line_total' => $this->fromCents($lineTotalCents),
+                    'customer_request_notes' => $requestNotes,
+                ];
+            }
+
+            if ($manualAddOn !== null) {
+                $lineTotalCents = $manualAddOn['unit_price_cents'] * $manualAddOn['quantity'];
+                $addedAmountCents += $lineTotalCents;
+                $itemCode = 'CS-MANUAL-'.Str::uuid();
+                $orderItem = $lockedOrder->items()->create([
+                    'price_catalog_item_id' => null,
+                    'item_type' => 'ADDON',
+                    'item_code' => $itemCode,
+                    'description' => $manualAddOn['name'],
+                    'quantity' => $manualAddOn['quantity'],
+                    'unit_price' => $this->fromCents($manualAddOn['unit_price_cents']),
+                    'line_total' => $this->fromCents($lineTotalCents),
+                    'metadata' => [
+                        'source' => 'POST_ORDER_CS_MANUAL',
+                        'unit_label' => 'unit',
+                        'added_by_user_id' => $actor->id,
+                        'customer_request_notes' => $requestNotes,
+                    ],
+                ]);
+                $orderItemIds[] = $orderItem->id;
+                $auditItems[] = [
+                    'order_item_id' => $orderItem->id,
+                    'catalog_item_id' => null,
+                    'code' => $itemCode,
+                    'description' => $manualAddOn['name'],
+                    'quantity' => $manualAddOn['quantity'],
+                    'unit_price' => $this->fromCents($manualAddOn['unit_price_cents']),
                     'line_total' => $this->fromCents($lineTotalCents),
                     'customer_request_notes' => $requestNotes,
                 ];
@@ -211,13 +254,51 @@ class AddPostOrderAddOnsService
 
     private function toCents(string $amount): int
     {
-        if (! preg_match('/^(0|[1-9]\d*)\.([0-9]{2})$/', $amount, $matches)) {
+        if (! preg_match('/^(\d+)(?:\.([0-9]{1,2}))?$/', $amount, $matches)) {
             throw ValidationException::withMessages([
                 'add_ons' => 'A saved order amount is invalid. Contact an administrator before changing this order.',
             ]);
         }
 
-        return ((int) $matches[1] * 100) + (int) $matches[2];
+        return ((int) $matches[1] * 100) + (int) str_pad($matches[2] ?? '', 2, '0');
+    }
+
+    /** @param array{name?: mixed, quantity?: mixed, unit_price?: mixed}|null $manualAddOn
+     * @return array{name: string, quantity: int, unit_price_cents: int}|null
+     */
+    private function normalizeManualAddOn(?array $manualAddOn): ?array
+    {
+        if ($manualAddOn === null) {
+            return null;
+        }
+
+        $name = trim((string) ($manualAddOn['name'] ?? ''));
+        $quantity = (int) ($manualAddOn['quantity'] ?? 0);
+        $unitPriceCents = $this->toCents((string) ($manualAddOn['unit_price'] ?? ''));
+
+        if ($name === '' || mb_strlen($name) > 160) {
+            throw ValidationException::withMessages([
+                'manual_add_on.name' => 'Enter an add-on name or description up to 160 characters.',
+            ]);
+        }
+
+        if ($quantity < 1 || $quantity > 100000) {
+            throw ValidationException::withMessages([
+                'manual_add_on.quantity' => 'Enter a quantity between 1 and 100000.',
+            ]);
+        }
+
+        if ($unitPriceCents < 1 || $unitPriceCents > 9999999) {
+            throw ValidationException::withMessages([
+                'manual_add_on.unit_price' => 'Enter a unit price between RM 0.01 and RM 99999.99.',
+            ]);
+        }
+
+        return [
+            'name' => $name,
+            'quantity' => $quantity,
+            'unit_price_cents' => $unitPriceCents,
+        ];
     }
 
     private function fromCents(int $amount): string

@@ -5,7 +5,9 @@ namespace Tests\Feature\Staff;
 use App\Models\Order;
 use App\Models\PriceCatalogItem;
 use App\Models\User;
+use App\Services\Invoices\BuildInvoiceLineItemsService;
 use App\Services\Orders\CreateOrderService;
+use App\Services\Orders\GenerateOrderAccessLinkService;
 use App\Services\Payments\SynchronizeOrderFinancialsService;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Str;
@@ -22,17 +24,15 @@ class StaffPostOrderAddOnsTest extends TestCase
 
         $this->actingAs($customerService, 'staff')
             ->get(route('staff.orders.show', $order->order_id))
-            ->assertSee('post-order-addon-notes')
-            ->assertSee('Customer request notes (optional)');
+            ->assertSee('post-order-addon-catalog-item')
+            ->assertSee('post-order-addon-name')
+            ->assertSee('Subtotal');
 
         $this->actingAs($customerService, 'staff')
             ->post(route('staff.orders.post-order-add-ons.store', $order), [
-                'add_ons' => [
-                    $catalogItem->id => [
-                        'selected' => '1',
-                        'quantity' => '3',
-                    ],
-                ],
+                'add_on_mode' => 'catalog',
+                'catalog_item_id' => $catalogItem->id,
+                'catalog_quantity' => '3',
                 'request_notes' => 'Customer asked for a guest book with this add-on.',
                 'unit_price' => '0.01',
             ])
@@ -73,6 +73,82 @@ class StaffPostOrderAddOnsTest extends TestCase
             ->assertSee('Customer request: Customer asked for a guest book with this add-on.');
     }
 
+    public function test_customer_service_can_add_a_manual_add_on_and_customers_see_it_in_their_order_summary(): void
+    {
+        [$order, $customerService] = $this->pricedOrder();
+        $description = 'Mockup Cheque - Gold / Rosegold / Silver';
+
+        $this->actingAs($customerService, 'staff')
+            ->post(route('staff.orders.post-order-add-ons.store', $order), [
+                'add_on_mode' => 'manual',
+                'manual_add_on' => [
+                    'name' => $description,
+                    'quantity' => '1',
+                    'unit_price' => '49.00',
+                ],
+                'request_notes' => 'Customer requested the gold finish.',
+            ])
+            ->assertRedirect()
+            ->assertSessionHasNoErrors()
+            ->assertSessionHas('status', 'Add-ons saved. RM 49.00 added; total is RM 169.00 and balance due is RM 119.00.');
+
+        $item = $order->items()->where('item_type', 'ADDON')->sole();
+        $this->assertNull($item->price_catalog_item_id);
+        $this->assertStringStartsWith('CS-MANUAL-', $item->item_code);
+        $this->assertSame($description, $item->description);
+        $this->assertSame(1, $item->quantity);
+        $this->assertSame('49.00', $item->unit_price);
+        $this->assertSame('49.00', $item->line_total);
+        $this->assertSame('POST_ORDER_CS_MANUAL', $item->metadata['source']);
+        $this->assertSame('Customer requested the gold finish.', $item->metadata['customer_request_notes']);
+        $this->assertSame('169.00', $order->pricingSnapshot()->value('total_amount'));
+        $this->assertSame('119.00', $order->pricingSnapshot()->value('outstanding_amount'));
+
+        $invoice = $order->invoice()->firstOrFail();
+        $this->assertSame('169.00', $invoice->total_amount);
+        $this->assertSame('119.00', $invoice->balance_due);
+
+        $invoiceRows = app(BuildInvoiceLineItemsService::class)->build(
+            $order->fresh()->load(['items', 'packageSides']),
+            $invoice,
+        );
+        $manualInvoiceRow = collect($invoiceRows)->firstWhere('description', $description);
+        $this->assertNotNull($manualInvoiceRow);
+        $this->assertSame(49.0, $manualInvoiceRow['unit_price']);
+        $this->assertSame(49.0, $manualInvoiceRow['line_total']);
+
+        $accessUrl = app(GenerateOrderAccessLinkService::class)->generate($order->fresh());
+        $this->get($accessUrl)
+            ->assertRedirect(route('orders.dashboard', ['orderId' => $order->order_id]));
+        $this->get(route('orders.dashboard', ['orderId' => $order->order_id]))
+            ->assertSee('Additional items added by Customer Service')
+            ->assertSee($description)
+            ->assertSee('RM 49.00');
+    }
+
+    public function test_manual_add_on_requires_a_name_positive_quantity_and_valid_unit_price(): void
+    {
+        [$order, $customerService] = $this->pricedOrder();
+
+        $this->actingAs($customerService, 'staff')
+            ->post(route('staff.orders.post-order-add-ons.store', $order), [
+                'add_on_mode' => 'manual',
+                'manual_add_on' => [
+                    'name' => '',
+                    'quantity' => '0',
+                    'unit_price' => '0',
+                ],
+            ])
+            ->assertSessionHasErrors([
+                'manual_add_on.name',
+                'manual_add_on.quantity',
+                'manual_add_on.unit_price',
+            ]);
+
+        $this->assertSame(0, $order->items()->where('item_type', 'ADDON')->count());
+        $this->assertSame('120.00', $order->pricingSnapshot()->value('total_amount'));
+    }
+
     public function test_customer_request_notes_over_500_characters_are_rejected(): void
     {
         [$order, $customerService] = $this->pricedOrder();
@@ -110,7 +186,6 @@ class StaffPostOrderAddOnsTest extends TestCase
     public function test_only_customer_service_can_submit_post_order_add_ons(): void
     {
         [$order] = $this->pricedOrder();
-        $catalogItem = $this->addOn('CS_ONLY_ADDON', 'CS Only Add-on', '5.00');
         $operationManagement = User::factory()->create([
             'role' => User::ROLE_OM,
             'is_active' => true,
@@ -118,16 +193,30 @@ class StaffPostOrderAddOnsTest extends TestCase
 
         $this->actingAs($operationManagement, 'staff')
             ->post(route('staff.orders.post-order-add-ons.store', $order), [
-                'add_ons' => [$catalogItem->id => ['selected' => '1', 'quantity' => '1']],
+                'add_on_mode' => 'manual',
+                'manual_add_on' => [
+                    'name' => 'Manual add-on',
+                    'quantity' => '1',
+                    'unit_price' => '5.00',
+                ],
             ])
             ->assertForbidden();
 
         $this->assertSame(0, $order->items()->where('item_type', 'ADDON')->count());
     }
 
-    public function test_operation_management_cannot_see_or_use_the_legacy_add_on_controls(): void
+    public function test_operation_management_can_view_post_order_add_ons_without_add_controls(): void
     {
         [$order] = $this->pricedOrder();
+        $order->items()->create([
+            'item_type' => 'ADDON',
+            'item_code' => 'CS-MANUAL-READONLY',
+            'description' => 'Mockup Cheque',
+            'quantity' => 1,
+            'unit_price' => '49.00',
+            'line_total' => '49.00',
+            'metadata' => ['source' => 'POST_ORDER_CS_MANUAL'],
+        ]);
         $operationManagement = User::factory()->create([
             'role' => User::ROLE_OM,
             'is_active' => true,
@@ -136,7 +225,12 @@ class StaffPostOrderAddOnsTest extends TestCase
         $this->actingAs($operationManagement, 'staff')
             ->get(route('staff.orders.show', $order->order_id))
             ->assertOk()
-            ->assertDontSee('Post-order Add-ons')
+            ->assertSee('Post-order Add-ons')
+            ->assertSee('Total amount')
+            ->assertSee('Previously added')
+            ->assertSee('Mockup Cheque')
+            ->assertDontSee('manual_add_on[name]')
+            ->assertDontSee('+ Tambah Add-on')
             ->assertDontSee('Add-On item')
             ->assertDontSee('Add Add-On');
 
@@ -158,8 +252,10 @@ class StaffPostOrderAddOnsTest extends TestCase
             ->get(route('staff.orders.show', $order->order_id))
             ->assertOk()
             ->assertSee('Post-order Add-ons')
-            ->assertSee('No active add-ons are configured in the price catalog.')
-            ->assertDontSee('Add Selected Add-ons');
+            ->assertSee('No active catalog add-ons are available.')
+            ->assertSee('manual_add_on[name]')
+            ->assertSee('manual_add_on[unit_price]')
+            ->assertSee('+ Tambah Add-on');
     }
 
     /** @return array{Order, User} */
