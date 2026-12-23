@@ -188,6 +188,50 @@
                 <div><span>Next action</span><strong>{{ $nextActions[$order->status] ?? 'Open each section for review' }}</strong></div>
             </section>
 
+            @if ($hasFullQueueView)
+            <section class="staff-section staff-timeline-section">
+                <div class="staff-lifecycle-heading">
+                    <div><p class="staff-kicker">Order journey</p><h2>Order progress</h2></div>
+                    <span>The current stage is highlighted</span>
+                </div>
+
+                <ol class="staff-lifecycle-list" aria-label="Order stages">
+                    @foreach ($orderProgress['stages'] as $stage)
+                        <li class="is-{{ $stage['state'] }}" @if ($stage['state'] === 'current') aria-current="step" @endif>
+                            <span class="staff-lifecycle-marker" aria-hidden="true">{{ $stage['state'] === 'complete' ? '✓' : $stage['number'] }}</span>
+                            <strong>{{ $stage['label'] }}</strong>
+                            <small>{{ $stage['description'] }}</small>
+                        </li>
+                    @endforeach
+                </ol>
+                @if (! empty($orderProgress['active_day_counter']))
+                    @include('orders.partials.printing-day-progress', ['printingProgress' => $orderProgress['active_day_counter']])
+                @endif
+
+                @if ($timelineEvents->isNotEmpty())
+                    <details class="staff-activity-history">
+                        <summary>View detailed activity log ({{ $timelineEvents->count() }})</summary>
+                        <ol class="staff-timeline">
+                            @foreach ($timelineEvents as $event)
+                                <li class="staff-timeline-item">
+                                    <span class="staff-timeline-marker" aria-hidden="true"></span>
+                                    <div class="staff-timeline-content">
+                                        <div class="staff-timeline-heading">
+                                            <strong>{{ $event['event_type'] === 'ADDON_ADDED' ? 'Order add-ons added' : str_replace('_', ' ', $event['to_status'] ?: $event['event_type']) }}</strong>
+                                            <time datetime="{{ $event['occurred_at']?->toIso8601String() }}">{{ $event['occurred_at']?->timezone(config('app.display_timezone'))->format('d/m/Y, H:i') ?? '-' }}</time>
+                                        </div>
+                                        <p>{{ $event['actor']?->name ?? 'System' }} @if ($event['from_status'] && $event['from_status'] !== $event['to_status'])<span>· {{ str_replace('_', ' ', $event['from_status']) }} → {{ str_replace('_', ' ', $event['to_status']) }}</span>@endif</p>
+                                        @if ($event['reason'])<small>{{ $event['reason'] }}</small>@endif
+                                    </div>
+                                </li>
+                            @endforeach
+                        </ol>
+                    </details>
+                @endif
+            </section>
+
+            @endif
+
             @php
                 $topPackingStart = $order->relationLoaded('packingJob')
                     ? $order->packingJob?->events->whereIn('event_type', ['PACKING_STARTED', 'PACKING_CHECKLIST_CONFIRMED'])->sortByDesc('id')->first()
@@ -220,6 +264,58 @@
                         <button type="submit" class="staff-button staff-button-primary" @disabled(empty($packingChecklist))>{{ $order->packingJob->status === 'PACKING' ? 'Confirm Checklist' : 'Start Packing' }}</button>
                     </form>
                 </section>
+            @endif
+
+            @if ($hasFullQueueView)
+            @if ($order->relationLoaded('progressUpdates') || $canUploadProgressUpdate)
+                <section class="staff-section staff-progress-updates" id="progress-updates">
+                    <div class="staff-lifecycle-heading">
+                        <div><p class="staff-kicker">Per-order record</p><h2>Progress updates</h2></div>
+                        <span>Operational proof files remain private; only updates marked customer-visible are shown to customers.</span>
+                    </div>
+
+                    @if ($order->relationLoaded('progressUpdates') && $order->progressUpdates->isNotEmpty())
+                        <ol class="staff-progress-update-list">
+                            @foreach ($order->progressUpdates as $update)
+                                <li>
+                                    <div class="staff-progress-update-heading">
+                                        <strong>{{ $update->uploader?->name ?? 'Staff account deleted' }}</strong>
+                                        <span>{{ $progressRoleLabels[$update->uploader_role] ?? $update->uploader_role }}</span>
+                                        <time datetime="{{ $update->created_at->toIso8601String() }}">{{ $update->created_at->timezone(config('app.display_timezone'))->format('d/m/Y, H:i') }}</time>
+                                    </div>
+                                    <p>{{ $update->message ?: 'Progress attachment uploaded.' }}</p>
+                                    <div class="staff-progress-update-meta">
+                                        <span>Status: {{ str_replace('_', ' ', $update->order_status) }}</span>
+                                        <span class="is-{{ strtolower($update->visibility) }}">{{ $update->visibility === \App\Models\OrderProgressUpdate::VISIBILITY_CUSTOMER ? 'Customer-visible' : 'Internal / private' }}</span>
+                                        @if ($update->hasAttachment())
+                                            <a href="{{ route($operationRoutePrefix.'progress-updates.attachment', $update) }}" target="_blank" rel="noopener">View attachment</a>
+                                        @endif
+                                    </div>
+                                </li>
+                            @endforeach
+                        </ol>
+                    @else
+                        <p class="staff-muted-text">No order-specific progress updates yet.</p>
+                    @endif
+
+                    @if ($canUploadProgressUpdate && ! $order->isAssignmentLocked())
+                        <form method="POST" enctype="multipart/form-data" action="{{ route('staff.orders.progress-updates.store', $order) }}" class="staff-progress-update-form">
+                            @csrf
+                            <label for="progress-message">Progress note</label>
+                            <textarea id="progress-message" name="message" maxlength="2000" rows="4" placeholder="Write an update suitable for internal records or customers.">{{ old('message') }}</textarea>
+                            <label for="progress-attachment">Optional attachment</label>
+                            <input id="progress-attachment" type="file" name="attachment" accept=".jpg,.jpeg,.png,.webp,.pdf,image/jpeg,image/png,image/webp,application/pdf">
+                            <label class="staff-progress-visibility">
+                                <input type="checkbox" name="customer_visible" value="1" @checked(old('customer_visible'))>
+                                <span>Show this update on the Customer Dashboard</span>
+                            </label>
+                            <p class="staff-muted-text">Updates are private by default. Do not publish operational instructions, other customer data, shipping labels or private work files.</p>
+                            @error('progress_update')<p class="staff-upload-notice is-error">{{ $message }}</p>@enderror
+                            <button type="submit" class="staff-button staff-button-primary">Save Update</button>
+                        </form>
+                    @endif
+                </section>
+            @endif
             @endif
 
             @if (auth()->user()->isCustomerService())
@@ -422,96 +518,6 @@
                 </section>
             @endif
 
-            <section class="staff-section staff-timeline-section">
-                <div class="staff-lifecycle-heading">
-                    <div><p class="staff-kicker">Order journey</p><h2>Order progress</h2></div>
-                    <span>The current stage is highlighted</span>
-                </div>
-
-                <ol class="staff-lifecycle-list" aria-label="Order stages">
-                    @foreach ($orderProgress['stages'] as $stage)
-                        <li class="is-{{ $stage['state'] }}" @if ($stage['state'] === 'current') aria-current="step" @endif>
-                            <span class="staff-lifecycle-marker" aria-hidden="true">{{ $stage['state'] === 'complete' ? '✓' : $stage['number'] }}</span>
-                            <strong>{{ $stage['label'] }}</strong>
-                            <small>{{ $stage['description'] }}</small>
-                        </li>
-                    @endforeach
-                </ol>
-                @if (! empty($orderProgress['active_day_counter']))
-                    @include('orders.partials.printing-day-progress', ['printingProgress' => $orderProgress['active_day_counter']])
-                @endif
-
-                @if ($timelineEvents->isNotEmpty())
-                    <details class="staff-activity-history">
-                        <summary>View detailed activity log ({{ $timelineEvents->count() }})</summary>
-                        <ol class="staff-timeline">
-                            @foreach ($timelineEvents as $event)
-                                <li class="staff-timeline-item">
-                                    <span class="staff-timeline-marker" aria-hidden="true"></span>
-                                    <div class="staff-timeline-content">
-                                        <div class="staff-timeline-heading">
-                                            <strong>{{ $event['event_type'] === 'ADDON_ADDED' ? 'Order add-ons added' : str_replace('_', ' ', $event['to_status'] ?: $event['event_type']) }}</strong>
-                                            <time datetime="{{ $event['occurred_at']?->toIso8601String() }}">{{ $event['occurred_at']?->timezone(config('app.display_timezone'))->format('d/m/Y, H:i') ?? '-' }}</time>
-                                        </div>
-                                        <p>{{ $event['actor']?->name ?? 'System' }} @if ($event['from_status'] && $event['from_status'] !== $event['to_status'])<span>· {{ str_replace('_', ' ', $event['from_status']) }} → {{ str_replace('_', ' ', $event['to_status']) }}</span>@endif</p>
-                                        @if ($event['reason'])<small>{{ $event['reason'] }}</small>@endif
-                                    </div>
-                                </li>
-                            @endforeach
-                        </ol>
-                    </details>
-                @endif
-            </section>
-
-            @if ($order->relationLoaded('progressUpdates') || $canUploadProgressUpdate)
-                <section class="staff-section staff-progress-updates" id="progress-updates">
-                    <div class="staff-lifecycle-heading">
-                        <div><p class="staff-kicker">Per-order record</p><h2>Progress updates</h2></div>
-                        <span>Operational proof files remain private; only updates marked customer-visible are shown to customers.</span>
-                    </div>
-
-                    @if ($order->relationLoaded('progressUpdates') && $order->progressUpdates->isNotEmpty())
-                        <ol class="staff-progress-update-list">
-                            @foreach ($order->progressUpdates as $update)
-                                <li>
-                                    <div class="staff-progress-update-heading">
-                                        <strong>{{ $update->uploader?->name ?? 'Staff account deleted' }}</strong>
-                                        <span>{{ $progressRoleLabels[$update->uploader_role] ?? $update->uploader_role }}</span>
-                                        <time datetime="{{ $update->created_at->toIso8601String() }}">{{ $update->created_at->timezone(config('app.display_timezone'))->format('d/m/Y, H:i') }}</time>
-                                    </div>
-                                    <p>{{ $update->message ?: 'Progress attachment uploaded.' }}</p>
-                                    <div class="staff-progress-update-meta">
-                                        <span>Status: {{ str_replace('_', ' ', $update->order_status) }}</span>
-                                        <span class="is-{{ strtolower($update->visibility) }}">{{ $update->visibility === \App\Models\OrderProgressUpdate::VISIBILITY_CUSTOMER ? 'Customer-visible' : 'Internal / private' }}</span>
-                                        @if ($update->hasAttachment())
-                                            <a href="{{ route($operationRoutePrefix.'progress-updates.attachment', $update) }}" target="_blank" rel="noopener">View attachment</a>
-                                        @endif
-                                    </div>
-                                </li>
-                            @endforeach
-                        </ol>
-                    @else
-                        <p class="staff-muted-text">No order-specific progress updates yet.</p>
-                    @endif
-
-                    @if ($canUploadProgressUpdate && ! $order->isAssignmentLocked())
-                        <form method="POST" enctype="multipart/form-data" action="{{ route('staff.orders.progress-updates.store', $order) }}" class="staff-progress-update-form">
-                            @csrf
-                            <label for="progress-message">Progress note</label>
-                            <textarea id="progress-message" name="message" maxlength="2000" rows="4" placeholder="Write an update suitable for internal records or customers.">{{ old('message') }}</textarea>
-                            <label for="progress-attachment">Optional attachment</label>
-                            <input id="progress-attachment" type="file" name="attachment" accept=".jpg,.jpeg,.png,.webp,.pdf,image/jpeg,image/png,image/webp,application/pdf">
-                            <label class="staff-progress-visibility">
-                                <input type="checkbox" name="customer_visible" value="1" @checked(old('customer_visible'))>
-                                <span>Show this update on the Customer Dashboard</span>
-                            </label>
-                            <p class="staff-muted-text">Updates are private by default. Do not publish operational instructions, other customer data, shipping labels or private work files.</p>
-                            @error('progress_update')<p class="staff-upload-notice is-error">{{ $message }}</p>@enderror
-                            <button type="submit" class="staff-button staff-button-primary">Save Update</button>
-                        </form>
-                    @endif
-                </section>
-            @endif
             @endif
 
             <section class="staff-section">
