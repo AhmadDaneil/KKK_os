@@ -215,6 +215,25 @@ class PublicOrderJourneyTest extends TestCase
         Http::assertNothingSent();
     }
 
+    public function test_sandbox_booking_without_payment_plan_opens_payment_page(): void
+    {
+        Http::preventStrayRequests();
+
+        $this->post(route('public.orders.test.store'), [
+            'package_count' => 1,
+            'side' => 'LELAKI',
+            'package_type' => 'PUTERI_MANIS',
+            'customer_name' => 'Sandbox Customer',
+            'customer_email' => 'sandbox@example.test',
+            'customer_phone' => '0123456789',
+        ])->assertRedirect('https://www.billplz-sandbox.com/bills/public-checkout')
+            ->assertSessionHasNoErrors();
+
+        $this->assertSame('DEPOSIT', Order::query()->sole()->payment_plan);
+        $this->assertDatabaseCount('payment_transactions', 1);
+        Http::assertSentCount(1);
+    }
+
     public function test_sandbox_two_package_order_defaults_to_separate_packages_without_a_format_selection(): void
     {
         Http::preventStrayRequests();

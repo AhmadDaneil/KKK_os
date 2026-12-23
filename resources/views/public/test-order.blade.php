@@ -26,6 +26,7 @@
 
         <form class="public-form royalicious-form-card" method="POST" action="{{ route('public.orders.test.store') }}">
             @csrf
+            <input type="hidden" name="payment_plan" value="DEPOSIT">
             <p class="field-help"><span class="required-marker" aria-hidden="true">*</span> Medan bertanda * wajib diisi.</p>
             @if ($errors->any())
                 <div class="form-alert" role="alert">Please review the information below.</div>
