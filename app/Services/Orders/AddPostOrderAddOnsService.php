@@ -20,15 +20,16 @@ class AddPostOrderAddOnsService
      * @param  list<array{catalog_item_id: int, quantity: int}>  $addOns
      * @return array{added_amount: string, total_amount: string, outstanding_amount: string}
      */
-    public function add(Order $order, User $actor, array $addOns): array
+    public function add(Order $order, User $actor, array $addOns, ?string $requestNotes = null): array
     {
+        $requestNotes = filled($requestNotes) ? trim($requestNotes) : null;
         if ($addOns === []) {
             throw ValidationException::withMessages([
                 'add_ons' => 'Select at least one add-on.',
             ]);
         }
 
-        return DB::transaction(function () use ($order, $actor, $addOns): array {
+        return DB::transaction(function () use ($order, $actor, $addOns, $requestNotes): array {
             $lockedOrder = Order::query()
                 ->whereKey($order->getKey())
                 ->lockForUpdate()
@@ -108,6 +109,7 @@ class AddPostOrderAddOnsService
                     'metadata' => [
                         'source' => 'POST_ORDER_CS',
                         'unit_label' => $catalogItem->unit_label,
+                        'customer_request_notes' => $requestNotes,
                     ],
                 ]);
                 $orderItemIds[] = $orderItem->id;
@@ -120,6 +122,7 @@ class AddPostOrderAddOnsService
                     'quantity' => $quantity,
                     'unit_price' => $this->fromCents($unitPriceCents),
                     'line_total' => $this->fromCents($lineTotalCents),
+                    'customer_request_notes' => $requestNotes,
                 ];
             }
 
@@ -188,6 +191,7 @@ class AddPostOrderAddOnsService
                     'order_item_id' => count($orderItemIds) === 1 ? $orderItemIds[0] : null,
                     'order_item_ids' => $orderItemIds,
                     'items' => $auditItems,
+                    'customer_request_notes' => $requestNotes,
                     'added_amount' => $this->fromCents($addedAmountCents),
                     'total_before' => $this->fromCents($oldTotalCents),
                     'total_after' => $this->fromCents($newTotalCents),
