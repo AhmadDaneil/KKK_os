@@ -1,4 +1,48 @@
 (() => {
+    const formatCents = (amountInCents) => {
+        const wholeAmount = Math.floor(amountInCents / 100).toLocaleString('en-MY');
+        const fractionalAmount = String(amountInCents % 100).padStart(2, '0');
+
+        return `RM ${wholeAmount}.${fractionalAmount}`;
+    };
+
+    const catalogSelect = document.querySelector('[data-catalog-addon-select]');
+    const catalogQuantity = document.querySelector('[data-catalog-addon-quantity]');
+    const catalogUnitPrice = document.querySelector('[data-catalog-addon-unit-price]');
+    const catalogSubtotal = document.querySelector('[data-catalog-addon-subtotal]');
+
+    if (catalogSelect && catalogQuantity && catalogUnitPrice && catalogSubtotal) {
+        const updateCatalogSubtotal = () => {
+            const selectedOption = catalogSelect.selectedOptions[0];
+            const unitPriceInCents = Number(selectedOption?.dataset.unitPriceCents);
+            const minimumQuantity = Math.max(1, Number(selectedOption?.dataset.minimumQuantity || 1));
+            const quantity = Number(catalogQuantity.value);
+
+            catalogQuantity.min = String(minimumQuantity);
+
+            if (!selectedOption?.value || !Number.isSafeInteger(unitPriceInCents)) {
+                catalogUnitPrice.textContent = 'RM 0.00';
+                catalogSubtotal.textContent = 'RM 0.00';
+
+                return;
+            }
+
+            if (!Number.isInteger(quantity) || quantity < minimumQuantity) {
+                catalogQuantity.value = String(minimumQuantity);
+            }
+
+            const subtotalInCents = unitPriceInCents * Number(catalogQuantity.value);
+            catalogUnitPrice.textContent = formatCents(unitPriceInCents);
+            catalogSubtotal.textContent = Number.isSafeInteger(subtotalInCents)
+                ? formatCents(subtotalInCents)
+                : 'RM 0.00';
+        };
+
+        catalogSelect.addEventListener('change', updateCatalogSubtotal);
+        catalogQuantity.addEventListener('input', updateCatalogSubtotal);
+        updateCatalogSubtotal();
+    }
+
     const form = document.querySelector('[data-staff-post-order-addon-form]');
 
     if (!form) {
@@ -26,13 +70,6 @@
         const amountInCents = wholeAmount * 100 + fractionalAmount;
 
         return Number.isSafeInteger(amountInCents) ? amountInCents : null;
-    };
-
-    const formatCents = (amountInCents) => {
-        const wholeAmount = Math.floor(amountInCents / 100).toLocaleString('en-MY');
-        const fractionalAmount = String(amountInCents % 100).padStart(2, '0');
-
-        return `RM ${wholeAmount}.${fractionalAmount}`;
     };
 
     const updateSubtotal = () => {

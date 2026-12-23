@@ -265,18 +265,23 @@
                             <p class="staff-muted-text staff-post-order-addon-catalog-empty">No active catalog add-ons are available. You can still enter the customer's requested add-on manually.</p>
                         @else
                             <div class="staff-detail-group">
-                                <h3>From the price catalog</h3>
+                                <h3>Select an add-on</h3>
                                 <form method="POST" action="{{ route('staff.orders.post-order-add-ons.store', $order) }}" class="staff-post-order-addon-form">
                                     @csrf
                                     <input type="hidden" name="add_on_mode" value="catalog">
                                     <div class="staff-post-order-addon-fields staff-post-order-addon-catalog-fields">
                                         <label class="staff-post-order-addon-field" for="post-order-addon-catalog-item">
                                             Add-on
-                                            <select id="post-order-addon-catalog-item" name="catalog_item_id" required>
+                                            <select id="post-order-addon-catalog-item" name="catalog_item_id" data-catalog-addon-select required>
                                                 <option value="">Select an add-on</option>
                                                 @foreach ($availableAddOns as $catalogItem)
-                                                    <option value="{{ $catalogItem->id }}" @selected((string) old('catalog_item_id') === (string) $catalogItem->id)>
-                                                        {{ $catalogItem->name }} — RM {{ number_format((float) $catalogItem->unit_price, 2) }} / {{ $catalogItem->unit_label }}
+                                                    <option
+                                                        value="{{ $catalogItem->id }}"
+                                                        data-unit-price-cents="{{ (int) round((float) $catalogItem->unit_price * 100) }}"
+                                                        data-minimum-quantity="{{ max(1, (int) data_get($catalogItem->metadata, 'minimum_quantity', 1)) }}"
+                                                        @selected((string) old('catalog_item_id') === (string) $catalogItem->id)
+                                                    >
+                                                        {{ data_get($catalogItem->metadata, 'option_label', $catalogItem->name.' — RM '.number_format((float) $catalogItem->unit_price, 2)) }}
                                                     </option>
                                                 @endforeach
                                             </select>
@@ -284,10 +289,14 @@
                                         </label>
                                         <label class="staff-post-order-addon-field" for="post-order-addon-catalog-quantity">
                                             Quantity
-                                            <input id="post-order-addon-catalog-quantity" type="number" name="catalog_quantity" value="{{ old('catalog_quantity', 1) }}" min="1" max="100000" step="1" required>
+                                            <input id="post-order-addon-catalog-quantity" type="number" name="catalog_quantity" value="{{ old('catalog_quantity', 1) }}" min="1" max="100000" step="1" data-catalog-addon-quantity required>
                                             @error('catalog_quantity')<small class="staff-upload-notice is-error">{{ $message }}</small>@enderror
                                         </label>
                                         <button class="staff-button staff-button-primary staff-post-order-addon-submit" type="submit">+ Tambah Add-on</button>
+                                    </div>
+                                    <div class="staff-post-order-addon-catalog-prices" aria-live="polite">
+                                        <p>Unit price <strong data-catalog-addon-unit-price>RM 0.00</strong></p>
+                                        <p class="staff-post-order-addon-subtotal">Subtotal <output data-catalog-addon-subtotal>RM 0.00</output></p>
                                     </div>
                                     <div class="staff-post-order-addon-notes-field">
                                         <label for="post-order-addon-catalog-notes">Customer request notes (optional)</label>
@@ -297,38 +306,41 @@
                             </div>
                         @endif
 
-                        <div class="staff-detail-group staff-post-order-addon-manual-group">
-                            <h3>Custom / Manual Add-on</h3>
-                            <p class="staff-muted-text">Use this for a special add-on requested by the customer.</p>
-                            <form method="POST" action="{{ route('staff.orders.post-order-add-ons.store', $order) }}" class="staff-post-order-addon-form" data-staff-post-order-addon-form>
-                                @csrf
-                                <input type="hidden" name="add_on_mode" value="manual">
-                                <div class="staff-post-order-addon-fields staff-post-order-addon-manual-fields">
-                                    <label class="staff-post-order-addon-field" for="post-order-addon-name">
-                                        Item name or details
-                                        <input id="post-order-addon-name" type="text" name="manual_add_on[name]" value="{{ old('manual_add_on.name') }}" maxlength="160" required>
-                                        @error('manual_add_on.name')<small class="staff-upload-notice is-error">{{ $message }}</small>@enderror
-                                    </label>
-                                    <label class="staff-post-order-addon-field" for="post-order-addon-quantity">
-                                        Quantity
-                                        <input id="post-order-addon-quantity" type="number" name="manual_add_on[quantity]" value="{{ old('manual_add_on.quantity', 1) }}" min="1" max="100000" step="1" data-manual-addon-quantity required>
-                                        @error('manual_add_on.quantity')<small class="staff-upload-notice is-error">{{ $message }}</small>@enderror
-                                    </label>
-                                    <label class="staff-post-order-addon-field" for="post-order-addon-unit-price">
-                                        Unit price (RM)
-                                        <input id="post-order-addon-unit-price" type="number" name="manual_add_on[unit_price]" value="{{ old('manual_add_on.unit_price') }}" min="0.01" max="99999.99" step="0.01" inputmode="decimal" data-manual-addon-unit-price required>
-                                        @error('manual_add_on.unit_price')<small class="staff-upload-notice is-error">{{ $message }}</small>@enderror
-                                    </label>
-                                    <button class="staff-button staff-button-primary staff-post-order-addon-submit" type="submit">+ Tambah Add-on</button>
-                                </div>
-                                <p class="staff-post-order-addon-subtotal">Subtotal <output data-manual-addon-subtotal aria-live="polite">RM 0.00</output></p>
-                                <div class="staff-post-order-addon-notes-field">
-                                    <label for="post-order-addon-manual-notes">Customer request notes (optional)</label>
-                                    <textarea id="post-order-addon-manual-notes" class="staff-post-order-addon-notes" name="request_notes" maxlength="500">{{ old('request_notes') }}</textarea>
-                                </div>
-                                @error('add_ons')<p class="staff-upload-notice is-error">{{ $message }}</p>@enderror
-                            </form>
-                        </div>
+                        <details class="staff-post-order-addon-manual-details">
+                            <summary>Add a customer request not listed above</summary>
+                            <div class="staff-detail-group staff-post-order-addon-manual-group">
+                                <h3>Custom / Manual Add-on</h3>
+                                <p class="staff-muted-text">Use this for a special add-on requested by the customer.</p>
+                                <form method="POST" action="{{ route('staff.orders.post-order-add-ons.store', $order) }}" class="staff-post-order-addon-form" data-staff-post-order-addon-form>
+                                    @csrf
+                                    <input type="hidden" name="add_on_mode" value="manual">
+                                    <div class="staff-post-order-addon-fields staff-post-order-addon-manual-fields">
+                                        <label class="staff-post-order-addon-field" for="post-order-addon-name">
+                                            Item name or details
+                                            <input id="post-order-addon-name" type="text" name="manual_add_on[name]" value="{{ old('manual_add_on.name') }}" maxlength="160" required>
+                                            @error('manual_add_on.name')<small class="staff-upload-notice is-error">{{ $message }}</small>@enderror
+                                        </label>
+                                        <label class="staff-post-order-addon-field" for="post-order-addon-quantity">
+                                            Quantity
+                                            <input id="post-order-addon-quantity" type="number" name="manual_add_on[quantity]" value="{{ old('manual_add_on.quantity', 1) }}" min="1" max="100000" step="1" data-manual-addon-quantity required>
+                                            @error('manual_add_on.quantity')<small class="staff-upload-notice is-error">{{ $message }}</small>@enderror
+                                        </label>
+                                        <label class="staff-post-order-addon-field" for="post-order-addon-unit-price">
+                                            Unit price (RM)
+                                            <input id="post-order-addon-unit-price" type="number" name="manual_add_on[unit_price]" value="{{ old('manual_add_on.unit_price') }}" min="0.01" max="99999.99" step="0.01" inputmode="decimal" data-manual-addon-unit-price required>
+                                            @error('manual_add_on.unit_price')<small class="staff-upload-notice is-error">{{ $message }}</small>@enderror
+                                        </label>
+                                        <button class="staff-button staff-button-primary staff-post-order-addon-submit" type="submit">+ Tambah Add-on</button>
+                                    </div>
+                                    <p class="staff-post-order-addon-subtotal">Subtotal <output data-manual-addon-subtotal aria-live="polite">RM 0.00</output></p>
+                                    <div class="staff-post-order-addon-notes-field">
+                                        <label for="post-order-addon-manual-notes">Customer request notes (optional)</label>
+                                        <textarea id="post-order-addon-manual-notes" class="staff-post-order-addon-notes" name="request_notes" maxlength="500">{{ old('request_notes') }}</textarea>
+                                    </div>
+                                    @error('add_ons')<p class="staff-upload-notice is-error">{{ $message }}</p>@enderror
+                                </form>
+                            </div>
+                        </details>
                         @error('request_notes')<p class="staff-upload-notice is-error">{{ $message }}</p>@enderror
                     @endif
                 @endif

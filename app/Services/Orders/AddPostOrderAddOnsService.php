@@ -106,6 +106,14 @@ class AddPostOrderAddOnsService
                 $catalogItem = $catalogItems->get($addOn['catalog_item_id']);
                 $unitPriceCents = $this->toCents((string) $catalogItem->unit_price);
                 $quantity = $addOn['quantity'];
+                $minimumQuantity = max(1, (int) data_get($catalogItem->metadata, 'minimum_quantity', 1));
+
+                if ($quantity < $minimumQuantity) {
+                    throw ValidationException::withMessages([
+                        'catalog_quantity' => "This add-on requires a minimum quantity of {$minimumQuantity}.",
+                    ]);
+                }
+
                 $lineTotalCents = $unitPriceCents * $quantity;
                 $addedAmountCents += $lineTotalCents;
 

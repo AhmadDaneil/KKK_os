@@ -9,6 +9,7 @@ use App\Services\Invoices\BuildInvoiceLineItemsService;
 use App\Services\Orders\CreateOrderService;
 use App\Services\Orders\GenerateOrderAccessLinkService;
 use App\Services\Payments\SynchronizeOrderFinancialsService;
+use Database\Seeders\StaffPostOrderAddOnCatalogSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Str;
 use Tests\TestCase;
@@ -16,6 +17,65 @@ use Tests\TestCase;
 class StaffPostOrderAddOnsTest extends TestCase
 {
     use RefreshDatabase;
+
+    public function test_staff_post_order_add_on_catalog_uses_the_requested_prices_and_options(): void
+    {
+        $this->seed(StaffPostOrderAddOnCatalogSeeder::class);
+
+        $this->assertSame(19, PriceCatalogItem::query()->where('item_type', 'ADDON')->count());
+        $this->assertDatabaseHas('price_catalog_items', [
+            'code' => 'BANTING_2X4',
+            'unit_price' => '19.00',
+            'is_active' => true,
+        ]);
+        $this->assertDatabaseHas('price_catalog_items', [
+            'code' => 'WEDDING_BOX_READY_MADE',
+            'unit_price' => '0.39',
+            'is_active' => true,
+        ]);
+
+        $welcomeBoard = PriceCatalogItem::query()->where('code', 'WELCOME_BOARD_CRYSTAL_TRANSPARENT')->firstOrFail();
+        $this->assertSame('74.00', $welcomeBoard->unit_price);
+        $this->assertSame('59.00', $welcomeBoard->metadata['base_unit_price']);
+        $this->assertSame('15.00', $welcomeBoard->metadata['postage']);
+        $this->assertStringContainsString('RM 15.00 postage', $welcomeBoard->metadata['option_label']);
+
+        $buttonBadge = PriceCatalogItem::query()->where('code', 'BUTTON_BADGE_READY_MADE')->firstOrFail();
+        $this->assertSame('1.50', $buttonBadge->unit_price);
+        $this->assertSame(10, $buttonBadge->metadata['minimum_quantity']);
+    }
+
+    public function test_button_badge_add_on_enforces_its_ten_piece_minimum(): void
+    {
+        $this->seed(StaffPostOrderAddOnCatalogSeeder::class);
+        [$order, $customerService] = $this->pricedOrder();
+        $buttonBadge = PriceCatalogItem::query()->where('code', 'BUTTON_BADGE_READY_MADE')->firstOrFail();
+
+        $this->actingAs($customerService, 'staff')
+            ->post(route('staff.orders.post-order-add-ons.store', $order), [
+                'add_on_mode' => 'catalog',
+                'catalog_item_id' => $buttonBadge->id,
+                'catalog_quantity' => '9',
+            ])
+            ->assertSessionHasErrors('catalog_quantity');
+
+        $this->assertSame(0, $order->items()->where('item_type', 'ADDON')->count());
+
+        $this->actingAs($customerService, 'staff')
+            ->post(route('staff.orders.post-order-add-ons.store', $order), [
+                'add_on_mode' => 'catalog',
+                'catalog_item_id' => $buttonBadge->id,
+                'catalog_quantity' => '10',
+            ])
+            ->assertRedirect()
+            ->assertSessionHasNoErrors()
+            ->assertSessionHas('status', 'Add-ons saved. RM 15.00 added; total is RM 135.00 and balance due is RM 85.00.');
+
+        $item = $order->items()->where('item_type', 'ADDON')->sole();
+        $this->assertSame(10, $item->quantity);
+        $this->assertSame('1.50', $item->unit_price);
+        $this->assertSame('15.00', $item->line_total);
+    }
 
     public function test_customer_service_can_add_catalog_priced_add_ons_and_update_order_financials(): void
     {
