@@ -66,6 +66,11 @@
         'CANCELLED' => 'CANCELLED',
         'ARCHIVED' => 'Archived',
     ];
+    $sortedStatusOptions = $statusOptions
+        ->reject(fn ($status) => $status === \App\Models\Order::STATUS_FILTER_NOT_COMPLETED)
+        ->mapWithKeys(fn ($status) => [$status => $statusLabels[$status] ?? str_replace('_', ' ', $status)])
+        ->put(\App\Models\Order::STATUS_FILTER_NOT_COMPLETED, 'Not completed')
+        ->sort(SORT_NATURAL | SORT_FLAG_CASE);
     $statusTone = static fn (string $status): string => match ($status) {
         'DETAILS_INCOMPLETE', 'CORRECTION_REQUESTED' => 'attention',
         'DESIGN_READY', 'BALANCE_PENDING', 'READY_FOR_PICKUP', 'SHIPPED' => 'waiting',
@@ -196,7 +201,7 @@
                 @if ($workstream)<input type="hidden" name="workstream" value="{{ $workstream }}">@endif
                 @if (request('attention'))<input type="hidden" name="attention" value="{{ request('attention') }}">@endif
                 <label><span>Search orders or customers</span><input type="search" name="search" value="{{ request('search') }}" placeholder="Customer reference, order ID, name or phone"></label>
-                <label><span>Order status</span><select name="status"><option value="">All statuses</option><option value="{{ \App\Models\Order::STATUS_FILTER_NOT_COMPLETED }}" @selected(request('status') === \App\Models\Order::STATUS_FILTER_NOT_COMPLETED)>Not completed</option>@foreach ($statusOptions as $status)<option value="{{ $status }}" @selected(request('status') === $status)>{{ $statusLabels[$status] ?? str_replace('_', ' ', $status) }}</option>@endforeach</select></label>
+                <label><span>Order status</span><select name="status"><option value="">All statuses</option>@foreach ($sortedStatusOptions as $status => $label)<option value="{{ $status }}" @selected(request('status') === $status)>{{ $label }}</option>@endforeach</select></label>
                 <div class="staff-filter-actions"><button class="staff-button staff-button-primary" type="submit">Filter Orders</button>@if (request()->hasAny(['search', 'status', 'attention']))<a class="staff-button" href="{{ route($ordersIndexRoute, array_filter(['workstream' => $workstream])) }}">Clear</a>@endif</div>
             </form>
 
