@@ -58,6 +58,7 @@ class CustomerFormPreviewController extends Controller
             'quantityOptions' => $quantities,
             'validQuantityPairs' => $pairs,
             'customerAddOnOptions' => $addOns->options(),
+            'customerServiceAddOns' => collect(),
             'selectedAddOns' => collect(),
             'confirmationAcknowledgements' => [],
             'isAdminPreview' => true,
