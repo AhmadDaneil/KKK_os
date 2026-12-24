@@ -616,7 +616,7 @@
                 <p class="staff-work-message">These order details are read-only.</p>
             @endif
 
-            @if ($hasFullQueueView)
+            @if ($hasFullQueueView || auth()->user()->hasStaffRole(\App\Models\User::ROLE_PRODUCTION))
             @php
                 $confirmedPreview = data_get($order->confirmation?->confirmed_snapshot, 'live_preview');
             @endphp
@@ -698,7 +698,7 @@
                 </section>
             </div>
 
-            @if (is_array($confirmedPreview))
+            @if ($hasFullQueueView && is_array($confirmedPreview))
                 <section class="staff-card staff-confirmed-preview">
                     <h2>Confirmed Live Preview</h2>
                     <p>Customer reference record from final confirmation. This is not print-ready artwork or a source file.</p>

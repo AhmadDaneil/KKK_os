@@ -48,6 +48,31 @@ class StaffDigitalDesignerController extends Controller
         return back()->with('status', 'Digital design task claimed successfully.');
     }
 
+    public function bulkClaim(Request $request, ClaimOperationalWorkService $claims): RedirectResponse|JsonResponse
+    {
+        $user = $request->user();
+        abort_unless($user->role === User::ROLE_DIGITAL_DESIGNER, 403);
+        $validated = $request->validate([
+            'order_ids' => ['required', 'array', 'min:1', 'max:30'],
+            'order_ids.*' => ['required', 'integer', 'distinct', 'exists:orders,id'],
+        ]);
+        try {
+            DB::transaction(function () use ($validated, $claims, $user): void {
+                $orders = Order::query()->whereKey($validated['order_ids'])->orderBy('id')->lockForUpdate()->get();
+                foreach ($orders as $order) {
+                    $claims->claimDigitalOrder($order, $user);
+                }
+            }, 3);
+        } catch (RuntimeException $exception) {
+            return $request->expectsJson()
+                ? response()->json(['message' => $exception->getMessage()], 422)
+                : back()->withErrors(['orders' => $exception->getMessage()]);
+        }
+        $message = 'Selected digital design orders claimed successfully.';
+
+        return $request->expectsJson() ? response()->json(['message' => $message]) : back()->with('status', $message);
+    }
+
     public function bulkComplete(Request $request): RedirectResponse|JsonResponse
     {
         /** @var User $user */

@@ -249,7 +249,7 @@
                             ->first();
                         if ($durationStartedAt === null) {
                             $durationStartedAt = $durationJobs
-                                ->map(fn ($job) => $job->assigned_at)
+                                ->map(fn ($job) => ($isProductionStaff || $adminProductionDuration) ? $job->created_at : $job->assigned_at)
                                 ->filter()
                                 ->sortBy(fn ($date) => $date->getTimestamp())
                                 ->first();
