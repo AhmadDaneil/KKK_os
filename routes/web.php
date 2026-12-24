@@ -399,10 +399,10 @@ Route::middleware(['portal.session:staff', 'auth:staff', 'active.staff'])
             ->name('design-jobs.proof.show');
 
         Route::get('/invoices/{invoice}/print', [StaffInvoiceController::class, 'print'])
-            ->middleware('staff.role:ADMIN,'.User::ROLE_CUSTOMER_SERVICE.','.User::ROLE_PRODUCTION)
+            ->middleware('staff.role:ADMIN,'.User::ROLE_CUSTOMER_SERVICE.','.User::ROLE_PRODUCTION.','.User::ROLE_DESIGNER)
             ->name('invoices.print');
         Route::get('/invoices/{invoice}/download', [StaffInvoiceController::class, 'download'])
-            ->middleware('staff.role:ADMIN,'.User::ROLE_CUSTOMER_SERVICE.','.User::ROLE_PRODUCTION)
+            ->middleware('staff.role:ADMIN,'.User::ROLE_CUSTOMER_SERVICE.','.User::ROLE_PRODUCTION.','.User::ROLE_DESIGNER)
             ->name('invoices.download');
 
         Route::post('/orders/{order}/progress-updates', [StaffOrderProgressUpdateController::class, 'store'])
@@ -477,6 +477,9 @@ Route::middleware(['portal.session:staff', 'auth:staff', 'active.staff'])
                 '/design-jobs/{designJob}/resume-correction',
                 [StaffDesignWorkflowController::class, 'resumeCorrection']
             )->name('design-jobs.resume-correction');
+
+            Route::post('/design-jobs/{designJob}/product-files', [StaffDesignWorkflowController::class, 'uploadProductFiles'])->name('design-jobs.product-files.store');
+            Route::get('/design-jobs/{designJob}/product-files/{event}', [StaffDesignWorkflowController::class, 'downloadProductFile'])->name('design-jobs.product-files.download');
 
             Route::post(
                 '/design-jobs/{designJob}/artwork',
