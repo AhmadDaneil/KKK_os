@@ -78,7 +78,7 @@
                                 <span>Select all</span>
                             </label>
                             <button class="staff-button staff-button-primary" type="submit">Mark as done</button>
-                            <button class="staff-button staff-button-primary" type="submit" data-bulk-action="claim" formaction="{{ route('staff.digital-designer.orders.bulk-claim') }}">Claim order</button>
+                            <button class="staff-button staff-button-primary" type="submit" data-bulk-action="claim" formaction="{{ route('staff.digital-designer.orders.bulk-claim') }}">Claim Task</button>
                             <span class="staff-bulk-message" data-bulk-message role="status" aria-live="polite"></span>
                         </form>
                     @endif
