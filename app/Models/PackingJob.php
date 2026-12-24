@@ -14,6 +14,7 @@ class PackingJob extends Model
         'assigned_at',
         'started_at',
         'packed_at',
+        'checklist_draft',
         'proof_storage_path',
         'proof_original_name',
         'proof_mime_type',
@@ -23,6 +24,7 @@ class PackingJob extends Model
         'assigned_at' => 'datetime',
         'started_at' => 'datetime',
         'packed_at' => 'datetime',
+        'checklist_draft' => 'array',
     ];
 
     public function order()

@@ -95,6 +95,49 @@ class PackingPreflightChecklistTest extends TestCase
         $this->assertSame('READY_FOR_PACKING', $job->fresh()->status);
     }
 
+    public function test_partial_checklist_is_saved_and_restored_for_the_order(): void
+    {
+        [$order, $job, $om] = $this->packingOrder('PUTERI_MANIS');
+        [, $otherJob] = $this->packingOrder('JELATA');
+        $keys = array_column(app(BuildPackingChecklistService::class)->build($order), 'key');
+        $autosaveRoute = route('staff.packing-jobs.checklist-draft.store', $job);
+
+        $this->actingAs($om, 'staff')
+            ->postJson($autosaveRoute, ['key' => $keys[0], 'checked' => true])
+            ->assertOk()
+            ->assertJson(['saved' => true]);
+        $this->postJson($autosaveRoute, ['key' => $keys[1], 'checked' => true])->assertOk();
+
+        $this->assertSame([$keys[0], $keys[1]], $job->fresh()->checklist_draft);
+        $this->assertNull($otherJob->fresh()->checklist_draft);
+        $this->get(route('staff.orders.show', $order->order_id))
+            ->assertSee('data-checklist-key="'.$keys[0].'" value="1" required checked', false)
+            ->assertSee('data-checklist-key="'.$keys[1].'" value="1" required checked', false)
+            ->assertSee('data-checklist-autosave-url="'.$autosaveRoute.'"', false);
+
+        $this->postJson($autosaveRoute, ['key' => $keys[0], 'checked' => false])->assertOk();
+        $this->assertSame([$keys[1]], $job->fresh()->checklist_draft);
+        $this->postJson($autosaveRoute, ['key' => str_repeat('a', 64), 'checked' => true])->assertUnprocessable();
+        $this->assertSame([$keys[1]], $job->fresh()->checklist_draft);
+
+        $productionStaff = User::factory()->create(['role' => User::ROLE_PRODUCTION, 'is_active' => true]);
+        $this->actingAs($productionStaff, 'staff')
+            ->postJson($autosaveRoute, ['key' => $keys[0], 'checked' => true])
+            ->assertForbidden();
+        $this->assertSame([$keys[1]], $job->fresh()->checklist_draft);
+
+        $this->actingAs($om, 'staff');
+
+        $this->post(route('staff.packing-jobs.start', $job), [
+            'packing_checks' => array_fill_keys($keys, '1'),
+        ])->assertSessionHasNoErrors();
+
+        $this->assertSame('PACKING', $job->fresh()->status);
+        $this->assertNull($job->fresh()->checklist_draft);
+        $this->postJson($autosaveRoute, ['key' => $keys[0], 'checked' => false])->assertConflict();
+        $this->assertNull($otherJob->fresh()->checklist_draft);
+    }
+
     /** @return array{Order, PackingJob, User} */
     private function packingOrder(string $package, int $count = 1): array
     {

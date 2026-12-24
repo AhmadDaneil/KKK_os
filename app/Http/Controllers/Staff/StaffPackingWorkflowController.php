@@ -14,6 +14,7 @@ use App\Services\Packing\BuildPackingChecklistService;
 use App\Services\Packing\MarkPackingJobPackedService;
 use App\Services\Packing\StartPackingService;
 use App\Services\Packing\VerifyPackingItemService;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -24,6 +25,51 @@ use Throwable;
 
 class StaffPackingWorkflowController extends Controller
 {
+    public function saveChecklistDraft(
+        Request $request,
+        PackingJob $packingJob,
+        BuildPackingChecklistService $checklistBuilder,
+    ): JsonResponse {
+        $validated = $request->validate([
+            'key' => ['required', 'string', 'size:64'],
+            'checked' => ['required', 'boolean'],
+        ]);
+
+        DB::transaction(function () use ($request, $packingJob, $checklistBuilder, $validated): void {
+            $job = PackingJob::query()->whereKey($packingJob->id)->lockForUpdate()->firstOrFail();
+            $this->authorizePackingOperation($request, $job);
+
+            $confirmation = $job->events()
+                ->whereIn('event_type', ['PACKING_STARTED', 'PACKING_CHECKLIST_CONFIRMED'])
+                ->latest('id')
+                ->first();
+
+            abort_unless(
+                $job->status === 'READY_FOR_PACKING'
+                    || ($job->status === 'PACKING' && empty($confirmation?->metadata['package_checklist'])),
+                409,
+                'This checklist can no longer be edited.',
+            );
+
+            $validKeys = array_column($checklistBuilder->build($job->order), 'key');
+            abort_unless(in_array($validated['key'], $validKeys, true), 422, 'The package items have changed. Reload this order.');
+
+            $savedKeys = array_values(array_intersect($job->checklist_draft ?? [], $validKeys));
+
+            if ($validated['checked']) {
+                if (! in_array($validated['key'], $savedKeys, true)) {
+                    $savedKeys[] = $validated['key'];
+                }
+            } else {
+                $savedKeys = array_values(array_diff($savedKeys, [$validated['key']]));
+            }
+
+            $job->update(['checklist_draft' => $savedKeys]);
+        });
+
+        return response()->json(['saved' => true]);
+    }
+
     public function showProof(
         Request $request,
         PackingJob $packingJob

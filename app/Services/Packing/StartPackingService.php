@@ -44,6 +44,7 @@ class StartPackingService
             $packingJob->update([
                 'status' => 'PACKING',
                 'started_at' => $packingJob->started_at ?? now(),
+                'checklist_draft' => null,
             ]);
 
             $packingJob->events()->create([
