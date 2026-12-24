@@ -260,7 +260,7 @@ class OrderProductionAssignmentTest extends TestCase
         $this->actingAs($productionStaff)
             ->get(route('staff.dashboard'))
             ->assertOk()
-            ->assertSee('Printing Not Started')
+            ->assertSee('Pending Printing')
             ->assertSee('is-pulsing', false);
 
         $this->actingAs($productionStaff)
