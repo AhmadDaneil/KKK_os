@@ -178,6 +178,56 @@ html[data-operations-theme="dark"] :is(.staff-lifecycle-list li,.staff-lifecycle
 html[data-operations-theme="dark"] .staff-lifecycle-marker { color: var(--operations-text); border-color: var(--operations-line); background: var(--operations-surface); }
 html[data-operations-theme="dark"] :is(.staff-lifecycle-list .is-current .staff-lifecycle-marker,.staff-lifecycle-list .is-complete .staff-lifecycle-marker) { color: #261d10; border-color: #e0b95c; background: #e0b95c; }
 html[data-operations-theme="dark"] :is(.staff-logout-profile button,.admin-logout-profile button,.operations-theme-toggle) { color: var(--operations-text); }
+html[data-operations-theme="dark"] .staff-topbar-profile small { color: var(--operations-muted); }
+html[data-operations-theme="dark"] .staff-logout-profile button {
+    padding: 5px 8px;
+    border: 1px solid var(--operations-line);
+    border-radius: 9px;
+    color: var(--operations-text);
+    background: var(--operations-soft);
+}
+html[data-operations-theme="dark"] .staff-logout-profile button:hover,
+html[data-operations-theme="dark"] .staff-logout-profile button:focus-visible {
+    border-color: #e0b95c;
+    color: #261d10;
+    background: #e0b95c;
+}
+html[data-operations-theme="dark"] .staff-attention-total { color: #b7eed0; background: #234231; }
+html[data-operations-theme="dark"] .staff-attention-total.has-alert { color: #ffcfca; background: #552c29; }
+html[data-operations-theme="dark"] .staff-order-delete {
+    border-color: #a45c55;
+    color: #ffd7d2;
+    background: #392321;
+}
+html[data-operations-theme="dark"] .staff-order-delete:hover {
+    border-color: #b5473f;
+    color: #fff;
+    background: #8d302b;
+}
+html[data-operations-theme="dark"] .staff-button-danger:disabled,
+html[data-operations-theme="dark"] .staff-button-danger:disabled:hover {
+    border-color: #714441;
+    color: #d9a9a5;
+    background: #392321;
+}
+html[data-operations-theme="dark"] .staff-pagination-link.is-disabled {
+    border-color: var(--operations-line);
+    color: var(--operations-muted);
+    background: var(--operations-soft);
+}
+html[data-operations-theme="dark"] :is(.staff-file-delete:hover,.staff-file-cancel:hover) {
+    border-color: #a45c55;
+    color: #ffd7d2;
+    background: #552c29;
+}
+html[data-operations-theme="dark"] .staff-progress-update-meta .is-customer {
+    color: #b7eed0;
+    background: #234231;
+}
+html[data-operations-theme="dark"] .staff-progress-update-meta .is-internal {
+    color: #f5d58b;
+    background: #49391f;
+}
 html[data-operations-theme="dark"] :is(.logout-confirmation-dialog) { color: var(--operations-text); border-color: var(--operations-line); background: var(--operations-surface); }
 html[data-operations-theme="dark"] :is(.logout-confirmation-dialog h2,.logout-confirmation-dialog p) { color: var(--operations-text); }
 html[data-operations-theme="dark"] :is(.logout-confirmation-actions button:not(.is-danger)) { color: var(--operations-text); border-color: var(--operations-line); background: var(--operations-soft); }
