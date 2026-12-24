@@ -267,3 +267,29 @@ html[data-operations-theme="dark"] .admin-invoice-filter-grid label { color: var
 html[data-operations-theme="dark"] .admin-invoice-status.is-paid { color: #c5f2d5; background: #244232; }
 html[data-operations-theme="dark"] .admin-invoice-status.is-partially_paid { color: #f2d68c; background: #463719; }
 html[data-operations-theme="dark"] .admin-invoice-status.is-unpaid { color: #ffc6bd; background: #4b2824; }
+
+html[data-operations-theme="dark"] .staff-workspace input:is([type="checkbox"],[type="radio"]) {
+    accent-color: var(--operations-accent);
+}
+html[data-operations-theme="dark"] .staff-bulk-select {
+    color: var(--operations-text);
+    border-color: var(--operations-line);
+    background: var(--operations-soft);
+}
+html[data-operations-theme="dark"] .staff-bulk-select:has(input:checked) {
+    color: #261d10;
+    border-color: #e0b95c;
+    background: #e0b95c;
+}
+html[data-operations-theme="dark"] .staff-bulk-select.is-unavailable {
+    color: var(--operations-muted);
+    border-color: var(--operations-line);
+    background: #252119;
+}
+html[data-operations-theme="dark"] .staff-bulk-complete button:disabled,
+html[data-operations-theme="dark"] .staff-bulk-complete button:disabled:hover {
+    color: var(--operations-muted);
+    border-color: var(--operations-line);
+    background: #393122;
+    opacity: 1;
+}
