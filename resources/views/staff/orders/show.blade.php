@@ -451,11 +451,6 @@
                                 </form>
                             @endif
                             @if ($canUploadProgressUpdate && ! $order->isAssignmentLocked())
-                                <label class="staff-progress-visibility">
-                                    <input type="checkbox" name="customer_visible" form="staff-progress-note-form" value="1" data-packing-draft-field="customer_visible" @checked(old('customer_visible', $packingCompletionDraft['customer_visible'] ?? false))>
-                                    <span>Show this update on the Customer Dashboard</span>
-                                </label>
-                                <p class="staff-muted-text">Updates are private by default. Do not publish operational instructions, other customer data, shipping labels or private work files.</p>
                                 @error('progress_update')<p class="staff-upload-notice is-error">{{ $message }}</p>@enderror
                                 <button type="submit" form="staff-progress-note-form" class="staff-button staff-button-primary">Save Update</button>
                             @endif
