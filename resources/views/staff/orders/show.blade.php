@@ -609,7 +609,7 @@
 
 
             @if (! auth()->user()->isOperationManagement())
-                <p class="staff-work-message">These order details are read-only.</p>
+                <p class="staff-work-message staff-order-read-only">These order details are read-only.</p>
             @endif
 
             @if ($hasFullQueueView || auth()->user()->hasStaffRole(\App\Models\User::ROLE_PRODUCTION))

@@ -2002,3 +2002,7 @@ body.staff-nav-open {
 .staff-post-order-addons {
     margin-top: 20px;
 }
+
+.staff-order-read-only {
+    margin: 20px 0;
+}
