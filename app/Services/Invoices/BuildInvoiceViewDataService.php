@@ -99,6 +99,7 @@ class BuildInvoiceViewDataService
                 'Changes after final confirmation may incur additional charges.',
                 'Completion time depends on final confirmation and receipt of payment.',
                 'Slight colour differences between the screen and the printed product are normal.',
+                'For courier deliveries, the company uses Pos Laju as its courier service.',
                 'The company is not responsible for courier delays or damage, but will assist with claims.',
                 'All payments must be made through the official KKK OS channels provided for the order.',
                 'By making payment, the customer agrees to these terms and conditions.',
