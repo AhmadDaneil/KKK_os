@@ -29,6 +29,16 @@
     $depositAmount = $depositConfirmed && $depositPaid > 0 ? $depositPaid : (float) $review['pricing']['deposit_amount'];
     $balanceAfterDeposit = max(0, round((float) $review['pricing']['total_amount'] - $depositAmount, 2));
     $paymentStatus = ! $depositConfirmed ? 'Pending Payment' : ($balanceAfterDeposit > 0 ? 'Partially Paid' : 'Paid');
+    $isEastMalaysia = preg_match('/\b(?:sabah|sarawak|labuan)\b/i', (string) ($review['fulfilment']['shipping_address'] ?? '')) === 1;
+    $postagePrices = match ($order->package_type) {
+        'PUTERI_MANIS' => $isEastMalaysia
+            ? ['30, 50' => 50, '100, 200, 300' => 70, '400, 500, 600' => 85, '700' => 100, '800, 900' => 115, '1000' => 130, '1500' => 150]
+            : ['30, 50, 100, 200' => 25, '300, 400, 500' => 30, '600, 800' => 35, '1000' => 40, '1500' => 60],
+        'JELATA' => $isEastMalaysia
+            ? ['30, 50, 100, 200' => 45, '300, 400, 500' => 50, '700, 800' => 55, '1000' => 60]
+            : ['30, 50, 100, 200' => 20, '300, 400, 500' => 25, '700, 800' => 30, '1000' => 35],
+        default => [],
+    };
     $confirmationAcknowledgements = $confirmationAcknowledgements ?? [];
     $hasConfirmedAcknowledgements = ($confirmationAcknowledgements['responsibility_acknowledged'] ?? false)
         && ($confirmationAcknowledgements['post_confirmation_liability_acknowledged'] ?? false);
@@ -211,6 +221,23 @@
                     </section>
                 @endforeach
             </details>
+
+            @if ($postagePrices !== [])
+                <details class="summary-extra-details">
+                    <summary>List postage price</summary>
+                    <section>
+                        <h3>{{ $packageName }} · {{ $isEastMalaysia ? 'Sabah & Sarawak' : 'Semenanjung' }}</h3>
+                        <dl class="summary-facts">
+                            @foreach ($postagePrices as $quantities => $price)
+                                <dt>{{ $quantities }} pcs</dt><dd>RM {{ number_format($price, 2) }}</dd>
+                            @endforeach
+                        </dl>
+                        @if ((int) $review['package_count'] === 2 && ! $isEastMalaysia)
+                            <p>Satu alamat tolak RM 10.</p>
+                        @endif
+                    </section>
+                </details>
+            @endif
 
             <footer class="summary-footer">This is an order summary. The official invoice is issued after payment confirmation.</footer>
         </section>
