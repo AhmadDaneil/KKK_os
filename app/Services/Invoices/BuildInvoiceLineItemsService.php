@@ -77,12 +77,14 @@ class BuildInvoiceLineItemsService
                 $rows[] = $this->row("Sampul {$quantity} pcs", $quantity, 0, 0, $side);
             }
 
-            $rows[] = $this->row('Alive Card', 1, 0, 0);
+            $rows[] = $this->row('Alive Card Premium', 1, 0, 0);
         }
 
         foreach ($order->items->whereNotIn('item_type', ['PACKAGE', 'DELIVERY', 'DISCOUNT']) as $item) {
             $rows[] = $this->row(
-                (string) $item->description,
+                $order->package_type === 'JELATA' && in_array(strtolower(trim((string) $item->description)), ['live card', 'alive card'], true)
+                    ? 'Alive Card Premium'
+                    : (string) $item->description,
                 (int) $item->quantity,
                 (float) $item->unit_price,
                 (float) $item->line_total,
