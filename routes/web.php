@@ -379,6 +379,9 @@ Route::middleware(['portal.session:staff', 'auth:staff', 'active.staff'])
         Route::post('/orders/bulk-complete', [StaffOrderController::class, 'bulkComplete'])
             ->middleware('staff.role:'.User::ROLE_DESIGNER.','.User::ROLE_PRODUCTION)
             ->name('orders.bulk-complete');
+        Route::post('/orders/bulk-claim', [StaffJobClaimController::class, 'bulkClaim'])
+            ->middleware('staff.role:'.User::ROLE_DESIGNER.','.User::ROLE_PRODUCTION.','.User::ROLE_OM)
+            ->name('orders.bulk-claim');
         Route::post('/orders/bulk-start', [StaffOrderController::class, 'bulkStart'])
             ->middleware('staff.role:'.User::ROLE_DESIGNER.','.User::ROLE_PRODUCTION)
             ->name('orders.bulk-start');

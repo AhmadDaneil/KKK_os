@@ -75,6 +75,10 @@ class StaffOrderController extends Controller
                 ->select(['id', 'order_id', 'status', 'assigned_user_id', 'assigned_at', 'started_at'])]);
         }
 
+        if ($user->role === User::ROLE_OM && $workstream === 'packing') {
+            $query->with('packingJob');
+        }
+
         $perPage = $workstream === 'design' ? 30 : 10;
 
         $orders = $query

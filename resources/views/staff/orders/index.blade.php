@@ -22,6 +22,7 @@
     $isProductionStaff = auth()->user()->hasStaffRole(\App\Models\User::ROLE_PRODUCTION);
     $isCustomerService = auth()->user()->isCustomerService();
     $canBulkComplete = ! $isAdminPortal && in_array(auth()->user()->role, [\App\Models\User::ROLE_DESIGNER, \App\Models\User::ROLE_PRODUCTION], true);
+    $canBulkClaim = ! $isAdminPortal && (($isDesignerStaff && $workstream === 'design') || ($isProductionStaff && $workstream === 'printing') || (auth()->user()->role === \App\Models\User::ROLE_OM && $workstream === 'packing'));
     $showWorkDuration = $isAdminPortal || $isDesignerStaff || $isProductionStaff || $isCustomerService;
     $ordersReturnQuery = array_filter(request()->only(['workstream', 'search', 'status', 'attention', 'page']), 'is_scalar');
     $attentionLabels = [
@@ -211,7 +212,7 @@
                 @endif
             </div>
 
-            @if ($canBulkComplete)
+            @if ($canBulkComplete || $canBulkClaim)
                 <form id="staff-bulk-complete-form" class="staff-bulk-complete" method="POST" action="{{ route('staff.orders.bulk-complete') }}" data-bulk-complete data-bulk-refresh="staff-order-list,staff-order-pagination,staff-order-count" data-bulk-label="{{ auth()->user()->role === \App\Models\User::ROLE_DESIGNER ? 'design' : 'production' }}" data-bulk-start-label="{{ auth()->user()->role === \App\Models\User::ROLE_DESIGNER ? 'design' : 'printing' }}">
                     @csrf
                     <label class="staff-bulk-select staff-bulk-select-all">
@@ -220,8 +221,13 @@
                     </label>
                     <span data-bulk-count>0 orders selected</span>
                     <span class="staff-bulk-help">Select orders you have claimed with work ready to start or finish.</span>
+                    @if ($canBulkClaim)
+                        <button class="staff-button staff-button-primary" type="submit" formaction="{{ route('staff.orders.bulk-claim') }}" data-bulk-action="claim" disabled>{{ $isDesignerStaff ? 'Claim Design Task' : ($isProductionStaff ? 'Claim Production Task' : 'Claim Packing Task') }}</button>
+                    @endif
+                    @if ($canBulkComplete)
                     <button class="staff-button staff-button-primary" type="submit" formaction="{{ route('staff.orders.bulk-start') }}" data-bulk-action="start" disabled>{{ auth()->user()->role === \App\Models\User::ROLE_DESIGNER ? 'Start Design' : 'Start Printing' }}</button>
                     <button class="staff-button staff-button-primary" type="submit" data-bulk-action="complete" disabled>Mark as done</button>
+                    @endif
                     <span class="staff-bulk-message" data-bulk-message role="status" aria-live="polite"></span>
                 </form>
             @endif
@@ -259,6 +265,7 @@
                             : ($durationStartedAt
                                 ? intdiv(max(0, now()->getTimestamp() - $durationStartedAt->getTimestamp()), 86400)
                                 : null);
+                        $bulkCanClaim = false;
                         $bulkEligible = false;
                         $bulkCanStart = false;
                         $bulkCanComplete = false;
@@ -280,6 +287,15 @@
                                 && $bulkJobs->contains(fn ($job) => $job->status === $activeStatus)
                                 && $bulkJobs->every(fn ($job) => in_array($job->status, [$activeStatus, $doneStatus], true));
                             $bulkEligible = $bulkCanStart || $bulkCanComplete;
+                        }
+                        if ($canBulkClaim && ! $order->isAssignmentLocked()) {
+                            if (auth()->user()->role === \App\Models\User::ROLE_OM) {
+                                $bulkCanClaim = $order->packingJob && in_array($order->packingJob->status, ['READY_FOR_PACKING', 'PACKING'], true) && $order->packingJob->assigned_user_id === null && $order->packing_assigned_user_id === null;
+                            } else {
+                                $claimJobs = $isDesignerStaff ? $order->designJobs : $order->printJobs;
+                                $claimStatuses = $isDesignerStaff ? ['READY_FOR_DESIGN', 'DESIGN_IN_PROGRESS', 'CORRECTION_REQUESTED'] : ['READY_FOR_PRINT', 'PRINTING'];
+                                $bulkCanClaim = $claimJobs->count() === (int) $order->package_count && $claimJobs->every(fn ($job) => $job->assigned_user_id === null && in_array($job->status, $claimStatuses, true));
+                            }
                         }
                     @endphp
                     <article class="staff-order-card">
@@ -325,10 +341,10 @@
                         </div>
 
                         <div class="staff-order-actions">
-                            @if ($canBulkComplete)
-                                @if ($bulkEligible)
+                            @if ($canBulkComplete || $canBulkClaim)
+                                @if ($bulkEligible || $bulkCanClaim)
                                     <label class="staff-bulk-select">
-                                        <input type="checkbox" name="order_ids[]" value="{{ $order->id }}" form="staff-bulk-complete-form" data-bulk-choice data-bulk-can-start="{{ $bulkCanStart ? 'true' : 'false' }}" data-bulk-can-complete="{{ $bulkCanComplete ? 'true' : 'false' }}" data-order-reference="{{ $order->displayCustomerReference() ?: $order->order_id }}" aria-label="Select order {{ $order->displayCustomerReference() ?: $order->order_id }}">
+                                        <input type="checkbox" name="order_ids[]" value="{{ $order->id }}" form="staff-bulk-complete-form" data-bulk-choice data-bulk-can-claim="{{ $bulkCanClaim ? 'true' : 'false' }}" data-bulk-can-start="{{ $bulkCanStart ? 'true' : 'false' }}" data-bulk-can-complete="{{ $bulkCanComplete ? 'true' : 'false' }}" data-order-reference="{{ $order->displayCustomerReference() ?: $order->order_id }}" aria-label="Select order {{ $order->displayCustomerReference() ?: $order->order_id }}">
                                         <span>Select</span>
                                     </label>
                                 @else
@@ -443,7 +459,7 @@
     <script src="{{ asset('js/admin-navigation.js') }}?v={{ filemtime(public_path('js/admin-navigation.js')) }}" defer></script>
     @include('staff.partials.logout-confirmation')
     <script src="{{ asset('js/live-search.js') }}?v={{ filemtime(public_path('js/live-search.js')) }}" defer></script>
-    @if ($canBulkComplete)
+    @if ($canBulkComplete || $canBulkClaim)
         <script src="{{ asset('js/staff-bulk-complete.js') }}?v={{ filemtime(public_path('js/staff-bulk-complete.js')) }}" defer></script>
     @endif
 </body>
