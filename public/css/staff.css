@@ -1997,3 +1997,8 @@ body.staff-nav-open {
 }
 
 .staff-progress-update-form .staff-packing-complete-form .staff-button{width:100%}
+
+.staff-om-packing-checklist,
+.staff-post-order-addons {
+    margin-top: 20px;
+}
