@@ -63,6 +63,7 @@
         @isset($progress)
             <section class="public-progress-card" data-progress-tone="{{ $progress['tone'] }}">
                 @if (session('balance_success'))<div class="payment-success-message">{{ session('balance_success') }}</div>@endif
+                @if (session('balance_payment_expired'))<div class="balance-status-message is-failed" role="alert">{{ session('balance_payment_expired') }}</div>@endif
                 <div class="progress-card-heading">
                     <div class="progress-card-reference">
                         <small>{{ $customerReference ? 'CUSTOMER REFERENCE' : 'ORDER ID' }}</small>

@@ -119,6 +119,39 @@ class AddOnProgressPaymentTest extends TestCase
         Http::assertSentCount(1);
     }
 
+    public function test_expired_signed_checkout_returns_to_progress_with_a_new_payment_link(): void
+    {
+        $order = $this->printedOrder();
+        $this->addHanger($order);
+        Http::preventStrayRequests();
+        Http::fake(['www.billplz-sandbox.com/*' => Http::response([
+            'id' => 'fresh-progress-bill', 'collection_id' => 'test-collection', 'amount' => 1000,
+            'url' => 'https://www.billplz-sandbox.com/bills/fresh-progress-bill',
+        ])]);
+
+        $progress = $this->get(route('public.orders.progress', ['order_id' => $order->order_id]));
+        $this->assertSame(1, preg_match('/<form method="POST" action="([^"]*balance-payment\/billplz[^"]*)">/', $progress->getContent(), $matches));
+        $expiredCheckoutUrl = html_entity_decode($matches[1], ENT_QUOTES);
+
+        $this->travel(3)->hours();
+        $this->flushSession()
+            ->post($expiredCheckoutUrl, ['payment_method' => 'BILLPLZ'])
+            ->assertRedirect(route('public.orders.progress', ['order_id' => $order->order_id]))
+            ->assertSessionHas('balance_payment_expired');
+
+        Http::assertNothingSent();
+        $this->assertDatabaseCount('payment_transactions', 2);
+
+        $freshProgress = $this->get(route('public.orders.progress', ['order_id' => $order->order_id]));
+        $freshProgress->assertOk()->assertSee('Your payment link expired. Please use the new payment button below.');
+        $this->assertSame(1, preg_match('/<form method="POST" action="([^"]*balance-payment\/billplz[^"]*)">/', $freshProgress->getContent(), $freshMatches));
+        $freshCheckoutUrl = html_entity_decode($freshMatches[1], ENT_QUOTES);
+        $this->assertNotSame($expiredCheckoutUrl, $freshCheckoutUrl);
+
+        $this->post($freshCheckoutUrl, ['payment_method' => 'BILLPLZ'])
+            ->assertRedirect('https://www.billplz-sandbox.com/bills/fresh-progress-bill');
+    }
+
     public function test_printed_order_resumes_its_existing_gateway_payment_without_creating_another(): void
     {
         $order = $this->printedOrder();
