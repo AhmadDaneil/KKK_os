@@ -2006,3 +2006,7 @@ body.staff-nav-open {
 .staff-order-read-only {
     margin: 20px 0;
 }
+
+.staff-order-cancellation + #customer-data {
+    margin-top: 20px;
+}
