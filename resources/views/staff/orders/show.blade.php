@@ -249,36 +249,6 @@
                     && $order->packingJob?->status === 'PACKING'
                     && ($topConfirmedPackingChecklist !== [] || $order->packingJob->items->every(fn ($item) => $item->verified_present));
             @endphp
-            @if (auth()->user()->role === \App\Models\User::ROLE_OM
-                && $order->packingJob
-                && $order->packingJob->assigned_user_id === auth()->id()
-                && ($order->packingJob->status === 'READY_FOR_PACKING'
-                    || ($order->packingJob->status === 'PACKING' && $topConfirmedPackingChecklist === [])))
-                <section class="staff-card staff-om-packing-checklist" aria-labelledby="om-packing-checklist-heading">
-                    <div class="staff-card-heading">
-                        <h2 id="om-packing-checklist-heading">Package checklist before packing</h2>
-                        <span class="staff-status">{{ count($packingChecklist) }} items to check</span>
-                    </div>
-                    <form method="POST" action="{{ route($operationRoutePrefix.'packing-jobs.start', $order->packingJob) }}" class="staff-packing-complete-form js-staff-confirmation-form" data-checklist-autosave-url="{{ route($operationRoutePrefix.'packing-jobs.checklist-draft.store', $order->packingJob) }}" data-confirm-title="Start packing?" data-confirm-message="Confirm that every package item has been checked. Your checklist and packing start time will be recorded." data-confirm-button="Yes, start packing">
-                        @csrf
-                        <fieldset class="staff-packing-checklist">
-                            <legend>{{ $order->package_type === 'PUTERI_MANIS' ? 'Puteri Manis' : ($order->package_type === 'JELATA' ? 'Jelata' : 'Order items') }}</legend>
-                            <p>Check the quantity, correct design and condition of every physical item before starting packing.</p>
-                            @forelse ($packingChecklist as $check)
-                                <label class="staff-progress-visibility">
-                                    <input type="checkbox" name="packing_checks[{{ $check['key'] }}]" data-checklist-key="{{ $check['key'] }}" value="1" required @checked(old('packing_checks.'.$check['key'], isset($savedPackingChecklistKeys[$check['key']])))>
-                                    <span>{{ $check['description'] }}{{ $check['side'] ? ' — '.($check['side'] === 'LELAKI' ? "Groom's side" : "Bride's side") : '' }}</span>
-                                </label>
-                            @empty
-                                <p>No package items are configured. Complete the package quantities before starting packing.</p>
-                            @endforelse
-                        </fieldset>
-                        <p class="staff-field-help" data-checklist-save-status role="status" aria-live="polite">Your selections save automatically.</p>
-                        <button type="submit" class="staff-button staff-button-primary" @disabled(empty($packingChecklist))>{{ $order->packingJob->status === 'PACKING' ? 'Confirm Checklist' : 'Start Packing' }}</button>
-                    </form>
-                </section>
-            @endif
-
             @if ($hasFullQueueView && $order->relationLoaded('packingJob') && $order->packingJob)
                 <section id="packing" class="staff-section">
                     <h2 class="staff-section-title">Packing</h2>
@@ -358,6 +328,36 @@
                     <div class="staff-empty">
                         Packing work will be created automatically after all printing is complete.
                     </div>
+                </section>
+            @endif
+
+            @if (auth()->user()->role === \App\Models\User::ROLE_OM
+                && $order->packingJob
+                && $order->packingJob->assigned_user_id === auth()->id()
+                && ($order->packingJob->status === 'READY_FOR_PACKING'
+                    || ($order->packingJob->status === 'PACKING' && $topConfirmedPackingChecklist === [])))
+                <section class="staff-card staff-om-packing-checklist" aria-labelledby="om-packing-checklist-heading">
+                    <div class="staff-card-heading">
+                        <h2 id="om-packing-checklist-heading">Package checklist before packing</h2>
+                        <span class="staff-status">{{ count($packingChecklist) }} items to check</span>
+                    </div>
+                    <form method="POST" action="{{ route($operationRoutePrefix.'packing-jobs.start', $order->packingJob) }}" class="staff-packing-complete-form js-staff-confirmation-form" data-checklist-autosave-url="{{ route($operationRoutePrefix.'packing-jobs.checklist-draft.store', $order->packingJob) }}" data-confirm-title="Start packing?" data-confirm-message="Confirm that every package item has been checked. Your checklist and packing start time will be recorded." data-confirm-button="Yes, start packing">
+                        @csrf
+                        <fieldset class="staff-packing-checklist">
+                            <legend>{{ $order->package_type === 'PUTERI_MANIS' ? 'Puteri Manis' : ($order->package_type === 'JELATA' ? 'Jelata' : 'Order items') }}</legend>
+                            <p>Check the quantity, correct design and condition of every physical item before starting packing.</p>
+                            @forelse ($packingChecklist as $check)
+                                <label class="staff-progress-visibility">
+                                    <input type="checkbox" name="packing_checks[{{ $check['key'] }}]" data-checklist-key="{{ $check['key'] }}" value="1" required @checked(old('packing_checks.'.$check['key'], isset($savedPackingChecklistKeys[$check['key']])))>
+                                    <span>{{ $check['description'] }}{{ $check['side'] ? ' — '.($check['side'] === 'LELAKI' ? "Groom's side" : "Bride's side") : '' }}</span>
+                                </label>
+                            @empty
+                                <p>No package items are configured. Complete the package quantities before starting packing.</p>
+                            @endforelse
+                        </fieldset>
+                        <p class="staff-field-help" data-checklist-save-status role="status" aria-live="polite">Your selections save automatically.</p>
+                        <button type="submit" class="staff-button staff-button-primary" @disabled(empty($packingChecklist))>{{ $order->packingJob->status === 'PACKING' ? 'Confirm Checklist' : 'Start Packing' }}</button>
+                    </form>
                 </section>
             @endif
 
