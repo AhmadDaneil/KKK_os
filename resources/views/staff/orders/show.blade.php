@@ -237,6 +237,9 @@
                     ? $order->packingJob?->events->whereIn('event_type', ['PACKING_STARTED', 'PACKING_CHECKLIST_CONFIRMED'])->sortByDesc('id')->first()
                     : null;
                 $topConfirmedPackingChecklist = $topPackingStart?->metadata['package_checklist'] ?? [];
+                $canCompletePacking = auth()->user()->isOperationManagement()
+                    && $order->packingJob?->status === 'PACKING'
+                    && ($topConfirmedPackingChecklist !== [] || $order->packingJob->items->every(fn ($item) => $item->verified_present));
             @endphp
             @if (auth()->user()->isOperationManagement()
                 && $order->packingJob
@@ -331,27 +334,6 @@
                             </div>
                         @endif
 
-                        @if (auth()->user()->isOperationManagement())
-                            @if ($order->packingJob->status === 'PACKING')
-                                @if ($confirmedPackingChecklist !== [] || $order->packingJob->items->every(fn ($item) => $item->verified_present))
-                                    <form method="POST" enctype="multipart/form-data" action="{{ route($operationRoutePrefix.'packing-jobs.mark-packed', $order->packingJob) }}" class="staff-packing-complete-form js-staff-confirmation-form" data-confirm-title="Upload proof and mark packing complete?" data-confirm-message="{{ $order->fulfilment?->method === 'COURIER' ? 'Check that the packing photo, courier name and tracking number are correct. Packing will be marked complete after dispatch.' : 'Check that the photo shows all items packed. Packing will be marked complete for self pickup.' }}" data-confirm-button="Yes, mark packing complete">
-                                        @csrf
-                                        <label for="packing-proof">Photo proof of packed items</label>
-                                        <div class="staff-multi-file-picker" data-file-kind="packing proof photos">
-                                            <input id="packing-proof" type="file" name="packing_proofs[]" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" multiple required>
-                                            <button type="button" class="staff-file-add" aria-controls="packing-proof">+ Add Photos</button>
-                                            <ul class="staff-selected-files" aria-live="polite"></ul>
-                                        </div>
-                                        <p class="staff-field-help">Upload up to 10 photos, maximum 10 MB each.</p>
-                                        @if ($order->fulfilment?->method === 'COURIER')
-                                            <label for="courier-provider">Courier Name</label><input id="courier-provider" name="courier_provider" value="{{ old('courier_provider') }}" placeholder="Example: Pos Laju" required>
-                                            <label for="tracking-number">Tracking Number</label><input id="tracking-number" name="tracking_number" value="{{ old('tracking_number') }}" required>
-                                        @endif
-                                        <button type="submit" class="staff-button staff-button-primary">Upload Proof & Complete Packing</button>
-                                    </form>
-                                @endif
-                            @endif
-                        @endif
                     </article>
                 </section>
             @elseif (auth()->user()->hasStaffRole(\App\Models\User::ROLE_OM) && $order->packing_assigned_user_id === auth()->id())
@@ -364,7 +346,7 @@
             @endif
 
             @if ($hasFullQueueView)
-            @if ($order->relationLoaded('progressUpdates') || $canUploadProgressUpdate)
+            @if ($order->relationLoaded('progressUpdates') || $canUploadProgressUpdate || $canCompletePacking)
                 <section class="staff-section staff-progress-updates" id="progress-updates">
                     <div class="staff-lifecycle-heading">
                         <div><p class="staff-kicker">Per-order record</p><h2>Progress updates</h2></div>
@@ -395,21 +377,42 @@
                         <p class="staff-muted-text">No order-specific progress updates yet.</p>
                     @endif
 
-                    @if ($canUploadProgressUpdate && ! $order->isAssignmentLocked())
-                        <form method="POST" enctype="multipart/form-data" action="{{ route('staff.orders.progress-updates.store', $order) }}" class="staff-progress-update-form">
-                            @csrf
-                            <label for="progress-message">Progress note</label>
-                            <textarea id="progress-message" name="message" maxlength="2000" rows="4" placeholder="Write an update suitable for internal records or customers.">{{ old('message') }}</textarea>
-                            <label for="progress-attachment">Optional attachment</label>
-                            <input id="progress-attachment" type="file" name="attachment" accept=".jpg,.jpeg,.png,.webp,.pdf,image/jpeg,image/png,image/webp,application/pdf">
-                            <label class="staff-progress-visibility">
-                                <input type="checkbox" name="customer_visible" value="1" @checked(old('customer_visible'))>
-                                <span>Show this update on the Customer Dashboard</span>
-                            </label>
-                            <p class="staff-muted-text">Updates are private by default. Do not publish operational instructions, other customer data, shipping labels or private work files.</p>
-                            @error('progress_update')<p class="staff-upload-notice is-error">{{ $message }}</p>@enderror
-                            <button type="submit" class="staff-button staff-button-primary">Save Update</button>
-                        </form>
+                    @if (($canUploadProgressUpdate && ! $order->isAssignmentLocked()) || $canCompletePacking)
+                        @if ($canUploadProgressUpdate && ! $order->isAssignmentLocked())
+                            <form id="staff-progress-note-form" method="POST" action="{{ route('staff.orders.progress-updates.store', $order) }}" hidden>@csrf</form>
+                        @endif
+                        <div class="staff-progress-update-form">
+                            @if ($canUploadProgressUpdate && ! $order->isAssignmentLocked())
+                                <label for="progress-message">Progress note</label>
+                                <textarea id="progress-message" name="message" form="staff-progress-note-form" maxlength="2000" rows="4" placeholder="Write an update suitable for internal records or customers.">{{ old('message') }}</textarea>
+                            @endif
+                            @if ($canCompletePacking)
+                                <form method="POST" enctype="multipart/form-data" action="{{ route($operationRoutePrefix.'packing-jobs.mark-packed', $order->packingJob) }}" class="staff-packing-complete-form js-staff-confirmation-form" data-confirm-title="Upload proof and mark packing complete?" data-confirm-message="{{ $order->fulfilment?->method === 'COURIER' ? 'Check that the packing photo, courier name and tracking number are correct. Packing will be marked complete after dispatch.' : 'Check that the photo shows all items packed. Packing will be marked complete for self pickup.' }}" data-confirm-button="Yes, mark packing complete">
+                                    @csrf
+                                    <label for="packing-proof">Photo proof of packed items</label>
+                                    <div class="staff-multi-file-picker" data-file-kind="packing proof photos">
+                                        <input id="packing-proof" type="file" name="packing_proofs[]" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" multiple required>
+                                        <button type="button" class="staff-file-add" aria-controls="packing-proof">+ Add Photos</button>
+                                        <ul class="staff-selected-files" aria-live="polite"></ul>
+                                    </div>
+                                    <p class="staff-field-help">Upload up to 10 photos, maximum 10 MB each.</p>
+                                    @if ($order->fulfilment?->method === 'COURIER')
+                                        <label for="courier-provider">Courier Name</label><input id="courier-provider" name="courier_provider" value="{{ old('courier_provider') }}" placeholder="Example: Pos Laju" required>
+                                        <label for="tracking-number">Tracking Number</label><input id="tracking-number" name="tracking_number" value="{{ old('tracking_number') }}" required>
+                                    @endif
+                                    <button type="submit" class="staff-button staff-button-primary">Upload Proof & Complete Packing</button>
+                                </form>
+                            @endif
+                            @if ($canUploadProgressUpdate && ! $order->isAssignmentLocked())
+                                <label class="staff-progress-visibility">
+                                    <input type="checkbox" name="customer_visible" form="staff-progress-note-form" value="1" @checked(old('customer_visible'))>
+                                    <span>Show this update on the Customer Dashboard</span>
+                                </label>
+                                <p class="staff-muted-text">Updates are private by default. Do not publish operational instructions, other customer data, shipping labels or private work files.</p>
+                                @error('progress_update')<p class="staff-upload-notice is-error">{{ $message }}</p>@enderror
+                                <button type="submit" form="staff-progress-note-form" class="staff-button staff-button-primary">Save Update</button>
+                            @endif
+                        </div>
                     @endif
                 </section>
             @endif
