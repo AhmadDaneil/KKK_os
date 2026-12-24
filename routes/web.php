@@ -247,6 +247,15 @@ Route::middleware(['portal.session:admin', 'auth:admin', 'active.staff', 'staff.
             ->name('packing-jobs.start');
         Route::post('/packing-jobs/{packingJob}/checklist-draft', [StaffPackingWorkflowController::class, 'saveChecklistDraft'])
             ->name('packing-jobs.checklist-draft.store');
+        Route::patch('/packing-jobs/{packingJob}/completion-draft', [StaffPackingWorkflowController::class, 'updateCompletionDraft'])
+            ->name('packing-jobs.completion-draft.update');
+        Route::post('/packing-jobs/{packingJob}/completion-draft/proofs', [StaffPackingWorkflowController::class, 'storeCompletionDraftProofs'])
+            ->middleware('throttle:10,1')
+            ->name('packing-jobs.completion-draft.proofs.store');
+        Route::get('/packing-jobs/{packingJob}/completion-draft/proofs/{proofKey}', [StaffPackingWorkflowController::class, 'showCompletionDraftProof'])
+            ->name('packing-jobs.completion-draft.proofs.show');
+        Route::delete('/packing-jobs/{packingJob}/completion-draft/proofs/{proofKey}', [StaffPackingWorkflowController::class, 'destroyCompletionDraftProof'])
+            ->name('packing-jobs.completion-draft.proofs.destroy');
         Route::post('/packing-jobs/{packingJob}/items/{packingItem}/verify', [StaffPackingWorkflowController::class, 'verifyItem'])
             ->name('packing-jobs.items.verify');
         Route::post('/packing-jobs/{packingJob}/mark-packed', [StaffPackingWorkflowController::class, 'markPacked'])
@@ -569,6 +578,22 @@ Route::middleware(['portal.session:staff', 'auth:staff', 'active.staff'])
                 '/packing-jobs/{packingJob}/checklist-draft',
                 [StaffPackingWorkflowController::class, 'saveChecklistDraft']
             )->name('packing-jobs.checklist-draft.store');
+            Route::patch(
+                '/packing-jobs/{packingJob}/completion-draft',
+                [StaffPackingWorkflowController::class, 'updateCompletionDraft']
+            )->name('packing-jobs.completion-draft.update');
+            Route::post(
+                '/packing-jobs/{packingJob}/completion-draft/proofs',
+                [StaffPackingWorkflowController::class, 'storeCompletionDraftProofs']
+            )->middleware('throttle:10,1')->name('packing-jobs.completion-draft.proofs.store');
+            Route::get(
+                '/packing-jobs/{packingJob}/completion-draft/proofs/{proofKey}',
+                [StaffPackingWorkflowController::class, 'showCompletionDraftProof']
+            )->name('packing-jobs.completion-draft.proofs.show');
+            Route::delete(
+                '/packing-jobs/{packingJob}/completion-draft/proofs/{proofKey}',
+                [StaffPackingWorkflowController::class, 'destroyCompletionDraftProof']
+            )->name('packing-jobs.completion-draft.proofs.destroy');
 
             Route::post(
                 '/packing-jobs/{packingJob}/items/{packingItem}/verify',

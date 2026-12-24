@@ -19,6 +19,8 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
+use Illuminate\Validation\ValidationException;
 use RuntimeException;
 use Symfony\Component\HttpFoundation\StreamedResponse;
 use Throwable;
@@ -68,6 +70,169 @@ class StaffPackingWorkflowController extends Controller
         });
 
         return response()->json(['saved' => true]);
+    }
+
+    public function updateCompletionDraft(Request $request, PackingJob $packingJob): JsonResponse
+    {
+        $this->authorizePackingOperation($request, $packingJob);
+
+        $validated = $request->validate([
+            'progress_note' => ['sometimes', 'nullable', 'string', 'max:2000'],
+            'customer_visible' => ['sometimes', 'boolean'],
+            'courier_provider' => ['sometimes', 'nullable', 'string', 'max:255'],
+            'tracking_number' => ['sometimes', 'nullable', 'string', 'max:255'],
+        ]);
+
+        DB::transaction(function () use ($request, $packingJob, $validated): void {
+            $job = PackingJob::query()->whereKey($packingJob->id)->lockForUpdate()->firstOrFail();
+            $this->authorizePackingOperation($request, $job);
+
+            abort_unless(
+                in_array($job->status, ['READY_FOR_PACKING', 'PACKING', 'PACKED'], true),
+                409,
+                'This packing draft can no longer be edited.'
+            );
+
+            $job->update([
+                'completion_draft' => array_replace($job->completion_draft ?? [], $validated),
+            ]);
+        });
+
+        return response()->json(['saved' => true]);
+    }
+
+    public function storeCompletionDraftProofs(Request $request, PackingJob $packingJob): JsonResponse
+    {
+        $this->authorizePackingOperation($request, $packingJob);
+        abort_unless(
+            in_array($packingJob->status, ['READY_FOR_PACKING', 'PACKING'], true),
+            409,
+            'Packing photos can no longer be added.'
+        );
+
+        $validated = $request->validate([
+            'packing_proofs' => ['required', 'array', 'min:1', 'max:10'],
+            'packing_proofs.*' => ['required', 'image', 'mimes:jpg,jpeg,png,webp', 'max:10240'],
+        ], [
+            'packing_proofs.max' => 'You may save up to 10 packing photos.',
+            'packing_proofs.*.image' => 'Packing proof files must be images.',
+            'packing_proofs.*.max' => 'Each packing photo must not exceed 10 MB.',
+        ]);
+
+        $storedProofs = [];
+
+        try {
+            foreach ($validated['packing_proofs'] as $proof) {
+                $proofPath = $proof->store("packing-drafts/{$packingJob->id}", 'local');
+
+                if (! is_string($proofPath) || $proofPath === '') {
+                    throw new RuntimeException('A packing photo could not be stored.');
+                }
+
+                $storedProofs[] = [
+                    'id' => (string) Str::uuid(),
+                    'uploaded_by_user_id' => $request->user()->id,
+                    'storage_path' => $proofPath,
+                    'original_name' => basename($proof->getClientOriginalName()),
+                    'mime_type' => $proof->getMimeType() ?: 'application/octet-stream',
+                ];
+            }
+
+            DB::transaction(function () use ($request, $packingJob, $storedProofs): void {
+                $job = PackingJob::query()->whereKey($packingJob->id)->lockForUpdate()->firstOrFail();
+                $this->authorizePackingOperation($request, $job);
+
+                abort_unless(
+                    in_array($job->status, ['READY_FOR_PACKING', 'PACKING'], true),
+                    409,
+                    'Packing photos can no longer be added.'
+                );
+
+                $draft = $job->completion_draft ?? [];
+                $existingProofs = array_values($draft['proofs'] ?? []);
+
+                if (count($existingProofs) + count($storedProofs) > 10) {
+                    throw ValidationException::withMessages([
+                        'packing_proofs' => 'You may save up to 10 packing photos.',
+                    ]);
+                }
+
+                $draft['proofs'] = [...$existingProofs, ...$storedProofs];
+                $job->update(['completion_draft' => $draft]);
+            });
+        } catch (Throwable $exception) {
+            Storage::disk('local')->delete(array_column($storedProofs, 'storage_path'));
+
+            throw $exception;
+        }
+
+        return response()->json([
+            'saved' => true,
+            'proofs' => array_map(
+                fn (array $proof): array => $this->completionDraftProofResponse($request, $packingJob, $proof),
+                $storedProofs,
+            ),
+        ]);
+    }
+
+    public function showCompletionDraftProof(
+        Request $request,
+        PackingJob $packingJob,
+        string $proofKey,
+    ): StreamedResponse {
+        $this->authorizePackingOperation($request, $packingJob);
+
+        $proof = collect($packingJob->completion_draft['proofs'] ?? [])
+            ->firstWhere('id', $proofKey);
+
+        abort_unless(is_array($proof), 404);
+
+        $path = $proof['storage_path'] ?? null;
+        abort_unless(is_string($path) && Storage::disk('local')->exists($path), 404);
+
+        return Storage::disk('local')->response(
+            $path,
+            basename($proof['original_name'] ?? 'packing-proof'),
+            [
+                'Content-Type' => $proof['mime_type'] ?? 'application/octet-stream',
+                'X-Content-Type-Options' => 'nosniff',
+            ],
+        );
+    }
+
+    public function destroyCompletionDraftProof(
+        Request $request,
+        PackingJob $packingJob,
+        string $proofKey,
+    ): JsonResponse {
+        $proofPath = DB::transaction(function () use ($request, $packingJob, $proofKey): string {
+            $job = PackingJob::query()->whereKey($packingJob->id)->lockForUpdate()->firstOrFail();
+            $this->authorizePackingOperation($request, $job);
+
+            abort_unless(
+                in_array($job->status, ['READY_FOR_PACKING', 'PACKING'], true),
+                409,
+                'Packing photos can no longer be removed.'
+            );
+
+            $draft = $job->completion_draft ?? [];
+            $proofs = array_values($draft['proofs'] ?? []);
+            $proof = collect($proofs)->firstWhere('id', $proofKey);
+
+            abort_unless(is_array($proof) && is_string($proof['storage_path'] ?? null), 404);
+
+            $draft['proofs'] = array_values(array_filter(
+                $proofs,
+                fn (array $candidate): bool => ($candidate['id'] ?? null) !== $proofKey,
+            ));
+            $job->update(['completion_draft' => $draft]);
+
+            return $proof['storage_path'];
+        });
+
+        Storage::disk('local')->delete($proofPath);
+
+        return response()->json(['deleted' => true]);
     }
 
     public function showProof(
@@ -213,30 +378,25 @@ class StaffPackingWorkflowController extends Controller
             'courier_provider' => [$isCourier ? 'nullable' : 'exclude', 'required_with:tracking_number', 'string', 'max:255'],
             'tracking_number' => [$isCourier ? 'nullable' : 'exclude', 'required_with:courier_provider', 'string', 'max:255'],
             'packing_proofs' => [
-                $isCourier ? 'nullable' : 'required_without:packing_proof',
+                'nullable',
                 'array',
-                'min:1',
                 'max:10',
             ],
             'packing_proofs.*' => [
-                'required',
                 'image',
                 'mimes:jpg,jpeg,png,webp',
                 'max:10240',
             ],
             'packing_proof' => [
-                $isCourier ? 'nullable' : 'required_without:packing_proofs',
+                $isCourier ? 'nullable' : 'exclude',
                 'image',
                 'mimes:jpg,jpeg,png,webp',
                 'max:10240',
             ],
         ], [
-            'packing_proofs.required_without' => 'Upload at least one photo of the packed items.',
-            'packing_proofs.min' => 'Upload at least one photo of the packed items.',
-            'packing_proofs.max' => 'You may upload up to 10 packing photos at a time.',
+            'packing_proofs.max' => 'You may save up to 10 packing photos.',
             'packing_proofs.*.image' => 'Packing proof files must be images.',
             'packing_proofs.*.max' => 'Each packing photo must not exceed 10 MB.',
-            'packing_proof.required_without' => 'Upload at least one photo of the packed items.',
             'packing_proof.image' => 'Packing proof must be an image file.',
             'packing_proof.max' => 'Packing proof must not exceed 10 MB.',
         ]);
@@ -245,6 +405,29 @@ class StaffPackingWorkflowController extends Controller
 
         if (isset($validated['packing_proof'])) {
             $proofUploads[] = $validated['packing_proof'];
+        }
+
+        $draftProofs = array_values($packingJob->completion_draft['proofs'] ?? []);
+        foreach ($draftProofs as $draftProof) {
+            if (! is_string($draftProof['storage_path'] ?? null)
+                || ! Storage::disk('local')->exists($draftProof['storage_path'])) {
+                throw ValidationException::withMessages([
+                    'packing_proofs' => 'A saved packing photo is no longer available. Upload it again.',
+                ]);
+            }
+        }
+
+        $proofCount = count($draftProofs) + count($proofUploads);
+        if ($proofCount === 0) {
+            throw ValidationException::withMessages([
+                'packing_proofs' => 'Upload at least one photo of the packed items.',
+            ]);
+        }
+
+        if ($proofCount > 10) {
+            throw ValidationException::withMessages([
+                'packing_proofs' => 'You may save up to 10 packing photos.',
+            ]);
         }
 
         $storedProofs = [];
@@ -271,29 +454,57 @@ class StaffPackingWorkflowController extends Controller
                 $service,
                 $initializeFulfilment,
                 $request,
+                $draftProofs,
                 $storedProofs,
                 $validated,
                 $isCourier
             ) {
+                $proofRecords = [];
+
+                foreach ($draftProofs as $draftProof) {
+                    $packingJob->proofs()->create([
+                        'uploaded_by_user_id' => $draftProof['uploaded_by_user_id'] ?? $request->user()->id,
+                        'storage_path' => $draftProof['storage_path'],
+                        'original_name' => $draftProof['original_name'],
+                        'mime_type' => $draftProof['mime_type'],
+                    ]);
+
+                    $proofRecords[] = [
+                        'path' => $draftProof['storage_path'],
+                        'original_name' => $draftProof['original_name'],
+                        'mime_type' => $draftProof['mime_type'],
+                    ];
+                }
+
                 foreach ($storedProofs as $storedProof) {
                     $proof = $storedProof['file'];
+                    $proofMetadata = [
+                        'path' => $storedProof['path'],
+                        'original_name' => basename($proof->getClientOriginalName()),
+                        'mime_type' => $proof->getMimeType() ?: 'application/octet-stream',
+                    ];
 
                     $packingJob->proofs()->create([
                         'uploaded_by_user_id' => $request->user()->id,
-                        'storage_path' => $storedProof['path'],
-                        'original_name' => basename($proof->getClientOriginalName()),
-                        'mime_type' => $proof->getMimeType(),
+                        'storage_path' => $proofMetadata['path'],
+                        'original_name' => $proofMetadata['original_name'],
+                        'mime_type' => $proofMetadata['mime_type'],
                     ]);
+
+                    $proofRecords[] = $proofMetadata;
                 }
 
-                if ($storedProofs !== []) {
-                    $primaryProof = $storedProofs[0];
-                    $proof = $primaryProof['file'];
+                if ($proofRecords !== []) {
+                    $primaryProof = $proofRecords[0];
 
                     $packingJob->update([
                         'proof_storage_path' => $primaryProof['path'],
-                        'proof_original_name' => basename($proof->getClientOriginalName()),
-                        'proof_mime_type' => $proof->getMimeType(),
+                        'proof_original_name' => $primaryProof['original_name'],
+                        'proof_mime_type' => $primaryProof['mime_type'],
+                        'completion_draft' => array_replace(
+                            $packingJob->completion_draft ?? [],
+                            ['proofs' => []],
+                        ),
                     ]);
                 }
 
@@ -423,6 +634,13 @@ class StaffPackingWorkflowController extends Controller
                     $validated['tracking_number'],
                     $request->user()
                 );
+
+                $draft = $packingJob->completion_draft ?? [];
+                if (($draft['courier_provider'] ?? null) === $validated['courier_provider']
+                    && ($draft['tracking_number'] ?? null) === $validated['tracking_number']) {
+                    unset($draft['courier_provider'], $draft['tracking_number']);
+                    $packingJob->update(['completion_draft' => $draft]);
+                }
             });
         } catch (RuntimeException $exception) {
             Storage::disk('local')->delete($proofPath);
@@ -495,6 +713,29 @@ class StaffPackingWorkflowController extends Controller
             'status',
             'Customer pickup completed successfully.'
         );
+    }
+
+    /**
+     * @param  array{id: string, original_name: string}  $proof
+     * @return array{id: string, name: string, show_url: string, delete_url: string}
+     */
+    private function completionDraftProofResponse(
+        Request $request,
+        PackingJob $packingJob,
+        array $proof,
+    ): array {
+        $routePrefix = $request->routeIs('admin.*') ? 'admin.' : 'staff.';
+        $routeParameters = [
+            'packingJob' => $packingJob,
+            'proofKey' => $proof['id'],
+        ];
+
+        return [
+            'id' => $proof['id'],
+            'name' => $proof['original_name'],
+            'show_url' => route($routePrefix.'packing-jobs.completion-draft.proofs.show', $routeParameters),
+            'delete_url' => route($routePrefix.'packing-jobs.completion-draft.proofs.destroy', $routeParameters),
+        ];
     }
 
     private function authorizePackingOperation(

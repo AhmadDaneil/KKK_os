@@ -237,6 +237,9 @@
                     ? $order->packingJob?->events->whereIn('event_type', ['PACKING_STARTED', 'PACKING_CHECKLIST_CONFIRMED'])->sortByDesc('id')->first()
                     : null;
                 $topConfirmedPackingChecklist = $topPackingStart?->metadata['package_checklist'] ?? [];
+                $packingCompletionDraft = $order->relationLoaded('packingJob')
+                    ? ($order->packingJob?->completion_draft ?? [])
+                    : [];
                 $savedPackingChecklistKeys = array_fill_keys(
                     array_intersect($order->packingJob?->checklist_draft ?? [], array_column($packingChecklist, 'key')),
                     true,
@@ -384,38 +387,69 @@
 
                     @if (($canUploadProgressUpdate && ! $order->isAssignmentLocked()) || $canCompletePacking)
                         @if ($canUploadProgressUpdate && ! $order->isAssignmentLocked())
-                            <form id="staff-progress-note-form" method="POST" action="{{ route('staff.orders.progress-updates.store', $order) }}" hidden>@csrf</form>
+                            <form id="staff-progress-note-form" method="POST" action="{{ route('staff.orders.progress-updates.store', $order) }}" data-flush-packing-draft hidden>@csrf</form>
                         @endif
-                        <div class="staff-progress-update-form">
+                        <div
+                            class="staff-progress-update-form"
+                            @if (auth()->user()->isOperationManagement()
+                                && $order->packingJob
+                                && in_array($order->packingJob->status, ['READY_FOR_PACKING', 'PACKING', 'PACKED'], true)
+                                && ! $order->isAssignmentLocked())
+                                data-packing-draft-autosave
+                                data-autosave-url="{{ route($operationRoutePrefix.'packing-jobs.completion-draft.update', $order->packingJob) }}"
+                                data-proof-upload-url="{{ route($operationRoutePrefix.'packing-jobs.completion-draft.proofs.store', $order->packingJob) }}"
+                                data-draft-csrf-token="{{ csrf_token() }}"
+                            @endif
+                        >
                             @if ($canUploadProgressUpdate && ! $order->isAssignmentLocked())
                                 <label for="progress-message">Progress note</label>
-                                <textarea id="progress-message" name="message" form="staff-progress-note-form" maxlength="2000" rows="4" placeholder="Write an update suitable for internal records or customers." required>{{ old('message') }}</textarea>
+                                <textarea id="progress-message" name="message" form="staff-progress-note-form" data-packing-draft-field="progress_note" maxlength="2000" rows="4" placeholder="Write an update suitable for internal records or customers." required>{{ old('message', $packingCompletionDraft['progress_note'] ?? '') }}</textarea>
                             @endif
                             @if ($canCompletePacking)
                                 <form method="POST" enctype="multipart/form-data" action="{{ route($operationRoutePrefix.'packing-jobs.mark-packed', $order->packingJob) }}" class="staff-packing-complete-form js-staff-confirmation-form" data-confirm-title="Upload proof and mark packing complete?" data-confirm-message="{{ $order->fulfilment?->method === 'COURIER' ? 'Check that the packing photo, courier name and tracking number are correct. Packing will be marked complete after dispatch.' : 'Check that the photo shows all items packed. Packing will be marked complete for self pickup.' }}" data-confirm-button="Yes, mark packing complete">
                                     @csrf
                                     <label for="packing-proof">Photo proof of packed items</label>
-                                    <div class="staff-multi-file-picker" data-file-kind="packing proof photos">
-                                        <input id="packing-proof" type="file" name="packing_proofs[]" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" multiple required>
+                                    <div class="staff-multi-file-picker" data-file-kind="packing proof photos" data-packing-draft-proof-picker>
+                                        <input id="packing-proof" type="file" name="packing_proofs[]" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" multiple>
                                         <button type="button" class="staff-file-add" aria-controls="packing-proof">+ Add Photos</button>
                                         <ul class="staff-selected-files" aria-live="polite"></ul>
                                     </div>
+                                    <p class="staff-field-help">Saved packing photos</p>
+                                    <ul class="staff-selected-files" data-packing-draft-proof-list aria-live="polite">
+                                        @foreach (($packingCompletionDraft['proofs'] ?? []) as $draftProof)
+                                            <li data-packing-draft-proof>
+                                                <span>
+                                                    <strong>{{ $draftProof['original_name'] }}</strong>
+                                                    <small>Saved on server</small>
+                                                </span>
+                                                <a class="staff-file-add" href="{{ route($operationRoutePrefix.'packing-jobs.completion-draft.proofs.show', ['packingJob' => $order->packingJob, 'proofKey' => $draftProof['id']]) }}" target="_blank" rel="noopener">View</a>
+                                                <button type="button" class="staff-file-delete" data-packing-draft-proof-delete="{{ route($operationRoutePrefix.'packing-jobs.completion-draft.proofs.destroy', ['packingJob' => $order->packingJob, 'proofKey' => $draftProof['id']]) }}">Remove</button>
+                                            </li>
+                                        @endforeach
+                                    </ul>
+                                    <button type="button" class="staff-file-add" data-retry-packing-proof-upload hidden>Retry saving selected photos</button>
                                     <p class="staff-field-help">Upload up to 10 photos, maximum 10 MB each.</p>
                                     @if ($order->fulfilment?->method === 'COURIER')
-                                        <label for="courier-provider">Courier Name</label><input id="courier-provider" name="courier_provider" value="{{ old('courier_provider') }}" placeholder="Example: Pos Laju" required>
-                                        <label for="tracking-number">Tracking Number</label><input id="tracking-number" name="tracking_number" value="{{ old('tracking_number') }}" required>
+                                        <label for="courier-provider">Courier Name</label><input id="courier-provider" name="courier_provider" data-packing-draft-field="courier_provider" value="{{ old('courier_provider', $packingCompletionDraft['courier_provider'] ?? '') }}" placeholder="Example: Pos Laju" required>
+                                        <label for="tracking-number">Tracking Number</label><input id="tracking-number" name="tracking_number" data-packing-draft-field="tracking_number" value="{{ old('tracking_number', $packingCompletionDraft['tracking_number'] ?? '') }}" required>
                                     @endif
-                                    <button type="submit" class="staff-button staff-button-primary">Upload Proof & Complete Packing</button>
+                                    <button type="submit" class="staff-button staff-button-primary" data-packing-draft-completion-submit>Upload Proof & Complete Packing</button>
                                 </form>
                             @endif
                             @if ($canUploadProgressUpdate && ! $order->isAssignmentLocked())
                                 <label class="staff-progress-visibility">
-                                    <input type="checkbox" name="customer_visible" form="staff-progress-note-form" value="1" @checked(old('customer_visible'))>
+                                    <input type="checkbox" name="customer_visible" form="staff-progress-note-form" value="1" data-packing-draft-field="customer_visible" @checked(old('customer_visible', $packingCompletionDraft['customer_visible'] ?? false))>
                                     <span>Show this update on the Customer Dashboard</span>
                                 </label>
                                 <p class="staff-muted-text">Updates are private by default. Do not publish operational instructions, other customer data, shipping labels or private work files.</p>
                                 @error('progress_update')<p class="staff-upload-notice is-error">{{ $message }}</p>@enderror
                                 <button type="submit" form="staff-progress-note-form" class="staff-button staff-button-primary">Save Update</button>
+                            @endif
+                            @if (auth()->user()->isOperationManagement()
+                                && $order->packingJob
+                                && in_array($order->packingJob->status, ['READY_FOR_PACKING', 'PACKING', 'PACKED'], true)
+                                && ! $order->isAssignmentLocked())
+                                <p class="staff-muted-text" data-packing-draft-status role="status" aria-live="polite">Changes save automatically.</p>
                             @endif
                         </div>
                     @endif
@@ -1490,6 +1524,11 @@
                                             enctype="multipart/form-data"
                                             action="{{ route($operationRoutePrefix.'packing-jobs.complete-courier', $order->packingJob) }}"
                                             class="staff-packing-complete-form js-staff-confirmation-form"
+                                            @if (auth()->user()->isOperationManagement() && ! $order->isAssignmentLocked())
+                                                data-packing-draft-autosave
+                                                data-autosave-url="{{ route($operationRoutePrefix.'packing-jobs.completion-draft.update', $order->packingJob) }}"
+                                                data-draft-csrf-token="{{ csrf_token() }}"
+                                            @endif
                                             data-confirm-courier
                                             data-confirm-tone="danger"
                                         >
@@ -1518,7 +1557,8 @@
                                                 id="courier-provider"
                                                 type="text"
                                                 name="courier_provider"
-                                                value="{{ old('courier_provider', $order->fulfilmentJob->courier_provider) }}"
+                                                data-packing-draft-field="courier_provider"
+                                                value="{{ old('courier_provider', $packingCompletionDraft['courier_provider'] ?? $order->fulfilmentJob->courier_provider) }}"
                                                 placeholder="Example: Pos Laju"
                                                 required
                                             >
@@ -1531,7 +1571,8 @@
                                                 id="tracking-number"
                                                 type="text"
                                                 name="tracking_number"
-                                                value="{{ old('tracking_number', $order->fulfilmentJob->tracking_number) }}"
+                                                data-packing-draft-field="tracking_number"
+                                                value="{{ old('tracking_number', $packingCompletionDraft['tracking_number'] ?? $order->fulfilmentJob->tracking_number) }}"
                                                 required
                                             >
 
@@ -1551,6 +1592,9 @@
                                             >
                                                 Confirm Courier Handover
                                             </button>
+                                            @if (auth()->user()->isOperationManagement() && ! $order->isAssignmentLocked())
+                                                <p class="staff-muted-text" data-packing-draft-status role="status" aria-live="polite">Changes save automatically.</p>
+                                            @endif
                                         </form>
                                     @endif
                                 </div>
@@ -1676,6 +1720,7 @@
                     remove.className = 'staff-file-delete';
                     remove.textContent = 'Remove';
                     remove.setAttribute('aria-label', 'Remove ' + file.name);
+                    remove.disabled = picker.dataset.saving === 'true';
                     remove.addEventListener('click', function () {
                         selectedFiles.splice(index, 1);
                         syncInput();
@@ -1687,6 +1732,12 @@
                 });
 
                 picker.classList.toggle('has-files', selectedFiles.length > 0);
+            }
+
+            function clearSelectedFiles() {
+                selectedFiles = [];
+                syncInput();
+                renderFiles();
             }
 
             addButton.addEventListener('click', function () {
@@ -1705,6 +1756,15 @@
 
                 syncInput();
                 renderFiles();
+
+                if (picker.hasAttribute('data-packing-draft-proof-picker')) {
+                    picker.dispatchEvent(new CustomEvent('packing-draft-files-selected', {
+                        detail: {
+                            files: selectedFiles.slice(),
+                            clearSelection: clearSelectedFiles,
+                        },
+                    }));
+                }
             });
 
             renderFiles();
@@ -2058,5 +2118,6 @@
         });
     });
 </script>
+<script src="{{ asset('js/packing-completion-autosave.js') }}?v={{ filemtime(public_path('js/packing-completion-autosave.js')) }}"></script>
 </body>
 </html>

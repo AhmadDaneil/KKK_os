@@ -26,6 +26,7 @@ use Database\Seeders\KkkPackagePriceCatalogSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
+use PHPUnit\Framework\Attributes\DataProvider;
 use Tests\TestCase;
 
 class StaffPackingWorkflowTest extends TestCase
@@ -1850,5 +1851,170 @@ class StaffPackingWorkflowTest extends TestCase
             1,
             $order->fulfilmentJob()->count()
         );
+    }
+
+    public function test_operation_management_can_autosave_and_restore_packing_completion_fields(): void
+    {
+        $operationManagement = $this->staff(User::ROLE_OM);
+        [$order, $job] = $this->packingJob(1, 'Packing draft test', 'COURIER');
+
+        $this->actingAs($operationManagement)
+            ->post(route('staff.packing-jobs.start', $job), $this->prePackingChecks($job))
+            ->assertRedirect();
+
+        $draft = [
+            'progress_note' => 'Packed items are ready for courier collection.',
+            'customer_visible' => false,
+            'courier_provider' => 'Pos Laju',
+            'tracking_number' => 'PL-DRAFT-001',
+        ];
+
+        $this->actingAs($operationManagement)
+            ->patchJson(route('staff.packing-jobs.completion-draft.update', $job), $draft)
+            ->assertOk()
+            ->assertJson(['saved' => true]);
+
+        $this->assertSame('PACKING', $job->fresh()->status);
+        $this->assertSame($draft, $job->fresh()->completion_draft);
+
+        $this->actingAs($operationManagement)
+            ->get(route('staff.orders.show', $order->order_id))
+            ->assertSee($draft['progress_note'])
+            ->assertSee('value="'.$draft['courier_provider'].'"', false)
+            ->assertSee('value="'.$draft['tracking_number'].'"', false);
+
+        $this->actingAs($operationManagement)
+            ->post(route('staff.orders.progress-updates.store', $order), [
+                'message' => $draft['progress_note'],
+            ])
+            ->assertRedirect();
+
+        $this->assertArrayNotHasKey('progress_note', $job->fresh()->completion_draft);
+        $this->assertSame($draft['courier_provider'], $job->fresh()->completion_draft['courier_provider']);
+        $this->assertSame($draft['tracking_number'], $job->fresh()->completion_draft['tracking_number']);
+    }
+
+    public function test_operation_management_can_save_view_and_remove_packing_photo_drafts(): void
+    {
+        Storage::fake('local');
+
+        $operationManagement = $this->staff(User::ROLE_OM);
+        [, $job] = $this->packingJob();
+
+        $response = $this->actingAs($operationManagement)
+            ->postJson(route('staff.packing-jobs.completion-draft.proofs.store', $job), [
+                'packing_proofs' => [UploadedFile::fake()->image('packed-items.jpg')],
+            ])
+            ->assertOk()
+            ->assertJson(['saved' => true]);
+
+        $proof = $response->json('proofs.0');
+        $proofPath = $job->fresh()->completion_draft['proofs'][0]['storage_path'];
+        Storage::disk('local')->assertExists($proofPath);
+
+        $this->actingAs($operationManagement)
+            ->get($proof['show_url'])
+            ->assertOk();
+
+        $this->actingAs($operationManagement)
+            ->deleteJson($proof['delete_url'])
+            ->assertOk()
+            ->assertJson(['deleted' => true]);
+
+        Storage::disk('local')->assertMissing($proofPath);
+        $this->assertSame([], $job->fresh()->completion_draft['proofs']);
+    }
+
+    public function test_packing_photo_draft_rejects_non_image_uploads(): void
+    {
+        Storage::fake('local');
+
+        $operationManagement = $this->staff(User::ROLE_OM);
+        [, $job] = $this->packingJob();
+
+        $this->actingAs($operationManagement)
+            ->postJson(route('staff.packing-jobs.completion-draft.proofs.store', $job), [
+                'packing_proofs' => [UploadedFile::fake()->create('packing-proof.pdf', 50, 'application/pdf')],
+            ])
+            ->assertUnprocessable()
+            ->assertJsonValidationErrors('packing_proofs.0');
+
+        $this->assertNull($job->fresh()->completion_draft);
+    }
+
+    public function test_saved_packing_photo_draft_is_used_when_packing_is_completed(): void
+    {
+        Storage::fake('local');
+
+        $operationManagement = $this->staff(User::ROLE_OM);
+        [, $job] = $this->packingJob();
+
+        $this->actingAs($operationManagement)
+            ->post(route('staff.packing-jobs.start', $job), $this->prePackingChecks($job))
+            ->assertRedirect();
+
+        foreach ($job->items()->get() as $item) {
+            $this->actingAs($operationManagement)
+                ->post(route('staff.packing-jobs.items.verify', [
+                    'packingJob' => $job,
+                    'packingItem' => $item,
+                ]))
+                ->assertRedirect();
+        }
+
+        $this->actingAs($operationManagement)
+            ->postJson(route('staff.packing-jobs.completion-draft.proofs.store', $job), [
+                'packing_proofs' => [UploadedFile::fake()->image('saved-before-leaving.jpg')],
+            ])
+            ->assertOk();
+
+        $proofPath = $job->fresh()->completion_draft['proofs'][0]['storage_path'];
+
+        $this->actingAs($operationManagement)
+            ->post(route('staff.packing-jobs.mark-packed', $job))
+            ->assertRedirect()
+            ->assertSessionHasNoErrors();
+
+        $this->assertSame('PACKED', $job->fresh()->status);
+        $this->assertSame([], $job->fresh()->completion_draft['proofs']);
+        $this->assertSame($proofPath, $job->proofs()->sole()->storage_path);
+        Storage::disk('local')->assertExists($proofPath);
+    }
+
+    /** @return array<string, array{string}> */
+    public static function staffRolesWithoutPackingDraftAccess(): array
+    {
+        return [
+            'customer service' => [User::ROLE_CUSTOMER_SERVICE],
+            'designer' => [User::ROLE_DESIGNER],
+            'digital designer' => [User::ROLE_DIGITAL_DESIGNER],
+            'production' => [User::ROLE_PRODUCTION],
+        ];
+    }
+
+    public function test_unauthenticated_user_cannot_update_a_packing_draft(): void
+    {
+        [, $job] = $this->packingJob();
+
+        $this->patchJson(route('staff.packing-jobs.completion-draft.update', $job), [
+            'progress_note' => 'Unauthenticated draft',
+        ])->assertUnauthorized();
+
+        $this->assertNull($job->fresh()->completion_draft);
+    }
+
+    #[DataProvider('staffRolesWithoutPackingDraftAccess')]
+    public function test_returns_404_when_non_om_staff_updates_a_packing_draft(string $role): void
+    {
+        $staff = $this->staff($role);
+        [, $job] = $this->packingJob();
+
+        $this->actingAs($staff)
+            ->patchJson(route('staff.packing-jobs.completion-draft.update', $job), [
+                'progress_note' => 'Unauthorized draft',
+            ])
+            ->assertNotFound();
+
+        $this->assertNull($job->fresh()->completion_draft);
     }
 }

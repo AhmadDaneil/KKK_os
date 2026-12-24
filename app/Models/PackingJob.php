@@ -7,6 +7,10 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class PackingJob extends Model
 {
+    protected $hidden = [
+        'completion_draft',
+    ];
+
     protected $fillable = [
         'order_id',
         'status',
@@ -15,6 +19,7 @@ class PackingJob extends Model
         'started_at',
         'packed_at',
         'checklist_draft',
+        'completion_draft',
         'proof_storage_path',
         'proof_original_name',
         'proof_mime_type',
@@ -25,6 +30,7 @@ class PackingJob extends Model
         'started_at' => 'datetime',
         'packed_at' => 'datetime',
         'checklist_draft' => 'array',
+        'completion_draft' => 'array',
     ];
 
     public function order()
