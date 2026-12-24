@@ -384,7 +384,7 @@
                         <div class="staff-progress-update-form">
                             @if ($canUploadProgressUpdate && ! $order->isAssignmentLocked())
                                 <label for="progress-message">Progress note</label>
-                                <textarea id="progress-message" name="message" form="staff-progress-note-form" maxlength="2000" rows="4" placeholder="Write an update suitable for internal records or customers.">{{ old('message') }}</textarea>
+                                <textarea id="progress-message" name="message" form="staff-progress-note-form" maxlength="2000" rows="4" placeholder="Write an update suitable for internal records or customers." required>{{ old('message') }}</textarea>
                             @endif
                             @if ($canCompletePacking)
                                 <form method="POST" enctype="multipart/form-data" action="{{ route($operationRoutePrefix.'packing-jobs.mark-packed', $order->packingJob) }}" class="staff-packing-complete-form js-staff-confirmation-form" data-confirm-title="Upload proof and mark packing complete?" data-confirm-message="{{ $order->fulfilment?->method === 'COURIER' ? 'Check that the packing photo, courier name and tracking number are correct. Packing will be marked complete after dispatch.' : 'Check that the photo shows all items packed. Packing will be marked complete for self pickup.' }}" data-confirm-button="Yes, mark packing complete">
