@@ -5,10 +5,12 @@ namespace App\Http\Controllers\Staff;
 use App\Http\Controllers\Controller;
 use App\Models\Order;
 use App\Models\OrderProgressUpdate;
+use App\Models\PackingJob;
 use App\Models\User;
 use App\Services\Orders\CreateOrderProgressUpdateService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\ValidationException;
 use RuntimeException;
@@ -49,6 +51,25 @@ class StaffOrderProgressUpdateController extends Controller
             );
         } catch (RuntimeException $exception) {
             throw ValidationException::withMessages(['progress_update' => $exception->getMessage()]);
+        }
+
+        if ($user->isOperationManagement()) {
+            $packingJob = $order->packingJob()->first();
+
+            if ($packingJob) {
+                DB::transaction(function () use ($packingJob, $validated): void {
+                    $job = PackingJob::query()->whereKey($packingJob->id)->lockForUpdate()->firstOrFail();
+                    $draft = $job->completion_draft ?? [];
+                    $submittedMessage = $validated['message'] ?? null;
+                    $submittedVisibility = (bool) ($validated['customer_visible'] ?? false);
+
+                    if (($draft['progress_note'] ?? null) === $submittedMessage
+                        && (bool) ($draft['customer_visible'] ?? false) === $submittedVisibility) {
+                        unset($draft['progress_note'], $draft['customer_visible']);
+                        $job->update(['completion_draft' => $draft]);
+                    }
+                });
+            }
         }
 
         return back()->with('status', 'Progress update recorded successfully.');
