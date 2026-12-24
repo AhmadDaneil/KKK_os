@@ -189,6 +189,12 @@
             </section>
 
             @if ($hasFullQueueView)
+                <nav class="staff-order-sections" aria-label="Order sections">
+                    <a href="#customer-data">Customer</a><a href="#design-work">Design</a><a href="#payment">Payments</a><a href="#production">Production</a><a href="#packing">Packing</a><a href="#fulfilment">Order Fulfilment</a>
+                </nav>
+            @endif
+
+            @if ($hasFullQueueView)
             <section class="staff-section staff-timeline-section">
                 <div class="staff-lifecycle-heading">
                     <div><p class="staff-kicker">Order journey</p><h2>Order progress</h2></div>
@@ -606,11 +612,6 @@
                 </section>
             @endif
 
-            @if ($hasFullQueueView)
-                <nav class="staff-order-sections" aria-label="Order sections">
-                    <a href="#customer-data">Customer</a><a href="#design-work">Design</a><a href="#payment">Payments</a><a href="#production">Production</a><a href="#packing">Packing</a><a href="#fulfilment">Order Fulfilment</a>
-                </nav>
-            @endif
 
             @if (! auth()->user()->isOperationManagement())
                 <p class="staff-work-message">These order details are read-only.</p>
