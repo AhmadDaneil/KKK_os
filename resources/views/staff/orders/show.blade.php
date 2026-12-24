@@ -267,40 +267,110 @@
                 </section>
             @endif
 
-            <section class="staff-card staff-post-order-addons" aria-labelledby="post-order-addons-heading">
-                <div class="staff-card-heading">
-                    <h2 id="post-order-addons-heading">Post-order Add-ons</h2>
-                    <span class="staff-status">{{ $order->items->where('item_type', 'ADDON')->count() }} added</span>
-                </div>
+            @if ($hasFullQueueView && $order->relationLoaded('packingJob') && $order->packingJob)
+                <section id="packing" class="staff-section">
+                    <h2 class="staff-section-title">Packing</h2>
 
-                @if ($order->pricingSnapshot)
-                    <div class="staff-order-brief staff-order-addon-totals" aria-label="Updated order totals">
-                        <div><span>Total amount</span><strong>RM {{ number_format((float) $order->pricingSnapshot->total_amount, 2) }}</strong></div>
-                        <div><span>Paid</span><strong>RM {{ number_format((float) $order->pricingSnapshot->paid_amount, 2) }}</strong></div>
-                        <div><span>Balance due</span><strong>RM {{ number_format((float) $order->pricingSnapshot->outstanding_amount, 2) }}</strong></div>
-                    </div>
-                @endif
+                    <article class="staff-card">
+                        <div class="staff-card-heading">
+                            <h3>Packing Work</h3>
 
-                @if ($order->items->where('item_type', 'ADDON')->isNotEmpty())
-                    <div class="staff-detail-group">
-                        <h3>Previously added</h3>
-                        <div class="staff-contact-list">
-                            @foreach ($order->items->where('item_type', 'ADDON') as $addOnItem)
-                                <div class="staff-contact-row">
-                                    <span class="staff-post-order-addon-saved">
-                                        {{ $addOnItem->description }} · {{ $addOnItem->quantity }} × RM {{ number_format((float) $addOnItem->unit_price, 2) }}
-                                        @if (filled(data_get($addOnItem->metadata, 'customer_request_notes')))
-                                            <small class="staff-post-order-addon-saved-note">Customer request: {{ data_get($addOnItem->metadata, 'customer_request_notes') }}</small>
-                                        @endif
-                                    </span>
-                                    <strong>RM {{ number_format((float) $addOnItem->line_total, 2) }}</strong>
-                                </div>
-                            @endforeach
+                            <span class="staff-status">
+                                {{ str_replace('_', ' ', $order->packingJob->status) }}
+                            </span>
                         </div>
-                    </div>
-                @endif
 
-                @if ($hasFullQueueView)
+                        <dl class="staff-detail-list">
+                            <div>
+                                <dt>Assigned</dt>
+                                <dd>{{ $order->packingJob->assignedUser?->name ?? $order->packingAssignedUser?->name ?? 'Not assigned yet' }}</dd>
+                            </div>
+
+                            <div>
+                                <dt>Started</dt>
+                                <dd>{{ $order->packingJob->started_at?->timezone(config('app.display_timezone'))->format('Y-m-d H:i') ?? '-' }}</dd>
+                            </div>
+
+                            <div>
+                                <dt>Packed</dt>
+                                <dd>{{ $order->packingJob->packed_at?->timezone(config('app.display_timezone'))->format('Y-m-d H:i') ?? '-' }}</dd>
+                            </div>
+                        </dl>
+                        @if (auth()->user()->role === \App\Models\User::ROLE_OM && ($order->packingJob->assigned_user_id === null || ! $order->packingJob->assignedUser?->is_active) && ($order->packing_assigned_user_id === null || $order->packing_assigned_user_id === auth()->id() || ! $order->packingAssignedUser?->is_active) && in_array($order->packingJob->status, ['READY_FOR_PACKING', 'PACKING'], true))
+                            <form method="POST" action="{{ route('staff.packing-jobs.claim', $order->packingJob) }}" class="staff-form">
+                                @csrf
+                                <button type="submit" class="staff-button staff-button-primary">Claim Packing Task</button>
+                            </form>
+                        @endif
+                        @php
+                            $packingStart = $order->packingJob->events->whereIn('event_type', ['PACKING_STARTED', 'PACKING_CHECKLIST_CONFIRMED'])->sortByDesc('id')->first();
+                            $confirmedPackingChecklist = $packingStart?->metadata['package_checklist'] ?? [];
+                        @endphp
+                        @if ($confirmedPackingChecklist !== [])
+                            <div class="staff-proof-status">
+                                <strong>Package checklist confirmed before packing</strong>
+                                <p>{{ $packingStart->actor?->name ?? 'Staff' }} · {{ $packingStart->occurred_at?->timezone(config('app.display_timezone'))->format('d/m/Y H:i') }}</p>
+                                <ul>
+                                    @foreach ($confirmedPackingChecklist as $check)
+                                        <li>✓ {{ $check['description'] }}{{ $check['side'] ? ' — '.($check['side'] === 'LELAKI' ? "Groom's side" : "Bride's side") : '' }}</li>
+                                    @endforeach
+                                </ul>
+                            </div>
+                        @endif
+
+                        @if ($order->packingJob->proofs->isNotEmpty())
+                            <div class="staff-proof-status">
+                                <strong>Packing photos:</strong>
+
+                                @if (auth()->user()->isOperationManagement())
+                                    @foreach ($order->packingJob->proofs as $packingProof)
+                                        <a href="{{ route($operationRoutePrefix.'packing-jobs.proof-files.show', ['packingJob' => $order->packingJob, 'packingJobProof' => $packingProof]) }}" class="staff-button staff-button-small" target="_blank" rel="noopener">View {{ $packingProof->original_name }}</a>
+                                    @endforeach
+                                @endif
+                            </div>
+                        @elseif ($order->packingJob->proof_storage_path)
+                            <div class="staff-proof-status">
+                                <strong>Packing proof:</strong> {{ $order->packingJob->proof_original_name ?? 'Uploaded' }}
+
+                                @if (auth()->user()->isOperationManagement())
+                                    <a href="{{ route($operationRoutePrefix.'packing-jobs.proof.show', $order->packingJob) }}" class="staff-button staff-button-small" target="_blank" rel="noopener">View</a>
+                                @endif
+                            </div>
+                        @endif
+
+                        @if (auth()->user()->role === \App\Models\User::ROLE_OM && $order->packingJob->assigned_user_id === auth()->id())
+                            @if ($order->packingJob->status === 'PACKING')
+                                @if ($confirmedPackingChecklist !== [] || $order->packingJob->items->every(fn ($item) => $item->verified_present))
+                                    <form method="POST" enctype="multipart/form-data" action="{{ route($operationRoutePrefix.'packing-jobs.mark-packed', $order->packingJob) }}" class="staff-packing-complete-form js-staff-confirmation-form" data-confirm-title="Upload proof and mark packing complete?" data-confirm-message="{{ $order->fulfilment?->method === 'COURIER' ? 'Check that the packing photo, courier name and tracking number are correct. Packing will be marked complete after dispatch.' : 'Check that the photo shows all items packed. Packing will be marked complete for self pickup.' }}" data-confirm-button="Yes, mark packing complete">
+                                        @csrf
+                                        <label for="packing-proof">Photo proof of packed items</label>
+                                        <div class="staff-multi-file-picker" data-file-kind="packing proof photos">
+                                            <input id="packing-proof" type="file" name="packing_proofs[]" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" multiple required>
+                                            <button type="button" class="staff-file-add" aria-controls="packing-proof">+ Add Photos</button>
+                                            <ul class="staff-selected-files" aria-live="polite"></ul>
+                                        </div>
+                                        <p class="staff-field-help">Upload up to 10 photos, maximum 10 MB each.</p>
+                                        @if ($order->fulfilment?->method === 'COURIER')
+                                            <label for="courier-provider">Courier Name</label><input id="courier-provider" name="courier_provider" value="{{ old('courier_provider') }}" placeholder="Example: Pos Laju" required>
+                                            <label for="tracking-number">Tracking Number</label><input id="tracking-number" name="tracking_number" value="{{ old('tracking_number') }}" required>
+                                        @endif
+                                        <button type="submit" class="staff-button staff-button-primary">Upload Proof & Complete Packing</button>
+                                    </form>
+                                @endif
+                            @endif
+                        @endif
+                    </article>
+                </section>
+            @elseif (auth()->user()->hasStaffRole(\App\Models\User::ROLE_OM) && $order->packing_assigned_user_id === auth()->id())
+                <section id="packing" class="staff-section">
+                    <h2 class="staff-section-title">Packing</h2>
+                    <div class="staff-empty">
+                        Packing work will be created automatically after all printing is complete.
+                    </div>
+                </section>
+            @endif
+
+            @if ($hasFullQueueView)
             @if ($order->relationLoaded('progressUpdates') || $canUploadProgressUpdate)
                 <section class="staff-section staff-progress-updates" id="progress-updates">
                     <div class="staff-lifecycle-heading">
@@ -351,6 +421,39 @@
                 </section>
             @endif
             @endif
+
+            <section class="staff-card staff-post-order-addons" aria-labelledby="post-order-addons-heading">
+                <div class="staff-card-heading">
+                    <h2 id="post-order-addons-heading">Post-order Add-ons</h2>
+                    <span class="staff-status">{{ $order->items->where('item_type', 'ADDON')->count() }} added</span>
+                </div>
+
+                @if ($order->pricingSnapshot)
+                    <div class="staff-order-brief staff-order-addon-totals" aria-label="Updated order totals">
+                        <div><span>Total amount</span><strong>RM {{ number_format((float) $order->pricingSnapshot->total_amount, 2) }}</strong></div>
+                        <div><span>Paid</span><strong>RM {{ number_format((float) $order->pricingSnapshot->paid_amount, 2) }}</strong></div>
+                        <div><span>Balance due</span><strong>RM {{ number_format((float) $order->pricingSnapshot->outstanding_amount, 2) }}</strong></div>
+                    </div>
+                @endif
+
+                @if ($order->items->where('item_type', 'ADDON')->isNotEmpty())
+                    <div class="staff-detail-group">
+                        <h3>Previously added</h3>
+                        <div class="staff-contact-list">
+                            @foreach ($order->items->where('item_type', 'ADDON') as $addOnItem)
+                                <div class="staff-contact-row">
+                                    <span class="staff-post-order-addon-saved">
+                                        {{ $addOnItem->description }} · {{ $addOnItem->quantity }} × RM {{ number_format((float) $addOnItem->unit_price, 2) }}
+                                        @if (filled(data_get($addOnItem->metadata, 'customer_request_notes')))
+                                            <small class="staff-post-order-addon-saved-note">Customer request: {{ data_get($addOnItem->metadata, 'customer_request_notes') }}</small>
+                                        @endif
+                                    </span>
+                                    <strong>RM {{ number_format((float) $addOnItem->line_total, 2) }}</strong>
+                                </div>
+                            @endforeach
+                        </div>
+                    </div>
+                @endif
 
             @if (auth()->user()->isCustomerService())
                     @if (! $order->pricingSnapshot)
@@ -1247,109 +1350,6 @@
                             <button type="submit" class="staff-button staff-button-primary">Mark Both as Complete</button>
                         </form>
                     @endif
-                </section>
-            @endif
-
-            @if ($hasFullQueueView && $order->relationLoaded('packingJob') && $order->packingJob)
-                <section id="packing" class="staff-section">
-                    <h2 class="staff-section-title">Packing</h2>
-
-                    <article class="staff-card">
-                        <div class="staff-card-heading">
-                            <h3>Packing Work</h3>
-
-                            <span class="staff-status">
-                                {{ str_replace('_', ' ', $order->packingJob->status) }}
-                            </span>
-                        </div>
-
-                        <dl class="staff-detail-list">
-                            <div>
-                                <dt>Assigned</dt>
-                                <dd>{{ $order->packingJob->assignedUser?->name ?? $order->packingAssignedUser?->name ?? 'Not assigned yet' }}</dd>
-                            </div>
-
-                            <div>
-                                <dt>Started</dt>
-                                <dd>{{ $order->packingJob->started_at?->timezone(config('app.display_timezone'))->format('Y-m-d H:i') ?? '-' }}</dd>
-                            </div>
-
-                            <div>
-                                <dt>Packed</dt>
-                                <dd>{{ $order->packingJob->packed_at?->timezone(config('app.display_timezone'))->format('Y-m-d H:i') ?? '-' }}</dd>
-                            </div>
-                        </dl>
-                        @if (auth()->user()->role === \App\Models\User::ROLE_OM && ($order->packingJob->assigned_user_id === null || ! $order->packingJob->assignedUser?->is_active) && ($order->packing_assigned_user_id === null || $order->packing_assigned_user_id === auth()->id() || ! $order->packingAssignedUser?->is_active) && in_array($order->packingJob->status, ['READY_FOR_PACKING', 'PACKING'], true))
-                            <form method="POST" action="{{ route('staff.packing-jobs.claim', $order->packingJob) }}" class="staff-form">
-                                @csrf
-                                <button type="submit" class="staff-button staff-button-primary">Claim Packing Task</button>
-                            </form>
-                        @endif
-                        @php
-                            $packingStart = $order->packingJob->events->whereIn('event_type', ['PACKING_STARTED', 'PACKING_CHECKLIST_CONFIRMED'])->sortByDesc('id')->first();
-                            $confirmedPackingChecklist = $packingStart?->metadata['package_checklist'] ?? [];
-                        @endphp
-                        @if ($confirmedPackingChecklist !== [])
-                            <div class="staff-proof-status">
-                                <strong>Package checklist confirmed before packing</strong>
-                                <p>{{ $packingStart->actor?->name ?? 'Staff' }} · {{ $packingStart->occurred_at?->timezone(config('app.display_timezone'))->format('d/m/Y H:i') }}</p>
-                                <ul>
-                                    @foreach ($confirmedPackingChecklist as $check)
-                                        <li>✓ {{ $check['description'] }}{{ $check['side'] ? ' — '.($check['side'] === 'LELAKI' ? "Groom's side" : "Bride's side") : '' }}</li>
-                                    @endforeach
-                                </ul>
-                            </div>
-                        @endif
-
-                        @if ($order->packingJob->proofs->isNotEmpty())
-                            <div class="staff-proof-status">
-                                <strong>Packing photos:</strong>
-
-                                @if (auth()->user()->isOperationManagement())
-                                    @foreach ($order->packingJob->proofs as $packingProof)
-                                        <a href="{{ route($operationRoutePrefix.'packing-jobs.proof-files.show', ['packingJob' => $order->packingJob, 'packingJobProof' => $packingProof]) }}" class="staff-button staff-button-small" target="_blank" rel="noopener">View {{ $packingProof->original_name }}</a>
-                                    @endforeach
-                                @endif
-                            </div>
-                        @elseif ($order->packingJob->proof_storage_path)
-                            <div class="staff-proof-status">
-                                <strong>Packing proof:</strong> {{ $order->packingJob->proof_original_name ?? 'Uploaded' }}
-
-                                @if (auth()->user()->isOperationManagement())
-                                    <a href="{{ route($operationRoutePrefix.'packing-jobs.proof.show', $order->packingJob) }}" class="staff-button staff-button-small" target="_blank" rel="noopener">View</a>
-                                @endif
-                            </div>
-                        @endif
-
-                        @if (auth()->user()->role === \App\Models\User::ROLE_OM && $order->packingJob->assigned_user_id === auth()->id())
-                            @if ($order->packingJob->status === 'PACKING')
-                                @if ($confirmedPackingChecklist !== [] || $order->packingJob->items->every(fn ($item) => $item->verified_present))
-                                    <form method="POST" enctype="multipart/form-data" action="{{ route($operationRoutePrefix.'packing-jobs.mark-packed', $order->packingJob) }}" class="staff-packing-complete-form js-staff-confirmation-form" data-confirm-title="Upload proof and mark packing complete?" data-confirm-message="{{ $order->fulfilment?->method === 'COURIER' ? 'Check that the packing photo, courier name and tracking number are correct. Packing will be marked complete after dispatch.' : 'Check that the photo shows all items packed. Packing will be marked complete for self pickup.' }}" data-confirm-button="Yes, mark packing complete">
-                                        @csrf
-                                        <label for="packing-proof">Photo proof of packed items</label>
-                                        <div class="staff-multi-file-picker" data-file-kind="packing proof photos">
-                                            <input id="packing-proof" type="file" name="packing_proofs[]" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" multiple required>
-                                            <button type="button" class="staff-file-add" aria-controls="packing-proof">+ Add Photos</button>
-                                            <ul class="staff-selected-files" aria-live="polite"></ul>
-                                        </div>
-                                        <p class="staff-field-help">Upload up to 10 photos, maximum 10 MB each.</p>
-                                        @if ($order->fulfilment?->method === 'COURIER')
-                                            <label for="courier-provider">Courier Name</label><input id="courier-provider" name="courier_provider" value="{{ old('courier_provider') }}" placeholder="Example: Pos Laju" required>
-                                            <label for="tracking-number">Tracking Number</label><input id="tracking-number" name="tracking_number" value="{{ old('tracking_number') }}" required>
-                                        @endif
-                                        <button type="submit" class="staff-button staff-button-primary">Upload Proof & Complete Packing</button>
-                                    </form>
-                                @endif
-                            @endif
-                        @endif
-                    </article>
-                </section>
-            @elseif (auth()->user()->hasStaffRole(\App\Models\User::ROLE_OM) && $order->packing_assigned_user_id === auth()->id())
-                <section id="packing" class="staff-section">
-                    <h2 class="staff-section-title">Packing</h2>
-                    <div class="staff-empty">
-                        Packing work will be created automatically after all printing is complete.
-                    </div>
                 </section>
             @endif
 
