@@ -237,6 +237,10 @@
                     ? $order->packingJob?->events->whereIn('event_type', ['PACKING_STARTED', 'PACKING_CHECKLIST_CONFIRMED'])->sortByDesc('id')->first()
                     : null;
                 $topConfirmedPackingChecklist = $topPackingStart?->metadata['package_checklist'] ?? [];
+                $savedPackingChecklistKeys = array_fill_keys(
+                    array_intersect($order->packingJob?->checklist_draft ?? [], array_column($packingChecklist, 'key')),
+                    true,
+                );
                 $canCompletePacking = auth()->user()->isOperationManagement()
                     && $order->packingJob?->status === 'PACKING'
                     && ($topConfirmedPackingChecklist !== [] || $order->packingJob->items->every(fn ($item) => $item->verified_present));
@@ -250,20 +254,21 @@
                         <h2 id="om-packing-checklist-heading">Package checklist before packing</h2>
                         <span class="staff-status">{{ count($packingChecklist) }} items to check</span>
                     </div>
-                    <form method="POST" action="{{ route($operationRoutePrefix.'packing-jobs.start', $order->packingJob) }}" class="staff-packing-complete-form js-staff-confirmation-form" data-confirm-title="Start packing?" data-confirm-message="Confirm that every package item has been checked. Your checklist and packing start time will be recorded." data-confirm-button="Yes, start packing">
+                    <form method="POST" action="{{ route($operationRoutePrefix.'packing-jobs.start', $order->packingJob) }}" class="staff-packing-complete-form js-staff-confirmation-form" data-checklist-autosave-url="{{ route($operationRoutePrefix.'packing-jobs.checklist-draft.store', $order->packingJob) }}" data-confirm-title="Start packing?" data-confirm-message="Confirm that every package item has been checked. Your checklist and packing start time will be recorded." data-confirm-button="Yes, start packing">
                         @csrf
                         <fieldset class="staff-packing-checklist">
                             <legend>{{ $order->package_type === 'PUTERI_MANIS' ? 'Puteri Manis' : ($order->package_type === 'JELATA' ? 'Jelata' : 'Order items') }}</legend>
                             <p>Check the quantity, correct design and condition of every physical item before starting packing.</p>
                             @forelse ($packingChecklist as $check)
                                 <label class="staff-progress-visibility">
-                                    <input type="checkbox" name="packing_checks[{{ $check['key'] }}]" value="1" required @checked(old('packing_checks.'.$check['key']))>
+                                    <input type="checkbox" name="packing_checks[{{ $check['key'] }}]" data-checklist-key="{{ $check['key'] }}" value="1" required @checked(old('packing_checks.'.$check['key'], isset($savedPackingChecklistKeys[$check['key']])))>
                                     <span>{{ $check['description'] }}{{ $check['side'] ? ' — '.($check['side'] === 'LELAKI' ? "Groom's side" : "Bride's side") : '' }}</span>
                                 </label>
                             @empty
                                 <p>No package items are configured. Complete the package quantities before starting packing.</p>
                             @endforelse
                         </fieldset>
+                        <p class="staff-field-help" data-checklist-save-status role="status" aria-live="polite">Your selections save automatically.</p>
                         <button type="submit" class="staff-button staff-button-primary" @disabled(empty($packingChecklist))>{{ $order->packingJob->status === 'PACKING' ? 'Confirm Checklist' : 'Start Packing' }}</button>
                     </form>
                 </section>
@@ -1561,6 +1566,64 @@
     <script src="{{ asset('js/admin-navigation.js') }}?v={{ filemtime(public_path('js/admin-navigation.js')) }}" defer></script>
 <script>
     document.addEventListener('DOMContentLoaded', function () {
+        document.querySelectorAll('[data-checklist-autosave-url]').forEach(function (form) {
+            const status = form.querySelector('[data-checklist-save-status]');
+            const token = form.querySelector('input[name="_token"]')?.value;
+            let pending = 0;
+            let saveFailed = false;
+
+            form.querySelectorAll('[data-checklist-key]').forEach(function (checkbox) {
+                let isSaving = false;
+
+                checkbox.addEventListener('click', function (event) {
+                    if (isSaving) {
+                        event.preventDefault();
+                    }
+                });
+
+                checkbox.addEventListener('change', async function () {
+                    const checked = checkbox.checked;
+                    isSaving = true;
+                    pending += 1;
+                    saveFailed = false;
+                    status.textContent = 'Saving checklist...';
+
+                    try {
+                        const response = await fetch(form.dataset.checklistAutosaveUrl, {
+                            method: 'POST',
+                            credentials: 'same-origin',
+                            keepalive: true,
+                            headers: {
+                                'Accept': 'application/json',
+                                'Content-Type': 'application/json',
+                                'X-CSRF-TOKEN': token,
+                            },
+                            body: JSON.stringify({ key: checkbox.dataset.checklistKey, checked: checked }),
+                        });
+
+                        if (!response.ok) {
+                            throw new Error('Checklist save failed.');
+                        }
+                    } catch (error) {
+                        saveFailed = true;
+
+                        if (checkbox.checked === checked) {
+                            checkbox.checked = !checked;
+                        }
+                    } finally {
+                        isSaving = false;
+                        pending -= 1;
+
+                        if (pending === 0) {
+                            status.textContent = saveFailed
+                                ? 'Could not save the checklist. Please try again.'
+                                : 'Checklist saved.';
+                        }
+                    }
+                });
+            });
+        });
+
         document.querySelectorAll('[data-proof-preview-select]').forEach(function (select) {
             const link = select.closest('.staff-proof-status')?.querySelector('.js-proof-preview-link');
 

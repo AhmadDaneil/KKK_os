@@ -245,6 +245,8 @@ Route::middleware(['portal.session:admin', 'auth:admin', 'active.staff', 'staff.
             ->name('packing-jobs.assign');
         Route::post('/packing-jobs/{packingJob}/start', [StaffPackingWorkflowController::class, 'start'])
             ->name('packing-jobs.start');
+        Route::post('/packing-jobs/{packingJob}/checklist-draft', [StaffPackingWorkflowController::class, 'saveChecklistDraft'])
+            ->name('packing-jobs.checklist-draft.store');
         Route::post('/packing-jobs/{packingJob}/items/{packingItem}/verify', [StaffPackingWorkflowController::class, 'verifyItem'])
             ->name('packing-jobs.items.verify');
         Route::post('/packing-jobs/{packingJob}/mark-packed', [StaffPackingWorkflowController::class, 'markPacked'])
@@ -563,6 +565,10 @@ Route::middleware(['portal.session:staff', 'auth:staff', 'active.staff'])
                 '/packing-jobs/{packingJob}/start',
                 [StaffPackingWorkflowController::class, 'start']
             )->name('packing-jobs.start');
+            Route::post(
+                '/packing-jobs/{packingJob}/checklist-draft',
+                [StaffPackingWorkflowController::class, 'saveChecklistDraft']
+            )->name('packing-jobs.checklist-draft.store');
 
             Route::post(
                 '/packing-jobs/{packingJob}/items/{packingItem}/verify',
