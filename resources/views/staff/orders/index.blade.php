@@ -20,8 +20,9 @@
     $isDesignerStaff = auth()->user()->hasStaffRole(\App\Models\User::ROLE_DESIGNER);
     $isDesignerQueue = ! $isAdminPortal && $isDesignerStaff && $workstream === 'design';
     $isProductionStaff = auth()->user()->hasStaffRole(\App\Models\User::ROLE_PRODUCTION);
+    $isCustomerService = auth()->user()->isCustomerService();
     $canBulkComplete = ! $isAdminPortal && in_array(auth()->user()->role, [\App\Models\User::ROLE_DESIGNER, \App\Models\User::ROLE_PRODUCTION], true);
-    $showWorkDuration = $isAdminPortal || $isDesignerStaff || $isProductionStaff;
+    $showWorkDuration = $isAdminPortal || $isDesignerStaff || $isProductionStaff || $isCustomerService;
     $ordersReturnQuery = array_filter(request()->only(['workstream', 'search', 'status', 'attention', 'page']), 'is_scalar');
     $attentionLabels = [
         'pending_payment' => 'Pending Payments',
@@ -253,9 +254,11 @@
                                 ->sortBy(fn ($date) => $date->getTimestamp())
                                 ->first();
                         }
-                        $durationDays = $durationStartedAt
-                            ? intdiv(max(0, now()->getTimestamp() - $durationStartedAt->getTimestamp()), 86400)
-                            : null;
+                        $durationDays = $isCustomerService
+                            ? intdiv(max(0, now()->startOfDay()->getTimestamp() - $order->created_at->copy()->startOfDay()->getTimestamp()), 86400)
+                            : ($durationStartedAt
+                                ? intdiv(max(0, now()->getTimestamp() - $durationStartedAt->getTimestamp()), 86400)
+                                : null);
                         $bulkEligible = false;
                         $bulkCanStart = false;
                         $bulkCanComplete = false;
@@ -309,7 +312,7 @@
 
                                 @if ($showWorkDuration && $durationDays !== null)
                                     <span class="staff-order-duration">
-                                        Duration: {{ $durationDays }} {{ $durationDays === 1 ? 'day' : 'days' }}
+                                        {{ $isCustomerService ? 'Tempoh:' : 'Duration:' }} {{ $durationDays }} {{ $isCustomerService ? 'hari' : ($durationDays === 1 ? 'day' : 'days') }}
                                     </span>
                                 @endif
                             </div>
