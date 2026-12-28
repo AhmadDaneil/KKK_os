@@ -5,8 +5,8 @@ namespace App\Http\Controllers\Staff;
 use App\Http\Controllers\Controller;
 use App\Models\Order;
 use App\Models\User;
-use App\Services\DigitalDesigner\AssignDigitalDesignerForOrderService;
 use App\Services\DigitalDesigner\GenerateDigitalDesignerCsvForOrderService;
+use App\Services\Workflow\ClaimOperationalWorkService;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Collection as EloquentCollection;
 use Illuminate\Http\JsonResponse;
@@ -24,8 +24,6 @@ class StaffDigitalDesignerController extends Controller
 {
     private const PAGE_SIZE = 20;
 
-    public function __construct(private AssignDigitalDesignerForOrderService $assignments) {}
-
     public function index(): View
     {
         $orders = $this->paidOrdersQuery()
@@ -33,6 +31,46 @@ class StaffDigitalDesignerController extends Controller
             ->withQueryString();
 
         return view('staff.digital-designer.orders.index', compact('orders'));
+    }
+
+    public function claim(Request $request, Order $order, ClaimOperationalWorkService $claims): RedirectResponse
+    {
+        /** @var User $user */
+        $user = $request->user();
+        abort_unless($user->role === User::ROLE_DIGITAL_DESIGNER, 403);
+
+        try {
+            $claims->claimDigitalOrder($order, $user);
+        } catch (RuntimeException $exception) {
+            return back()->withErrors(['orders' => $exception->getMessage()]);
+        }
+
+        return back()->with('status', 'Digital design task claimed successfully.');
+    }
+
+    public function bulkClaim(Request $request, ClaimOperationalWorkService $claims): RedirectResponse|JsonResponse
+    {
+        $user = $request->user();
+        abort_unless($user->role === User::ROLE_DIGITAL_DESIGNER, 403);
+        $validated = $request->validate([
+            'order_ids' => ['required', 'array', 'min:1', 'max:30'],
+            'order_ids.*' => ['required', 'integer', 'distinct', 'exists:orders,id'],
+        ]);
+        try {
+            DB::transaction(function () use ($validated, $claims, $user): void {
+                $orders = Order::query()->whereKey($validated['order_ids'])->orderBy('id')->lockForUpdate()->get();
+                foreach ($orders as $order) {
+                    $claims->claimDigitalOrder($order, $user);
+                }
+            }, 3);
+        } catch (RuntimeException $exception) {
+            return $request->expectsJson()
+                ? response()->json(['message' => $exception->getMessage()], 422)
+                : back()->withErrors(['orders' => $exception->getMessage()]);
+        }
+        $message = 'Selected digital design orders claimed successfully.';
+
+        return $request->expectsJson() ? response()->json(['message' => $message]) : back()->with('status', $message);
     }
 
     public function bulkComplete(Request $request): RedirectResponse|JsonResponse
@@ -94,11 +132,24 @@ class StaffDigitalDesignerController extends Controller
     ): BinaryFileResponse|RedirectResponse {
         $validated = $request->validate([
             'page' => ['sometimes', 'integer', 'min:1'],
+            'confirmed' => ['sometimes', 'boolean'],
         ]);
         $page = (int) ($validated['page'] ?? 1);
         $orders = $this->paidOrdersQuery()->paginate(self::PAGE_SIZE, ['*'], 'page', $page);
 
         abort_if($orders->isEmpty(), 404);
+
+        if ($request->routeIs('staff.digital-designer.orders.page-csv') && ! $request->boolean('confirmed')) {
+            $designerId = $request->user()->id;
+            $ordersWithoutClaim = $orders->getCollection()->filter(
+                fn (Order $order): bool => (int) $order->digital_designer_assigned_user_id !== (int) $designerId
+            )->count();
+
+            if ($ordersWithoutClaim > 0) {
+                return redirect()->route('staff.digital-designer.orders.index', ['page' => $page])
+                    ->with('digital_csv_confirmation', ['page' => $page, 'count' => $ordersWithoutClaim]);
+            }
+        }
 
         $relativePath = 'digital-designer-downloads/'.Str::uuid().'.csv';
         Storage::disk('local')->makeDirectory(dirname($relativePath));
@@ -154,15 +205,12 @@ class StaffDigitalDesignerController extends Controller
 
     private function paidOrdersQuery(): Builder
     {
-        $this->assignments->assignPendingPaidOrders();
-
         return Order::query()
+            ->with('digitalDesignerAssignedUser:id,name')
             ->where('booking_payment_status', 'PAID')
             ->whereNull('digital_design_completed_at')
             ->where('status', '!=', 'COMPLETED')
             ->whereNotIn('status', Order::TERMINAL_OPERATIONAL_STATUSES)
-            ->when(request()->routeIs('staff.digital-designer.*'), fn (Builder $query) => $query
-                ->where('digital_designer_assigned_user_id', auth('staff')->id()))
             ->latest('id');
     }
 }

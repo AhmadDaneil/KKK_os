@@ -220,7 +220,7 @@ class StaffBulkOrderCompletionTest extends TestCase
         $this->assertNotNull($order->fresh()->packing_assigned_user_id);
     }
 
-    public function test_digital_designer_can_complete_only_their_automatically_assigned_paid_orders(): void
+    public function test_digital_designer_can_complete_only_their_claimed_paid_orders(): void
     {
         $digitalDesigner = $this->staff(User::ROLE_DIGITAL_DESIGNER);
         $other = $this->staff(User::ROLE_DIGITAL_DESIGNER);
@@ -234,9 +234,12 @@ class StaffBulkOrderCompletionTest extends TestCase
             ->assertOk()
             ->assertSee($first->order_id)
             ->assertSee($second->order_id)
-            ->assertDontSee($otherOrder->order_id)
+            ->assertSee($otherOrder->order_id)
             ->assertSee('Select');
 
+        $this->postJson(route('staff.digital-designer.orders.bulk-claim'), [
+            'order_ids' => [$first->id, $second->id],
+        ])->assertOk();
         $this->assertSame($digitalDesigner->id, $first->fresh()->digital_designer_assigned_user_id);
         $this->postJson(route('staff.digital-designer.orders.bulk-complete'), [
             'order_ids' => [$first->id, $second->id],

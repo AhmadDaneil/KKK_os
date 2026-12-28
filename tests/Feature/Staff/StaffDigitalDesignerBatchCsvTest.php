@@ -20,7 +20,7 @@ class StaffDigitalDesignerBatchCsvTest extends TestCase
             'is_active' => true,
         ]);
         Storage::fake('local');
-        $this->createPaidOrders(21);
+        $this->createPaidOrders(21, $designer);
 
         $response = $this->actingAs($designer, 'staff')
             ->get(route('staff.digital-designer.orders.page-csv', ['page' => 1]));
@@ -50,7 +50,7 @@ class StaffDigitalDesignerBatchCsvTest extends TestCase
             'is_active' => true,
         ]);
         Storage::fake('local');
-        $this->createPaidOrders(21);
+        $this->createPaidOrders(21, $designer);
 
         $response = $this->actingAs($designer, 'staff')
             ->get(route('staff.digital-designer.orders.page-csv', ['page' => 2]));
@@ -78,13 +78,66 @@ class StaffDigitalDesignerBatchCsvTest extends TestCase
         $this->actingAs($designer, 'staff')
             ->get(route('staff.digital-designer.orders.index'))
             ->assertSee('Showing 1–20 of 21 orders')
-            ->assertSee('Download CSV for 20 customers');
+            ->assertSee('Download CSV for 20 customers')
+            ->assertSee('Select all orders on this page')
+            ->assertSee('data-bulk-select-all', false);
 
         $this->actingAs($designer, 'staff')
             ->get(route('staff.digital-designer.orders.index', ['page' => 2]))
             ->assertSee('Showing 21–21 of 21 orders')
             ->assertSee('Download CSV for 20 customers')
+            ->assertSee('data-bulk-select-all', false)
             ->assertSee(route('staff.digital-designer.orders.page-csv', ['page' => 2]), false);
+    }
+
+    public function test_bulk_csv_warns_before_downloading_orders_not_claimed_by_the_designer(): void
+    {
+        $designer = User::factory()->create(['role' => User::ROLE_DIGITAL_DESIGNER, 'is_active' => true]);
+        $otherDesigner = User::factory()->create(['role' => User::ROLE_DIGITAL_DESIGNER, 'is_active' => true]);
+        Storage::fake('local');
+        [$unclaimed, $claimedByOther, $claimedByDesigner] = $this->createPaidOrders(3);
+        $claimedByOther->update(['digital_designer_assigned_user_id' => $otherDesigner->id]);
+        $claimedByDesigner->update(['digital_designer_assigned_user_id' => $designer->id]);
+
+        $this->actingAs($designer, 'staff')
+            ->get(route('staff.digital-designer.orders.page-csv', ['page' => 1]))
+            ->assertRedirect(route('staff.digital-designer.orders.index', ['page' => 1]))
+            ->assertSessionHas('digital_csv_confirmation.count', 2);
+
+        $this->get(route('staff.digital-designer.orders.index', ['page' => 1]))
+            ->assertOk()
+            ->assertSee('2 orders contain tasks you have not claimed')
+            ->assertSee('Continue CSV Download')
+            ->assertSee('Cancel');
+
+        $response = $this->get(route('staff.digital-designer.orders.page-csv', ['page' => 1, 'confirmed' => 1]));
+        $response->assertDownload('ALIVE_CARD_MOTION_CUSTOMERS_PAGE_1.csv');
+        $this->assertNull($unclaimed->fresh()->digital_designer_assigned_user_id);
+        $this->assertEquals($otherDesigner->id, $claimedByOther->fresh()->digital_designer_assigned_user_id);
+        $this->assertEquals($designer->id, $claimedByDesigner->fresh()->digital_designer_assigned_user_id);
+        Storage::disk('local')->deleteDirectory('digital-designer-downloads');
+    }
+
+    public function test_digital_designer_can_claim_an_open_order_without_overwriting_another_claim(): void
+    {
+        $designer = User::factory()->create(['role' => User::ROLE_DIGITAL_DESIGNER, 'is_active' => true]);
+        $otherDesigner = User::factory()->create(['role' => User::ROLE_DIGITAL_DESIGNER, 'is_active' => true]);
+        [$order] = $this->createPaidOrders(1);
+
+        $this->actingAs($designer, 'staff')
+            ->get(route('staff.digital-designer.orders.index'))
+            ->assertOk()
+            ->assertSee('Open queue · ready to claim');
+        $this->assertNull($order->fresh()->digital_designer_assigned_user_id);
+
+        $this->postJson(route('staff.digital-designer.orders.bulk-claim'), ['order_ids' => [$order->id]])
+            ->assertOk();
+        $this->assertEquals($designer->id, $order->fresh()->digital_designer_assigned_user_id);
+
+        $this->actingAs($otherDesigner, 'staff')
+            ->postJson(route('staff.digital-designer.orders.bulk-claim'), ['order_ids' => [$order->id]])
+            ->assertUnprocessable();
+        $this->assertEquals($designer->id, $order->fresh()->digital_designer_assigned_user_id);
     }
 
     public function test_admin_can_open_and_download_from_the_combined_motion_and_alive_card_queue(): void
@@ -103,7 +156,8 @@ class StaffDigitalDesignerBatchCsvTest extends TestCase
             ->assertSee($order->order_id)
             ->assertSee(route('admin.digital-designer.orders.page-csv', ['page' => 1]), false)
             ->assertSee(route('admin.digital-designer.orders.csv', $order), false)
-            ->assertSee(route('admin.orders.show', $order->order_id), false);
+            ->assertSee(route('admin.orders.show', $order->order_id), false)
+            ->assertDontSee('data-bulk-select-all', false);
 
         $this->actingAs($admin, 'admin')
             ->get(route('admin.digital-designer.orders.page-csv', ['page' => 1]))
@@ -119,7 +173,7 @@ class StaffDigitalDesignerBatchCsvTest extends TestCase
 
         $this->actingAs($digitalDesigner, 'staff')
             ->get(route('admin.digital-designer.orders.index'))
-            ->assertRedirect(route('admin.login'));
+            ->assertRedirect(route('staff.dashboard'));
     }
 
     public function test_other_staff_roles_cannot_download_digital_designer_page_csv(): void
@@ -137,7 +191,7 @@ class StaffDigitalDesignerBatchCsvTest extends TestCase
     /**
      * @return array<int, Order>
      */
-    private function createPaidOrders(int $count): array
+    private function createPaidOrders(int $count, ?User $designer = null): array
     {
         $orders = [];
 
@@ -147,6 +201,7 @@ class StaffDigitalDesignerBatchCsvTest extends TestCase
                 'package_count' => 1,
                 'customer_name' => 'Digital Designer Customer '.$number,
                 'booking_payment_status' => 'PAID',
+                'digital_designer_assigned_user_id' => $designer?->id,
                 'status' => 'DETAILS_INCOMPLETE',
             ]);
         }

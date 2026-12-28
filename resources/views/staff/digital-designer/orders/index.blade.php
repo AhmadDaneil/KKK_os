@@ -61,6 +61,19 @@
                     @if ($errors->has('orders'))
                         <div class="staff-alert staff-alert-error">{{ $errors->first('orders') }}</div>
                     @endif
+                    @if ($errors->has('digital_designer'))
+                        <div class="staff-alert staff-alert-error">{{ $errors->first('digital_designer') }}</div>
+                    @endif
+                    @if (! $isAdminPortal && session('digital_csv_confirmation'))
+                        @php
+                            $csvConfirmation = session('digital_csv_confirmation');
+                        @endphp
+                        <div class="staff-alert staff-alert-error" role="alert">
+                            <p>{{ $csvConfirmation['count'] }} {{ $csvConfirmation['count'] === 1 ? 'order contains a task' : 'orders contain tasks' }} you have not claimed. You can claim the tasks first or continue downloading.</p>
+                            <a class="staff-button staff-button-primary" href="{{ route($pageCsvRoute, ['page' => $csvConfirmation['page'], 'confirmed' => 1]) }}">Continue CSV Download</a>
+                            <a class="staff-button" href="{{ route('staff.digital-designer.orders.index', ['page' => $csvConfirmation['page']]) }}">Cancel</a>
+                        </div>
+                    @endif
                     <div class="staff-section-title digital-designer-queue-heading">
                         <h2>Paid booking queue</h2>
                         @if ($orders->isNotEmpty())
@@ -73,7 +86,12 @@
                         <form id="digital-bulk-complete-form" class="staff-bulk-complete" method="POST" action="{{ route('staff.digital-designer.orders.bulk-complete') }}" data-bulk-complete data-bulk-refresh="digital-designer-order-list,digital-designer-pagination" data-bulk-label="digital design">
                             @csrf
                             <span data-bulk-count>0 orders selected</span>
+                            <label class="staff-bulk-select staff-bulk-select-all">
+                                <input type="checkbox" data-bulk-select-all aria-label="Select all orders on this page" @disabled($orders->isEmpty())>
+                                <span>Select all</span>
+                            </label>
                             <button class="staff-button staff-button-primary" type="submit">Mark as done</button>
+                            <button class="staff-button staff-button-primary" type="submit" data-bulk-action="claim" formaction="{{ route('staff.digital-designer.orders.bulk-claim') }}">Claim Task</button>
                             <span class="staff-bulk-message" data-bulk-message role="status" aria-live="polite"></span>
                         </form>
                     @endif
@@ -85,12 +103,13 @@
                                     <h2>{{ $order->displayCustomerReference() ?: $order->order_id }}</h2>
                                     <p>{{ $order->customer_name ?: 'Customer name unavailable' }}</p>
                                     <p>{{ $order->package_count }} {{ $order->package_count === 1 ? 'package' : 'packages' }} · Deposit {{ $order->booking_payment_status === 'PAID' ? 'Paid' : 'Pending' }}</p>
+                                    <p>{{ $order->digitalDesignerAssignedUser ? 'Claimed by '.$order->digitalDesignerAssignedUser->name : 'Open queue · ready to claim' }}</p>
                                     <p>Order date: {{ $order->created_at?->timezone(config('app.display_timezone'))->format('d/m/Y, g:i A') ?: '-' }}</p>
                                 </div>
                                 <div class="digital-designer-order-actions">
-                                    @if (! $isAdminPortal)
+                                    @if (! $isAdminPortal && ($order->digital_designer_assigned_user_id === auth()->id() || $order->digital_designer_assigned_user_id === null || ! $order->digitalDesignerAssignedUser?->is_active))
                                         <label class="staff-bulk-select">
-                                            <input type="checkbox" name="order_ids[]" value="{{ $order->id }}" form="digital-bulk-complete-form" data-bulk-choice data-order-reference="{{ $order->displayCustomerReference() ?: $order->order_id }}">
+                                            <input type="checkbox" name="order_ids[]" value="{{ $order->id }}" form="digital-bulk-complete-form" data-bulk-choice data-bulk-can-complete="{{ $order->digital_designer_assigned_user_id === auth()->id() ? 'true' : 'false' }}" data-bulk-can-claim="{{ $order->digital_designer_assigned_user_id === auth()->id() ? 'false' : 'true' }}" data-order-reference="{{ $order->displayCustomerReference() ?: $order->order_id }}">
                                             <span>Select</span>
                                         </label>
                                     @endif

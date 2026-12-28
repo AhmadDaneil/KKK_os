@@ -374,6 +374,12 @@ Route::middleware(['portal.session:staff', 'auth:staff', 'active.staff'])
         Route::post('/digital-designer/orders/bulk-complete', [StaffDigitalDesignerController::class, 'bulkComplete'])
             ->middleware('staff.role:'.User::ROLE_DIGITAL_DESIGNER)
             ->name('digital-designer.orders.bulk-complete');
+        Route::post('/digital-designer/orders/bulk-claim', [StaffDigitalDesignerController::class, 'bulkClaim'])
+            ->middleware('staff.role:'.User::ROLE_DIGITAL_DESIGNER)
+            ->name('digital-designer.orders.bulk-claim');
+        Route::post('/digital-designer/orders/{order}/claim', [StaffDigitalDesignerController::class, 'claim'])
+            ->middleware('staff.role:'.User::ROLE_DIGITAL_DESIGNER)
+            ->name('digital-designer.orders.claim');
         Route::get('/digital-designer/orders/page-csv', [StaffDigitalDesignerController::class, 'downloadPageCsv'])
             ->middleware('staff.role:'.User::ROLE_DIGITAL_DESIGNER)
             ->name('digital-designer.orders.page-csv');

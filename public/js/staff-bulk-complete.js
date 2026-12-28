@@ -17,7 +17,9 @@ document.addEventListener('DOMContentLoaded', function () {
             count.textContent = selectedCount + (selectedCount === 1 ? ' order selected' : ' orders selected');
             submitButtons.forEach(function (button) {
                 const action = button.dataset.bulkAction || 'complete';
-                const canApply = action === 'start'
+                const canApply = action === 'claim'
+                    ? selectedChoices.every(function (choice) { return choice.dataset.bulkCanClaim === 'true'; })
+                    : action === 'start'
                     ? selectedChoices.every(function (choice) { return choice.dataset.bulkCanStart === 'true'; })
                     : selectedChoices.every(function (choice) { return choice.dataset.bulkCanComplete !== 'false'; });
                 button.disabled = isSubmitting || selectedCount === 0 || !canApply;
@@ -61,7 +63,7 @@ document.addEventListener('DOMContentLoaded', function () {
             const work = form.dataset.bulkLabel || 'work';
             const isStarting = action === 'start';
             const actionWork = isStarting ? (form.dataset.bulkStartLabel || work) : work;
-            const prompt = isStarting
+            const prompt = action === 'claim' ? 'Claim ' + selected.length + ' selected orders?' : isStarting
                 ? 'Start ' + actionWork + ' for ' + selected.length + ' selected ' + (selected.length === 1 ? 'order' : 'orders') + '?'
                 : 'Mark ' + work + ' as done for ' + selected.length + ' selected ' + (selected.length === 1 ? 'order' : 'orders') + '?';
             if (!window.confirm(prompt + '\n\n' + references)) {

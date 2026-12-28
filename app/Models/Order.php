@@ -231,6 +231,11 @@ class Order extends Model
         return $this->belongsTo(User::class, 'packing_assigned_user_id');
     }
 
+    public function digitalDesignerAssignedUser()
+    {
+        return $this->belongsTo(User::class, 'digital_designer_assigned_user_id');
+    }
+
     public function packingJob()
     {
         return $this->hasOne(PackingJob::class);
