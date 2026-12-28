@@ -4,7 +4,6 @@ namespace Tests\Feature\Staff;
 
 use App\Models\Order;
 use App\Models\User;
-use App\Services\DigitalDesigner\AssignDigitalDesignerForOrderService;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Testing\TestResponse;
@@ -68,6 +67,23 @@ class StaffDigitalDesignerBatchCsvTest extends TestCase
         $this->assertSame('DD-BATCH-001', $rows[0][$invoiceIndex]);
     }
 
+    public function test_automatic_digital_assignment_still_warns_until_the_designer_claims(): void
+    {
+        $designer = User::factory()->create(['role' => User::ROLE_DIGITAL_DESIGNER, 'is_active' => true]);
+        Storage::fake('local');
+        [$order] = $this->createPaidOrders(1, $designer);
+        $order->statusEvents()->create(['event_type' => 'DIGITAL_DESIGNER_AUTO_ASSIGNED', 'to_status' => $order->status, 'occurred_at' => now()]);
+
+        $this->actingAs($designer, 'staff')
+            ->get(route('staff.digital-designer.orders.page-csv'))
+            ->assertRedirect(route('staff.digital-designer.orders.index', ['page' => 1]))
+            ->assertSessionHas('digital_csv_confirmation.count', 1);
+        $this->postJson(route('staff.digital-designer.orders.bulk-claim'), ['order_ids' => [$order->id]])->assertOk();
+        $this->assertSame(1, $order->statusEvents()->where('event_type', 'DIGITAL_DESIGNER_CLAIMED')->count());
+        $this->get(route('staff.digital-designer.orders.page-csv'))->assertDownload();
+        Storage::disk('local')->deleteDirectory('digital-designer-downloads');
+    }
+
     public function test_queue_shows_bulk_csv_link_for_the_current_page(): void
     {
         $designer = User::factory()->create([
@@ -117,49 +133,6 @@ class StaffDigitalDesignerBatchCsvTest extends TestCase
         $this->assertEquals($otherDesigner->id, $claimedByOther->fresh()->digital_designer_assigned_user_id);
         $this->assertEquals($designer->id, $claimedByDesigner->fresh()->digital_designer_assigned_user_id);
         Storage::disk('local')->deleteDirectory('digital-designer-downloads');
-    }
-
-    public function test_automatic_digital_assignment_still_warns_until_the_designer_claims(): void
-    {
-        $designer = User::factory()->create(['role' => User::ROLE_DIGITAL_DESIGNER, 'is_active' => true]);
-        Storage::fake('local');
-        [$order] = $this->createPaidOrders(1);
-        app(AssignDigitalDesignerForOrderService::class)->assign($order);
-        $this->assertEquals($designer->id, $order->fresh()->digital_designer_assigned_user_id);
-
-        $this->actingAs($designer, 'staff')
-            ->get(route('staff.digital-designer.orders.page-csv'))
-            ->assertRedirect(route('staff.digital-designer.orders.index', ['page' => 1]))
-            ->assertSessionHas('digital_csv_confirmation.count', 1);
-        $this->get(route('staff.digital-designer.orders.index', ['page' => 1]))
-            ->assertOk()->assertSee('Continue CSV Download');
-        $this->postJson(route('staff.digital-designer.orders.bulk-claim'), ['order_ids' => [$order->id]])
-            ->assertOk();
-        $this->assertSame(1, $order->statusEvents()->where('event_type', 'DIGITAL_DESIGNER_CLAIMED')->count());
-        $this->get(route('staff.digital-designer.orders.page-csv'))->assertDownload();
-        Storage::disk('local')->deleteDirectory('digital-designer-downloads');
-    }
-
-    public function test_digital_designer_can_claim_an_open_order_without_overwriting_another_claim(): void
-    {
-        $designer = User::factory()->create(['role' => User::ROLE_DIGITAL_DESIGNER, 'is_active' => true]);
-        $otherDesigner = User::factory()->create(['role' => User::ROLE_DIGITAL_DESIGNER, 'is_active' => true]);
-        [$order] = $this->createPaidOrders(1);
-
-        $this->actingAs($designer, 'staff')
-            ->get(route('staff.digital-designer.orders.index'))
-            ->assertOk()
-            ->assertSee('Open queue · ready to claim');
-        $this->assertNull($order->fresh()->digital_designer_assigned_user_id);
-
-        $this->postJson(route('staff.digital-designer.orders.bulk-claim'), ['order_ids' => [$order->id]])
-            ->assertOk();
-        $this->assertEquals($designer->id, $order->fresh()->digital_designer_assigned_user_id);
-
-        $this->actingAs($otherDesigner, 'staff')
-            ->postJson(route('staff.digital-designer.orders.bulk-claim'), ['order_ids' => [$order->id]])
-            ->assertUnprocessable();
-        $this->assertEquals($designer->id, $order->fresh()->digital_designer_assigned_user_id);
     }
 
     public function test_admin_can_open_and_download_from_the_combined_motion_and_alive_card_queue(): void

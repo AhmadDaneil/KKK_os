@@ -841,6 +841,23 @@
                     </div>
                 @endforeach
             </div>
+            @if ($customerServiceAddOns->isNotEmpty())
+                <section class="customer-service-add-ons" aria-label="Items added by Customer Service">
+                    <h3>Additional items added by Customer Service</h3>
+                    @foreach ($customerServiceAddOns as $customerServiceAddOn)
+                        <div class="customer-service-add-on-item">
+                            <div>
+                                <strong>{{ $customerServiceAddOn->description }}</strong>
+                                <span>{{ $customerServiceAddOn->quantity }} × RM {{ number_format((float) $customerServiceAddOn->unit_price, 2) }}</span>
+                            </div>
+                            <div>
+                                <span>Subtotal</span>
+                                <strong>RM {{ number_format((float) $customerServiceAddOn->line_total, 2) }}</strong>
+                            </div>
+                        </div>
+                    @endforeach
+                </section>
+            @endif
             <p class="customer-add-on-total">Add-Ons total <strong data-add-ons-total>RM 0.00</strong></p>
         </fieldset>
 

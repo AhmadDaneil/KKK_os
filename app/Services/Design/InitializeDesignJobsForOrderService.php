@@ -4,16 +4,12 @@ namespace App\Services\Design;
 
 use App\Models\DesignJob;
 use App\Models\Order;
-use App\Models\User;
-use App\Services\Workflow\ResolveAutomaticAssigneeService;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
 use RuntimeException;
 
 class InitializeDesignJobsForOrderService
 {
-    public function __construct(private ResolveAutomaticAssigneeService $assignees) {}
-
     public function initialize(Order $order): Collection
     {
         return DB::transaction(function () use ($order) {
@@ -33,8 +29,6 @@ class InitializeDesignJobsForOrderService
             }
 
             $jobs = collect();
-            $designer = $this->assignees->firstActiveStaff(User::ROLE_DESIGNER);
-
             foreach ($order->mergeJobs as $mergeJob) {
                 $designJob = DesignJob::firstOrCreate(
                     ['merge_job_id' => $mergeJob->id],
@@ -43,8 +37,8 @@ class InitializeDesignJobsForOrderService
                         'order_package_side_id' => $mergeJob->order_package_side_id,
                         'side' => $mergeJob->side,
                         'status' => 'READY_FOR_DESIGN',
-                        'assigned_user_id' => $designer?->id,
-                        'assigned_at' => $designer ? now() : null,
+                        'assigned_user_id' => null,
+                        'assigned_at' => null,
                     ]
                 );
 
@@ -59,15 +53,6 @@ class InitializeDesignJobsForOrderService
                             'merge_job_public_id' => $mergeJob->job_id,
                         ],
                     ]);
-                    if ($designer) {
-                        $this->recordAutomaticAssignment($designJob, $designer);
-                    }
-                } elseif ($designJob->assigned_user_id === null && $designer) {
-                    $designJob->update([
-                        'assigned_user_id' => $designer->id,
-                        'assigned_at' => now(),
-                    ]);
-                    $this->recordAutomaticAssignment($designJob, $designer);
                 }
 
                 $jobs->push($designJob);
@@ -75,18 +60,5 @@ class InitializeDesignJobsForOrderService
 
             return $jobs->sortBy('side')->values();
         });
-    }
-
-    private function recordAutomaticAssignment(DesignJob $designJob, User $designer): void
-    {
-        $designJob->events()->create([
-            'event_type' => 'DESIGNER_AUTO_ASSIGNED',
-            'to_status' => $designJob->status,
-            'occurred_at' => now(),
-            'metadata' => [
-                'assigned_user_id' => $designer->id,
-                'assignment_mode' => 'AUTOMATIC_ACTIVE_DESIGNER',
-            ],
-        ]);
     }
 }

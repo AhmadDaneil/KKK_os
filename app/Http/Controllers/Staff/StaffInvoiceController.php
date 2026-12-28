@@ -39,6 +39,7 @@ class StaffInvoiceController extends Controller
         $user = request()->user();
         $order = $invoice->order;
         abort_unless($user->isAdmin() || $user->isCustomerService() || $user->isProductionLeader()
+            || ($user->hasStaffRole(User::ROLE_DESIGNER) && $order->designJobs()->where('assigned_user_id', $user->id)->exists())
             || ($user->hasStaffRole(User::ROLE_PRODUCTION)
                 && ((int) $order->printing_assigned_user_id === (int) $user->id
                     || $order->printJobs()->where('assigned_user_id', $user->id)->exists())), 404);

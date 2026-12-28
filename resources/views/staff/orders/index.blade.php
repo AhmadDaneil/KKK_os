@@ -22,19 +22,20 @@
     $isProductionStaff = auth()->user()->hasStaffRole(\App\Models\User::ROLE_PRODUCTION);
     $isCustomerService = auth()->user()->isCustomerService();
     $canBulkComplete = ! $isAdminPortal && in_array(auth()->user()->role, [\App\Models\User::ROLE_DESIGNER, \App\Models\User::ROLE_PRODUCTION], true);
+    $canBulkClaim = ! $isAdminPortal && (($isDesignerStaff && $workstream === 'design') || ($isProductionStaff && $workstream === 'printing') || (auth()->user()->role === \App\Models\User::ROLE_OM && $workstream === 'packing'));
     $showWorkDuration = $isAdminPortal || $isDesignerStaff || $isProductionStaff || $isCustomerService;
     $ordersReturnQuery = array_filter(request()->only(['workstream', 'search', 'status', 'attention', 'page']), 'is_scalar');
     $attentionLabels = [
         'pending_payment' => 'Pending Payments',
         'pending_orders' => 'Pending Orders',
-        'unassigned_design' => 'Unassigned Design Work',
-        'unassigned_printing' => 'Unassigned Production Work',
-        'unassigned_packing' => 'Unassigned Packing Work',
+        'unassigned_design' => 'Design Queue',
+        'unassigned_printing' => 'Production Queue',
+        'unassigned_packing' => 'Packing Queue',
         'packing_fulfilment' => 'Packing & Fulfilment Needs Attention',
     ];
     $attentionDescriptions = [
         'pending_payment' => 'Deposits and balance payments awaiting confirmation.',
-        'pending_orders' => 'Review orders that are waiting for designer assignment.',
+        'pending_orders' => 'Review confirmed customer orders waiting in the design queue.',
         'packing_fulfilment' => 'Review orders requiring packing, courier handover or pickup preparation.',
     ];
     $attention = request('attention');
@@ -65,6 +66,11 @@
         'CANCELLED' => 'CANCELLED',
         'ARCHIVED' => 'Archived',
     ];
+    $sortedStatusOptions = $statusOptions
+        ->reject(fn ($status) => $status === \App\Models\Order::STATUS_FILTER_NOT_COMPLETED)
+        ->mapWithKeys(fn ($status) => [$status => $statusLabels[$status] ?? str_replace('_', ' ', $status)])
+        ->put(\App\Models\Order::STATUS_FILTER_NOT_COMPLETED, 'Not completed')
+        ->sort(SORT_NATURAL | SORT_FLAG_CASE);
     $statusTone = static fn (string $status): string => match ($status) {
         'DETAILS_INCOMPLETE', 'CORRECTION_REQUESTED' => 'attention',
         'DESIGN_READY', 'BALANCE_PENDING', 'READY_FOR_PICKUP', 'SHIPPED' => 'waiting',
@@ -75,7 +81,7 @@
     $nextActions = [
         'DETAILS_INCOMPLETE' => 'Collect missing customer details',
         'BOOKED', 'DEPOSIT_PAID' => 'Review customer order details',
-        'DETAILS_CONFIRMED', 'READY_FOR_DESIGN' => 'Start or assign design work',
+        'DETAILS_CONFIRMED', 'READY_FOR_DESIGN' => 'Claim or start design work',
         'DESIGN_IN_PROGRESS' => 'Continue design work',
         'DESIGN_READY' => 'Complete internal review of the design',
         'CORRECTION_REQUESTED' => 'Complete design corrections',
@@ -179,9 +185,9 @@
                         @if (auth()->user()->canMonitorAllDepartments())
                             {{ $attentionDescriptions[$attention] ?? $workstreamDescriptions[$workstream] ?? 'Monitor all orders and operational work in KKK OS.' }}
                         @elseif (auth()->user()->isProductionLeader())
-                            {{ $workstream === 'printing' ? 'View production work assigned to you.' : 'View all orders in read-only mode and access their available invoices.' }}
+                            {{ $workstream === 'printing' ? 'View paid production work in your department queue.' : 'View all orders in read-only mode and access their available invoices.' }}
                         @else
-                            View orders with work assigned to you.
+                            View active work in your department queue.
                         @endif
                     </p>
                 </div>
@@ -213,7 +219,7 @@
                 @if ($workstream)<input type="hidden" name="workstream" value="{{ $workstream }}">@endif
                 @if (request('attention'))<input type="hidden" name="attention" value="{{ request('attention') }}">@endif
                 <label><span>Search orders or customers</span><input type="search" name="search" value="{{ request('search') }}" placeholder="Customer reference, order ID, name or phone"></label>
-                <label><span>Order status</span><select name="status"><option value="">All statuses</option><option value="{{ \App\Models\Order::STATUS_FILTER_NOT_COMPLETED }}" @selected(request('status') === \App\Models\Order::STATUS_FILTER_NOT_COMPLETED)>Not completed</option>@foreach ($statusOptions as $status)<option value="{{ $status }}" @selected(request('status') === $status)>{{ $statusLabels[$status] ?? str_replace('_', ' ', $status) }}</option>@endforeach</select></label>
+                <label><span>Order status</span><select name="status"><option value="">All statuses</option>@foreach ($sortedStatusOptions as $status => $label)<option value="{{ $status }}" @selected(request('status') === $status)>{{ $label }}</option>@endforeach</select></label>
                 <div class="staff-filter-actions"><button class="staff-button staff-button-primary" type="submit">Filter Orders</button>@if (request()->hasAny(['search', 'status', 'attention']))<a class="staff-button" href="{{ route($ordersIndexRoute, array_filter(['workstream' => $workstream])) }}">Clear</a>@endif</div>
             </form>
 
@@ -229,7 +235,7 @@
                 @endif
             </div>
 
-            @if ($canBulkComplete)
+            @if ($canBulkComplete || $canBulkClaim)
                 <form id="staff-bulk-complete-form" class="staff-bulk-complete" method="POST" action="{{ route('staff.orders.bulk-complete') }}" data-bulk-complete data-bulk-refresh="staff-order-list,staff-order-pagination,staff-order-count" data-bulk-label="{{ auth()->user()->role === \App\Models\User::ROLE_DESIGNER ? 'design' : 'production' }}" data-bulk-start-label="{{ auth()->user()->role === \App\Models\User::ROLE_DESIGNER ? 'design' : 'printing' }}">
                     @csrf
                     <label class="staff-bulk-select staff-bulk-select-all">
@@ -237,9 +243,14 @@
                         <span>Select all available</span>
                     </label>
                     <span data-bulk-count>0 orders selected</span>
-                    <span class="staff-bulk-help">Select assigned orders with work ready to start or finish.</span>
+                    <span class="staff-bulk-help">Select orders you have claimed with work ready to start or finish.</span>
+                    @if ($canBulkClaim)
+                        <button class="staff-button staff-button-primary" type="submit" formaction="{{ route('staff.orders.bulk-claim') }}" data-bulk-action="claim" disabled>{{ $isDesignerStaff ? 'Claim Design Task' : ($isProductionStaff ? 'Claim Production Task' : 'Claim Packing Task') }}</button>
+                    @endif
+                    @if ($canBulkComplete)
                     <button class="staff-button staff-button-primary" type="submit" formaction="{{ route('staff.orders.bulk-start') }}" data-bulk-action="start" disabled>{{ auth()->user()->role === \App\Models\User::ROLE_DESIGNER ? 'Start Design' : 'Start Printing' }}</button>
                     <button class="staff-button staff-button-primary" type="submit" data-bulk-action="complete" disabled>Mark as done</button>
+                    @endif
                     <span class="staff-bulk-message" data-bulk-message role="status" aria-live="polite"></span>
                 </form>
             @endif
@@ -267,7 +278,7 @@
                             ->first();
                         if ($durationStartedAt === null) {
                             $durationStartedAt = $durationJobs
-                                ->map(fn ($job) => $job->assigned_at)
+                                ->map(fn ($job) => ($isProductionStaff || $adminProductionDuration) ? $job->created_at : $job->assigned_at)
                                 ->filter()
                                 ->sortBy(fn ($date) => $date->getTimestamp())
                                 ->first();
@@ -277,6 +288,7 @@
                             : ($durationStartedAt
                                 ? intdiv(max(0, now()->getTimestamp() - $durationStartedAt->getTimestamp()), 86400)
                                 : null);
+                        $bulkCanClaim = false;
                         $bulkEligible = false;
                         $bulkCanStart = false;
                         $bulkCanComplete = false;
@@ -298,6 +310,15 @@
                                 && $bulkJobs->contains(fn ($job) => $job->status === $activeStatus)
                                 && $bulkJobs->every(fn ($job) => in_array($job->status, [$activeStatus, $doneStatus], true));
                             $bulkEligible = $bulkCanStart || $bulkCanComplete;
+                        }
+                        if ($canBulkClaim && ! $order->isAssignmentLocked()) {
+                            if (auth()->user()->role === \App\Models\User::ROLE_OM) {
+                                $bulkCanClaim = $order->packingJob && in_array($order->packingJob->status, ['READY_FOR_PACKING', 'PACKING'], true) && $order->packingJob->assigned_user_id === null && $order->packing_assigned_user_id === null;
+                            } else {
+                                $claimJobs = $isDesignerStaff ? $order->designJobs : $order->printJobs;
+                                $claimStatuses = $isDesignerStaff ? ['READY_FOR_DESIGN', 'DESIGN_IN_PROGRESS', 'CORRECTION_REQUESTED'] : ['READY_FOR_PRINT', 'PRINTING'];
+                                $bulkCanClaim = $claimJobs->count() === (int) $order->package_count && $claimJobs->every(fn ($job) => $job->assigned_user_id === null && in_array($job->status, $claimStatuses, true));
+                            }
                         }
                     @endphp
                     <article class="staff-order-card">
@@ -349,10 +370,10 @@
                                     <button class="staff-button staff-button-primary" type="submit">Claim Design Task</button>
                                 </form>
                             @endif
-                            @if ($canBulkComplete)
-                                @if ($bulkEligible)
+                            @if ($canBulkComplete || $canBulkClaim)
+                                @if ($bulkEligible || $bulkCanClaim)
                                     <label class="staff-bulk-select">
-                                        <input type="checkbox" name="order_ids[]" value="{{ $order->id }}" form="staff-bulk-complete-form" data-bulk-choice data-bulk-can-start="{{ $bulkCanStart ? 'true' : 'false' }}" data-bulk-can-complete="{{ $bulkCanComplete ? 'true' : 'false' }}" data-order-reference="{{ $order->displayCustomerReference() ?: $order->order_id }}" aria-label="Select order {{ $order->displayCustomerReference() ?: $order->order_id }}">
+                                        <input type="checkbox" name="order_ids[]" value="{{ $order->id }}" form="staff-bulk-complete-form" data-bulk-choice data-bulk-can-claim="{{ $bulkCanClaim ? 'true' : 'false' }}" data-bulk-can-start="{{ $bulkCanStart ? 'true' : 'false' }}" data-bulk-can-complete="{{ $bulkCanComplete ? 'true' : 'false' }}" data-order-reference="{{ $order->displayCustomerReference() ?: $order->order_id }}" aria-label="Select order {{ $order->displayCustomerReference() ?: $order->order_id }}">
                                         <span>Select</span>
                                     </label>
                                 @else
@@ -398,7 +419,7 @@
                         @elseif (auth()->user()->canMonitorAllDepartments() || auth()->user()->isProductionLeader())
                             No orders available.
                         @else
-                            No orders assigned to you.
+                            No active work is available in your department queue.
                         @endif
                     </div>
                 @endforelse
@@ -467,7 +488,7 @@
     <script src="{{ asset('js/admin-navigation.js') }}?v={{ filemtime(public_path('js/admin-navigation.js')) }}" defer></script>
     @include('staff.partials.logout-confirmation')
     <script src="{{ asset('js/live-search.js') }}?v={{ filemtime(public_path('js/live-search.js')) }}" defer></script>
-    @if ($canBulkComplete)
+    @if ($canBulkComplete || $canBulkClaim)
         <script src="{{ asset('js/staff-bulk-complete.js') }}?v={{ filemtime(public_path('js/staff-bulk-complete.js')) }}" defer></script>
     @endif
 </body>

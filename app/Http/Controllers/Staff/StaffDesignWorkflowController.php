@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Staff;
 
 use App\Http\Controllers\Controller;
 use App\Models\DesignJob;
+use App\Models\DesignJobEvent;
 use App\Services\Design\ApproveArtworkService;
 use App\Services\Design\CreateArtworkVersionService;
 use App\Services\Design\MarkDesignReadyService;
@@ -20,7 +21,9 @@ use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
+use Illuminate\Validation\ValidationException;
 use RuntimeException;
+use Symfony\Component\HttpFoundation\StreamedResponse;
 use Throwable;
 
 class StaffDesignWorkflowController extends Controller
@@ -289,6 +292,55 @@ class StaffDesignWorkflowController extends Controller
         }
 
         return back()->with('status', $message);
+    }
+
+    public function uploadProductFiles(Request $request, DesignJob $designJob): RedirectResponse
+    {
+        $this->authorizeAssignedDesigner($request, $designJob);
+        abort_unless($designJob->status === 'DESIGN_IN_PROGRESS' && ! $designJob->order->isAssignmentLocked(), 409);
+        $labels = ['arrow_kanan' => 'Arrow Kanan', 'arrow_kiri' => 'Arrow Kiri', 'banting' => 'Banting', 'banner' => 'Banner', 'kad_depan' => 'Kad Depan', 'kad_belakang' => 'Kad Belakang', 'wooden_hanger' => 'Wooden Hanger'];
+        $rules = ['files' => ['required', 'array', 'min:1']];
+        foreach ($labels as $key => $label) {
+            $rules['files.'.$key] = $key === 'wooden_hanger'
+                ? ['sometimes', 'file', 'mimes:psd', 'extensions:psd', 'max:307200']
+                : ['sometimes', 'file', 'mimes:jpg,jpeg', 'extensions:jpg,jpeg', 'max:20480'];
+        }
+        $validated = $request->validate($rules);
+        $files = array_intersect_key($validated['files'], $labels);
+        if ($files === []) {
+            throw ValidationException::withMessages(['files' => 'Select at least one design file.']);
+        }
+        $paths = [];
+        try {
+            DB::transaction(function () use ($designJob, $request, $files, $labels, &$paths): void {
+                $job = DesignJob::query()->whereKey($designJob->id)->lockForUpdate()->firstOrFail();
+                $this->authorizeAssignedDesigner($request, $job);
+                abort_unless($job->status === 'DESIGN_IN_PROGRESS' && ! $job->order->isAssignmentLocked(), 409);
+                foreach ($files as $key => $file) {
+                    $path = $file->store('design-product-files/'.$job->id, 'local');
+                    if (! is_string($path) || $path === '') {
+                        throw new RuntimeException('Unable to store the design file.');
+                    }
+                    $paths[] = $path;
+                    $job->events()->create(['event_type' => 'DESIGN_PRODUCT_FILE_UPLOADED', 'actor_user_id' => $request->user()->id, 'occurred_at' => now(), 'metadata' => ['type' => $key, 'label' => $labels[$key], 'path' => $path, 'original_name' => basename($file->getClientOriginalName())]]);
+                }
+            });
+        } catch (Throwable $exception) {
+            Storage::disk('local')->delete($paths);
+            throw $exception;
+        }
+
+        return back()->with('status', 'Design files uploaded successfully.');
+    }
+
+    public function downloadProductFile(Request $request, DesignJob $designJob, DesignJobEvent $event): StreamedResponse
+    {
+        $this->authorizeAssignedDesigner($request, $designJob);
+        abort_unless($event->design_job_id === $designJob->id && $event->event_type === 'DESIGN_PRODUCT_FILE_UPLOADED', 404);
+        $path = data_get($event->metadata, 'path');
+        abort_unless(is_string($path) && Storage::disk('local')->exists($path), 404);
+
+        return Storage::disk('local')->download($path, basename((string) data_get($event->metadata, 'original_name', 'design-file')), ['X-Content-Type-Options' => 'nosniff']);
     }
 
     private function normalizeArtworkFiles(Request $request): void

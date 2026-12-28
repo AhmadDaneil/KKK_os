@@ -65,7 +65,7 @@
     };
     $nextActions = [
         'DETAILS_INCOMPLETE' => 'Collect missing customer details',
-        'READY_FOR_DESIGN' => 'Start or assign design work', 'DESIGN_IN_PROGRESS' => 'Continue design work',
+        'READY_FOR_DESIGN' => 'Claim or start design work', 'DESIGN_IN_PROGRESS' => 'Continue design work',
         'DESIGN_READY' => 'Complete internal review of the design', 'CORRECTION_REQUESTED' => 'Complete design corrections',
         'DESIGN_APPROVED' => 'Await balance payment', 'BALANCE_PENDING' => 'Await balance payment',
         'READY_FOR_PRINT' => 'Start production', 'PRINTING' => 'Update or complete production',
@@ -159,7 +159,7 @@
                         {{ $order->package_count }}
                         {{ $order->package_count === 1 ? 'package' : 'packages' }}
                     </div>
-                    @if ($order->invoice?->issued_at && $order->booking_payment_status === 'PAID' && (auth()->user()->isAdmin() || auth()->user()->isCustomerService() || auth()->user()->hasStaffRole(\App\Models\User::ROLE_PRODUCTION)))
+                    @if ($order->invoice?->issued_at && $order->booking_payment_status === 'PAID' && (auth()->user()->isAdmin() || auth()->user()->isCustomerService() || auth()->user()->hasStaffRole(\App\Models\User::ROLE_PRODUCTION) || (auth()->user()->hasStaffRole(\App\Models\User::ROLE_DESIGNER) && $assignedDesignJobs->isNotEmpty())))
                         <a class="staff-button" href="{{ route(request()->routeIs('admin.orders.*') ? 'admin.invoices.print' : 'staff.invoices.print', $order->invoice) }}" target="_blank" rel="noopener">View Invoice</a>
                         <a class="staff-button staff-button-primary" href="{{ route(request()->routeIs('admin.orders.*') ? 'admin.invoices.download' : 'staff.invoices.download', $order->invoice) }}">
                             Download Invoice
@@ -187,6 +187,12 @@
                 <div><span>Current status</span><strong>{{ $statusLabels[$order->status] ?? str_replace('_', ' ', $order->status) }}</strong></div>
                 <div><span>Next action</span><strong>{{ $nextActions[$order->status] ?? 'Open each section for review' }}</strong></div>
             </section>
+
+            @if ($hasFullQueueView)
+                <nav class="staff-order-sections" aria-label="Order sections">
+                    <a href="#customer-data">Customer</a><a href="#design-work">Design</a><a href="#payment">Payments</a><a href="#production">Production</a><a href="#packing">Packing</a><a href="#fulfilment">Order Fulfilment</a>
+                </nav>
+            @endif
 
             @if ($hasFullQueueView)
             <section class="staff-section staff-timeline-section">
@@ -244,39 +250,11 @@
                     array_intersect($order->packingJob?->checklist_draft ?? [], array_column($packingChecklist, 'key')),
                     true,
                 );
-                $canCompletePacking = auth()->user()->isOperationManagement()
+                $canCompletePacking = auth()->user()->role === \App\Models\User::ROLE_OM
+                    && $order->packingJob?->assigned_user_id === auth()->id()
                     && $order->packingJob?->status === 'PACKING'
                     && ($topConfirmedPackingChecklist !== [] || $order->packingJob->items->every(fn ($item) => $item->verified_present));
             @endphp
-            @if (auth()->user()->isOperationManagement()
-                && $order->packingJob
-                && ($order->packingJob->status === 'READY_FOR_PACKING'
-                    || ($order->packingJob->status === 'PACKING' && $topConfirmedPackingChecklist === [])))
-                <section class="staff-card staff-om-packing-checklist" aria-labelledby="om-packing-checklist-heading">
-                    <div class="staff-card-heading">
-                        <h2 id="om-packing-checklist-heading">Package checklist before packing</h2>
-                        <span class="staff-status">{{ count($packingChecklist) }} items to check</span>
-                    </div>
-                    <form method="POST" action="{{ route($operationRoutePrefix.'packing-jobs.start', $order->packingJob) }}" class="staff-packing-complete-form js-staff-confirmation-form" data-checklist-autosave-url="{{ route($operationRoutePrefix.'packing-jobs.checklist-draft.store', $order->packingJob) }}" data-confirm-title="Start packing?" data-confirm-message="Confirm that every package item has been checked. Your checklist and packing start time will be recorded." data-confirm-button="Yes, start packing">
-                        @csrf
-                        <fieldset class="staff-packing-checklist">
-                            <legend>{{ $order->package_type === 'PUTERI_MANIS' ? 'Puteri Manis' : ($order->package_type === 'JELATA' ? 'Jelata' : 'Order items') }}</legend>
-                            <p>Check the quantity, correct design and condition of every physical item before starting packing.</p>
-                            @forelse ($packingChecklist as $check)
-                                <label class="staff-progress-visibility">
-                                    <input type="checkbox" name="packing_checks[{{ $check['key'] }}]" data-checklist-key="{{ $check['key'] }}" value="1" required @checked(old('packing_checks.'.$check['key'], isset($savedPackingChecklistKeys[$check['key']])))>
-                                    <span>{{ $check['description'] }}{{ $check['side'] ? ' — '.($check['side'] === 'LELAKI' ? "Groom's side" : "Bride's side") : '' }}</span>
-                                </label>
-                            @empty
-                                <p>No package items are configured. Complete the package quantities before starting packing.</p>
-                            @endforelse
-                        </fieldset>
-                        <p class="staff-field-help" data-checklist-save-status role="status" aria-live="polite">Your selections save automatically.</p>
-                        <button type="submit" class="staff-button staff-button-primary" @disabled(empty($packingChecklist))>{{ $order->packingJob->status === 'PACKING' ? 'Confirm Checklist' : 'Start Packing' }}</button>
-                    </form>
-                </section>
-            @endif
-
             @if ($hasFullQueueView && $order->relationLoaded('packingJob') && $order->packingJob)
                 <section id="packing" class="staff-section">
                     <h2 class="staff-section-title">Packing</h2>
@@ -293,7 +271,7 @@
                         <dl class="staff-detail-list">
                             <div>
                                 <dt>Assigned</dt>
-                                <dd>{{ $order->packingJob->assignedUser?->name ?? 'Not assigned yet' }}</dd>
+                                <dd>{{ $order->packingJob->assignedUser?->name ?? $order->packingAssignedUser?->name ?? 'Not assigned yet' }}</dd>
                             </div>
 
                             <div>
@@ -306,6 +284,12 @@
                                 <dd>{{ $order->packingJob->packed_at?->timezone(config('app.display_timezone'))->format('Y-m-d H:i') ?? '-' }}</dd>
                             </div>
                         </dl>
+                        @if (auth()->user()->role === \App\Models\User::ROLE_OM && ($order->packingJob->assigned_user_id === null || ! $order->packingJob->assignedUser?->is_active) && ($order->packing_assigned_user_id === null || $order->packing_assigned_user_id === auth()->id() || ! $order->packingAssignedUser?->is_active) && in_array($order->packingJob->status, ['READY_FOR_PACKING', 'PACKING'], true))
+                            <form method="POST" action="{{ route('staff.packing-jobs.claim', $order->packingJob) }}" class="staff-form">
+                                @csrf
+                                <button type="submit" class="staff-button staff-button-primary">Claim Packing Task</button>
+                            </form>
+                        @endif
                         @php
                             $packingStart = $order->packingJob->events->whereIn('event_type', ['PACKING_STARTED', 'PACKING_CHECKLIST_CONFIRMED'])->sortByDesc('id')->first();
                             $confirmedPackingChecklist = $packingStart?->metadata['package_checklist'] ?? [];
@@ -350,6 +334,36 @@
                     <div class="staff-empty">
                         Packing work will be created automatically after all printing is complete.
                     </div>
+                </section>
+            @endif
+
+            @if (auth()->user()->role === \App\Models\User::ROLE_OM
+                && $order->packingJob
+                && $order->packingJob->assigned_user_id === auth()->id()
+                && ($order->packingJob->status === 'READY_FOR_PACKING'
+                    || ($order->packingJob->status === 'PACKING' && $topConfirmedPackingChecklist === [])))
+                <section class="staff-card staff-om-packing-checklist" aria-labelledby="om-packing-checklist-heading">
+                    <div class="staff-card-heading">
+                        <h2 id="om-packing-checklist-heading">Package checklist before packing</h2>
+                        <span class="staff-status">{{ count($packingChecklist) }} items to check</span>
+                    </div>
+                    <form method="POST" action="{{ route($operationRoutePrefix.'packing-jobs.start', $order->packingJob) }}" class="staff-packing-complete-form js-staff-confirmation-form" data-checklist-autosave-url="{{ route($operationRoutePrefix.'packing-jobs.checklist-draft.store', $order->packingJob) }}" data-confirm-title="Start packing?" data-confirm-message="Confirm that every package item has been checked. Your checklist and packing start time will be recorded." data-confirm-button="Yes, start packing">
+                        @csrf
+                        <fieldset class="staff-packing-checklist">
+                            <legend>{{ $order->package_type === 'PUTERI_MANIS' ? 'Puteri Manis' : ($order->package_type === 'JELATA' ? 'Jelata' : 'Order items') }}</legend>
+                            <p>Check the quantity, correct design and condition of every physical item before starting packing.</p>
+                            @forelse ($packingChecklist as $check)
+                                <label class="staff-progress-visibility">
+                                    <input type="checkbox" name="packing_checks[{{ $check['key'] }}]" data-checklist-key="{{ $check['key'] }}" value="1" required @checked(old('packing_checks.'.$check['key'], isset($savedPackingChecklistKeys[$check['key']])))>
+                                    <span>{{ $check['description'] }}{{ $check['side'] ? ' — '.($check['side'] === 'LELAKI' ? "Groom's side" : "Bride's side") : '' }}</span>
+                                </label>
+                            @empty
+                                <p>No package items are configured. Complete the package quantities before starting packing.</p>
+                            @endforelse
+                        </fieldset>
+                        <p class="staff-field-help" data-checklist-save-status role="status" aria-live="polite">Your selections save automatically.</p>
+                        <button type="submit" class="staff-button staff-button-primary" @disabled(empty($packingChecklist))>{{ $order->packingJob->status === 'PACKING' ? 'Confirm Checklist' : 'Start Packing' }}</button>
+                    </form>
                 </section>
             @endif
 
@@ -403,7 +417,7 @@
                         >
                             @if ($canUploadProgressUpdate && ! $order->isAssignmentLocked())
                                 <label for="progress-message">Progress note</label>
-                                <textarea id="progress-message" name="message" form="staff-progress-note-form" data-packing-draft-field="progress_note" maxlength="2000" rows="4" placeholder="Write an update suitable for internal records or customers." required>{{ old('message', $packingCompletionDraft['progress_note'] ?? '') }}</textarea>
+                                <textarea id="progress-message" name="message" form="staff-progress-note-form" data-packing-draft-field="progress_note" maxlength="2000" rows="4" placeholder="Write an update suitable for internal records." required>{{ old('message', $packingCompletionDraft['progress_note'] ?? '') }}</textarea>
                             @endif
                             @if ($canCompletePacking)
                                 <form method="POST" enctype="multipart/form-data" action="{{ route($operationRoutePrefix.'packing-jobs.mark-packed', $order->packingJob) }}" class="staff-packing-complete-form js-staff-confirmation-form" data-confirm-title="Upload proof and mark packing complete?" data-confirm-message="{{ $order->fulfilment?->method === 'COURIER' ? 'Check that the packing photo, courier name and tracking number are correct. Packing will be marked complete after dispatch.' : 'Check that the photo shows all items packed. Packing will be marked complete for self pickup.' }}" data-confirm-button="Yes, mark packing complete">
@@ -437,11 +451,6 @@
                                 </form>
                             @endif
                             @if ($canUploadProgressUpdate && ! $order->isAssignmentLocked())
-                                <label class="staff-progress-visibility">
-                                    <input type="checkbox" name="customer_visible" form="staff-progress-note-form" value="1" data-packing-draft-field="customer_visible" @checked(old('customer_visible', $packingCompletionDraft['customer_visible'] ?? false))>
-                                    <span>Show this update on the Customer Dashboard</span>
-                                </label>
-                                <p class="staff-muted-text">Updates are private by default. Do not publish operational instructions, other customer data, shipping labels or private work files.</p>
                                 @error('progress_update')<p class="staff-upload-notice is-error">{{ $message }}</p>@enderror
                                 <button type="submit" form="staff-progress-note-form" class="staff-button staff-button-primary">Save Update</button>
                             @endif
@@ -457,84 +466,132 @@
             @endif
             @endif
 
-            @if (auth()->user()->isCustomerService())
-                <section class="staff-card staff-post-order-addons" aria-labelledby="post-order-addons-heading">
-                    <div class="staff-card-heading">
-                        <h2 id="post-order-addons-heading">Post-order Add-ons</h2>
-                        <span class="staff-status">{{ $order->items->where('item_type', 'ADDON')->count() }} added</span>
+            <section class="staff-card staff-post-order-addons" aria-labelledby="post-order-addons-heading">
+                <div class="staff-card-heading">
+                    <h2 id="post-order-addons-heading">Post-order Add-ons</h2>
+                    <span class="staff-status">{{ $order->items->where('item_type', 'ADDON')->count() }} added</span>
+                </div>
+
+                @if ($order->pricingSnapshot)
+                    <div class="staff-order-brief staff-order-addon-totals" aria-label="Updated order totals">
+                        <div><span>Total amount</span><strong>RM {{ number_format((float) $order->pricingSnapshot->total_amount, 2) }}</strong></div>
+                        <div><span>Paid</span><strong>RM {{ number_format((float) $order->pricingSnapshot->paid_amount, 2) }}</strong></div>
+                        <div><span>Balance due</span><strong>RM {{ number_format((float) $order->pricingSnapshot->outstanding_amount, 2) }}</strong></div>
                     </div>
+                @endif
 
-                    @if ($order->pricingSnapshot)
-                        <div class="staff-order-brief staff-order-addon-totals" aria-label="Updated order totals">
-                            <div><span>Total amount</span><strong>RM {{ number_format((float) $order->pricingSnapshot->total_amount, 2) }}</strong></div>
-                            <div><span>Paid</span><strong>RM {{ number_format((float) $order->pricingSnapshot->paid_amount, 2) }}</strong></div>
-                            <div><span>Balance due</span><strong>RM {{ number_format((float) $order->pricingSnapshot->outstanding_amount, 2) }}</strong></div>
+                @if ($order->items->where('item_type', 'ADDON')->isNotEmpty())
+                    <div class="staff-detail-group">
+                        <h3>Previously added</h3>
+                        <div class="staff-contact-list">
+                            @foreach ($order->items->where('item_type', 'ADDON') as $addOnItem)
+                                <div class="staff-contact-row">
+                                    <span class="staff-post-order-addon-saved">
+                                        {{ $addOnItem->description }} · {{ $addOnItem->quantity }} × RM {{ number_format((float) $addOnItem->unit_price, 2) }}
+                                        @if (filled(data_get($addOnItem->metadata, 'customer_request_notes')))
+                                            <small class="staff-post-order-addon-saved-note">Customer request: {{ data_get($addOnItem->metadata, 'customer_request_notes') }}</small>
+                                        @endif
+                                    </span>
+                                    <strong>RM {{ number_format((float) $addOnItem->line_total, 2) }}</strong>
+                                </div>
+                            @endforeach
                         </div>
-                    @endif
+                    </div>
+                @endif
 
-                    @if ($order->items->where('item_type', 'ADDON')->isNotEmpty())
-                        <div class="staff-detail-group">
-                            <h3>Previously added</h3>
-                            <div class="staff-contact-list">
-                                @foreach ($order->items->where('item_type', 'ADDON') as $addOnItem)
-                                    <div class="staff-contact-row">
-                                        <span class="staff-post-order-addon-saved">
-                                            {{ $addOnItem->description }} · {{ $addOnItem->quantity }} × RM {{ number_format((float) $addOnItem->unit_price, 2) }}
-                                            @if (filled(data_get($addOnItem->metadata, 'customer_request_notes')))
-                                                <small class="staff-post-order-addon-saved-note">Customer request: {{ data_get($addOnItem->metadata, 'customer_request_notes') }}</small>
-                                            @endif
-                                        </span>
-                                        <strong>RM {{ number_format((float) $addOnItem->line_total, 2) }}</strong>
-                                    </div>
-                                @endforeach
-                            </div>
-                        </div>
-                    @endif
-
+            @if (auth()->user()->isCustomerService())
                     @if (! $order->pricingSnapshot)
                         <div class="staff-empty">Add-ons are unavailable because this order has no pricing snapshot.</div>
                     @elseif ($order->status === 'DETAILS_INCOMPLETE' || $order->isAssignmentLocked() || in_array($order->status, ['PACKING', 'PACKED', 'READY_FOR_FULFILMENT', 'READY_FOR_PICKUP', 'SHIPPED'], true) || ($order->packingJob && $order->packingJob->status !== 'READY_FOR_PACKING'))
                         <div class="staff-empty">Add-ons can only be added to an active order before packing starts.</div>
-                    @elseif ($availableAddOns->isEmpty())
-                        <div class="staff-empty">No active add-ons are configured in the price catalog.</div>
                     @else
-                        <form method="POST" action="{{ route('staff.orders.post-order-add-ons.store', $order) }}" class="staff-post-order-addon-form">
-                            @csrf
-                            <p class="staff-muted-text">Choose an add-on and quantity. Prices come from the active price catalog.</p>
-                            <div class="staff-contact-list staff-post-order-addon-list">
-                                @foreach ($availableAddOns as $catalogItem)
-                                    <div class="staff-contact-row staff-post-order-addon-option">
-                                        <label class="staff-post-order-addon-choice" for="add-on-{{ $catalogItem->id }}">
-                                            <input id="add-on-{{ $catalogItem->id }}" type="checkbox" name="add_ons[{{ $catalogItem->id }}][selected]" value="1" @checked(old("add_ons.{$catalogItem->id}.selected"))>
-                                            <span>
-                                                <strong>{{ $catalogItem->name }}</strong>
-                                                @if ($catalogItem->description)
-                                                    <small>{{ $catalogItem->description }}</small>
-                                                @endif
-                                                <small>RM {{ number_format((float) $catalogItem->unit_price, 2) }} / {{ $catalogItem->unit_label }}</small>
-                                            </span>
+                        @if ($availableAddOns->isEmpty())
+                            <p class="staff-muted-text staff-post-order-addon-catalog-empty">No active catalog add-ons are available. You can still enter the customer's requested add-on manually.</p>
+                        @else
+                            <div class="staff-detail-group">
+                                <h3>Select an add-on</h3>
+                                <form method="POST" action="{{ route('staff.orders.post-order-add-ons.store', $order) }}" class="staff-post-order-addon-form">
+                                    @csrf
+                                    <input type="hidden" name="add_on_mode" value="catalog">
+                                    <div class="staff-post-order-addon-fields staff-post-order-addon-catalog-fields">
+                                        <label class="staff-post-order-addon-field" for="post-order-addon-catalog-item">
+                                            Add-on
+                                            <select id="post-order-addon-catalog-item" name="catalog_item_id" data-catalog-addon-select required>
+                                                <option value="">Select an add-on</option>
+                                                @foreach ($availableAddOns as $catalogItem)
+                                                    <option
+                                                        value="{{ $catalogItem->id }}"
+                                                        data-unit-price-cents="{{ (int) round((float) $catalogItem->unit_price * 100) }}"
+                                                        data-minimum-quantity="{{ max(1, (int) data_get($catalogItem->metadata, 'minimum_quantity', 1)) }}"
+                                                        @selected((string) old('catalog_item_id') === (string) $catalogItem->id)
+                                                    >
+                                                        {{ data_get($catalogItem->metadata, 'option_label', $catalogItem->name.' — RM '.number_format((float) $catalogItem->unit_price, 2)) }}
+                                                    </option>
+                                                @endforeach
+                                            </select>
+                                            @error('catalog_item_id')<small class="staff-upload-notice is-error">{{ $message }}</small>@enderror
                                         </label>
-                                        <label class="staff-post-order-addon-quantity" for="add-on-quantity-{{ $catalogItem->id }}">
+                                        <label class="staff-post-order-addon-field" for="post-order-addon-catalog-quantity">
                                             Quantity
-                                            <input id="add-on-quantity-{{ $catalogItem->id }}" type="number" name="add_ons[{{ $catalogItem->id }}][quantity]" value="{{ old("add_ons.{$catalogItem->id}.quantity", 1) }}" min="1" max="100000" required>
+                                            <input id="post-order-addon-catalog-quantity" type="number" name="catalog_quantity" value="{{ old('catalog_quantity', 1) }}" min="1" max="100000" step="1" data-catalog-addon-quantity required>
+                                            @error('catalog_quantity')<small class="staff-upload-notice is-error">{{ $message }}</small>@enderror
                                         </label>
+                                        <button class="staff-button staff-button-primary staff-post-order-addon-submit" type="submit">+ Tambah Add-on</button>
                                     </div>
-                                @endforeach
+                                    <div class="staff-post-order-addon-catalog-prices" aria-live="polite">
+                                        <p>Unit price <strong data-catalog-addon-unit-price>RM 0.00</strong></p>
+                                        <p class="staff-post-order-addon-subtotal">Subtotal <output data-catalog-addon-subtotal>RM 0.00</output></p>
+                                    </div>
+                                    <div class="staff-post-order-addon-notes-field">
+                                        <label for="post-order-addon-catalog-notes">Customer request notes (optional)</label>
+                                        <textarea id="post-order-addon-catalog-notes" class="staff-post-order-addon-notes" name="request_notes" maxlength="500">{{ old('request_notes') }}</textarea>
+                                    </div>
+                                </form>
                             </div>
-                            @error('add_ons')<p class="staff-upload-notice is-error">{{ $message }}</p>@enderror
-                            <div class="staff-post-order-addon-notes-field">
-                                <label for="post-order-addon-notes">Customer request notes (optional)</label>
-                                <textarea id="post-order-addon-notes" class="staff-post-order-addon-notes" name="request_notes" maxlength="500">{{ old('request_notes') }}</textarea>
+                        @endif
+
+                        <details class="staff-post-order-addon-manual-details">
+                            <summary>Add a customer request not listed above</summary>
+                            <div class="staff-detail-group staff-post-order-addon-manual-group">
+                                <h3>Custom / Manual Add-on</h3>
+                                <p class="staff-muted-text">Use this for a special add-on requested by the customer.</p>
+                                <form method="POST" action="{{ route('staff.orders.post-order-add-ons.store', $order) }}" class="staff-post-order-addon-form" data-staff-post-order-addon-form>
+                                    @csrf
+                                    <input type="hidden" name="add_on_mode" value="manual">
+                                    <div class="staff-post-order-addon-fields staff-post-order-addon-manual-fields">
+                                        <label class="staff-post-order-addon-field" for="post-order-addon-name">
+                                            Item name or details
+                                            <input id="post-order-addon-name" type="text" name="manual_add_on[name]" value="{{ old('manual_add_on.name') }}" maxlength="160" required>
+                                            @error('manual_add_on.name')<small class="staff-upload-notice is-error">{{ $message }}</small>@enderror
+                                        </label>
+                                        <label class="staff-post-order-addon-field" for="post-order-addon-quantity">
+                                            Quantity
+                                            <input id="post-order-addon-quantity" type="number" name="manual_add_on[quantity]" value="{{ old('manual_add_on.quantity', 1) }}" min="1" max="100000" step="1" data-manual-addon-quantity required>
+                                            @error('manual_add_on.quantity')<small class="staff-upload-notice is-error">{{ $message }}</small>@enderror
+                                        </label>
+                                        <label class="staff-post-order-addon-field" for="post-order-addon-unit-price">
+                                            Unit price (RM)
+                                            <input id="post-order-addon-unit-price" type="number" name="manual_add_on[unit_price]" value="{{ old('manual_add_on.unit_price') }}" min="0.01" max="99999.99" step="0.01" inputmode="decimal" data-manual-addon-unit-price required>
+                                            @error('manual_add_on.unit_price')<small class="staff-upload-notice is-error">{{ $message }}</small>@enderror
+                                        </label>
+                                        <button class="staff-button staff-button-primary staff-post-order-addon-submit" type="submit">+ Tambah Add-on</button>
+                                    </div>
+                                    <p class="staff-post-order-addon-subtotal">Subtotal <output data-manual-addon-subtotal aria-live="polite">RM 0.00</output></p>
+                                    <div class="staff-post-order-addon-notes-field">
+                                        <label for="post-order-addon-manual-notes">Customer request notes (optional)</label>
+                                        <textarea id="post-order-addon-manual-notes" class="staff-post-order-addon-notes" name="request_notes" maxlength="500">{{ old('request_notes') }}</textarea>
+                                    </div>
+                                    @error('add_ons')<p class="staff-upload-notice is-error">{{ $message }}</p>@enderror
+                                </form>
                             </div>
-                            @error('request_notes')<p class="staff-upload-notice is-error">{{ $message }}</p>@enderror
-                            <button class="staff-button staff-button-primary" type="submit">Add Selected Add-ons</button>
-                        </form>
+                        </details>
+                        @error('request_notes')<p class="staff-upload-notice is-error">{{ $message }}</p>@enderror
                     @endif
-                </section>
-            @endif
+                @endif
+            </section>
 
             @if (auth()->user()->isOperationManagement() && ! $order->isTerminalOperationalStatus())
-                <section class="staff-card" aria-labelledby="order-lifecycle-heading">
+                <section class="staff-card staff-order-cancellation" aria-labelledby="order-lifecycle-heading">
                     <h2 id="order-lifecycle-heading">Close Order Without Deleting Records</h2>
                     <p>Use this action only after an operational review. Order and audit records will be retained.</p>
 
@@ -550,17 +607,12 @@
                 </section>
             @endif
 
-            @if ($hasFullQueueView)
-                <nav class="staff-order-sections" aria-label="Order sections">
-                    <a href="#customer-data">Customer</a><a href="#design-work">Design</a><a href="#payment">Payments</a><a href="#production">Production</a><a href="#packing">Packing</a><a href="#fulfilment">Order Fulfilment</a>
-                </nav>
-            @endif
 
             @if (! auth()->user()->isOperationManagement())
-                <p class="staff-work-message">These order details are read-only.</p>
+                <p class="staff-work-message staff-order-read-only">These order details are read-only.</p>
             @endif
 
-            @if ($hasFullQueueView)
+            @if ($hasFullQueueView || auth()->user()->hasStaffRole(\App\Models\User::ROLE_PRODUCTION))
             @php
                 $confirmedPreview = data_get($order->confirmation?->confirmed_snapshot, 'live_preview');
             @endphp
@@ -642,7 +694,7 @@
                 </section>
             </div>
 
-            @if (is_array($confirmedPreview))
+            @if ($hasFullQueueView && is_array($confirmedPreview))
                 <section class="staff-card staff-confirmed-preview">
                     <h2>Confirmed Live Preview</h2>
                     <p>Customer reference record from final confirmation. This is not print-ready artwork or a source file.</p>
@@ -892,17 +944,10 @@
                                     </div>
                                 </dl>
 
-                                @if (auth()->user()->isAdmin() && \App\Services\Design\AssignDesignJobService::canAssign($job, $order) && ! request()->attributes->get('staff_overview_mode', false))
-                                    <form method="POST" action="{{ route($operationRoutePrefix.'design-jobs.assign', $job) }}" class="staff-form">
+                                @if (! $isAdminPortal && auth()->user()->role === \App\Models\User::ROLE_DESIGNER && ($job->assigned_user_id === null || ! $job->assignedUser?->is_active) && in_array($job->status, ['READY_FOR_DESIGN', 'DESIGN_IN_PROGRESS', 'CORRECTION_REQUESTED'], true))
+                                    <form method="POST" action="{{ route('staff.design-jobs.claim', $job) }}" class="staff-form">
                                         @csrf
-                                        <label for="design-assignee-{{ $job->id }}">Assign design to</label>
-                                        <select id="design-assignee-{{ $job->id }}" name="assigned_user_id" required>
-                                            @foreach ($designStaff as $designer)
-                                                <option value="{{ $designer->id }}" @selected((int) $job->assigned_user_id === (int) $designer->id)>{{ $designer->name }}{{ $designer->is_design_lead ? ' — Leader Designer' : ' — Designer' }}</option>
-                                            @endforeach
-                                        </select>
-                                        <button class="staff-button" type="submit" @disabled($designStaff->isEmpty())>Assign Design</button>
-                                        @if ($designStaff->isEmpty())<p class="staff-muted-text">No active designers are available. Contact Admin to activate a designer account.</p>@endif
+                                        <button class="staff-button staff-button-primary" type="submit">Claim Design Task</button>
                                     </form>
                                 @endif
                                 @php
@@ -1043,6 +1088,23 @@
                                                 </button>
                                             </form>
                                         @elseif ($job->status === 'DESIGN_IN_PROGRESS')
+                                            <section class="staff-design-upload">
+                                                <h4>Upload Design Files</h4>
+                                                <p>Upload JPG files; Wooden Hanger accepts PSD only. Select at least one file.</p>
+                                                <form method="POST" enctype="multipart/form-data" action="{{ route('staff.design-jobs.product-files.store', $job) }}">
+                                                    @csrf
+                                                    @foreach (['arrow_kanan' => 'Arrow Kanan', 'arrow_kiri' => 'Arrow Kiri', 'banting' => 'Banting', 'banner' => 'Banner', 'kad_depan' => 'Kad Depan', 'kad_belakang' => 'Kad Belakang', 'wooden_hanger' => 'Wooden Hanger'] as $fileKey => $fileLabel)
+                                                        <label for="design-file-{{ $job->id }}-{{ $fileKey }}">{{ $fileLabel }} ({{ $fileKey === 'wooden_hanger' ? 'PSD' : 'JPG' }})</label>
+                                                        <input id="design-file-{{ $job->id }}-{{ $fileKey }}" type="file" name="files[{{ $fileKey }}]" accept="{{ $fileKey === 'wooden_hanger' ? '.psd' : '.jpg,.jpeg,image/jpeg' }}">
+                                                        @error('files.'.$fileKey)<p role="alert">{{ $message }}</p>@enderror
+                                                    @endforeach
+                                                    <button type="submit" class="staff-button staff-button-primary">Upload Files</button>
+                                                </form>
+                                                @error('files')<p role="alert">{{ $message }}</p>@enderror
+                                                @foreach ($job->events->where('event_type', 'DESIGN_PRODUCT_FILE_UPLOADED')->sortByDesc('id') as $fileEvent)
+                                                    <p>{{ data_get($fileEvent->metadata, 'label') }}: {{ data_get($fileEvent->metadata, 'original_name') }} <a href="{{ route('staff.design-jobs.product-files.download', ['designJob' => $job, 'event' => $fileEvent]) }}">Download</a></p>
+                                                @endforeach
+                                            </section>
                                             <div class="staff-design-upload">
                                                 <div class="staff-design-upload-heading">
                                                     <h4>Design Work</h4>
@@ -1213,65 +1275,6 @@
             </section>
             @endif
 
-            @if (($canAssignProduction ?? false) && ! $order->isAssignmentLocked() && auth()->user()->isAdmin() && ! request()->attributes->get('staff_overview_mode', false))
-                @php
-                    $canAssignPrintingStage = \App\Services\Orders\AssignOrderProductionStaffService::canAssignPrinting($order);
-                    $canAssignPackingStage = auth()->user()->isAdmin() && \App\Services\Orders\AssignOrderProductionStaffService::canAssignPackingAndFulfilment($order);
-                @endphp
-                @if ($canAssignPrintingStage || $canAssignPackingStage)
-                <section class="staff-section">
-                    @if ($canAssignPrintingStage)
-                    <h2 class="staff-section-title">Production Assignment</h2>
-
-                    <div class="staff-work-grid">
-                        <form method="POST" action="{{ route($operationRoutePrefix.'orders.assign-printing', $order) }}" class="staff-card staff-assignment-form js-staff-confirmation-form {{ auth()->user()->isProductionLeader() ? '' : 'js-async-assignment' }}" data-confirm-assignment="Production Staff" data-confirm-mode="{{ $order->printing_assigned_user_id ? 'reassign' : 'assign' }}">
-                            @csrf
-                            <div class="staff-card-heading">
-                                <h3>Production Staff</h3>
-                                <span class="staff-status">{{ $order->printingAssignedUser ? 'ASSIGNED' : 'UNASSIGNED' }}</span>
-                            </div>
-                            <label for="order-printing-assignee">{{ $order->printing_assigned_user_id ? 'Reassign Production Staff' : 'Assign Production Staff' }}</label>
-                            <div class="staff-assignment-controls">
-                                <select id="order-printing-assignee" name="assigned_user_id" required>
-                                    <option value="">Select Production Staff</option>
-                                    @foreach ($productionStaff as $staff)
-                                        <option value="{{ $staff->id }}" @selected($order->printing_assigned_user_id === $staff->id)>{{ $staff->name }}</option>
-                                    @endforeach
-                                </select>
-                                <button type="submit" class="staff-button staff-button-small" @disabled($productionStaff->isEmpty())>{{ $order->printing_assigned_user_id ? 'Reassign' : 'Assign' }}</button>
-                            </div>
-                        </form>
-                    </div>
-
-                    @endif
-
-                    @if ($canAssignPackingStage)
-                    <h2 class="staff-section-title">Assign Operations Management to Packing</h2>
-
-                    <div class="staff-work-grid">
-                        <form method="POST" action="{{ route($operationRoutePrefix.'orders.assign-packing-fulfilment', $order) }}" class="staff-card staff-assignment-form js-staff-confirmation-form js-async-assignment" data-confirm-assignment="OM (Packing & Order Fulfilment)" data-confirm-mode="{{ $order->packing_assigned_user_id ? 'reassign' : 'assign' }}">
-                            @csrf
-                            <div class="staff-card-heading">
-                                <h3>OM: Packing &amp; Order Fulfilment</h3>
-                                <span class="staff-status">{{ $order->packingAssignedUser ? 'ASSIGNED' : 'UNASSIGNED' }}</span>
-                            </div>
-                            <label for="order-packing-assignee">{{ $order->packing_assigned_user_id ? 'Reassign OM' : 'Assign OM' }}</label>
-                            <div class="staff-assignment-controls">
-                                <select id="order-packing-assignee" name="assigned_user_id" required>
-                                    <option value="">Select OM (Packing &amp; Order Fulfilment)</option>
-                                    @foreach ($packingStaff as $staff)
-                                        <option value="{{ $staff->id }}" @selected($order->packing_assigned_user_id === $staff->id)>{{ $staff->name }}</option>
-                                    @endforeach
-                                </select>
-                                <button type="submit" class="staff-button staff-button-small">{{ $order->packing_assigned_user_id ? 'Reassign' : 'Assign' }}</button>
-                            </div>
-                        </form>
-                    </div>
-                    @endif
-                </section>
-                @endif
-            @endif
-
             @if ($order->relationLoaded('printJobs'))
                 <section id="production" class="staff-section">
                     <h2 class="staff-section-title">Production</h2>
@@ -1313,7 +1316,7 @@
 
                                     <div>
                                         <dt>Assigned</dt>
-                                        <dd>{{ $job->assignedUser?->name ?? 'Not assigned yet' }}</dd>
+                                        <dd>{{ $job->assignedUser?->name ?? $order->printingAssignedUser?->name ?? 'Not assigned yet' }}</dd>
                                     </div>
 
                                     <div>
@@ -1331,6 +1334,13 @@
                                         <dd>{{ $job->progress_updated_at?->timezone(config('app.display_timezone'))->format('Y-m-d H:i') ?? '-' }}</dd>
                                     </div>
                                 </dl>
+
+                                @if (auth()->user()->role === \App\Models\User::ROLE_PRODUCTION && ($job->assigned_user_id === null || ! $job->assignedUser?->is_active) && ($order->printing_assigned_user_id === null || $order->printing_assigned_user_id === auth()->id() || ! $order->printingAssignedUser?->is_active) && in_array($job->status, ['READY_FOR_PRINT', 'PRINTING'], true))
+                                    <form method="POST" action="{{ route('staff.print-jobs.claim', $job) }}" class="staff-form">
+                                        @csrf
+                                        <button type="submit" class="staff-button staff-button-primary">Claim Production Task</button>
+                                    </form>
+                                @endif
 
                                 @if (filled($job->progress_files))
                                     <div class="staff-detail-group">
@@ -1371,11 +1381,11 @@
                                     @elseif ($job->status === 'PRINTED')
                                         <p class="staff-work-message">Printing for this package is complete.</p>
                                     @endif
-                                @elseif (auth()->user()->hasStaffRole(\App\Models\User::ROLE_PRODUCTION) && $job->assigned_user_id === null)
+                        @elseif (auth()->user()->hasStaffRole(\App\Models\User::ROLE_PRODUCTION) && $job->assigned_user_id === null)
                                     @if ($job->status === 'WAITING_FOR_PAYMENT')
-                                        <p class="staff-work-message">Design is complete. This order is awaiting full payment and production assignment.</p>
+                                        <p class="staff-work-message">Design is complete. Production work will open after full payment is confirmed.</p>
                                     @else
-                                        <p class="staff-work-message">New production work is ready. Awaiting assignment by an admin before printing can begin.</p>
+                                        <p class="staff-work-message">New production work is ready. Claim this task to begin printing.</p>
                                     @endif
                                 @endif
                             </article>
@@ -1470,8 +1480,7 @@
                             @endif
                             @if (
                                 $order->packingJob
-                                && ($order->packingJob->assigned_user_id === auth()->id()
-                                    || ($order->packingJob->assigned_user_id === null && auth()->user()->isOperationManagement()))
+                                && $order->packingJob->assigned_user_id === auth()->id()
                                 && $order->fulfilmentJob->status === 'READY'
                             )
                                 <div class="staff-detail-group">
@@ -1607,6 +1616,7 @@
         </main>
         </div>
     </div>
+    <script src="{{ asset('js/staff-post-order-addon.js') }}?v={{ filemtime(public_path('js/staff-post-order-addon.js')) }}" defer></script>
     <script src="{{ asset('js/admin-navigation.js') }}?v={{ filemtime(public_path('js/admin-navigation.js')) }}" defer></script>
 <script>
     document.addEventListener('DOMContentLoaded', function () {
@@ -1900,15 +1910,6 @@
                     title.textContent = 'Confirm handover to ' + courierName + '?';
                     message.textContent = 'Tracking number ' + trackingNumber + ' will be shown to the customer and the parcel marked as handed over. Check that the proof and tracking details are correct.';
                     confirmButton.textContent = 'Yes, confirm handover';
-                } else if (form.dataset.confirmAssignment) {
-                    const assignee = form.querySelector('[name="assigned_user_id"]');
-                    const assigneeName = assignee.options[assignee.selectedIndex].text.trim();
-                    const isReassignment = form.dataset.confirmMode === 'reassign';
-                    const actionLabel = isReassignment ? 'Change' : 'Assign';
-
-                    title.textContent = actionLabel + ' staff ' + form.dataset.confirmAssignment + '?';
-                    message.textContent = 'This task will be assigned to ' + assigneeName + '. Make sure the selected staff member is correct.';
-                    confirmButton.textContent = 'Ya, ' + actionLabel.toLowerCase() + ' staff';
                 } else {
                     title.textContent = form.dataset.confirmTitle;
                     message.textContent = form.dataset.confirmMessage;
@@ -1925,66 +1926,6 @@
             pendingForm = null;
             dialog.close();
         });
-
-        function showAssignmentNotice(form, message, isError) {
-            let notice = form.querySelector('.staff-assignment-notice');
-
-            if (!notice) {
-                notice = document.createElement('p');
-                notice.className = 'staff-assignment-notice';
-                notice.setAttribute('role', 'status');
-                form.appendChild(notice);
-            }
-
-            notice.textContent = message;
-            notice.classList.toggle('is-error', isError);
-        }
-
-        async function submitAssignment(form) {
-            const submitButton = form.querySelector('[type="submit"]');
-            const originalButtonText = submitButton.textContent;
-
-            submitButton.disabled = true;
-            submitButton.textContent = 'Saving...';
-
-            try {
-                const response = await fetch(form.action, {
-                    method: 'POST',
-                    body: new FormData(form),
-                    credentials: 'same-origin',
-                    headers: {
-                        Accept: 'application/json',
-                        'X-Requested-With': 'XMLHttpRequest',
-                    },
-                });
-                const payload = await response.json().catch(function () { return {}; });
-
-                if (!response.ok) {
-                    const errors = payload.errors ? Object.values(payload.errors).flat().join(' ') : null;
-                    throw new Error(errors || payload.message || 'The assignment could not be saved.');
-                }
-
-                form.dataset.confirmMode = 'reassign';
-                const label = form.querySelector('label');
-                const status = form.querySelector('.staff-status');
-
-                if (label) {
-                        label.textContent = label.textContent.replace(/^Assign\b/i, 'Change assignment');
-                }
-
-                if (status) {
-                    status.textContent = 'ASSIGNED';
-                }
-
-                    submitButton.textContent = 'Change Assignment';
-                showAssignmentNotice(form, payload.message || 'Staff member assigned successfully.', false);
-            } catch (error) {
-                submitButton.textContent = originalButtonText;
-                showAssignmentNotice(form, error.message || 'The assignment could not be saved.', true);
-            } finally {
-                submitButton.disabled = false;
-            }
-        }
 
         function showUploadNotice(form, message, isError) {
             const notice = form.querySelector('.staff-upload-notice');
@@ -2093,16 +2034,6 @@
 
             confirmButton.disabled = true;
             confirmButton.textContent = 'Processing...';
-
-            if (pendingForm.classList.contains('js-async-assignment')) {
-                const form = pendingForm;
-                pendingForm = null;
-                dialog.close();
-                confirmButton.disabled = false;
-                confirmButton.textContent = 'Yes, continue';
-                submitAssignment(form);
-                return;
-            }
 
             if (pendingForm.classList.contains('js-async-artwork-upload')) {
                 const form = pendingForm;

@@ -191,7 +191,7 @@ class StaffInvoicePrintTest extends TestCase
             ->assertOk()
             ->assertSee('Kad Kahwin 4x6 200 pcs')
             ->assertSee('Pakej Jelata')
-            ->assertSee('Live Card')
+            ->assertSee('Alive Card')
             ->assertSee('Sampul 200 pcs')
             ->assertDontSee('FREE Motion Video')
             ->assertDontSee('FREE Wooden Hanger');

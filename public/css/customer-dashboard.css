@@ -1371,6 +1371,17 @@ button {
     font-weight: 700;
 }
 
+.customer-service-add-ons { display: grid; gap: 8px; margin-top: 16px; }
+.customer-service-add-ons h3 { margin: 0; color: #193c2d; font-size: 1rem; }
+.customer-service-add-on-item { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 12px 14px; border: 1px solid #d6e4d9; border-radius: 10px; background: #f6fbf7; }
+.customer-service-add-on-item > div { display: grid; gap: 3px; }
+.customer-service-add-on-item strong { color: #193c2d; }
+.customer-service-add-on-item span { color: #53665a; font-size: .9rem; }
+
+@media (max-width: 440px) {
+    .customer-service-add-on-item { grid-template-columns: 1fr; }
+}
+
 @media (max-width: 440px) {
     .customer-add-on-item { grid-template-columns: 1fr; }
 }

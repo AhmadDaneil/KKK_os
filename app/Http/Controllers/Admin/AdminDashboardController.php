@@ -77,11 +77,10 @@ class AdminDashboardController extends Controller
         ];
 
         $attention = [
-            'pending_orders' => Order::awaitingDesignerAssignment()->count(),
+            'pending_orders' => Order::awaitingDesignQueue()->count(),
             'design_queue' => DesignJob::whereIn('status', ['READY_FOR_DESIGN', 'DESIGN_IN_PROGRESS', 'CORRECTION_REQUESTED'])->whereHas('order', fn ($query) => $query->whereNotIn('status', Order::TERMINAL_OPERATIONAL_STATUSES))->count(),
             'printing_queue' => PrintJob::whereIn('status', ['READY_FOR_PRINT', 'PRINTING'])->whereHas('order', fn ($query) => $query->whereNotIn('status', Order::TERMINAL_OPERATIONAL_STATUSES))->count(),
-            'unassigned_packing' => PackingJob::whereNull('assigned_user_id')
-                ->whereIn('status', ['READY_FOR_PACKING'])
+            'unassigned_packing' => PackingJob::whereIn('status', ['READY_FOR_PACKING', 'PACKING'])
                 ->whereHas('order', fn ($query) => $query->whereNotIn('status', Order::TERMINAL_OPERATIONAL_STATUSES))
                 ->count(),
         ];

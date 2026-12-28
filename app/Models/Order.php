@@ -88,6 +88,14 @@ class Order extends Model
         return $this->status === 'COMPLETED' || $this->isTerminalOperationalStatus();
     }
 
+    public function scopeAwaitingDesignQueue(Builder $query): Builder
+    {
+        return $query
+            ->where('status', 'DETAILS_CONFIRMED')
+            ->where('booking_payment_status', 'PAID')
+            ->whereDoesntHave('designJobs');
+    }
+
     public function scopeAwaitingDesignerAssignment(Builder $query): Builder
     {
         return $query

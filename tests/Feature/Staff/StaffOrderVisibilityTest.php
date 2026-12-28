@@ -141,7 +141,7 @@ class StaffOrderVisibilityTest extends TestCase
             ->assertDontSee($other->order_id);
     }
 
-    public function test_designer_only_sees_orders_assigned_to_them(): void
+    public function test_designer_queue_shows_active_work_across_the_department(): void
     {
         $designer = $this->staff(User::ROLE_DESIGNER);
         $otherDesigner = $this->staff(User::ROLE_DESIGNER);
@@ -170,14 +170,14 @@ class StaffOrderVisibilityTest extends TestCase
 
         $response = $this
             ->actingAs($designer)
-            ->get(route('staff.orders.index'));
+            ->get(route('staff.orders.index', ['workstream' => 'design']));
 
         $response->assertOk();
         $response->assertSee($mine->order_id);
-        $response->assertDontSee($other->order_id);
+        $response->assertSee($other->order_id);
     }
 
-    public function test_production_only_sees_orders_assigned_to_them(): void
+    public function test_production_queue_shows_active_work_across_the_department(): void
     {
         $production = $this->staff(User::ROLE_PRODUCTION);
         $otherProduction = $this->staff(User::ROLE_PRODUCTION);
@@ -202,11 +202,11 @@ class StaffOrderVisibilityTest extends TestCase
 
         $response = $this
             ->actingAs($production)
-            ->get(route('staff.orders.index'));
+            ->get(route('staff.orders.index', ['workstream' => 'printing']));
 
         $response->assertOk();
         $response->assertSee($mine->order_id);
-        $response->assertDontSee($other->order_id);
+        $response->assertSee($other->order_id);
     }
 
     public function test_operation_management_sees_all_packing_orders(): void
@@ -232,14 +232,14 @@ class StaffOrderVisibilityTest extends TestCase
 
         $response = $this
             ->actingAs($operationManagement)
-            ->get(route('staff.orders.index'));
+            ->get(route('staff.orders.index', ['workstream' => 'packing']));
 
         $response->assertOk();
         $response->assertSee($mine->order_id);
         $response->assertSee($other->order_id);
     }
 
-    public function test_unassigned_work_is_not_visible_to_operational_staff(): void
+    public function test_unassigned_design_work_is_visible_and_can_be_claimed(): void
     {
         $designer = $this->staff(User::ROLE_DESIGNER);
 
@@ -253,10 +253,58 @@ class StaffOrderVisibilityTest extends TestCase
 
         $response = $this
             ->actingAs($designer)
-            ->get(route('staff.orders.index'));
+            ->get(route('staff.orders.index', ['workstream' => 'design']));
 
         $response->assertOk();
-        $response->assertDontSee($order->order_id);
+        $response->assertSee($order->order_id);
+        $this->get(route('staff.orders.show', $order->order_id))
+            ->assertOk()
+            ->assertSee('Claim Design Task');
+    }
+
+    public function test_all_orders_shows_every_stage_while_department_queues_only_show_their_stage(): void
+    {
+        $designer = $this->staff(User::ROLE_DESIGNER);
+        $production = $this->staff(User::ROLE_PRODUCTION);
+        $operationManagement = $this->staff(User::ROLE_OM);
+
+        $designOrder = $this->confirmedOrder(1, 'LELAKI', 'All Orders Design Stage');
+        $this->initializeDesignJobs($designOrder);
+
+        $productionOrder = $this->paidOrder('All Orders Production Stage');
+        $packingOrder = $this->printedOrder('All Orders Packing Stage');
+        app(InitializePackingJobForOrderService::class)->initialize($packingOrder);
+
+        foreach ([$designer, $production, $operationManagement] as $staffMember) {
+            $response = $this->actingAs($staffMember, 'staff')
+                ->get(route('staff.orders.index'));
+
+            $response->assertOk()
+                ->assertSee($designOrder->order_id)
+                ->assertSee($productionOrder->order_id)
+                ->assertSee($packingOrder->order_id);
+        }
+
+        $this->actingAs($designer, 'staff')
+            ->get(route('staff.orders.index', ['workstream' => 'design']))
+            ->assertOk()
+            ->assertSee($designOrder->order_id)
+            ->assertDontSee($productionOrder->order_id)
+            ->assertDontSee($packingOrder->order_id);
+
+        $this->actingAs($production, 'staff')
+            ->get(route('staff.orders.index', ['workstream' => 'printing']))
+            ->assertOk()
+            ->assertSee($productionOrder->order_id)
+            ->assertDontSee($designOrder->order_id)
+            ->assertDontSee($packingOrder->order_id);
+
+        $this->actingAs($operationManagement, 'staff')
+            ->get(route('staff.orders.index', ['workstream' => 'packing']))
+            ->assertOk()
+            ->assertSee($packingOrder->order_id)
+            ->assertDontSee($designOrder->order_id)
+            ->assertDontSee($productionOrder->order_id);
     }
 
     public function test_two_package_order_appears_only_once_for_assigned_designer(): void
@@ -388,7 +436,7 @@ class StaffOrderVisibilityTest extends TestCase
             ->assertNotFound();
     }
 
-    public function test_designer_gets_404_for_order_assigned_to_another_designer(): void
+    public function test_designer_can_monitor_an_order_claimed_by_another_designer(): void
     {
         $designer = $this->staff(User::ROLE_DESIGNER);
         $otherDesigner = $this->staff(User::ROLE_DESIGNER);
@@ -407,7 +455,9 @@ class StaffOrderVisibilityTest extends TestCase
 
         $this->actingAs($designer)
             ->get(route('staff.orders.show', $order->order_id))
-            ->assertNotFound();
+            ->assertOk()
+            ->assertSee($otherDesigner->name)
+            ->assertDontSee('Claim Design Task');
     }
 
     public function test_designer_can_open_two_package_order_when_only_one_side_is_assigned_to_them(): void
@@ -464,7 +514,7 @@ class StaffOrderVisibilityTest extends TestCase
             ->assertSee($order->order_id);
     }
 
-    public function test_production_gets_404_for_order_assigned_to_another_production_staff(): void
+    public function test_production_can_monitor_an_order_claimed_by_another_production_staff(): void
     {
         $production = $this->staff(User::ROLE_PRODUCTION);
         $otherProduction = $this->staff(User::ROLE_PRODUCTION);
@@ -481,7 +531,9 @@ class StaffOrderVisibilityTest extends TestCase
 
         $this->actingAs($production)
             ->get(route('staff.orders.show', $order->order_id))
-            ->assertNotFound();
+            ->assertOk()
+            ->assertSee($otherProduction->name)
+            ->assertDontSee('Claim Production Task');
     }
 
     public function test_operation_management_can_open_order_with_packing_assignment(): void
@@ -536,7 +588,7 @@ class StaffOrderVisibilityTest extends TestCase
             ->assertRedirect(route('staff.login'));
     }
 
-    public function test_designer_only_receives_their_assigned_side_on_two_package_order_detail(): void
+    public function test_designer_can_monitor_both_sides_on_two_package_order_detail(): void
     {
         $designer = $this->staff(User::ROLE_DESIGNER);
         $otherDesigner = $this->staff(User::ROLE_DESIGNER);
@@ -566,10 +618,10 @@ class StaffOrderVisibilityTest extends TestCase
         $this->actingAs($designer)
             ->get(route('staff.orders.show', $order->order_id))
             ->assertOk()
-            ->assertViewHas('order', function (Order $viewOrder) use ($designer): bool {
-                return $viewOrder->designJobs->count() === 1
-                    && $viewOrder->designJobs->first()->side === 'LELAKI'
-                    && $viewOrder->designJobs->first()->assigned_user_id === $designer->id;
+            ->assertViewHas('order', function (Order $viewOrder) use ($designer, $otherDesigner): bool {
+                return $viewOrder->designJobs->count() === 2
+                    && $viewOrder->designJobs->firstWhere('side', 'LELAKI')->assigned_user_id === $designer->id
+                    && $viewOrder->designJobs->firstWhere('side', 'PEREMPUAN')->assigned_user_id === $otherDesigner->id;
             });
     }
 
@@ -1057,7 +1109,6 @@ class StaffOrderVisibilityTest extends TestCase
         $designer = $this->staff(User::ROLE_DESIGNER);
         $order = $this->confirmedOrder(1, 'LELAKI', 'Unclaimed CSV Customer');
         $job = $this->initializeDesignJobs($order)->firstOrFail();
-        $job->update(['assigned_user_id' => null, 'assigned_at' => null]);
         $context = ['workstream' => 'design', 'page' => 1];
 
         $this->actingAs($designer, 'staff')
@@ -1078,24 +1129,21 @@ class StaffOrderVisibilityTest extends TestCase
         unlink($response->baseResponse->getFile()->getPathname());
     }
 
-    public function test_automatically_assigned_design_requires_a_staff_claim_before_export_without_warning(): void
+    public function test_automatically_assigned_design_warns_until_claimed(): void
     {
         $designer = $this->staff(User::ROLE_DESIGNER);
         $order = $this->confirmedOrder(1, 'LELAKI', 'Automatic Assignment');
         $job = $this->initializeDesignJobs($order)->firstOrFail();
-        $this->assertEquals($designer->id, $job->assigned_user_id);
+        $job->update(['assigned_user_id' => $designer->id, 'assigned_at' => now()]);
+        $job->events()->create(['event_type' => 'DESIGNER_AUTO_ASSIGNED', 'occurred_at' => now()]);
         $context = ['workstream' => 'design', 'page' => 1];
 
         $this->actingAs($designer, 'staff')
             ->get(route('staff.orders.index', $context))
             ->assertOk()->assertSee('Claim Design Task');
-
         $this->post(route('staff.orders.photoshop.batch-csv'), $context)
             ->assertRedirect(route('staff.orders.index', $context))
             ->assertSessionHas('design_csv_confirmation.count', 1);
-        $this->get(route('staff.orders.index', $context))
-            ->assertOk()->assertSee('1 order contains a task you have not claimed');
-
         $this->post(route('staff.orders.claim-design', $order))->assertRedirect();
         $this->assertSame(1, $job->events()->where('event_type', 'DESIGNER_CLAIMED')->count());
         $response = $this->post(route('staff.orders.photoshop.batch-csv'), $context);

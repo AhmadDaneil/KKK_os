@@ -61,10 +61,7 @@ class StaffOrderProgressUpdateController extends Controller
                     $job = PackingJob::query()->whereKey($packingJob->id)->lockForUpdate()->firstOrFail();
                     $draft = $job->completion_draft ?? [];
                     $submittedMessage = $validated['message'] ?? null;
-                    $submittedVisibility = (bool) ($validated['customer_visible'] ?? false);
-
-                    if (($draft['progress_note'] ?? null) === $submittedMessage
-                        && (bool) ($draft['customer_visible'] ?? false) === $submittedVisibility) {
+                    if (($draft['progress_note'] ?? null) === $submittedMessage) {
                         unset($draft['progress_note'], $draft['customer_visible']);
                         $job->update(['completion_draft' => $draft]);
                     }

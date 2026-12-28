@@ -445,6 +445,10 @@ textarea {
     box-shadow: var(--staff-shadow);
 }
 
+.staff-order-cancellation {
+    margin-top: 32px;
+}
+
 a.staff-card {
     transition:
         border-color 120ms ease,
@@ -1991,4 +1995,18 @@ body.staff-nav-open {
     color: var(--staff-muted);
     font-size: 12px;
 }
+
 .staff-progress-update-form .staff-packing-complete-form .staff-button{width:100%}
+
+.staff-om-packing-checklist,
+.staff-post-order-addons {
+    margin-top: 20px;
+}
+
+.staff-order-read-only {
+    margin: 20px 0;
+}
+
+.staff-order-cancellation + #customer-data {
+    margin-top: 20px;
+}

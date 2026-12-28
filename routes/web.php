@@ -44,11 +44,10 @@ use App\Http\Controllers\Staff\StaffDepositPaymentController;
 use App\Http\Controllers\Staff\StaffDesignWorkflowController;
 use App\Http\Controllers\Staff\StaffDigitalDesignerController;
 use App\Http\Controllers\Staff\StaffInvoiceController;
-use App\Http\Controllers\Staff\StaffJobAssignmentController;
+use App\Http\Controllers\Staff\StaffJobClaimController;
 use App\Http\Controllers\Staff\StaffOrderController;
 use App\Http\Controllers\Staff\StaffOrderDeletionController;
 use App\Http\Controllers\Staff\StaffOrderLifecycleController;
-use App\Http\Controllers\Staff\StaffOrderProductionAssignmentController;
 use App\Http\Controllers\Staff\StaffOrderProgressUpdateController;
 use App\Http\Controllers\Staff\StaffPackingWorkflowController;
 use App\Http\Controllers\Staff\StaffPaymentReminderController;
@@ -203,10 +202,6 @@ Route::middleware(['portal.session:admin', 'auth:admin', 'active.staff', 'staff.
             ->name('orders.destroy');
         Route::post('/orders/{order}/cancel', [StaffOrderLifecycleController::class, 'cancel'])
             ->name('orders.cancel');
-        Route::post('/orders/{order}/assign-printing', [StaffOrderProductionAssignmentController::class, 'assignPrinting'])
-            ->name('orders.assign-printing');
-        Route::post('/orders/{order}/assign-packing-fulfilment', [StaffOrderProductionAssignmentController::class, 'assignPackingAndFulfilment'])
-            ->name('orders.assign-packing-fulfilment');
 
         Route::get('/payments/{payment}/receipt', [StaffDepositPaymentController::class, 'receipt'])
             ->name('payments.receipt');
@@ -221,8 +216,6 @@ Route::middleware(['portal.session:admin', 'auth:admin', 'active.staff', 'staff.
         Route::post('/payments/{payment}/reject-balance', [StaffBalancePaymentController::class, 'reject'])
             ->name('payments.balance.reject');
 
-        Route::post('/design-jobs/{designJob}/assign', [StaffJobAssignmentController::class, 'assignDesign'])
-            ->name('design-jobs.assign');
         Route::post('/design-jobs/{designJob}/start', [StaffDesignWorkflowController::class, 'start'])
             ->name('design-jobs.start');
         Route::post('/design-jobs/{designJob}/resume-correction', [StaffDesignWorkflowController::class, 'resumeCorrection'])
@@ -232,8 +225,6 @@ Route::middleware(['portal.session:admin', 'auth:admin', 'active.staff', 'staff.
         Route::post('/design-jobs/{designJob}/mark-ready', [StaffDesignWorkflowController::class, 'markReady'])
             ->name('design-jobs.mark-ready');
 
-        Route::post('/print-jobs/{printJob}/assign', [StaffJobAssignmentController::class, 'assignPrinting'])
-            ->name('print-jobs.assign');
         Route::post('/print-jobs/{printJob}/start', [StaffPrintingWorkflowController::class, 'start'])
             ->name('print-jobs.start');
         Route::post('/print-jobs/{printJob}/mark-printed', [StaffPrintingWorkflowController::class, 'markPrinted'])
@@ -241,8 +232,6 @@ Route::middleware(['portal.session:admin', 'auth:admin', 'active.staff', 'staff.
         Route::get('/print-jobs/{printJob}/progress-files/{file}', [StaffPrintingWorkflowController::class, 'showProgressFile'])
             ->name('print-jobs.progress-files.show');
 
-        Route::post('/packing-jobs/{packingJob}/assign', [StaffJobAssignmentController::class, 'assignPacking'])
-            ->name('packing-jobs.assign');
         Route::post('/packing-jobs/{packingJob}/start', [StaffPackingWorkflowController::class, 'start'])
             ->name('packing-jobs.start');
         Route::post('/packing-jobs/{packingJob}/checklist-draft', [StaffPackingWorkflowController::class, 'saveChecklistDraft'])
@@ -374,9 +363,7 @@ Route::middleware(['portal.session:staff', 'auth:staff', 'active.staff'])
         Route::post('/digital-designer/orders/bulk-complete', [StaffDigitalDesignerController::class, 'bulkComplete'])
             ->middleware('staff.role:'.User::ROLE_DIGITAL_DESIGNER)
             ->name('digital-designer.orders.bulk-complete');
-        Route::post('/digital-designer/orders/bulk-claim', [StaffDigitalDesignerController::class, 'bulkClaim'])
-            ->middleware('staff.role:'.User::ROLE_DIGITAL_DESIGNER)
-            ->name('digital-designer.orders.bulk-claim');
+        Route::post('/digital-designer/orders/bulk-claim', [StaffDigitalDesignerController::class, 'bulkClaim'])->name('digital-designer.orders.bulk-claim');
         Route::post('/digital-designer/orders/{order}/claim', [StaffDigitalDesignerController::class, 'claim'])
             ->middleware('staff.role:'.User::ROLE_DIGITAL_DESIGNER)
             ->name('digital-designer.orders.claim');
@@ -392,6 +379,9 @@ Route::middleware(['portal.session:staff', 'auth:staff', 'active.staff'])
         Route::post('/orders/bulk-complete', [StaffOrderController::class, 'bulkComplete'])
             ->middleware('staff.role:'.User::ROLE_DESIGNER.','.User::ROLE_PRODUCTION)
             ->name('orders.bulk-complete');
+        Route::post('/orders/bulk-claim', [StaffJobClaimController::class, 'bulkClaim'])
+            ->middleware('staff.role:'.User::ROLE_DESIGNER.','.User::ROLE_PRODUCTION.','.User::ROLE_OM)
+            ->name('orders.bulk-claim');
         Route::post('/orders/bulk-start', [StaffOrderController::class, 'bulkStart'])
             ->middleware('staff.role:'.User::ROLE_DESIGNER.','.User::ROLE_PRODUCTION)
             ->name('orders.bulk-start');
@@ -410,19 +400,13 @@ Route::middleware(['portal.session:staff', 'auth:staff', 'active.staff'])
             ->name('progress-updates.attachment');
         Route::get('/design-jobs/{designJob}/proof', [StaffArtworkProofController::class, 'show'])
             ->name('design-jobs.proof.show');
-        Route::post('/design-jobs/{designJob}/assign', [StaffJobAssignmentController::class, 'assignDesign'])
-            ->middleware('staff.role:ADMIN,'.User::ROLE_OM.','.User::ROLE_DESIGNER)
-            ->name('design-jobs.assign');
 
         Route::get('/invoices/{invoice}/print', [StaffInvoiceController::class, 'print'])
-            ->middleware('staff.role:ADMIN,'.User::ROLE_CUSTOMER_SERVICE.','.User::ROLE_PRODUCTION)
+            ->middleware('staff.role:ADMIN,'.User::ROLE_CUSTOMER_SERVICE.','.User::ROLE_PRODUCTION.','.User::ROLE_DESIGNER)
             ->name('invoices.print');
         Route::get('/invoices/{invoice}/download', [StaffInvoiceController::class, 'download'])
-            ->middleware('staff.role:ADMIN,'.User::ROLE_CUSTOMER_SERVICE.','.User::ROLE_PRODUCTION)
+            ->middleware('staff.role:ADMIN,'.User::ROLE_CUSTOMER_SERVICE.','.User::ROLE_PRODUCTION.','.User::ROLE_DESIGNER)
             ->name('invoices.download');
-        Route::post('/orders/{order}/assign-printing', [StaffOrderProductionAssignmentController::class, 'assignPrinting'])
-            ->middleware('staff.role:ADMIN,'.User::ROLE_OM.','.User::ROLE_PRODUCTION)
-            ->name('orders.assign-printing');
 
         Route::post('/orders/{order}/progress-updates', [StaffOrderProgressUpdateController::class, 'store'])
             ->middleware('staff.role:DESIGNER,PRODUCTION,'.User::ROLE_OM)
@@ -433,7 +417,7 @@ Route::middleware(['portal.session:staff', 'auth:staff', 'active.staff'])
         | Admin Actions
         |--------------------------------------------------------------------------
         |
-        | ADMIN may assign/reassign operational jobs.
+        | ADMIN may monitor orders and manage lifecycle or payment actions.
         |
         */
 
@@ -442,12 +426,6 @@ Route::middleware(['portal.session:staff', 'auth:staff', 'active.staff'])
                 ->name('orders.destroy');
             Route::post('/orders/{order}/cancel', [StaffOrderLifecycleController::class, 'cancel'])
                 ->name('orders.cancel');
-            Route::post('/orders/{order}/assign-packing-fulfilment', [StaffOrderProductionAssignmentController::class, 'assignPackingAndFulfilment'])
-                ->name('orders.assign-packing-fulfilment');
-            Route::post(
-                '/print-jobs/{printJob}/assign',
-                [StaffJobAssignmentController::class, 'assignPrinting']
-            )->name('print-jobs.assign');
             Route::get('/payments/{payment}/receipt', [StaffDepositPaymentController::class, 'receipt'])
                 ->name('payments.receipt');
             Route::post('/payments/{payment}/approve-deposit', [StaffDepositPaymentController::class, 'approve'])
@@ -462,24 +440,22 @@ Route::middleware(['portal.session:staff', 'auth:staff', 'active.staff'])
                 ->name('payments.balance.reject');
         });
 
-        Route::post(
-            '/packing-jobs/{packingJob}/assign',
-            [StaffJobAssignmentController::class, 'assignPacking']
-        )
-            ->middleware('staff.role:ADMIN,'.User::ROLE_OM)
-            ->name('packing-jobs.assign');
-
         /*
         |--------------------------------------------------------------------------
         | Designer Actions
         |--------------------------------------------------------------------------
         |
-        | DESIGNER may operate only on design jobs assigned to them.
+        | DESIGNER may claim open jobs and operate jobs they own.
         | Job ownership is additionally enforced by the production controller.
         |
         */
 
         Route::middleware('staff.role:DESIGNER')->group(function () {
+            Route::post(
+                '/design-jobs/{designJob}/claim',
+                [StaffJobClaimController::class, 'claimDesign']
+            )->name('design-jobs.claim');
+
             Route::post(
                 '/orders/photoshop/batch-csv',
                 [StaffOrderController::class, 'downloadDesignQueueCsv']
@@ -504,6 +480,9 @@ Route::middleware(['portal.session:staff', 'auth:staff', 'active.staff'])
                 '/design-jobs/{designJob}/resume-correction',
                 [StaffDesignWorkflowController::class, 'resumeCorrection']
             )->name('design-jobs.resume-correction');
+
+            Route::post('/design-jobs/{designJob}/product-files', [StaffDesignWorkflowController::class, 'uploadProductFiles'])->name('design-jobs.product-files.store');
+            Route::get('/design-jobs/{designJob}/product-files/{event}', [StaffDesignWorkflowController::class, 'downloadProductFile'])->name('design-jobs.product-files.download');
 
             Route::post(
                 '/design-jobs/{designJob}/artwork',
@@ -530,7 +509,7 @@ Route::middleware(['portal.session:staff', 'auth:staff', 'active.staff'])
         | Printing Actions
         |--------------------------------------------------------------------------
         |
-        | PRODUCTION staff may operate only on production jobs assigned to them.
+        | PRODUCTION staff may claim paid jobs and operate jobs they own.
         | Job ownership is additionally enforced by the production controller.
         |
         */
@@ -543,6 +522,10 @@ Route::middleware(['portal.session:staff', 'auth:staff', 'active.staff'])
             ->name('print-jobs.progress-files.show');
 
         Route::middleware('staff.role:PRODUCTION')->group(function () {
+            Route::post(
+                '/print-jobs/{printJob}/claim',
+                [StaffJobClaimController::class, 'claimPrint']
+            )->name('print-jobs.claim');
 
             Route::post(
                 '/print-jobs/{printJob}/start',
@@ -563,12 +546,15 @@ Route::middleware(['portal.session:staff', 'auth:staff', 'active.staff'])
             | Packing Actions
             |--------------------------------------------------------------------------
             |
-            | OM may operate every packing job because packing is handled by OM.
-            | PACKING staff remain limited to jobs assigned to them.
+            | OM staff may claim open packing work and operate claimed jobs.
             |
             */
 
         Route::middleware('staff.role:OPERATION_MANAGEMENT')->group(function () {
+            Route::post(
+                '/packing-jobs/{packingJob}/claim',
+                [StaffJobClaimController::class, 'claimPacking']
+            )->name('packing-jobs.claim');
             Route::get(
                 '/packing-jobs/{packingJob}/proof',
                 [StaffPackingWorkflowController::class, 'showProof']
