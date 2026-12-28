@@ -1052,6 +1052,31 @@ class StaffOrderVisibilityTest extends TestCase
         unlink($response->baseResponse->getFile()->getPathname());
     }
 
+    public function test_design_batch_warns_before_exporting_tasks_not_claimed_by_the_designer(): void
+    {
+        $designer = $this->staff(User::ROLE_DESIGNER);
+        $order = $this->confirmedOrder(1, 'LELAKI', 'Unclaimed CSV Customer');
+        $job = $this->initializeDesignJobs($order)->firstOrFail();
+        $context = ['workstream' => 'design', 'page' => 1];
+
+        $this->actingAs($designer, 'staff')
+            ->post(route('staff.orders.photoshop.batch-csv'), $context)
+            ->assertRedirect(route('staff.orders.index', $context))
+            ->assertSessionHas('design_csv_confirmation.count', 1);
+
+        $this->get(route('staff.orders.index', $context))
+            ->assertOk()
+            ->assertSee('1 order contains a task you have not claimed')
+            ->assertSee('Continue CSV Download')
+            ->assertSee('Cancel');
+
+        $response = $this->post(route('staff.orders.photoshop.batch-csv'), $context + ['confirmed' => 1]);
+        $response->assertDownload('DESIGN_QUEUE_PAGE_1_1_CUSTOMERS_READY_TO_MERGE.csv');
+        $this->assertNull($job->fresh()->assigned_user_id);
+        $this->assertSame('READY_FOR_DESIGN', $job->fresh()->status);
+        unlink($response->baseResponse->getFile()->getPathname());
+    }
+
     private function staff(string $role): User
     {
         return User::factory()->create([
