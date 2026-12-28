@@ -45,6 +45,33 @@ class StaffPostOrderAddOnsTest extends TestCase
         $this->assertSame(10, $buttonBadge->metadata['minimum_quantity']);
     }
 
+    public function test_seeding_the_staff_catalog_preserves_existing_prices_and_availability(): void
+    {
+        $existingItem = $this->addOn('BANTING_2X4', 'Banting 2x4', '22.00');
+        $existingItem->update(['is_active' => false]);
+
+        $this->seed(StaffPostOrderAddOnCatalogSeeder::class);
+
+        $this->assertSame('22.00', $existingItem->refresh()->unit_price);
+        $this->assertFalse($existingItem->is_active);
+        $this->assertSame(19, PriceCatalogItem::query()->where('item_type', 'ADDON')->count());
+    }
+
+    public function test_customer_service_sees_seeded_add_ons_in_the_order_dropdown(): void
+    {
+        $this->seed(StaffPostOrderAddOnCatalogSeeder::class);
+        [$order, $customerService] = $this->pricedOrder();
+
+        $this->actingAs($customerService, 'staff')
+            ->get(route('staff.orders.show', $order->order_id))
+            ->assertOk()
+            ->assertSee('post-order-addon-catalog-item')
+            ->assertSee('Banting 2x4')
+            ->assertSee('Welcome Board - Crystal Transparent')
+            ->assertSee('Button Badge Ready Made (MOQ 10 pcs)')
+            ->assertDontSee('No active catalog add-ons are available.');
+    }
+
     public function test_button_badge_add_on_enforces_its_ten_piece_minimum(): void
     {
         $this->seed(StaffPostOrderAddOnCatalogSeeder::class);

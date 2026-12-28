@@ -11,7 +11,7 @@ class StaffPostOrderAddOnCatalogSeeder extends Seeder
     public function run(OrderAddOnCatalogService $catalog): void
     {
         foreach ($catalog->options() as $code => $option) {
-            PriceCatalogItem::query()->updateOrCreate(
+            PriceCatalogItem::query()->firstOrCreate(
                 ['code' => $code],
                 [
                     'item_type' => 'ADDON',
