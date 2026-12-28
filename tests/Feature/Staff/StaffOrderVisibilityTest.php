@@ -1066,8 +1066,9 @@ class StaffOrderVisibilityTest extends TestCase
 
         $this->get(route('staff.orders.index', $context))
             ->assertOk()
-            ->assertSee('tugasan yang belum anda claim')
-            ->assertSee('Teruskan muat turun CSV');
+            ->assertSee('1 order contains a task you have not claimed')
+            ->assertSee('Continue CSV Download')
+            ->assertSee('Cancel');
 
         $response = $this->post(route('staff.orders.photoshop.batch-csv'), $context + ['confirmed' => 1]);
         $response->assertDownload('DESIGN_QUEUE_PAGE_1_1_CUSTOMERS_READY_TO_MERGE.csv');
