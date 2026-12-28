@@ -411,6 +411,10 @@ class StaffOrderVisibilityTest extends TestCase
         $designer = $this->staff(User::ROLE_DIGITAL_DESIGNER);
         $admin = $this->staff(User::ROLE_ADMIN);
         $order = $this->confirmedOrder(1, 'LELAKI', 'Digital Designer Detail Mine');
+        $order->update([
+            'customer_email' => 'digital-customer@example.com',
+            'customer_phone' => '0123456789',
+        ]);
         $job = $this->initializeDesignJobs($order)->first();
 
         app(AssignDesignJobService::class)->assign($job, $designer, $admin);
@@ -418,7 +422,15 @@ class StaffOrderVisibilityTest extends TestCase
         $this->actingAs($designer)
             ->get(route('staff.orders.show', $order->order_id))
             ->assertOk()
-            ->assertSee($order->order_id);
+            ->assertSee($order->order_id)
+            ->assertSee('Order Summary')
+            ->assertSee('Total Cards')
+            ->assertSee('Order Payment')
+            ->assertSee('Customer Reference')
+            ->assertSee('<h2>Customer</h2>', false)
+            ->assertSee('Digital Designer Detail Mine')
+            ->assertSee('digital-customer@example.com')
+            ->assertSee('0123456789');
     }
 
     public function test_digital_designer_gets_404_for_order_assigned_to_another_designer(): void
