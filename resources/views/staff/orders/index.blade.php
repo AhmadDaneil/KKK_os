@@ -146,6 +146,24 @@
                 <div class="staff-alert staff-alert-error">{{ $errors->first('orders') }}</div>
             @endif
 
+            @if ($isDesignerQueue && session('design_csv_confirmation'))
+                @php
+                    $csvConfirmation = session('design_csv_confirmation');
+                @endphp
+                <div class="staff-alert staff-alert-error" role="alert">
+                    <p>{{ $csvConfirmation['count'] }} order dalam CSV mempunyai tugasan yang belum anda claim. Anda boleh claim dahulu atau teruskan muat turun.</p>
+                    <form method="POST" action="{{ route('staff.orders.photoshop.batch-csv') }}">
+                        @csrf
+                        @foreach ($csvConfirmation['context'] as $parameter => $value)
+                            <input type="hidden" name="{{ $parameter }}" value="{{ $value }}">
+                        @endforeach
+                        <input type="hidden" name="confirmed" value="1">
+                        <button class="staff-button staff-button-primary" type="submit">Teruskan muat turun CSV</button>
+                        <a class="staff-button" href="{{ route('staff.orders.index', $csvConfirmation['context']) }}">Batal</a>
+                    </form>
+                </div>
+            @endif
+
             <div class="staff-page-header">
                 <div>
                     <a

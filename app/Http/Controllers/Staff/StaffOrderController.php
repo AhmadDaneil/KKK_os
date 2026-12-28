@@ -307,6 +307,7 @@ class StaffOrderController extends Controller
             'search' => ['nullable', 'string', 'max:255'],
             'status' => ['nullable', 'string', 'max:100'],
             'attention' => ['nullable', 'string', 'max:100'],
+            'confirmed' => ['nullable', 'boolean'],
         ]);
 
         $workstream = $this->allowedWorkstream($user, (string) $validated['workstream']);
@@ -326,6 +327,26 @@ class StaffOrderController extends Controller
             return back()->withErrors([
                 'photoshop' => 'There are no customer orders on this page to export.',
             ]);
+        }
+
+        if (! $request->boolean('confirmed')) {
+            $ordersWithoutClaim = Order::query()
+                ->whereKey($orders->modelKeys())
+                ->whereHas('designJobs', fn (Builder $jobQuery) => $jobQuery
+                    ->whereIn('status', ['READY_FOR_DESIGN', 'DESIGN_IN_PROGRESS', 'CORRECTION_REQUESTED'])
+                    ->where(fn (Builder $assignmentQuery) => $assignmentQuery
+                        ->whereNull('assigned_user_id')
+                        ->orWhere('assigned_user_id', '!=', $user->id)))
+                ->count();
+
+            if ($ordersWithoutClaim > 0) {
+                $context = array_intersect_key($validated, array_flip(['workstream', 'page', 'search', 'status', 'attention']));
+
+                return redirect()->route('staff.orders.index', $context)->with('design_csv_confirmation', [
+                    'context' => $context,
+                    'count' => $ordersWithoutClaim,
+                ]);
+            }
         }
 
         $directory = storage_path('app/private/photoshop-downloads');
