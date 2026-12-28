@@ -61,6 +61,19 @@
                     @if ($errors->has('orders'))
                         <div class="staff-alert staff-alert-error">{{ $errors->first('orders') }}</div>
                     @endif
+                    @if ($errors->has('digital_designer'))
+                        <div class="staff-alert staff-alert-error">{{ $errors->first('digital_designer') }}</div>
+                    @endif
+                    @if (! $isAdminPortal && session('digital_csv_confirmation'))
+                        @php
+                            $csvConfirmation = session('digital_csv_confirmation');
+                        @endphp
+                        <div class="staff-alert staff-alert-error" role="alert">
+                            <p>{{ $csvConfirmation['count'] }} {{ $csvConfirmation['count'] === 1 ? 'order contains a task' : 'orders contain tasks' }} you have not claimed. You can claim the tasks first or continue downloading.</p>
+                            <a class="staff-button staff-button-primary" href="{{ route($pageCsvRoute, ['page' => $csvConfirmation['page'], 'confirmed' => 1]) }}">Continue CSV Download</a>
+                            <a class="staff-button" href="{{ route('staff.digital-designer.orders.index', ['page' => $csvConfirmation['page']]) }}">Cancel</a>
+                        </div>
+                    @endif
                     <div class="staff-section-title digital-designer-queue-heading">
                         <h2>Paid booking queue</h2>
                         @if ($orders->isNotEmpty())

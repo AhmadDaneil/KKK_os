@@ -132,11 +132,24 @@ class StaffDigitalDesignerController extends Controller
     ): BinaryFileResponse|RedirectResponse {
         $validated = $request->validate([
             'page' => ['sometimes', 'integer', 'min:1'],
+            'confirmed' => ['sometimes', 'boolean'],
         ]);
         $page = (int) ($validated['page'] ?? 1);
         $orders = $this->paidOrdersQuery()->paginate(self::PAGE_SIZE, ['*'], 'page', $page);
 
         abort_if($orders->isEmpty(), 404);
+
+        if ($request->routeIs('staff.digital-designer.orders.page-csv') && ! $request->boolean('confirmed')) {
+            $designerId = $request->user()->id;
+            $ordersWithoutClaim = $orders->getCollection()->filter(
+                fn (Order $order): bool => (int) $order->digital_designer_assigned_user_id !== (int) $designerId
+            )->count();
+
+            if ($ordersWithoutClaim > 0) {
+                return redirect()->route('staff.digital-designer.orders.index', ['page' => $page])
+                    ->with('digital_csv_confirmation', ['page' => $page, 'count' => $ordersWithoutClaim]);
+            }
+        }
 
         $relativePath = 'digital-designer-downloads/'.Str::uuid().'.csv';
         Storage::disk('local')->makeDirectory(dirname($relativePath));
