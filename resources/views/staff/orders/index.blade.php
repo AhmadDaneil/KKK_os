@@ -157,15 +157,15 @@
                     $csvConfirmation = session('design_csv_confirmation');
                 @endphp
                 <div class="staff-alert staff-alert-error" role="alert">
-                    <p>{{ $csvConfirmation['count'] }} order dalam CSV mempunyai tugasan yang belum anda claim. Anda boleh claim dahulu atau teruskan muat turun.</p>
+                    <p>{{ $csvConfirmation['count'] }} {{ $csvConfirmation['count'] === 1 ? 'order contains a task' : 'orders contain tasks' }} you have not claimed. You can claim the tasks first or continue downloading.</p>
                     <form method="POST" action="{{ route('staff.orders.photoshop.batch-csv') }}">
                         @csrf
                         @foreach ($csvConfirmation['context'] as $parameter => $value)
                             <input type="hidden" name="{{ $parameter }}" value="{{ $value }}">
                         @endforeach
                         <input type="hidden" name="confirmed" value="1">
-                        <button class="staff-button staff-button-primary" type="submit">Teruskan muat turun CSV</button>
-                        <a class="staff-button" href="{{ route('staff.orders.index', $csvConfirmation['context']) }}">Batal</a>
+                        <button class="staff-button staff-button-primary" type="submit">Continue CSV Download</button>
+                        <a class="staff-button" href="{{ route('staff.orders.index', $csvConfirmation['context']) }}">Cancel</a>
                     </form>
                 </div>
             @endif
