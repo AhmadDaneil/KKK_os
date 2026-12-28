@@ -27,14 +27,20 @@ class ClaimOperationalWorkService
             $previousAssigneeId = $designJob->assigned_user_id;
             $this->assertAvailable($previousAssigneeId, $actor, [User::ROLE_DESIGNER]);
 
-            if ($previousAssigneeId === $actor->id) {
+            $automaticAssignmentNeedsClaim = $designJob->status === 'READY_FOR_DESIGN'
+                && $designJob->events()->where('event_type', 'DESIGNER_AUTO_ASSIGNED')->exists()
+                && ! $designJob->events()->whereIn('event_type', ['DESIGNER_CLAIMED', 'DESIGNER_ASSIGNED', 'DESIGN_STARTED'])->exists();
+
+            if ($previousAssigneeId === $actor->id && ! $automaticAssignmentNeedsClaim) {
                 return $designJob;
             }
 
-            $designJob->update([
-                'assigned_user_id' => $actor->id,
-                'assigned_at' => now(),
-            ]);
+            if ($previousAssigneeId !== $actor->id) {
+                $designJob->update([
+                    'assigned_user_id' => $actor->id,
+                    'assigned_at' => now(),
+                ]);
+            }
             $designJob->events()->create([
                 'event_type' => 'DESIGNER_CLAIMED',
                 'from_status' => $designJob->status,
@@ -174,7 +180,10 @@ class ClaimOperationalWorkService
             $previousAssigneeId = $order->digital_designer_assigned_user_id;
             $this->assertAvailable($previousAssigneeId, $actor, [User::ROLE_DIGITAL_DESIGNER]);
 
-            if ($previousAssigneeId === $actor->id) {
+            $automaticAssignmentNeedsClaim = $order->statusEvents()->where('event_type', 'DIGITAL_DESIGNER_AUTO_ASSIGNED')->exists()
+                && ! $order->statusEvents()->where('event_type', 'DIGITAL_DESIGNER_CLAIMED')->exists();
+
+            if ($previousAssigneeId === $actor->id && ! $automaticAssignmentNeedsClaim) {
                 return $order;
             }
 

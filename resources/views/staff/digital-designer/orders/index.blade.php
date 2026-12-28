@@ -109,7 +109,7 @@
                                 <div class="digital-designer-order-actions">
                                     @if (! $isAdminPortal && ($order->digital_designer_assigned_user_id === auth()->id() || $order->digital_designer_assigned_user_id === null || ! $order->digitalDesignerAssignedUser?->is_active))
                                         <label class="staff-bulk-select">
-                                            <input type="checkbox" name="order_ids[]" value="{{ $order->id }}" form="digital-bulk-complete-form" data-bulk-choice data-bulk-can-complete="{{ $order->digital_designer_assigned_user_id === auth()->id() ? 'true' : 'false' }}" data-bulk-can-claim="{{ $order->digital_designer_assigned_user_id === auth()->id() ? 'false' : 'true' }}" data-order-reference="{{ $order->displayCustomerReference() ?: $order->order_id }}">
+                                            <input type="checkbox" name="order_ids[]" value="{{ $order->id }}" form="digital-bulk-complete-form" data-bulk-choice data-bulk-can-complete="{{ $order->digital_designer_assigned_user_id === auth()->id() ? 'true' : 'false' }}" data-bulk-can-claim="{{ $order->digital_designer_assigned_user_id !== auth()->id() || ($order->has_auto_digital_assignment && ! $order->has_digital_claim) ? 'true' : 'false' }}" data-order-reference="{{ $order->displayCustomerReference() ?: $order->order_id }}">
                                             <span>Select</span>
                                         </label>
                                     @endif

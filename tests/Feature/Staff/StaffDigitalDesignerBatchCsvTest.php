@@ -4,6 +4,7 @@ namespace Tests\Feature\Staff;
 
 use App\Models\Order;
 use App\Models\User;
+use App\Services\DigitalDesigner\AssignDigitalDesignerForOrderService;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Testing\TestResponse;
@@ -115,6 +116,27 @@ class StaffDigitalDesignerBatchCsvTest extends TestCase
         $this->assertNull($unclaimed->fresh()->digital_designer_assigned_user_id);
         $this->assertEquals($otherDesigner->id, $claimedByOther->fresh()->digital_designer_assigned_user_id);
         $this->assertEquals($designer->id, $claimedByDesigner->fresh()->digital_designer_assigned_user_id);
+        Storage::disk('local')->deleteDirectory('digital-designer-downloads');
+    }
+
+    public function test_automatic_digital_assignment_still_warns_until_the_designer_claims(): void
+    {
+        $designer = User::factory()->create(['role' => User::ROLE_DIGITAL_DESIGNER, 'is_active' => true]);
+        Storage::fake('local');
+        [$order] = $this->createPaidOrders(1);
+        app(AssignDigitalDesignerForOrderService::class)->assign($order);
+        $this->assertEquals($designer->id, $order->fresh()->digital_designer_assigned_user_id);
+
+        $this->actingAs($designer, 'staff')
+            ->get(route('staff.digital-designer.orders.page-csv'))
+            ->assertRedirect(route('staff.digital-designer.orders.index', ['page' => 1]))
+            ->assertSessionHas('digital_csv_confirmation.count', 1);
+        $this->get(route('staff.digital-designer.orders.index', ['page' => 1]))
+            ->assertOk()->assertSee('Continue CSV Download');
+        $this->postJson(route('staff.digital-designer.orders.bulk-claim'), ['order_ids' => [$order->id]])
+            ->assertOk();
+        $this->assertSame(1, $order->statusEvents()->where('event_type', 'DIGITAL_DESIGNER_CLAIMED')->count());
+        $this->get(route('staff.digital-designer.orders.page-csv'))->assertDownload();
         Storage::disk('local')->deleteDirectory('digital-designer-downloads');
     }
 

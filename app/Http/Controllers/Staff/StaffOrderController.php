@@ -21,6 +21,7 @@ use App\Services\Printing\InitializePrintJobsForOrderService;
 use App\Services\Printing\MarkPrintJobPrintedService;
 use App\Services\Printing\StartPrintingService;
 use App\Services\Printing\SyncOrderPrintStatusService;
+use App\Services\Workflow\ClaimOperationalWorkService;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Http\JsonResponse;
@@ -72,9 +73,14 @@ class StaffOrderController extends Controller
             ]);
         } elseif ($user->hasStaffRole(User::ROLE_DESIGNER)) {
             $query->with(['designJobs' => fn (HasMany $jobQuery) => $jobQuery
-                ->where('assigned_user_id', $user->id)
+                ->where(fn (Builder $assignmentQuery) => $assignmentQuery
+                    ->where('assigned_user_id', $user->id)->orWhereNull('assigned_user_id'))
                 ->whereIn('status', ['READY_FOR_DESIGN', 'DESIGN_IN_PROGRESS', 'CORRECTION_REQUESTED', 'DESIGN_APPROVED'])
-                ->select(['id', 'order_id', 'status', 'assigned_user_id', 'assigned_at', 'started_at'])]);
+                ->select(['id', 'order_id', 'status', 'assigned_user_id', 'assigned_at', 'started_at'])
+                ->withExists([
+                    'events as has_auto_assignment' => fn (Builder $events) => $events->where('event_type', 'DESIGNER_AUTO_ASSIGNED'),
+                    'events as has_staff_action' => fn (Builder $events) => $events->whereIn('event_type', ['DESIGNER_CLAIMED', 'DESIGNER_ASSIGNED', 'DESIGN_STARTED']),
+                ])]);
         } elseif ($user->hasStaffRole(User::ROLE_PRODUCTION)) {
             $query->with(['printJobs' => fn (HasMany $jobQuery) => $jobQuery
                 ->where(fn ($assignedQuery) => $assignedQuery
@@ -289,6 +295,34 @@ class StaffOrderController extends Controller
             : back()->with('status', $message);
     }
 
+    public function claimDesignOrder(Request $request, Order $order, ClaimOperationalWorkService $claims): RedirectResponse
+    {
+        $user = $request->user();
+        abort_unless($user->hasStaffRole(User::ROLE_DESIGNER), 403);
+
+        try {
+            DB::transaction(function () use ($order, $user, $claims): void {
+                $lockedOrder = Order::query()->whereKey($order->id)->lockForUpdate()->firstOrFail();
+                $jobs = $lockedOrder->designJobs()->orderBy('id')->lockForUpdate()->get();
+                abort_unless($jobs->count() === (int) $lockedOrder->package_count, 404);
+
+                foreach ($jobs as $job) {
+                    if ($job->status !== 'DESIGN_APPROVED') {
+                        $claims->claimDesign($job, $user);
+                    }
+                }
+            }, 3);
+        } catch (RuntimeException $exception) {
+            if ($exception instanceof HttpExceptionInterface) {
+                throw $exception;
+            }
+
+            return back()->withErrors(['orders' => $exception->getMessage()]);
+        }
+
+        return back()->with('status', 'Design task claimed successfully.');
+    }
+
     public function downloadDesignQueueCsv(
         Request $request,
         GeneratePhotoshopCsvForOrdersService $csvService,
@@ -336,7 +370,11 @@ class StaffOrderController extends Controller
                     ->whereIn('status', ['READY_FOR_DESIGN', 'DESIGN_IN_PROGRESS', 'CORRECTION_REQUESTED'])
                     ->where(fn (Builder $assignmentQuery) => $assignmentQuery
                         ->whereNull('assigned_user_id')
-                        ->orWhere('assigned_user_id', '!=', $user->id)))
+                        ->orWhere('assigned_user_id', '!=', $user->id)
+                        ->orWhere(fn (Builder $automatic) => $automatic
+                            ->where('status', 'READY_FOR_DESIGN')
+                            ->whereHas('events', fn (Builder $events) => $events->where('event_type', 'DESIGNER_AUTO_ASSIGNED'))
+                            ->whereDoesntHave('events', fn (Builder $events) => $events->whereIn('event_type', ['DESIGNER_CLAIMED', 'DESIGNER_ASSIGNED', 'DESIGN_STARTED'])))))
                 ->count();
 
             if ($ordersWithoutClaim > 0) {
@@ -666,7 +704,9 @@ class StaffOrderController extends Controller
             User::ROLE_DESIGNER => $query->whereHas(
                 'designJobs',
                 fn (Builder $jobQuery) => $jobQuery
-                    ->where('assigned_user_id', $user->id)
+                    ->where(fn (Builder $assignmentQuery) => $assignmentQuery
+                        ->where('assigned_user_id', $user->id)->orWhereNull('assigned_user_id'))
+                    ->whereIn('status', ['READY_FOR_DESIGN', 'DESIGN_IN_PROGRESS', 'CORRECTION_REQUESTED'])
             ),
 
             User::ROLE_PRODUCTION => $query->where(

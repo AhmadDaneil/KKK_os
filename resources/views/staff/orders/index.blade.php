@@ -343,6 +343,12 @@
                         </div>
 
                         <div class="staff-order-actions">
+                            @if ($isDesignerQueue && ! $order->isAssignmentLocked() && $order->designJobs->count() === (int) $order->package_count && $order->designJobs->contains(fn ($job) => in_array($job->status, ['READY_FOR_DESIGN', 'CORRECTION_REQUESTED'], true) && ($job->assigned_user_id === null || ($job->has_auto_assignment && ! $job->has_staff_action))))
+                                <form method="POST" action="{{ route('staff.orders.claim-design', $order) }}">
+                                    @csrf
+                                    <button class="staff-button staff-button-primary" type="submit">Claim Design Task</button>
+                                </form>
+                            @endif
                             @if ($canBulkComplete)
                                 @if ($bulkEligible)
                                     <label class="staff-bulk-select">

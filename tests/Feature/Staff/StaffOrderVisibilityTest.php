@@ -1057,6 +1057,7 @@ class StaffOrderVisibilityTest extends TestCase
         $designer = $this->staff(User::ROLE_DESIGNER);
         $order = $this->confirmedOrder(1, 'LELAKI', 'Unclaimed CSV Customer');
         $job = $this->initializeDesignJobs($order)->firstOrFail();
+        $job->update(['assigned_user_id' => null, 'assigned_at' => null]);
         $context = ['workstream' => 'design', 'page' => 1];
 
         $this->actingAs($designer, 'staff')
@@ -1074,6 +1075,31 @@ class StaffOrderVisibilityTest extends TestCase
         $response->assertDownload('DESIGN_QUEUE_PAGE_1_1_CUSTOMERS_READY_TO_MERGE.csv');
         $this->assertNull($job->fresh()->assigned_user_id);
         $this->assertSame('READY_FOR_DESIGN', $job->fresh()->status);
+        unlink($response->baseResponse->getFile()->getPathname());
+    }
+
+    public function test_automatically_assigned_design_requires_a_staff_claim_before_export_without_warning(): void
+    {
+        $designer = $this->staff(User::ROLE_DESIGNER);
+        $order = $this->confirmedOrder(1, 'LELAKI', 'Automatic Assignment');
+        $job = $this->initializeDesignJobs($order)->firstOrFail();
+        $this->assertEquals($designer->id, $job->assigned_user_id);
+        $context = ['workstream' => 'design', 'page' => 1];
+
+        $this->actingAs($designer, 'staff')
+            ->get(route('staff.orders.index', $context))
+            ->assertOk()->assertSee('Claim Design Task');
+
+        $this->post(route('staff.orders.photoshop.batch-csv'), $context)
+            ->assertRedirect(route('staff.orders.index', $context))
+            ->assertSessionHas('design_csv_confirmation.count', 1);
+        $this->get(route('staff.orders.index', $context))
+            ->assertOk()->assertSee('1 order contains a task you have not claimed');
+
+        $this->post(route('staff.orders.claim-design', $order))->assertRedirect();
+        $this->assertSame(1, $job->events()->where('event_type', 'DESIGNER_CLAIMED')->count());
+        $response = $this->post(route('staff.orders.photoshop.batch-csv'), $context);
+        $response->assertDownload();
         unlink($response->baseResponse->getFile()->getPathname());
     }
 

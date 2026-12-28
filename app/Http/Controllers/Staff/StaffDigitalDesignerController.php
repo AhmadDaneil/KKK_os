@@ -143,6 +143,7 @@ class StaffDigitalDesignerController extends Controller
             $designerId = $request->user()->id;
             $ordersWithoutClaim = $orders->getCollection()->filter(
                 fn (Order $order): bool => (int) $order->digital_designer_assigned_user_id !== (int) $designerId
+                    || ($order->has_auto_digital_assignment && ! $order->has_digital_claim)
             )->count();
 
             if ($ordersWithoutClaim > 0) {
@@ -207,6 +208,10 @@ class StaffDigitalDesignerController extends Controller
     {
         return Order::query()
             ->with('digitalDesignerAssignedUser:id,name')
+            ->withExists([
+                'statusEvents as has_auto_digital_assignment' => fn (Builder $events) => $events->where('event_type', 'DIGITAL_DESIGNER_AUTO_ASSIGNED'),
+                'statusEvents as has_digital_claim' => fn (Builder $events) => $events->where('event_type', 'DIGITAL_DESIGNER_CLAIMED'),
+            ])
             ->where('booking_payment_status', 'PAID')
             ->whereNull('digital_design_completed_at')
             ->where('status', '!=', 'COMPLETED')
