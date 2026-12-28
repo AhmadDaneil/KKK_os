@@ -312,7 +312,7 @@
 
                                 @if ($showWorkDuration && $durationDays !== null)
                                     <span class="staff-order-duration">
-                                        {{ $isCustomerService ? 'Tempoh:' : 'Duration:' }} {{ $durationDays }} {{ $isCustomerService ? 'hari' : ($durationDays === 1 ? 'day' : 'days') }}
+                                        Duration: {{ $durationDays }} {{ $durationDays === 1 ? 'day' : 'days' }}
                                     </span>
                                 @endif
                             </div>
