@@ -13,6 +13,21 @@ class StaffDigitalDesignerBatchCsvTest extends TestCase
 {
     use RefreshDatabase;
 
+    public function test_dashboard_and_filtered_queue_show_only_digital_tasks_not_started(): void
+    {
+        $designer = User::factory()->create(['role' => User::ROLE_DIGITAL_DESIGNER, 'is_active' => true]);
+        [$open, $claimed] = $this->createPaidOrders(2);
+        $claimed->update(['digital_designer_assigned_user_id' => $designer->id]);
+
+        $this->actingAs($designer, 'staff')->get(route('staff.dashboard'))
+            ->assertOk()->assertSee('Alive card yang belum mula dibuat')
+            ->assertSee('status=not_started', false)->assertSee('<b>1</b>', false)
+            ->assertDontSee('Confirmed details, merging and design review.');
+
+        $this->get(route('staff.digital-designer.orders.index', ['status' => 'not_started']))
+            ->assertOk()->assertSee($open->order_id)->assertDontSee($claimed->order_id);
+    }
+
     public function test_bulk_csv_contains_the_twenty_paid_orders_on_the_requested_queue_page(): void
     {
         $designer = User::factory()->create([

@@ -76,7 +76,9 @@
                     @endif
                     <div class="staff-section-title digital-designer-queue-heading">
                         <h2>Paid booking queue</h2>
-                        @if ($orders->isNotEmpty())
+                        @if (request('status') === 'not_started')
+                            <a href="{{ route('staff.digital-designer.orders.index') }}" class="staff-button staff-button-primary">View all digital tasks</a>
+                        @elseif ($orders->isNotEmpty())
                             <a href="{{ route($pageCsvRoute, ['page' => $orders->currentPage()]) }}" class="staff-button staff-button-primary">Download CSV for 20 customers</a>
                         @endif
                     </div>

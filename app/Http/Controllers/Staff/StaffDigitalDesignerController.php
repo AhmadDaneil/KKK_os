@@ -24,9 +24,10 @@ class StaffDigitalDesignerController extends Controller
 {
     private const PAGE_SIZE = 20;
 
-    public function index(): View
+    public function index(Request $request): View
     {
         $orders = $this->paidOrdersQuery()
+            ->when($request->query('status') === 'not_started', fn (Builder $query) => $query->digitalDesignNotStarted())
             ->paginate(self::PAGE_SIZE)
             ->withQueryString();
 

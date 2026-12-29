@@ -12,6 +12,13 @@ class Order extends Model
 {
     use HasFactory;
 
+    public function scopeDigitalDesignNotStarted(Builder $query): Builder
+    {
+        return $query->whereDoesntHave('statusEvents', fn ($events) => $events->where('event_type', 'DIGITAL_DESIGNER_CLAIMED'))
+            ->where(fn ($orders) => $orders->whereNull('digital_designer_assigned_user_id')
+                ->orWhereHas('statusEvents', fn ($events) => $events->where('event_type', 'DIGITAL_DESIGNER_AUTO_ASSIGNED')));
+    }
+
     public const STATUS_FILTER_NOT_COMPLETED = 'NOT_COMPLETED';
 
     public const TERMINAL_OPERATIONAL_STATUSES = [

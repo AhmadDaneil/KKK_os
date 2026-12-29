@@ -22,6 +22,7 @@ class StaffDashboardController extends Controller
         $designerAttention = 0;
         $designerStartAttention = 0;
         $digitalDesignerQueue = 0;
+        $digitalNotStarted = 0;
         $productionAttention = ['ready' => 0, 'printing' => 0];
         $packingAttention = ['ready' => 0, 'packing' => 0, 'fulfilment' => 0];
 
@@ -58,6 +59,9 @@ class StaffDashboardController extends Controller
                 ->where('status', '!=', 'COMPLETED')
                 ->whereNotIn('status', Order::TERMINAL_OPERATIONAL_STATUSES)
                 ->count();
+            $digitalNotStarted = Order::query()->where('booking_payment_status', 'PAID')
+                ->whereNull('digital_design_completed_at')->where('status', '!=', 'COMPLETED')
+                ->whereNotIn('status', Order::TERMINAL_OPERATIONAL_STATUSES)->digitalDesignNotStarted()->count();
         }
 
         if ($user->hasStaffRole(User::ROLE_PRODUCTION)) {
@@ -87,6 +91,6 @@ class StaffDashboardController extends Controller
             ];
         }
 
-        return view('staff.dashboard', compact('attention', 'attentionPulse', 'designerAttention', 'designerStartAttention', 'digitalDesignerQueue', 'productionAttention', 'packingAttention'));
+        return view('staff.dashboard', compact('attention', 'attentionPulse', 'designerAttention', 'designerStartAttention', 'digitalDesignerQueue', 'digitalNotStarted', 'productionAttention', 'packingAttention'));
     }
 }
