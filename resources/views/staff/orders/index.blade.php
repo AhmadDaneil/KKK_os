@@ -97,6 +97,8 @@
             ->except(['DESIGN_APPROVED', 'DESIGN_IN_PROGRESS', 'READY_FOR_DESIGN', 'READY_FOR_PICKUP', 'PRINTED', 'READY_FOR_PRINT'])
             ->put('READY_FOR_PACKING', 'Ready to Pack')
             ->put('PACKED', 'Packing Complete')
+            ->put('READY_TO_PICKUP', 'Ready to Pickup')
+            ->put('READY_TO_SHIP', 'Ready to Ship')
             ->sort(SORT_NATURAL | SORT_FLAG_CASE);
     }
     $statusTone = static fn (string $status): string => match ($status) {
