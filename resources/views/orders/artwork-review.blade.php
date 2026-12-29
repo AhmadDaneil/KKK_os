@@ -18,7 +18,7 @@
         'DESIGN_IN_PROGRESS' => 'Design in Progress',
         'DESIGN_READY' => 'Design Ready for Review',
         'CORRECTION_REQUESTED' => 'Corrections in Progress',
-        'DESIGN_APPROVED' => 'Design Approved',
+        'DESIGN_APPROVED' => 'Design Complete',
         'BALANCE_PAYMENT_PENDING' => 'Awaiting Balance Payment',
         'PAID' => 'Payment Complete',
         'PRINTING' => 'Printing in Progress',
@@ -275,7 +275,7 @@
                     </div>
                 @elseif ($designJob->status === 'DESIGN_APPROVED')
                     <div class="state-panel state-success">
-                        <h3>Design approved</h3>
+                        <h3>Design Complete</h3>
                         <p>No further action is required for this package.</p>
                     </div>
                 @elseif ($designJob->status === 'DESIGN_IN_PROGRESS')

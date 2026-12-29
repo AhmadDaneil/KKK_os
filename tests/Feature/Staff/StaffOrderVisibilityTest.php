@@ -181,6 +181,23 @@ class StaffOrderVisibilityTest extends TestCase
         ]))->assertRedirect(route('staff.orders.index', ['workstream' => 'design', 'search' => 'customer']));
     }
 
+    public function test_designer_can_filter_completed_design_orders(): void
+    {
+        $designer = $this->staff(User::ROLE_DESIGNER);
+        $completed = $this->confirmedOrder(1, 'LELAKI', 'Completed Design Customer');
+        $active = $this->confirmedOrder(1, 'LELAKI', 'Active Design Customer');
+        $this->initializeDesignJobs($completed)->firstOrFail()->update(['status' => 'DESIGN_APPROVED']);
+        $completed->update(['status' => 'DESIGN_APPROVED']);
+        $this->initializeDesignJobs($active);
+
+        $this->actingAs($designer, 'staff')
+            ->get(route('staff.orders.index', ['workstream' => 'design', 'status' => 'DESIGN_APPROVED']))
+            ->assertOk()
+            ->assertSee('Design Complete')
+            ->assertSee($completed->order_id)
+            ->assertDontSee($active->order_id);
+    }
+
     public function test_designer_queue_shows_active_work_across_the_department(): void
     {
         $designer = $this->staff(User::ROLE_DESIGNER);
