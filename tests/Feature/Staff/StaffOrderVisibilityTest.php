@@ -234,6 +234,20 @@ class StaffOrderVisibilityTest extends TestCase
         $response->assertSee($other->order_id);
     }
 
+    public function test_operations_dashboard_hides_design_queue_navigation(): void
+    {
+        $operations = $this->staff(User::ROLE_OM);
+        $designer = $this->staff(User::ROLE_DESIGNER);
+        $designQueue = route('staff.orders.index', ['workstream' => 'design']);
+
+        $this->actingAs($operations, 'staff')->get(route('staff.dashboard'))
+            ->assertOk()->assertDontSee('Design Tasks')->assertDontSee($designQueue)
+            ->assertSee(route('staff.orders.index', ['workstream' => 'printing']));
+
+        $this->actingAs($designer, 'staff')->get(route('staff.dashboard'))
+            ->assertOk()->assertSee($designQueue);
+    }
+
     public function test_production_attention_and_filters_show_relevant_orders(): void
     {
         $production = $this->staff(User::ROLE_PRODUCTION);

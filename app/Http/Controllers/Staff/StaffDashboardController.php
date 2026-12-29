@@ -38,6 +38,10 @@ class StaffDashboardController extends Controller
                 'design_queue' => $attentionPulseBuilder->hasOverdueDesignTasks(),
                 'printing_queue' => $attentionPulseBuilder->hasOverdueProductionTasks(),
             ];
+            if ($user->role === User::ROLE_OM) {
+                $attention['design_queue'] = 0;
+                $attentionPulse['design_queue'] = false;
+            }
             $attentionPulse['total'] = in_array(true, $attentionPulse, true);
         }
 
