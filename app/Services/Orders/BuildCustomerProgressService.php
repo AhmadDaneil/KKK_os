@@ -22,7 +22,7 @@ class BuildCustomerProgressService
             'DESIGN_IN_PROGRESS' => [50, ...$this->designProgressCopy($order)],
             'DESIGN_READY' => [60, 'Design in Progress', 'Our team is preparing your design for the next step.'],
             'CORRECTION_REQUESTED' => [60, 'Design Corrections in Progress', 'Your correction request has been received.'],
-            'DESIGN_APPROVED' => [70, 'Design Approved', 'The design has been approved internally. Please pay the remaining balance to proceed to printing.'],
+            'DESIGN_APPROVED' => [70, 'Design Complete', 'The design has been approved internally. Please pay the remaining balance to proceed to printing.'],
             'BALANCE_PENDING' => [75, 'Awaiting Balance Payment', 'The remaining balance is required before the next step.'],
             'PAID' => [80, 'Payment Complete', 'Your order has been paid in full.'],
             'READY_FOR_PRINT' => [82, 'Awaiting Printing', 'Your order is in the printing queue.'],

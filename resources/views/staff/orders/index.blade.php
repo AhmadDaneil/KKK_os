@@ -50,7 +50,7 @@
         'DESIGN_IN_PROGRESS' => 'Design in Progress',
         'DESIGN_READY' => 'Internal Design Review',
         'CORRECTION_REQUESTED' => 'Correction Required',
-        'DESIGN_APPROVED' => 'Design Approved',
+        'DESIGN_APPROVED' => 'Design Complete',
         'BALANCE_PENDING' => 'Awaiting Balance Payment',
         'PAID' => 'Payment Complete',
         'READY_FOR_PRINT' => 'Ready for Production',
@@ -75,6 +75,7 @@
         $sortedStatusOptions = collect([
             'READY_FOR_DESIGN' => 'Ready to Design',
             'DESIGN_IN_PROGRESS' => 'Design in Progress',
+            'DESIGN_APPROVED' => 'Design Complete',
         ]);
     }
     $statusTone = static fn (string $status): string => match ($status) {

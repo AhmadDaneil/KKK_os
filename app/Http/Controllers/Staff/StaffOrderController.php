@@ -53,7 +53,9 @@ class StaffOrderController extends Controller
         if ($user->isProductionLeader()) {
             $query->with('invoice');
         }
-        $this->applyWorkstream($query, $workstream);
+        if (! ($user->role === User::ROLE_DESIGNER && $workstream === 'design' && $request->query('status') === 'DESIGN_APPROVED')) {
+            $this->applyWorkstream($query, $workstream);
+        }
         $this->applyFilters($query, $request, $user);
 
         if ($user->isAdmin()) {
@@ -741,7 +743,9 @@ class StaffOrderController extends Controller
             $status = $request->string('status')->toString();
 
             if ($user->role === User::ROLE_DESIGNER && $request->query('workstream') === 'design') {
-                if (in_array($status, ['READY_FOR_DESIGN', 'DESIGN_IN_PROGRESS'], true)) {
+                if ($status === 'DESIGN_APPROVED') {
+                    $query->where('status', $status);
+                } elseif (in_array($status, ['READY_FOR_DESIGN', 'DESIGN_IN_PROGRESS'], true)) {
                     $query->whereHas('designJobs', fn (Builder $jobs) => $jobs->where('status', $status));
                 } else {
                     $query->whereRaw('1 = 0');

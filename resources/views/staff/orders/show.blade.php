@@ -50,7 +50,7 @@
     $statusLabels = [
         'DETAILS_INCOMPLETE' => 'Details incomplete', 'READY_FOR_DESIGN' => 'Ready for design',
         'DESIGN_IN_PROGRESS' => 'Design in progress', 'DESIGN_READY' => 'Internal Design Review',
-        'CORRECTION_REQUESTED' => 'Correction required', 'DESIGN_APPROVED' => 'Design approved',
+        'CORRECTION_REQUESTED' => 'Correction required', 'DESIGN_APPROVED' => 'Design Complete',
         'BALANCE_PENDING' => 'Awaiting balance payment', 'READY_FOR_PRINT' => 'Ready for production',
         'PRINTING' => 'Production in progress', 'PRINTED' => 'Production complete',
         'READY_FOR_PACKING' => 'Ready for packing', 'PACKING' => 'Packing in progress',
@@ -145,7 +145,7 @@
                         <h1 aria-label="{{ $displayOrderIdentifierLabel }}: {{ $displayOrderIdentifier }}">{{ $displayOrderIdentifier }}</h1>
 
                         <span class="staff-status staff-status--{{ $statusTone($order->status) }}">
-                            {{ $statusLabels[$order->status] ?? str_replace('_', ' ', $order->status) }}
+                            {{ $statusLabels[$order->status] ?? ($statusLabels[$order->status] ?? str_replace('_', ' ', $order->status)) }}
                         </span>
                     </div>
 
@@ -184,7 +184,7 @@
             </div>
 
             <section class="staff-order-brief" aria-label="Order actions summary">
-                <div><span>Current status</span><strong>{{ $statusLabels[$order->status] ?? str_replace('_', ' ', $order->status) }}</strong></div>
+                <div><span>Current status</span><strong>{{ $statusLabels[$order->status] ?? ($statusLabels[$order->status] ?? str_replace('_', ' ', $order->status)) }}</strong></div>
                 <div><span>Next action</span><strong>{{ $nextActions[$order->status] ?? 'Open each section for review' }}</strong></div>
             </section>
 
@@ -386,7 +386,7 @@
                                     </div>
                                     <p>{{ $update->message ?: 'Progress attachment uploaded.' }}</p>
                                     <div class="staff-progress-update-meta">
-                                        <span>Status: {{ str_replace('_', ' ', $update->order_status) }}</span>
+                                        <span>Status: {{ ($statusLabels[$update->order_status] ?? str_replace('_', ' ', $update->order_status)) }}</span>
                                         <span class="is-{{ strtolower($update->visibility) }}">{{ $update->visibility === \App\Models\OrderProgressUpdate::VISIBILITY_CUSTOMER ? 'Customer-visible' : 'Internal / private' }}</span>
                                         @if ($update->hasAttachment())
                                             <a href="{{ route($operationRoutePrefix.'progress-updates.attachment', $update) }}" target="_blank" rel="noopener">View attachment</a>
@@ -623,7 +623,7 @@
                     <dl class="staff-detail-list">
                         <div>
                             <dt>Status</dt>
-                            <dd>{{ str_replace('_', ' ', $order->status) }}</dd>
+                            <dd>{{ ($statusLabels[$order->status] ?? str_replace('_', ' ', $order->status)) }}</dd>
                         </div>
 
                         <div>
@@ -917,7 +917,7 @@
                                     <h3>{{ $job->side === 'LELAKI' ? 'Groom' : 'Bride' }}</h3>
 
                                     <span class="staff-status">
-                                        {{ str_replace('_', ' ', $job->status) }}
+                                        {{ ($statusLabels[$job->status] ?? str_replace('_', ' ', $job->status)) }}
                                     </span>
 
                                 </div>
@@ -1286,7 +1286,7 @@
                                     <h3>{{ $job->side === 'LELAKI' ? 'Groom' : 'Bride' }}</h3>
 
                                     <span class="staff-status">
-                                        {{ str_replace('_', ' ', $job->status) }}
+                                        {{ ($statusLabels[$job->status] ?? str_replace('_', ' ', $job->status)) }}
                                     </span>
                                 </div>
 
