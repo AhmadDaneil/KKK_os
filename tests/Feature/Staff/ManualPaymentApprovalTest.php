@@ -1,0 +1,54 @@
+<?php
+
+namespace Tests\Feature\Staff;
+
+use App\Models\Order;
+use App\Models\User;
+use App\Services\Orders\ActivateCustomerDashboardService;
+use App\Services\Orders\AdvancePaidConfirmedOrderToDesignService;
+use App\Services\Orders\ResolveBookingAmountService;
+use App\Services\Payments\SynchronizeOrderFinancialsService;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\Storage;
+use Tests\TestCase;
+
+class ManualPaymentApprovalTest extends TestCase
+{
+    use RefreshDatabase;
+
+    public function test_customer_service_can_approve_a_booking_and_view_its_receipt(): void
+    {
+        Storage::fake('local');
+        $staff = User::factory()->create(['role' => User::ROLE_CUSTOMER_SERVICE, 'is_active' => true]);
+        $order = Order::query()->create(['order_id' => 'KKK-MANUAL-TEST', 'package_count' => 1, 'customer_name' => 'Test Customer', 'status' => 'DETAILS_CONFIRMED']);
+        $this->mock(ResolveBookingAmountService::class)->shouldReceive('resolve')->once()->andReturn(['amount' => '50.00', 'currency' => 'MYR']);
+        $this->mock(ActivateCustomerDashboardService::class)->shouldReceive('activate')->once()->andReturn('unused');
+        $this->mock(SynchronizeOrderFinancialsService::class)->shouldReceive('synchronize')->once()->andReturn(null);
+        $this->mock(AdvancePaidConfirmedOrderToDesignService::class)->shouldReceive('advance')->once()->andReturn($order);
+
+        $this->actingAs($staff, 'staff')->post(route('staff.payments.manual.store', $order->id), [
+            'payment_type' => 'BOOKING_DEPOSIT',
+            'method' => 'QR Payment',
+            'payment_date' => '2020-01-01 10:00',
+            'receipt' => UploadedFile::fake()->create('receipt.pdf', 20, 'application/pdf'),
+        ])->assertRedirect();
+
+        $payment = $order->payments()->firstOrFail();
+        $this->assertSame('PAID', $payment->status);
+        $this->assertSame('QR Payment', $payment->metadata['manual_method']);
+        $this->assertSame('PAID', $order->fresh()->booking_payment_status);
+        Storage::disk('local')->assertExists($payment->metadata['receipt_path']);
+        $this->get(route('staff.payments.manual.receipt', $payment))->assertOk();
+    }
+
+    public function test_designer_cannot_approve_or_view_manual_payments(): void
+    {
+        $designer = User::factory()->create(['role' => User::ROLE_DESIGNER, 'is_active' => true]);
+        $order = Order::query()->create(['order_id' => 'KKK-MANUAL-DENIED', 'package_count' => 1, 'customer_name' => 'Test Customer', 'status' => 'DETAILS_CONFIRMED']);
+        $payment = $order->payments()->create(['payment_type' => 'BOOKING_DEPOSIT', 'provider' => 'MANUAL', 'amount' => '50.00', 'currency' => 'MYR', 'status' => 'PAID']);
+
+        $this->actingAs($designer, 'staff')->post(route('staff.payments.manual.store', $order->id))->assertForbidden();
+        $this->get(route('staff.payments.manual.receipt', $payment))->assertForbidden();
+    }
+}
