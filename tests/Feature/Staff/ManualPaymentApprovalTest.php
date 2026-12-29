@@ -62,6 +62,40 @@ class ManualPaymentApprovalTest extends TestCase
         $this->assertSame(0, $order->printJobs()->count());
     }
 
+    public function test_customer_service_can_record_a_new_addon_balance_after_production(): void
+    {
+        Storage::fake('local');
+        $staff = User::factory()->create(['role' => User::ROLE_CUSTOMER_SERVICE, 'is_active' => true]);
+        $order = Order::query()->create(['order_id' => 'KKK-MANUAL-ADDON', 'package_count' => 1, 'customer_name' => 'Test Customer', 'status' => 'PRINTING', 'booking_payment_status' => 'PAID']);
+        $order->pricingSnapshot()->create(['currency' => 'MYR', 'subtotal' => '150.00', 'postage_amount' => '0.00', 'discount_amount' => '0.00', 'total_amount' => '150.00', 'booking_amount' => '50.00', 'paid_amount' => '120.00', 'outstanding_amount' => '30.00', 'calculation_snapshot' => []]);
+        $order->payments()->create(['payment_type' => 'BOOKING_DEPOSIT', 'provider' => 'TEST', 'amount' => '50.00', 'currency' => 'MYR', 'status' => 'PAID']);
+        $order->payments()->create(['payment_type' => 'BALANCE', 'provider' => 'TEST', 'amount' => '70.00', 'currency' => 'MYR', 'status' => 'PAID']);
+
+        $this->actingAs($staff, 'staff')->get(route('staff.orders.show', $order->order_id))->assertOk()->assertSee('Manual Payment Approval');
+        $payload = ['payment_type' => 'BALANCE', 'method' => 'QR Payment', 'payment_date' => '2020-01-01 10:00', 'receipt' => UploadedFile::fake()->create('receipt.pdf', 20, 'application/pdf')];
+        $this->post(route('staff.payments.manual.store', $order->id), $payload)->assertRedirect()->assertSessionHasNoErrors();
+        $this->assertSame('PRINTING', $order->fresh()->status);
+        $this->assertSame('0.00', $order->pricingSnapshot()->firstOrFail()->outstanding_amount);
+        $this->assertSame(2, $order->payments()->where('payment_type', 'BALANCE')->where('status', 'PAID')->count());
+        $payload['receipt'] = UploadedFile::fake()->create('receipt.pdf', 20, 'application/pdf');
+        $this->post(route('staff.payments.manual.store', $order->id), $payload)->assertStatus(422);
+    }
+
+    public function test_pending_online_balance_must_be_resolved_before_manual_approval(): void
+    {
+        Storage::fake('local');
+        $staff = User::factory()->create(['role' => User::ROLE_CUSTOMER_SERVICE, 'is_active' => true]);
+        $order = Order::query()->create(['order_id' => 'KKK-MANUAL-PENDING', 'package_count' => 1, 'customer_name' => 'Test Customer', 'status' => 'PRINTING', 'booking_payment_status' => 'PAID']);
+        $order->pricingSnapshot()->create(['currency' => 'MYR', 'subtotal' => '80.00', 'postage_amount' => '0.00', 'discount_amount' => '0.00', 'total_amount' => '80.00', 'booking_amount' => '50.00', 'paid_amount' => '50.00', 'outstanding_amount' => '30.00', 'calculation_snapshot' => []]);
+        $payment = $order->payments()->create(['payment_type' => 'BALANCE', 'provider' => 'BILLPLZ', 'amount' => '30.00', 'currency' => 'MYR', 'status' => 'PENDING']);
+        $this->actingAs($staff, 'staff')->post(route('staff.payments.manual.store', $order->id), [
+            'payment_type' => 'BALANCE', 'method' => 'QR Payment', 'payment_date' => '2020-01-01 10:00',
+            'receipt' => UploadedFile::fake()->create('receipt.pdf', 20, 'application/pdf'),
+        ])->assertRedirect()->assertSessionHasErrors('payment');
+        $this->assertSame('PENDING', $payment->fresh()->status);
+        $this->assertCount(0, Storage::disk('local')->allFiles('manual-payment-receipts'));
+    }
+
     public function test_designer_cannot_approve_or_view_manual_payments(): void
     {
         $designer = User::factory()->create(['role' => User::ROLE_DESIGNER, 'is_active' => true]);

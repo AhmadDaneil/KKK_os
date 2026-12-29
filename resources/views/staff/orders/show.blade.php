@@ -1282,7 +1282,7 @@
                         if ($order->booking_payment_status !== 'PAID' && in_array($order->status, ['DETAILS_INCOMPLETE', 'DETAILS_CONFIRMED'], true)) {
                             $manualTypes['BOOKING_DEPOSIT'] = 'Booking Deposit';
                         }
-                        if ($order->booking_payment_status === 'PAID' && in_array($order->status, ['READY_FOR_DESIGN', 'DESIGN_IN_PROGRESS', 'DESIGN_READY', 'CORRECTION_REQUESTED', 'DESIGN_APPROVED', 'BALANCE_PENDING'], true) && (float) ($order->pricingSnapshot?->outstanding_amount ?? 0) > 0) {
+                        if ($order->booking_payment_status === 'PAID' && in_array($order->status, ['READY_FOR_DESIGN', 'DESIGN_IN_PROGRESS', 'DESIGN_READY', 'CORRECTION_REQUESTED', 'DESIGN_APPROVED', 'BALANCE_PENDING', 'PAID', 'READY_FOR_PRINT', 'PRINTING', 'PRINTED', 'READY_FOR_PACKING', 'PACKING', 'PACKED', 'READY_FOR_FULFILMENT', 'READY_FOR_PICKUP', 'READY_TO_SHIP', 'SHIPPED', 'COMPLETED'], true) && (float) ($order->pricingSnapshot?->outstanding_amount ?? 0) > 0) {
                             $manualTypes['BALANCE'] = 'Balance Payment';
                         }
                     @endphp
