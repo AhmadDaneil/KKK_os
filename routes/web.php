@@ -208,7 +208,6 @@ Route::middleware(['portal.session:admin', 'auth:admin', 'active.staff', 'staff.
             ->name('payments.receipt');
         Route::middleware('staff.role:'.User::ROLE_CUSTOMER_SERVICE)->group(function () {
             Route::post('/orders/{order}/manual-payment', [StaffManualPaymentController::class, 'store'])->name('payments.manual.store');
-            Route::post('/payments/{payment}/cancel-pending-billplz', [StaffManualPaymentController::class, 'cancelPendingBillplz'])->name('payments.manual.cancel-billplz');
             Route::get('/payments/{payment}/manual-receipt', [StaffManualPaymentController::class, 'receipt'])->name('payments.manual.receipt');
         });
         Route::post('/payments/{payment}/approve-deposit', [StaffDepositPaymentController::class, 'approve'])
@@ -428,7 +427,6 @@ Route::middleware(['portal.session:staff', 'auth:staff', 'active.staff'])
         */
 
         Route::post('/orders/{order}/manual-payment', [StaffManualPaymentController::class, 'store'])->name('payments.manual.store');
-        Route::post('/payments/{payment}/cancel-pending-billplz', [StaffManualPaymentController::class, 'cancelPendingBillplz'])->name('payments.manual.cancel-billplz');
         Route::get('/payments/{payment}/manual-receipt', [StaffManualPaymentController::class, 'receipt'])->name('payments.manual.receipt');
 
         Route::middleware('staff.role:ADMIN,'.User::ROLE_OM)->group(function () {
