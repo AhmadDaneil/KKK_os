@@ -1,5 +1,6 @@
 @php
     $isAdminPortal = request()->routeIs('admin.digital-designer.orders.*');
+    $indexRoute = $isAdminPortal ? 'admin.digital-designer.orders.index' : 'staff.digital-designer.orders.index';
     $pageCsvRoute = $isAdminPortal ? 'admin.digital-designer.orders.page-csv' : 'staff.digital-designer.orders.page-csv';
     $orderCsvRoute = $isAdminPortal ? 'admin.digital-designer.orders.csv' : 'staff.digital-designer.orders.csv';
     $orderShowRoute = $isAdminPortal ? 'admin.orders.show' : 'staff.orders.show';
@@ -76,23 +77,21 @@
                     @endif
                     <div class="staff-section-title digital-designer-queue-heading">
                         <h2>Paid booking queue</h2>
-                        @if (($isAdminPortal || ($status === null && $search === '')) && $orders->isNotEmpty())
+                        @if ($status === null && $search === '' && $orders->isNotEmpty())
                             <a href="{{ route($pageCsvRoute, ['page' => $orders->currentPage()]) }}" class="staff-button staff-button-primary">Download CSV for 20 customers</a>
                         @endif
                     </div>
                     <p class="digital-designer-note">Orders appear here after the booking deposit is paid. The separate Digital Designer CSV follows the Alive Card V1 format and reflects the information saved by the customer; fields not filled yet remain blank.</p>
 
-                    @if (! $isAdminPortal)
-                        <form class="staff-order-filter" method="GET" action="{{ route('staff.digital-designer.orders.index') }}">
-                            <label><span>Search orders or customers</span><input type="search" name="search" value="{{ $search }}" placeholder="Customer reference, order ID, name or phone"></label>
-                            <label><span>Order status</span><select name="status">
-                                @foreach (['' => 'All statuses', 'not_started' => 'Not Start', 'in_process' => 'In Process', 'completed' => 'Completed'] as $value => $label)
-                                    <option value="{{ $value }}" @selected(($status ?? '') === $value)>{{ $label }}</option>
-                                @endforeach
-                            </select></label>
-                            <div class="staff-filter-actions"><button class="staff-button staff-button-primary" type="submit">Filter Orders</button></div>
-                        </form>
-                    @endif
+                    <form class="staff-order-filter" method="GET" action="{{ route($indexRoute) }}">
+                        <label><span>Search orders or customers</span><input type="search" name="search" value="{{ $search }}" placeholder="Customer reference, order ID, name or phone"></label>
+                        <label><span>Order status</span><select name="status">
+                            @foreach (['' => 'All statuses', 'not_started' => 'Not Start', 'in_process' => 'In Process', 'completed' => 'Completed'] as $value => $label)
+                                <option value="{{ $value }}" @selected(($status ?? '') === $value)>{{ $label }}</option>
+                            @endforeach
+                        </select></label>
+                        <div class="staff-filter-actions"><button class="staff-button staff-button-primary" type="submit">Filter Orders</button></div>
+                    </form>
 
                     @if (! $isAdminPortal && $status !== 'completed')
                         <form id="digital-bulk-complete-form" class="staff-bulk-complete" method="POST" action="{{ route('staff.digital-designer.orders.bulk-complete') }}" data-bulk-complete data-bulk-refresh="digital-designer-order-list,digital-designer-pagination" data-bulk-label="digital design">

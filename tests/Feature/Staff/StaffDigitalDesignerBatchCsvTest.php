@@ -205,6 +205,31 @@ class StaffDigitalDesignerBatchCsvTest extends TestCase
             ->assertDownload('ALIVE_CARD_MOTION_CUSTOMERS_PAGE_1.csv');
     }
 
+    public function test_admin_can_search_and_filter_the_digital_designer_queue(): void
+    {
+        $admin = User::factory()->create(['role' => User::ROLE_ADMIN, 'is_active' => true]);
+        $designer = User::factory()->create(['role' => User::ROLE_DIGITAL_DESIGNER, 'is_active' => true]);
+        [$open, $claimed, $completed] = $this->createPaidOrders(3);
+        $claimed->update(['digital_designer_assigned_user_id' => $designer->id]);
+        $completed->update(['digital_design_completed_at' => now(), 'status' => 'COMPLETED']);
+
+        $this->actingAs($admin, 'admin')
+            ->get(route('admin.digital-designer.orders.index', ['status' => 'not_started', 'search' => $open->order_id]))
+            ->assertOk()
+            ->assertSee(route('admin.digital-designer.orders.index'), false)
+            ->assertSee('value="not_started" selected', false)
+            ->assertSee('value="'.$open->order_id.'"', false)
+            ->assertSee($open->order_id)
+            ->assertViewHas('orders', fn ($orders) => $orders->pluck('id')->all() === [$open->id]);
+
+        $this->get(route('admin.digital-designer.orders.index', ['status' => 'in_process']))
+            ->assertOk()->assertViewHas('orders', fn ($orders) => $orders->pluck('id')->all() === [$claimed->id]);
+        $this->get(route('admin.digital-designer.orders.index', ['status' => 'completed']))
+            ->assertOk()->assertViewHas('orders', fn ($orders) => $orders->pluck('id')->all() === [$completed->id]);
+        $this->get(route('admin.digital-designer.orders.index', ['status' => 'in_process', 'search' => $open->order_id]))
+            ->assertOk()->assertViewHas('orders', fn ($orders) => $orders->isEmpty());
+    }
+
     public function test_staff_cannot_open_the_admin_motion_and_alive_card_queue(): void
     {
         $digitalDesigner = User::factory()->create([
