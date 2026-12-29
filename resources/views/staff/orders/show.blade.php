@@ -1174,7 +1174,7 @@
             <section id="payment" class="staff-section">
                 <h2 class="staff-section-title">Payments</h2>
 
-                <div class="staff-work-grid">
+                <div class="staff-work-grid staff-payment-status-grid">
                     @forelse ($order->payments as $payment)
                         <article class="staff-card">
                             <div class="staff-card-heading">
