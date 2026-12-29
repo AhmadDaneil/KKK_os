@@ -359,6 +359,39 @@ class StaffOrderVisibilityTest extends TestCase
             ->assertSee($packed->order_id)->assertDontSee($ready->order_id);
     }
 
+    public function test_operations_can_filter_packing_queue_by_ready_fulfilment_method(): void
+    {
+        $operations = $this->staff(User::ROLE_OM);
+        $pickup = $this->printedOrder('Ready to Pickup');
+        $shipping = $this->printedOrder('Ready to Ship');
+
+        foreach ([[$pickup, 'PICKUP'], [$shipping, 'COURIER']] as [$order, $method]) {
+            $packingJob = app(InitializePackingJobForOrderService::class)->initialize($order);
+            $packingJob->update(['status' => 'PACKED']);
+            $order->update(['status' => 'PACKED']);
+            $fulfilment = $order->fulfilment()->updateOrCreate([], ['method' => $method]);
+            $order->fulfilmentJob()->create([
+                'order_fulfilment_id' => $fulfilment->id,
+                'packing_job_id' => $packingJob->id,
+                'method' => $method,
+                'status' => 'READY',
+            ]);
+        }
+
+        $this->actingAs($operations, 'staff')
+            ->get(route('staff.orders.index', ['workstream' => 'packing', 'status' => 'READY_TO_PICKUP']))
+            ->assertOk()->assertSee('value="READY_TO_PICKUP" selected', false)
+            ->assertSee('Ready to Ship')->assertSee($pickup->order_id)->assertDontSee($shipping->order_id);
+
+        $this->get(route('staff.orders.index', ['workstream' => 'packing', 'status' => 'READY_TO_SHIP']))
+            ->assertOk()->assertSee('value="READY_TO_SHIP" selected', false)
+            ->assertSee($shipping->order_id)->assertDontSee($pickup->order_id);
+
+        $shipping->fulfilmentJob()->update(['status' => 'SHIPPED']);
+        $this->get(route('staff.orders.index', ['workstream' => 'packing', 'status' => 'READY_TO_SHIP']))
+            ->assertOk()->assertDontSee($shipping->order_id);
+    }
+
     public function test_operation_management_sees_all_packing_orders(): void
     {
         $operationManagement = $this->staff(User::ROLE_OM);
