@@ -163,6 +163,24 @@ class StaffOrderVisibilityTest extends TestCase
             ->assertOk()->assertSee($progress->order_id)->assertDontSee($ready->order_id);
     }
 
+    public function test_designer_queue_removes_the_correction_required_filter(): void
+    {
+        $designer = $this->staff(User::ROLE_DESIGNER);
+
+        $this->actingAs($designer, 'staff')
+            ->get(route('staff.orders.index', ['workstream' => 'design']))
+            ->assertOk()
+            ->assertSee('value="READY_FOR_DESIGN"', false)
+            ->assertSee('value="DESIGN_IN_PROGRESS"', false)
+            ->assertDontSee('value="CORRECTION_REQUESTED"', false);
+
+        $this->get(route('staff.orders.index', [
+            'workstream' => 'design',
+            'status' => 'CORRECTION_REQUESTED',
+            'search' => 'customer',
+        ]))->assertRedirect(route('staff.orders.index', ['workstream' => 'design', 'search' => 'customer']));
+    }
+
     public function test_designer_queue_shows_active_work_across_the_department(): void
     {
         $designer = $this->staff(User::ROLE_DESIGNER);

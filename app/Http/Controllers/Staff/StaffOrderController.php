@@ -38,12 +38,16 @@ use Throwable;
 
 class StaffOrderController extends Controller
 {
-    public function index(Request $request): View
+    public function index(Request $request): View|RedirectResponse
     {
         /** @var User $user */
         $user = $request->user();
 
         $workstream = $this->allowedWorkstream($user, $request->string('workstream')->toString());
+
+        if ($user->role === User::ROLE_DESIGNER && $workstream === 'design' && $request->query('status') === 'CORRECTION_REQUESTED') {
+            return redirect()->route('staff.orders.index', ['workstream' => 'design'] + $request->only('search'));
+        }
 
         $query = $this->allOrdersFor($user);
         if ($user->isProductionLeader()) {
@@ -737,7 +741,7 @@ class StaffOrderController extends Controller
             $status = $request->string('status')->toString();
 
             if ($user->role === User::ROLE_DESIGNER && $request->query('workstream') === 'design') {
-                if (in_array($status, ['READY_FOR_DESIGN', 'DESIGN_IN_PROGRESS', 'CORRECTION_REQUESTED'], true)) {
+                if (in_array($status, ['READY_FOR_DESIGN', 'DESIGN_IN_PROGRESS'], true)) {
                     $query->whereHas('designJobs', fn (Builder $jobs) => $jobs->where('status', $status));
                 } else {
                     $query->whereRaw('1 = 0');

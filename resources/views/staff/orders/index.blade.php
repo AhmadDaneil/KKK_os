@@ -75,7 +75,6 @@
         $sortedStatusOptions = collect([
             'READY_FOR_DESIGN' => 'Ready to Design',
             'DESIGN_IN_PROGRESS' => 'Design in Progress',
-            'CORRECTION_REQUESTED' => 'Correction Required',
         ]);
     }
     $statusTone = static fn (string $status): string => match ($status) {
