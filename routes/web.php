@@ -45,6 +45,7 @@ use App\Http\Controllers\Staff\StaffDesignWorkflowController;
 use App\Http\Controllers\Staff\StaffDigitalDesignerController;
 use App\Http\Controllers\Staff\StaffInvoiceController;
 use App\Http\Controllers\Staff\StaffJobClaimController;
+use App\Http\Controllers\Staff\StaffManualPaymentController;
 use App\Http\Controllers\Staff\StaffOrderController;
 use App\Http\Controllers\Staff\StaffOrderDeletionController;
 use App\Http\Controllers\Staff\StaffOrderLifecycleController;
@@ -205,6 +206,10 @@ Route::middleware(['portal.session:admin', 'auth:admin', 'active.staff', 'staff.
 
         Route::get('/payments/{payment}/receipt', [StaffDepositPaymentController::class, 'receipt'])
             ->name('payments.receipt');
+        Route::middleware('staff.role:'.User::ROLE_CUSTOMER_SERVICE)->group(function () {
+            Route::post('/orders/{order}/manual-payment', [StaffManualPaymentController::class, 'store'])->name('payments.manual.store');
+            Route::get('/payments/{payment}/manual-receipt', [StaffManualPaymentController::class, 'receipt'])->name('payments.manual.receipt');
+        });
         Route::post('/payments/{payment}/approve-deposit', [StaffDepositPaymentController::class, 'approve'])
             ->name('payments.deposit.approve');
         Route::post('/payments/{payment}/reject-deposit', [StaffDepositPaymentController::class, 'reject'])
@@ -420,6 +425,9 @@ Route::middleware(['portal.session:staff', 'auth:staff', 'active.staff'])
         | ADMIN may monitor orders and manage lifecycle or payment actions.
         |
         */
+
+        Route::post('/orders/{order}/manual-payment', [StaffManualPaymentController::class, 'store'])->name('payments.manual.store');
+        Route::get('/payments/{payment}/manual-receipt', [StaffManualPaymentController::class, 'receipt'])->name('payments.manual.receipt');
 
         Route::middleware('staff.role:ADMIN,'.User::ROLE_OM)->group(function () {
             Route::delete('/orders/{orderId}', [StaffOrderDeletionController::class, 'destroy'])

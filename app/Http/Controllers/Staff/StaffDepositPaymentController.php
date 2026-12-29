@@ -18,6 +18,7 @@ class StaffDepositPaymentController extends Controller
     {
         abort_unless(in_array($payment->payment_type, ['BOOKING_DEPOSIT', 'BALANCE', 'ARTWORK_CORRECTION'], true), 404);
         $metadata = $payment->metadata ?? [];
+        abort_if(! empty($metadata['manual_method']), 404);
         $path = $metadata['receipt_path'] ?? null;
         abort_unless($path && Storage::disk('local')->exists($path), 404);
 
