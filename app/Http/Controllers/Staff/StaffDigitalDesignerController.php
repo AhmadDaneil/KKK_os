@@ -26,12 +26,19 @@ class StaffDigitalDesignerController extends Controller
 
     public function index(Request $request): View
     {
-        $orders = $this->paidOrdersQuery()
-            ->when($request->query('status') === 'not_started', fn (Builder $query) => $query->digitalDesignNotStarted())
+        $status = $request->routeIs('staff.digital-designer.orders.index') ? $request->query('status') : null;
+        $status = in_array($status, ['not_started', 'in_process', 'completed'], true) ? $status : null;
+        $query = $status === 'completed'
+            ? $this->digitalOrdersQuery()->whereNotNull('digital_design_completed_at')
+            : $this->paidOrdersQuery();
+
+        $orders = $query
+            ->when($status === 'not_started', fn (Builder $query) => $query->digitalDesignNotStarted())
+            ->when($status === 'in_process', fn (Builder $query) => $query->digitalDesignInProcess())
             ->paginate(self::PAGE_SIZE)
             ->withQueryString();
 
-        return view('staff.digital-designer.orders.index', compact('orders'));
+        return view('staff.digital-designer.orders.index', compact('orders', 'status'));
     }
 
     public function claim(Request $request, Order $order, ClaimOperationalWorkService $claims): RedirectResponse
@@ -207,6 +214,13 @@ class StaffDigitalDesignerController extends Controller
 
     private function paidOrdersQuery(): Builder
     {
+        return $this->digitalOrdersQuery()
+            ->whereNull('digital_design_completed_at')
+            ->where('status', '!=', 'COMPLETED');
+    }
+
+    private function digitalOrdersQuery(): Builder
+    {
         return Order::query()
             ->with('digitalDesignerAssignedUser:id,name')
             ->withExists([
@@ -214,8 +228,6 @@ class StaffDigitalDesignerController extends Controller
                 'statusEvents as has_digital_claim' => fn (Builder $events) => $events->where('event_type', 'DIGITAL_DESIGNER_CLAIMED'),
             ])
             ->where('booking_payment_status', 'PAID')
-            ->whereNull('digital_design_completed_at')
-            ->where('status', '!=', 'COMPLETED')
             ->whereNotIn('status', Order::TERMINAL_OPERATIONAL_STATUSES)
             ->latest('id');
     }

@@ -27,6 +27,8 @@
         .digital-designer-queue-heading { display:flex; align-items:center; justify-content:space-between; gap:14px; }
         .digital-designer-order-actions .staff-button { white-space:nowrap; }
         .digital-designer-note { margin:0 0 18px; color:var(--staff-muted); }
+        .digital-status-filters { display:flex; flex-wrap:wrap; gap:10px; margin:0 0 18px; }
+        .digital-status-filters .staff-button[aria-current="page"] { background:#75500f; color:#fff; border-color:#75500f; }
         @media (max-width:700px) { .digital-designer-order { grid-template-columns:1fr; } .digital-designer-order-actions { justify-content:flex-start; } .digital-designer-queue-heading { align-items:flex-start; flex-direction:column; } }
     </style>
 </head>
@@ -76,7 +78,7 @@
                     @endif
                     <div class="staff-section-title digital-designer-queue-heading">
                         <h2>Paid booking queue</h2>
-                        @if (request('status') === 'not_started')
+                        @if (! $isAdminPortal && $status !== null)
                             <a href="{{ route('staff.digital-designer.orders.index') }}" class="staff-button staff-button-primary">View all digital tasks</a>
                         @elseif ($orders->isNotEmpty())
                             <a href="{{ route($pageCsvRoute, ['page' => $orders->currentPage()]) }}" class="staff-button staff-button-primary">Download CSV for 20 customers</a>
@@ -85,6 +87,14 @@
                     <p class="digital-designer-note">Orders appear here after the booking deposit is paid. The separate Digital Designer CSV follows the Alive Card V1 format and reflects the information saved by the customer; fields not filled yet remain blank.</p>
 
                     @if (! $isAdminPortal)
+                        <nav class="digital-status-filters" aria-label="Digital task status">
+                            @foreach (['' => 'All active', 'not_started' => 'Not Started', 'in_process' => 'In Process', 'completed' => 'Completed'] as $filterValue => $filterLabel)
+                                <a class="staff-button" href="{{ route('staff.digital-designer.orders.index', $filterValue === '' ? [] : ['status' => $filterValue]) }}" @if (($status ?? '') === $filterValue) aria-current="page" @endif>{{ $filterLabel }}</a>
+                            @endforeach
+                        </nav>
+                    @endif
+
+                    @if (! $isAdminPortal && $status !== 'completed')
                         <form id="digital-bulk-complete-form" class="staff-bulk-complete" method="POST" action="{{ route('staff.digital-designer.orders.bulk-complete') }}" data-bulk-complete data-bulk-refresh="digital-designer-order-list,digital-designer-pagination" data-bulk-label="digital design">
                             @csrf
                             <span data-bulk-count>0 orders selected</span>
@@ -105,11 +115,11 @@
                                     <h2>{{ $order->displayCustomerReference() ?: $order->order_id }}</h2>
                                     <p>{{ $order->customer_name ?: 'Customer name unavailable' }}</p>
                                     <p>{{ $order->package_count }} {{ $order->package_count === 1 ? 'package' : 'packages' }} · Deposit {{ $order->booking_payment_status === 'PAID' ? 'Paid' : 'Pending' }}</p>
-                                    <p>{{ $order->digitalDesignerAssignedUser ? 'Claimed by '.$order->digitalDesignerAssignedUser->name : 'Open queue · ready to claim' }}</p>
+                                    <p>{{ $order->digital_design_completed_at ? 'Completed' : (($order->has_auto_digital_assignment && ! $order->has_digital_claim) ? 'Open queue · ready to claim' : ($order->digitalDesignerAssignedUser ? 'Claimed by '.$order->digitalDesignerAssignedUser->name : 'Open queue · ready to claim')) }}</p>
                                     <p>Order date: {{ $order->created_at?->timezone(config('app.display_timezone'))->format('d/m/Y, g:i A') ?: '-' }}</p>
                                 </div>
                                 <div class="digital-designer-order-actions">
-                                    @if (! $isAdminPortal && ($order->digital_designer_assigned_user_id === auth()->id() || $order->digital_designer_assigned_user_id === null || ! $order->digitalDesignerAssignedUser?->is_active))
+                                    @if (! $isAdminPortal && $status !== 'completed' && ($order->digital_designer_assigned_user_id === auth()->id() || $order->digital_designer_assigned_user_id === null || ! $order->digitalDesignerAssignedUser?->is_active))
                                         <label class="staff-bulk-select">
                                             <input type="checkbox" name="order_ids[]" value="{{ $order->id }}" form="digital-bulk-complete-form" data-bulk-choice data-bulk-can-complete="{{ $order->digital_designer_assigned_user_id === auth()->id() ? 'true' : 'false' }}" data-bulk-can-claim="{{ $order->digital_designer_assigned_user_id !== auth()->id() || ($order->has_auto_digital_assignment && ! $order->has_digital_claim) ? 'true' : 'false' }}" data-order-reference="{{ $order->displayCustomerReference() ?: $order->order_id }}">
                                             <span>Select</span>
