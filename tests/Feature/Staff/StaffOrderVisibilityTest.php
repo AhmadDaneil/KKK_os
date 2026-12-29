@@ -10,6 +10,7 @@ use App\Services\Design\CreateArtworkVersionService;
 use App\Services\Design\InitializeDesignJobsForOrderService;
 use App\Services\Design\MarkDesignReadyService;
 use App\Services\Design\StartDesignJobService;
+use App\Services\Fulfilment\InitializeFulfilmentJobForOrderService;
 use App\Services\Merge\GenerateMergeJobsForOrderService;
 use App\Services\Orders\ConfirmOrderDetailsService;
 use App\Services\Orders\CreateOrderService;
@@ -232,6 +233,41 @@ class StaffOrderVisibilityTest extends TestCase
         $response->assertOk();
         $response->assertSee($mine->order_id);
         $response->assertSee($other->order_id);
+    }
+
+    public function test_operations_dashboard_pulses_for_active_production_packing_and_fulfilment(): void
+    {
+        $operations = $this->staff(User::ROLE_OM);
+        $links = [
+            route('staff.orders.index', ['workstream' => 'printing']),
+            route('staff.orders.index', ['workstream' => 'packing', 'attention' => 'unassigned_packing']),
+            route('staff.orders.index', ['attention' => 'packing_fulfilment']),
+        ];
+        $patternFor = fn (string $url): string => '/<a href="'.preg_quote(e($url), '/').'" class="staff-attention-card has-alert is-pulsing">/';
+
+        $empty = $this->actingAs($operations, 'staff')->get(route('staff.dashboard'))->assertOk();
+        foreach ($links as $link) {
+            $this->assertDoesNotMatchRegularExpression($patternFor($link), $empty->getContent());
+        }
+
+        $production = $this->paidOrder('Production Attention');
+        app(InitializePrintJobsForOrderService::class)->initialize($production);
+        $packing = $this->printedOrder('Packing Attention');
+        $packingJob = app(InitializePackingJobForOrderService::class)->initialize($packing);
+
+        $active = $this->get(route('staff.dashboard'))->assertOk();
+        foreach ($links as $link) {
+            $this->assertMatchesRegularExpression($patternFor($link), $active->getContent());
+        }
+
+        $packingJob->update(['status' => 'PACKED']);
+        $packing->update(['status' => 'PACKED']);
+        $packing->fulfilment()->updateOrCreate([], ['method' => 'PICKUP']);
+        app(InitializeFulfilmentJobForOrderService::class)->initialize($packing);
+
+        $handover = $this->get(route('staff.dashboard'))->assertOk();
+        $this->assertDoesNotMatchRegularExpression($patternFor($links[1]), $handover->getContent());
+        $this->assertMatchesRegularExpression($patternFor($links[2]), $handover->getContent());
     }
 
     public function test_operations_dashboard_hides_design_queue_navigation(): void
