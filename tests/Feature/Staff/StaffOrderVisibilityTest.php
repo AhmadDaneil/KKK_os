@@ -250,14 +250,18 @@ class StaffOrderVisibilityTest extends TestCase
             ->assertSee('value="READY_FOR_PRINT" selected', false)
             ->assertSee($ready->order_id)
             ->assertDontSee($printing->order_id)
-            ->assertDontSee('value="PRINTED"', false)
+            ->assertSee('value="PRINTED"', false)
             ->assertDontSee('value="READY_FOR_PACKING"', false)
             ->assertDontSee('value="READY_FOR_PICKUP"', false)
             ->assertDontSee('value="DETAILS_INCOMPLETE"', false)
             ->assertDontSee('value="NOT_COMPLETED"', false);
 
         $ready->update(['status' => 'PRINTED']);
+        $ready->printJobs()->update(['status' => 'PRINTED']);
         $printing->update(['status' => 'READY_FOR_PACKING']);
+        $this->get(route('staff.orders.index', ['workstream' => 'printing', 'status' => 'PRINTED']))
+            ->assertOk()->assertSee('value="PRINTED" selected', false)
+            ->assertSee($ready->order_id)->assertDontSee($printing->order_id);
         $this->get(route('staff.orders.index', ['status' => 'PRINTED']))
             ->assertOk()->assertSee('Production Complete')->assertSee($ready->order_id)->assertDontSee($printing->order_id);
         $this->get(route('staff.orders.index', ['status' => 'READY_FOR_PACKING']))
