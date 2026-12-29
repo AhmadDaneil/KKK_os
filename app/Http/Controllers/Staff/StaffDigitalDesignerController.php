@@ -26,9 +26,9 @@ class StaffDigitalDesignerController extends Controller
 
     public function index(Request $request): View
     {
-        $status = $request->routeIs('staff.digital-designer.orders.index') ? $request->query('status') : null;
+        $status = $request->query('status');
         $status = in_array($status, ['not_started', 'in_process', 'completed'], true) ? $status : null;
-        $search = $request->routeIs('staff.digital-designer.orders.index') && is_string($request->query('search'))
+        $search = is_string($request->query('search'))
             ? trim($request->query('search')) : '';
         $query = $status === 'completed'
             ? $this->digitalOrdersQuery()->whereNotNull('digital_design_completed_at')
