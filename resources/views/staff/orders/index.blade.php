@@ -78,6 +78,19 @@
             'DESIGN_APPROVED' => 'Design Complete',
         ]);
     }
+    if (! $isAdminPortal && $isProductionStaff) {
+        if ($workstream === 'printing') {
+            $sortedStatusOptions = collect([
+                'READY_FOR_PRINT' => 'Ready for Production',
+                'PRINTING' => 'Production in Progress',
+            ]);
+        } elseif ($workstream === null) {
+            $sortedStatusOptions = $sortedStatusOptions
+                ->put('PRINTED', 'Production Complete')
+                ->put('READY_FOR_PACKING', 'Ready for Packing')
+                ->sort(SORT_NATURAL | SORT_FLAG_CASE);
+        }
+    }
     $statusTone = static fn (string $status): string => match ($status) {
         'DETAILS_INCOMPLETE', 'CORRECTION_REQUESTED' => 'attention',
         'DESIGN_READY', 'BALANCE_PENDING', 'READY_FOR_PICKUP', 'SHIPPED' => 'waiting',

@@ -234,6 +234,36 @@ class StaffOrderVisibilityTest extends TestCase
         $response->assertSee($other->order_id);
     }
 
+    public function test_production_attention_and_filters_show_relevant_orders(): void
+    {
+        $production = $this->staff(User::ROLE_PRODUCTION);
+        $ready = $this->paidOrder('Ready Production');
+        $printing = $this->paidOrder('Printing Progress');
+        app(InitializePrintJobsForOrderService::class)->initialize($ready);
+        app(InitializePrintJobsForOrderService::class)->initialize($printing)->each->update(['status' => 'PRINTING']);
+
+        $this->actingAs($production, 'staff')->get(route('staff.dashboard'))
+            ->assertOk()->assertSee(route('staff.orders.index', ['workstream' => 'printing', 'status' => 'READY_FOR_PRINT']));
+
+        $this->get(route('staff.orders.index', ['workstream' => 'printing', 'status' => 'READY_FOR_PRINT']))
+            ->assertOk()
+            ->assertSee('value="READY_FOR_PRINT" selected', false)
+            ->assertSee($ready->order_id)
+            ->assertDontSee($printing->order_id)
+            ->assertDontSee('value="PRINTED"', false)
+            ->assertDontSee('value="READY_FOR_PACKING"', false)
+            ->assertDontSee('value="READY_FOR_PICKUP"', false)
+            ->assertDontSee('value="DETAILS_INCOMPLETE"', false)
+            ->assertDontSee('value="NOT_COMPLETED"', false);
+
+        $ready->update(['status' => 'PRINTED']);
+        $printing->update(['status' => 'READY_FOR_PACKING']);
+        $this->get(route('staff.orders.index', ['status' => 'PRINTED']))
+            ->assertOk()->assertSee('Production Complete')->assertSee($ready->order_id)->assertDontSee($printing->order_id);
+        $this->get(route('staff.orders.index', ['status' => 'READY_FOR_PACKING']))
+            ->assertOk()->assertSee('Ready for Packing')->assertSee($printing->order_id)->assertDontSee($ready->order_id);
+    }
+
     public function test_production_queue_shows_active_work_across_the_department(): void
     {
         $production = $this->staff(User::ROLE_PRODUCTION);

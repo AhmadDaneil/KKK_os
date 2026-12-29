@@ -750,6 +750,12 @@ class StaffOrderController extends Controller
                 } else {
                     $query->whereRaw('1 = 0');
                 }
+            } elseif ($user->role === User::ROLE_PRODUCTION && $request->query('workstream') === 'printing') {
+                if (in_array($status, ['READY_FOR_PRINT', 'PRINTING'], true)) {
+                    $query->whereHas('printJobs', fn (Builder $jobs) => $jobs->where('status', $status));
+                } else {
+                    $query->whereRaw('1 = 0');
+                }
             } elseif ($status === Order::STATUS_FILTER_NOT_COMPLETED) {
                 $query->where('status', '!=', 'COMPLETED');
             } else {
