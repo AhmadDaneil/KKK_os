@@ -67,9 +67,9 @@
         'ARCHIVED' => 'Archived',
     ];
     $sortedStatusOptions = $statusOptions
-        ->reject(fn ($status) => $status === \App\Models\Order::STATUS_FILTER_NOT_COMPLETED)
+        ->reject(fn ($status) => in_array($status, ['COMPLETED', 'DETAILS_INCOMPLETE', \App\Models\Order::STATUS_FILTER_NOT_COMPLETED], true))
         ->mapWithKeys(fn ($status) => [$status => $statusLabels[$status] ?? str_replace('_', ' ', $status)])
-        ->put(\App\Models\Order::STATUS_FILTER_NOT_COMPLETED, 'Not completed')
+        ->put('READY_FOR_PRINT', 'Ready for Production')
         ->sort(SORT_NATURAL | SORT_FLAG_CASE);
     if ($isDesignerQueue) {
         $sortedStatusOptions = collect([

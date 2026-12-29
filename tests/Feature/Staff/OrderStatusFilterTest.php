@@ -14,7 +14,7 @@ class OrderStatusFilterTest extends TestCase
 {
     use RefreshDatabase;
 
-    public function test_not_completed_filter_is_available_and_excludes_completed_orders(): void
+    public function test_legacy_not_completed_filter_excludes_completed_orders(): void
     {
         $manager = User::factory()->create([
             'role' => User::ROLE_OM,
@@ -29,9 +29,27 @@ class OrderStatusFilterTest extends TestCase
                 'status' => Order::STATUS_FILTER_NOT_COMPLETED,
             ]))
             ->assertOk()
-            ->assertSee('value="NOT_COMPLETED" selected', false)
+            ->assertDontSee('value="NOT_COMPLETED"', false)
             ->assertSee($activeOrder->order_id)
             ->assertDontSee($completedOrder->order_id);
+    }
+
+    public function test_all_orders_offers_ready_for_production_and_hides_retired_options(): void
+    {
+        $manager = User::factory()->create(['role' => User::ROLE_OM, 'is_active' => true]);
+        $ready = $this->order('KKK-FILTER-READY', 'READY_FOR_PRINT', 'Ready Customer');
+        $other = $this->order('KKK-FILTER-OTHER', 'DETAILS_INCOMPLETE', 'Other Customer');
+
+        $this->actingAs($manager, 'staff')
+            ->get(route('staff.orders.index', ['status' => 'READY_FOR_PRINT']))
+            ->assertOk()
+            ->assertSee('value="READY_FOR_PRINT" selected', false)
+            ->assertSee('Ready for Production')
+            ->assertDontSee('value="COMPLETED"', false)
+            ->assertDontSee('value="DETAILS_INCOMPLETE"', false)
+            ->assertDontSee('value="NOT_COMPLETED"', false)
+            ->assertSee($ready->order_id)
+            ->assertDontSee($other->order_id);
     }
 
     public function test_om_can_open_every_department_queue_for_monitoring(): void
