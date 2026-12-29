@@ -78,7 +78,7 @@
             'DESIGN_APPROVED' => 'Design Complete',
         ]);
     }
-    if (! $isAdminPortal && $isProductionStaff) {
+    if (! $isAdminPortal && ($isProductionStaff || (auth()->user()->role === \App\Models\User::ROLE_OM && $workstream === 'printing'))) {
         if ($workstream === 'printing') {
             $sortedStatusOptions = collect([
                 'READY_FOR_PRINT' => 'Ready for Production',
