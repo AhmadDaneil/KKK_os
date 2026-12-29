@@ -248,6 +248,22 @@ class StaffOrderVisibilityTest extends TestCase
             ->assertOk()->assertSee($designQueue);
     }
 
+    public function test_operations_can_filter_completed_production_in_the_production_queue(): void
+    {
+        $operations = $this->staff(User::ROLE_OM);
+        $completed = $this->paidOrder('Completed Production');
+        $active = $this->paidOrder('Active Production');
+        app(InitializePrintJobsForOrderService::class)->initialize($completed)->each->update(['status' => 'PRINTED']);
+        app(InitializePrintJobsForOrderService::class)->initialize($active);
+        $completed->update(['status' => 'READY_FOR_PACKING']);
+
+        $this->actingAs($operations, 'staff')
+            ->get(route('staff.orders.index', ['workstream' => 'printing', 'status' => 'PRINTED']))
+            ->assertOk()->assertSee('value="PRINTED" selected', false)
+            ->assertSee('Production Complete')->assertSee($completed->order_id)->assertDontSee($active->order_id)
+            ->assertDontSee('value="READY_FOR_PICKUP"', false);
+    }
+
     public function test_production_attention_and_filters_show_relevant_orders(): void
     {
         $production = $this->staff(User::ROLE_PRODUCTION);
