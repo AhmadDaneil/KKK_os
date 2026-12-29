@@ -50,7 +50,7 @@ class StaffManualPaymentController extends Controller
                 $type = $validated['payment_type'];
 
                 $existing = $locked->payments()->where('payment_type', $type)
-                    ->whereIn('status', ['PAID', 'PENDING'])->lockForUpdate()->get();
+                    ->whereIn('status', $type === 'BOOKING_DEPOSIT' ? ['PAID', 'PENDING'] : ['PENDING'])->lockForUpdate()->get();
                 if ($locked->isTerminalOperationalStatus() || $existing->count() > 1 || $existing->contains('status', 'PAID')) {
                     throw ValidationException::withMessages(['payment' => 'This payment cannot be approved again.']);
                 }
@@ -60,11 +60,14 @@ class StaffManualPaymentController extends Controller
                     $amount = $bookingAmount->resolve($locked);
                 } else {
                     $snapshot = $locked->pricingSnapshot()->lockForUpdate()->firstOrFail();
-                    abort_unless($locked->booking_payment_status === 'PAID' && in_array($locked->status, ['READY_FOR_DESIGN', 'DESIGN_IN_PROGRESS', 'DESIGN_READY', 'CORRECTION_REQUESTED', 'DESIGN_APPROVED', 'BALANCE_PENDING'], true) && (float) $snapshot->outstanding_amount > 0, 422);
+                    abort_unless($locked->booking_payment_status === 'PAID' && in_array($locked->status, ['READY_FOR_DESIGN', 'DESIGN_IN_PROGRESS', 'DESIGN_READY', 'CORRECTION_REQUESTED', 'DESIGN_APPROVED', 'BALANCE_PENDING', 'PAID', 'READY_FOR_PRINT', 'PRINTING', 'PRINTED', 'READY_FOR_PACKING', 'PACKING', 'PACKED', 'READY_FOR_FULFILMENT', 'READY_FOR_PICKUP', 'READY_TO_SHIP', 'SHIPPED', 'COMPLETED'], true) && (float) $snapshot->outstanding_amount > 0, 422);
                     $amount = ['amount' => $snapshot->outstanding_amount, 'currency' => $snapshot->currency];
                 }
 
                 $payment = $existing->first();
+                if ($type === 'BALANCE' && $payment && $payment->provider !== 'MANUAL') {
+                    throw ValidationException::withMessages(['payment' => 'An online balance payment is pending. Resolve it before approving a manual payment.']);
+                }
                 if ($payment && ($payment->currency !== $amount['currency'] || (float) $payment->amount !== (float) $amount['amount'])) {
                     throw ValidationException::withMessages(['payment' => 'The pending payment amount does not match the required amount.']);
                 }
