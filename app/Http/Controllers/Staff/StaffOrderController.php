@@ -53,7 +53,11 @@ class StaffOrderController extends Controller
         if ($user->isProductionLeader()) {
             $query->with('invoice');
         }
-        if (! ($user->role === User::ROLE_DESIGNER && $workstream === 'design' && $request->query('status') === 'DESIGN_APPROVED')) {
+        $isCompletedProductionFilter = $user->role === User::ROLE_PRODUCTION
+            && $workstream === 'printing' && $request->query('status') === 'PRINTED';
+        if ($isCompletedProductionFilter) {
+            $query->whereNotIn('status', Order::TERMINAL_OPERATIONAL_STATUSES);
+        } elseif (! ($user->role === User::ROLE_DESIGNER && $workstream === 'design' && $request->query('status') === 'DESIGN_APPROVED')) {
             $this->applyWorkstream($query, $workstream);
         }
         $this->applyFilters($query, $request, $user);
@@ -751,7 +755,7 @@ class StaffOrderController extends Controller
                     $query->whereRaw('1 = 0');
                 }
             } elseif ($user->role === User::ROLE_PRODUCTION && $request->query('workstream') === 'printing') {
-                if (in_array($status, ['READY_FOR_PRINT', 'PRINTING'], true)) {
+                if (in_array($status, ['READY_FOR_PRINT', 'PRINTING', 'PRINTED'], true)) {
                     $query->whereHas('printJobs', fn (Builder $jobs) => $jobs->where('status', $status));
                 } else {
                     $query->whereRaw('1 = 0');

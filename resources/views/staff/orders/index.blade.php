@@ -83,6 +83,7 @@
             $sortedStatusOptions = collect([
                 'READY_FOR_PRINT' => 'Ready for Production',
                 'PRINTING' => 'Production in Progress',
+                'PRINTED' => 'Production Complete',
             ]);
         } elseif ($workstream === null) {
             $sortedStatusOptions = $sortedStatusOptions
