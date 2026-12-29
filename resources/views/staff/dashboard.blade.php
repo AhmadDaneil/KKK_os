@@ -1,6 +1,7 @@
 ﻿<!DOCTYPE html>
 @php
     $dashboardUser = auth()->user();
+    $isOperationsManager = $dashboardUser->role === \App\Models\User::ROLE_OM;
     $canMonitorOperations = $dashboardUser->canMonitorAllDepartments();
     $canViewDesignQueue = ($canMonitorOperations && $dashboardUser->role !== \App\Models\User::ROLE_OM) || $dashboardUser->role === \App\Models\User::ROLE_DESIGNER;
     $canViewDigitalDesignerQueue = $dashboardUser->hasStaffRole(\App\Models\User::ROLE_DIGITAL_DESIGNER);
@@ -45,6 +46,7 @@
 
                 @if ($canMonitorOperations)
                     @php($attentionTotal = array_sum($attention))
+                    @php($packingTotal = array_sum($packingAttention))
                     <section class="staff-attention-panel" aria-labelledby="staff-attention-title">
                         <div class="staff-attention-heading">
                             <div><p class="staff-kicker">Operations Management Actions</p><h2 id="staff-attention-title">Needs Attention</h2></div>
@@ -54,16 +56,15 @@
                             @foreach ([
                                 ['key' => 'pending_orders', 'label' => 'Pending Orders', 'description' => 'Confirmed customer orders waiting in the design queue', 'icon' => 'PO', 'params' => ['attention' => 'pending_orders'], 'pulse' => $attentionPulse['pending_orders']],
                                 ['key' => 'design_queue', 'label' => 'Design Tasks', 'description' => 'Open, claimed or in-progress design work', 'icon' => 'RB', 'params' => ['workstream' => 'design'], 'pulse' => $attentionPulse['design_queue']],
-                                ['key' => 'printing_queue', 'label' => 'Production Tasks', 'description' => 'Paid jobs ready for or undergoing production', 'icon' => 'CT', 'params' => ['workstream' => 'printing'], 'pulse' => $attentionPulse['printing_queue']],
-                                ['key' => 'unassigned_packing', 'label' => 'Packing Queue', 'description' => 'Printed orders ready for or undergoing packing', 'icon' => 'PK', 'params' => ['workstream' => 'packing', 'attention' => 'unassigned_packing'], 'pulse' => false],
+                                ['key' => 'printing_queue', 'label' => 'Production Tasks', 'description' => 'Paid jobs ready for or undergoing production', 'icon' => 'CT', 'params' => ['workstream' => 'printing'], 'pulse' => $isOperationsManager ? $attention['printing_queue'] > 0 : $attentionPulse['printing_queue']],
+                                ['key' => 'unassigned_packing', 'label' => 'Packing Queue', 'description' => 'Printed orders ready for or undergoing packing', 'icon' => 'PK', 'params' => ['workstream' => 'packing', 'attention' => 'unassigned_packing'], 'pulse' => $isOperationsManager && $attention['unassigned_packing'] > 0],
                             ] as $item)
                                 @continue($item['key'] === 'design_queue' && $dashboardUser->role === \App\Models\User::ROLE_OM)
                                 <a href="{{ route('staff.orders.index', $item['params']) }}" @class(['staff-attention-card', 'has-alert' => $attention[$item['key']] > 0, 'is-clear' => $attention[$item['key']] === 0, 'is-pulsing' => $item['pulse']])>
                                     <span class="staff-attention-icon">{{ $item['icon'] }}</span><span><strong>{{ $item['label'] }}</strong><small>{{ $item['description'] }}</small></span><b>{{ $attention[$item['key']] }}</b>
                                 </a>
                             @endforeach
-                            @php($packingTotal = array_sum($packingAttention))
-                            <a href="{{ route('staff.orders.index', ['attention' => 'packing_fulfilment']) }}" class="staff-attention-card @if ($packingTotal > 0) has-alert @else is-clear @endif"><span class="staff-attention-icon">PK</span><span><strong>Packing & Fulfilment Needs Attention</strong><small>{{ $packingTotal > 0 ? $packingAttention['ready'].' not started · '.$packingAttention['packing'].' being packed · '.$packingAttention['fulfilment'].' awaiting handover' : 'All packing and fulfilment work is complete' }}</small></span><b>{{ $packingTotal }}</b></a>
+                            <a href="{{ route('staff.orders.index', ['attention' => 'packing_fulfilment']) }}" @class(['staff-attention-card', 'has-alert' => $packingTotal > 0, 'is-clear' => $packingTotal === 0, 'is-pulsing' => $isOperationsManager && $packingTotal > 0])><span class="staff-attention-icon">PK</span><span><strong>Packing & Fulfilment Needs Attention</strong><small>{{ $packingTotal > 0 ? $packingAttention['ready'].' not started · '.$packingAttention['packing'].' being packed · '.$packingAttention['fulfilment'].' awaiting handover' : 'All packing and fulfilment work is complete' }}</small></span><b>{{ $packingTotal }}</b></a>
                         </div>
                     </section>
                 @endif
