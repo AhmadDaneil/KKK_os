@@ -216,6 +216,32 @@ class OrderStatusFilterTest extends TestCase
             ->assertDontSee($collectedOrder->order_id);
     }
 
+    public function test_operations_can_filter_fulfilment_by_shipping_and_completed_orders(): void
+    {
+        $manager = User::factory()->create(['role' => User::ROLE_OM, 'is_active' => true]);
+        $shipping = $this->order('KKK-FULFIL-SHIP', 'PACKED', 'Shipping Customer');
+        $pickup = $this->order('KKK-FULFIL-PICKUP', 'READY_FOR_PICKUP', 'Pickup Customer');
+        $completed = $this->order('KKK-FULFIL-COMPLETE', 'COMPLETED', 'Completed Customer');
+        $other = $this->order('KKK-OTHER-COMPLETE', 'COMPLETED', 'Other Customer');
+        $this->fulfilmentJob($shipping, 'READY', 'COURIER');
+        $this->fulfilmentJob($pickup, 'READY');
+        $this->fulfilmentJob($completed, 'COLLECTED');
+
+        $this->actingAs($manager, 'staff')
+            ->get(route('staff.orders.index', ['workstream' => 'fulfilment', 'status' => 'READY_TO_SHIP']))
+            ->assertOk()->assertSee('value="READY_TO_SHIP" selected', false)->assertSee('Ready to Ship')
+            ->assertSee('Order Complete')->assertSee($shipping->order_id)->assertDontSee($pickup->order_id)
+            ->assertDontSee('value="DESIGN_APPROVED"', false)
+            ->assertDontSee('value="PRINTED"', false)
+            ->assertDontSee('value="DESIGN_IN_PROGRESS"', false)
+            ->assertDontSee('value="READY_FOR_DESIGN"', false)
+            ->assertDontSee('value="READY_FOR_PRINT"', false);
+
+        $this->get(route('staff.orders.index', ['workstream' => 'fulfilment', 'status' => 'COMPLETED']))
+            ->assertOk()->assertSee('value="COMPLETED" selected', false)
+            ->assertSee($completed->order_id)->assertDontSee($shipping->order_id)->assertDontSee($other->order_id);
+    }
+
     private function order(string $orderId, string $status, string $customerName): Order
     {
         return Order::query()->create([
@@ -226,11 +252,11 @@ class OrderStatusFilterTest extends TestCase
         ]);
     }
 
-    private function fulfilmentJob(Order $order, string $status): FulfilmentJob
+    private function fulfilmentJob(Order $order, string $status, string $method = 'PICKUP'): FulfilmentJob
     {
         $fulfilment = OrderFulfilment::query()->create([
             'order_id' => $order->id,
-            'method' => 'PICKUP',
+            'method' => $method,
         ]);
         $packingJob = PackingJob::query()->create([
             'order_id' => $order->id,
@@ -241,7 +267,7 @@ class OrderStatusFilterTest extends TestCase
             'order_id' => $order->id,
             'order_fulfilment_id' => $fulfilment->id,
             'packing_job_id' => $packingJob->id,
-            'method' => 'PICKUP',
+            'method' => $method,
             'status' => $status,
         ]);
     }
