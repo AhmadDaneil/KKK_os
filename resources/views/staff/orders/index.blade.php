@@ -71,6 +71,13 @@
         ->mapWithKeys(fn ($status) => [$status => $statusLabels[$status] ?? str_replace('_', ' ', $status)])
         ->put(\App\Models\Order::STATUS_FILTER_NOT_COMPLETED, 'Not completed')
         ->sort(SORT_NATURAL | SORT_FLAG_CASE);
+    if ($isDesignerQueue) {
+        $sortedStatusOptions = collect([
+            'READY_FOR_DESIGN' => 'Ready to Design',
+            'DESIGN_IN_PROGRESS' => 'Design in Progress',
+            'CORRECTION_REQUESTED' => 'Correction Required',
+        ]);
+    }
     $statusTone = static fn (string $status): string => match ($status) {
         'DETAILS_INCOMPLETE', 'CORRECTION_REQUESTED' => 'attention',
         'DESIGN_READY', 'BALANCE_PENDING', 'READY_FOR_PICKUP', 'SHIPPED' => 'waiting',

@@ -78,7 +78,7 @@
                             <div><p class="staff-kicker">Designer Actions</p><h2 id="designer-attention-title">Needs Attention</h2></div>
                             <span class="staff-attention-total @if ($designerAttention > 0) has-alert @endif @if ($designerStartAttention > 0) is-pulsing @endif">{{ $designerAttention > 0 ? $designerAttention.' tasks' : 'No action required' }}</span>
                         </div>
-                        <a href="{{ route('staff.orders.index', ['workstream' => 'design']) }}" @class(['staff-attention-card', 'has-alert' => $designerAttention > 0, 'is-clear' => $designerAttention === 0, 'is-pulsing' => $designerStartAttention > 0])>
+                        <a href="{{ route('staff.orders.index', ['workstream' => 'design', 'status' => 'READY_FOR_DESIGN']) }}" @class(['staff-attention-card', 'has-alert' => $designerAttention > 0, 'is-clear' => $designerAttention === 0, 'is-pulsing' => $designerStartAttention > 0])>
                             <span class="staff-attention-icon">RB</span><span><strong>{{ __('ui.design_queue') }}</strong><small>{{ $designerAttention > 0 ? 'Orders ready to start or requiring corrections' : 'All design tasks are up to date' }}</small></span><b>{{ $designerAttention }}</b>
                         </a>
                     </section>
