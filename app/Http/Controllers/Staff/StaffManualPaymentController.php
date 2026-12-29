@@ -8,6 +8,9 @@ use App\Models\PaymentTransaction;
 use App\Services\Orders\ActivateCustomerDashboardService;
 use App\Services\Orders\AdvancePaidConfirmedOrderToDesignService;
 use App\Services\Orders\ResolveBookingAmountService;
+use App\Services\Payments\BillplzPaymentException;
+use App\Services\Payments\BillplzPaymentGateway;
+use App\Services\Payments\HandlePaymentCallbackService;
 use App\Services\Payments\SynchronizeOrderFinancialsService;
 use App\Services\Printing\InitializePrintJobsForOrderService;
 use App\Services\Printing\SyncOrderPrintStatusService;
@@ -23,6 +26,46 @@ use Throwable;
 
 class StaffManualPaymentController extends Controller
 {
+    public function cancelPendingBillplz(Request $request, PaymentTransaction $payment, BillplzPaymentGateway $gateway, HandlePaymentCallbackService $callbacks): RedirectResponse
+    {
+        $this->authorizeStaff($request);
+
+        try {
+            $result = DB::transaction(function () use ($request, $payment, $gateway, $callbacks): string {
+                $payment = PaymentTransaction::query()->whereKey($payment->id)->lockForUpdate()->firstOrFail();
+                abort_unless($payment->payment_type === 'BALANCE' && $payment->provider === 'BILLPLZ' && $payment->status === 'PENDING', 422);
+                $verified = $gateway->retrievePaymentStatus($payment);
+                if ($verified['status'] === 'PAID') {
+                    $callbacks->handle($verified);
+
+                    return 'The Billplz payment was already paid and has been recorded.';
+                }
+                if ($verified['status'] !== 'CANCELLED') {
+                    $gateway->cancelUnpaidPayment($payment);
+                    $verified = $gateway->retrievePaymentStatus($payment);
+                    if ($verified['status'] === 'PAID') {
+                        $callbacks->handle($verified);
+
+                        return 'The Billplz payment was already paid and has been recorded.';
+                    }
+                    if ($verified['status'] !== 'CANCELLED') {
+                        throw ValidationException::withMessages(['payment' => 'Billplz has not confirmed cancellation. Please try again.']);
+                    }
+                }
+                $metadata = $payment->metadata ?? [];
+                $metadata['billplz']['checkout_status'] = 'CANCELLED_BY_STAFF';
+                $payment->update(['status' => 'FAILED', 'metadata' => $metadata]);
+                $payment->events()->create(['event_type' => 'BILLPLZ_CANCELLED_BY_STAFF', 'payload' => ['actor_user_id' => $request->user()->id], 'occurred_at' => now()]);
+
+                return 'The pending Billplz payment was cancelled. You may approve a manual payment.';
+            });
+        } catch (BillplzPaymentException $exception) {
+            throw ValidationException::withMessages(['payment' => 'Billplz could not verify or cancel the payment. Please try again.']);
+        }
+
+        return back()->with('status', $result);
+    }
+
     public function store(
         Request $request,
         Order $order,

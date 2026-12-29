@@ -1202,6 +1202,13 @@
                                 </div>
                             </dl>
 
+                            @if (($isAdminPortal || auth()->user()->isCustomerService()) && $payment->payment_type === 'BALANCE' && $payment->provider === 'BILLPLZ' && $payment->status === 'PENDING')
+                                <form method="POST" action="{{ route($operationRoutePrefix.'payments.manual.cancel-billplz', $payment) }}" class="js-staff-confirmation-form" data-confirm-title="Cancel pending online payment?" data-confirm-message="KKK OS will check Billplz and cancel the bill if it has not been paid." data-confirm-button="Check and cancel">
+                                    @csrf
+                                    <button class="staff-button" type="submit">Cancel Pending Online Payment</button>
+                                </form>
+                            @endif
+
                             @if (! empty($payment->metadata['manual_method']) && (auth()->user()->isAdmin() || auth()->user()->isCustomerService()))
                                 <a class="staff-button staff-receipt-button" target="_blank" rel="noopener" href="{{ route($operationRoutePrefix.'payments.manual.receipt', $payment) }}">View Receipt</a>
                             @endif
