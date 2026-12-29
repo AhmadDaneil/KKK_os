@@ -10290,3 +10290,27 @@
     -webkit-text-stroke: 0;
     overflow: visible;
 }
+
+/* Position CKM-001 names around the ampersand printed in each artwork. */
+.wedding-card-front[data-preview-design-code="CKM-001"] .master-preview-text[data-master-preview-field="groom_display"] {
+    translate: 0 .1em;
+}
+.wedding-card-front[data-preview-design-code="CKM-001"] .master-preview-text[data-master-preview-field="bride_display"] {
+    translate: 0 -.1em;
+}
+.live-product[data-design-code="CKM-001"]:is([data-preview-artwork-slot="bunting"], [data-preview-artwork-slot^="arrow-"], [data-preview-artwork-slot="sticker"]) .desa-product-copy-couple > span:first-child {
+    position: relative;
+    top: .1em;
+}
+.live-product[data-design-code="CKM-001"]:is([data-preview-artwork-slot="bunting"], [data-preview-artwork-slot^="arrow-"], [data-preview-artwork-slot="sticker"]) .desa-product-copy-couple > span:last-child {
+    position: relative;
+    top: -.1em;
+}
+.live-product[data-design-code="CKM-001"][data-preview-artwork-slot="wooden-hanger"] .desa-product-copy-couple > span:first-child {
+    position: relative;
+    left: .25em;
+}
+.live-product[data-design-code="CKM-001"][data-preview-artwork-slot="wooden-hanger"] .desa-product-copy-couple > span:last-child {
+    position: relative;
+    left: -.25em;
+}
