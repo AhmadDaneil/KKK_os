@@ -736,7 +736,13 @@ class StaffOrderController extends Controller
         if ($request->filled('status')) {
             $status = $request->string('status')->toString();
 
-            if ($status === Order::STATUS_FILTER_NOT_COMPLETED) {
+            if ($user->role === User::ROLE_DESIGNER && $request->query('workstream') === 'design') {
+                if (in_array($status, ['READY_FOR_DESIGN', 'DESIGN_IN_PROGRESS', 'CORRECTION_REQUESTED'], true)) {
+                    $query->whereHas('designJobs', fn (Builder $jobs) => $jobs->where('status', $status));
+                } else {
+                    $query->whereRaw('1 = 0');
+                }
+            } elseif ($status === Order::STATUS_FILTER_NOT_COMPLETED) {
                 $query->where('status', '!=', 'COMPLETED');
             } else {
                 $query->where('status', $status);

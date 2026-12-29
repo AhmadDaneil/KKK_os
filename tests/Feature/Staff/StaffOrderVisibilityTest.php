@@ -141,6 +141,28 @@ class StaffOrderVisibilityTest extends TestCase
             ->assertDontSee($other->order_id);
     }
 
+    public function test_designer_attention_opens_ready_to_design_with_relevant_statuses(): void
+    {
+        $designer = $this->staff(User::ROLE_DESIGNER);
+        $ready = $this->confirmedOrder(1, 'LELAKI', 'Ready Design Customer');
+        $progress = $this->confirmedOrder(1, 'LELAKI', 'Progress Design Customer');
+        $this->initializeDesignJobs($ready);
+        $this->initializeDesignJobs($progress)->firstOrFail()->update(['status' => 'DESIGN_IN_PROGRESS']);
+
+        $this->actingAs($designer, 'staff')->get(route('staff.dashboard'))
+            ->assertOk()->assertSee(route('staff.orders.index', ['workstream' => 'design', 'status' => 'READY_FOR_DESIGN']));
+        $this->get(route('staff.orders.index', ['workstream' => 'design', 'status' => 'READY_FOR_DESIGN']))
+            ->assertOk()->assertSee($ready->order_id)->assertDontSee($progress->order_id)
+            ->assertSee('value="READY_FOR_DESIGN" selected', false)
+            ->assertDontSee('value="DETAILS_INCOMPLETE"', false)
+            ->assertDontSee('value="NOT_COMPLETED"', false)
+            ->assertDontSee('value="PACKED"', false)
+            ->assertDontSee('value="PRINTED"', false)
+            ->assertDontSee('value="READY_FOR_PICKUP"', false);
+        $this->get(route('staff.orders.index', ['workstream' => 'design', 'status' => 'DESIGN_IN_PROGRESS']))
+            ->assertOk()->assertSee($progress->order_id)->assertDontSee($ready->order_id);
+    }
+
     public function test_designer_queue_shows_active_work_across_the_department(): void
     {
         $designer = $this->staff(User::ROLE_DESIGNER);
