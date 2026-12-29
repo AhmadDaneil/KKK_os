@@ -27,8 +27,6 @@
         .digital-designer-queue-heading { display:flex; align-items:center; justify-content:space-between; gap:14px; }
         .digital-designer-order-actions .staff-button { white-space:nowrap; }
         .digital-designer-note { margin:0 0 18px; color:var(--staff-muted); }
-        .digital-status-filters { display:flex; flex-wrap:wrap; gap:10px; margin:0 0 18px; }
-        .digital-status-filters .staff-button[aria-current="page"] { background:#75500f; color:#fff; border-color:#75500f; }
         @media (max-width:700px) { .digital-designer-order { grid-template-columns:1fr; } .digital-designer-order-actions { justify-content:flex-start; } .digital-designer-queue-heading { align-items:flex-start; flex-direction:column; } }
     </style>
 </head>
@@ -78,20 +76,22 @@
                     @endif
                     <div class="staff-section-title digital-designer-queue-heading">
                         <h2>Paid booking queue</h2>
-                        @if (! $isAdminPortal && $status !== null)
-                            <a href="{{ route('staff.digital-designer.orders.index') }}" class="staff-button staff-button-primary">View all digital tasks</a>
-                        @elseif ($orders->isNotEmpty())
+                        @if (($isAdminPortal || ($status === null && $search === '')) && $orders->isNotEmpty())
                             <a href="{{ route($pageCsvRoute, ['page' => $orders->currentPage()]) }}" class="staff-button staff-button-primary">Download CSV for 20 customers</a>
                         @endif
                     </div>
                     <p class="digital-designer-note">Orders appear here after the booking deposit is paid. The separate Digital Designer CSV follows the Alive Card V1 format and reflects the information saved by the customer; fields not filled yet remain blank.</p>
 
                     @if (! $isAdminPortal)
-                        <nav class="digital-status-filters" aria-label="Digital task status">
-                            @foreach (['' => 'All active', 'not_started' => 'Not Started', 'in_process' => 'In Process', 'completed' => 'Completed'] as $filterValue => $filterLabel)
-                                <a class="staff-button" href="{{ route('staff.digital-designer.orders.index', $filterValue === '' ? [] : ['status' => $filterValue]) }}" @if (($status ?? '') === $filterValue) aria-current="page" @endif>{{ $filterLabel }}</a>
-                            @endforeach
-                        </nav>
+                        <form class="staff-order-filter" method="GET" action="{{ route('staff.digital-designer.orders.index') }}">
+                            <label><span>Search orders or customers</span><input type="search" name="search" value="{{ $search }}" placeholder="Customer reference, order ID, name or phone"></label>
+                            <label><span>Order status</span><select name="status">
+                                @foreach (['' => 'All statuses', 'not_started' => 'Not Start', 'in_process' => 'In Process', 'completed' => 'Completed'] as $value => $label)
+                                    <option value="{{ $value }}" @selected(($status ?? '') === $value)>{{ $label }}</option>
+                                @endforeach
+                            </select></label>
+                            <div class="staff-filter-actions"><button class="staff-button staff-button-primary" type="submit">Filter Orders</button></div>
+                        </form>
                     @endif
 
                     @if (! $isAdminPortal && $status !== 'completed')

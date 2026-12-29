@@ -28,17 +28,34 @@ class StaffDigitalDesignerController extends Controller
     {
         $status = $request->routeIs('staff.digital-designer.orders.index') ? $request->query('status') : null;
         $status = in_array($status, ['not_started', 'in_process', 'completed'], true) ? $status : null;
+        $search = $request->routeIs('staff.digital-designer.orders.index') && is_string($request->query('search'))
+            ? trim($request->query('search')) : '';
         $query = $status === 'completed'
             ? $this->digitalOrdersQuery()->whereNotNull('digital_design_completed_at')
             : $this->paidOrdersQuery();
 
         $orders = $query
+            ->when($search !== '', function (Builder $query) use ($search): void {
+                $normalizedId = str_replace(['-', ' '], '', $search);
+                $query->where(function (Builder $matches) use ($search, $normalizedId): void {
+                    $matches->where('order_id', 'like', "%{$search}%")
+                        ->orWhere('customer_reference', 'like', "%{$search}%")
+                        ->orWhere('customer_name', 'like', "%{$search}%")
+                        ->orWhere('customer_phone', 'like', "%{$search}%");
+                    foreach (Order::customerReferenceLookupCandidates($search) as $reference) {
+                        $matches->orWhere('customer_reference', 'like', "%{$reference}%");
+                    }
+                    if ($normalizedId !== '') {
+                        $matches->orWhereRaw("REPLACE(REPLACE(order_id, '-', ''), ' ', '') like ?", ["%{$normalizedId}%"]);
+                    }
+                });
+            })
             ->when($status === 'not_started', fn (Builder $query) => $query->digitalDesignNotStarted())
             ->when($status === 'in_process', fn (Builder $query) => $query->digitalDesignInProcess())
             ->paginate(self::PAGE_SIZE)
             ->withQueryString();
 
-        return view('staff.digital-designer.orders.index', compact('orders', 'status'));
+        return view('staff.digital-designer.orders.index', compact('orders', 'status', 'search'));
     }
 
     public function claim(Request $request, Order $order, ClaimOperationalWorkService $claims): RedirectResponse
