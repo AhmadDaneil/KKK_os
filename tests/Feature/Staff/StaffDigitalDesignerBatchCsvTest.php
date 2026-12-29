@@ -13,6 +13,32 @@ class StaffDigitalDesignerBatchCsvTest extends TestCase
 {
     use RefreshDatabase;
 
+    public function test_digital_status_filters_and_attention_follow_task_progress(): void
+    {
+        $designer = User::factory()->create(['role' => User::ROLE_DIGITAL_DESIGNER, 'is_active' => true]);
+        [$open, $automatic, $claimed, $completed, $cancelled] = $this->createPaidOrders(5);
+        $automatic->update(['digital_designer_assigned_user_id' => $designer->id]);
+        $automatic->statusEvents()->create(['event_type' => 'DIGITAL_DESIGNER_AUTO_ASSIGNED', 'to_status' => $automatic->status, 'occurred_at' => now()]);
+        $claimed->update(['digital_designer_assigned_user_id' => $designer->id]);
+        $completed->update(['digital_design_completed_at' => now(), 'status' => 'COMPLETED']);
+        $cancelled->update(['status' => 'CANCELLED']);
+
+        $this->actingAs($designer, 'staff')->get(route('staff.dashboard'))
+            ->assertOk()->assertSee('Action required')->assertSee('<b>2</b>', false)->assertSee('is-pulsing');
+        $this->get(route('staff.digital-designer.orders.index', ['status' => 'not_started']))
+            ->assertOk()->assertSee($open->order_id)->assertSee($automatic->order_id)
+            ->assertDontSee($claimed->order_id)->assertDontSee($completed->order_id)->assertDontSee($cancelled->order_id)
+            ->assertSee('aria-current="page"', false)->assertSee('Not Started');
+        $this->get(route('staff.digital-designer.orders.index', ['status' => 'in_process']))
+            ->assertOk()->assertSee($claimed->order_id)->assertDontSee($open->order_id)->assertDontSee($automatic->order_id);
+        $this->get(route('staff.digital-designer.orders.index', ['status' => 'completed']))
+            ->assertOk()->assertSee($completed->order_id)->assertDontSee($claimed->order_id)->assertDontSee('Mark as done');
+
+        $open->update(['digital_designer_assigned_user_id' => $designer->id]);
+        $automatic->statusEvents()->create(['event_type' => 'DIGITAL_DESIGNER_CLAIMED', 'to_status' => $automatic->status, 'occurred_at' => now()]);
+        $this->get(route('staff.dashboard'))->assertSee('No action required')->assertDontSee('is-pulsing');
+    }
+
     public function test_dashboard_and_filtered_queue_show_only_digital_tasks_not_started(): void
     {
         $designer = User::factory()->create(['role' => User::ROLE_DIGITAL_DESIGNER, 'is_active' => true]);

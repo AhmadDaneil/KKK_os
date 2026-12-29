@@ -19,6 +19,13 @@ class Order extends Model
                 ->orWhereHas('statusEvents', fn ($events) => $events->where('event_type', 'DIGITAL_DESIGNER_AUTO_ASSIGNED')));
     }
 
+    public function scopeDigitalDesignInProcess(Builder $query): Builder
+    {
+        return $query->whereNotNull('digital_designer_assigned_user_id')
+            ->where(fn ($orders) => $orders->whereDoesntHave('statusEvents', fn ($events) => $events->where('event_type', 'DIGITAL_DESIGNER_AUTO_ASSIGNED'))
+                ->orWhereHas('statusEvents', fn ($events) => $events->where('event_type', 'DIGITAL_DESIGNER_CLAIMED')));
+    }
+
     public const STATUS_FILTER_NOT_COMPLETED = 'NOT_COMPLETED';
 
     public const TERMINAL_OPERATIONAL_STATUSES = [

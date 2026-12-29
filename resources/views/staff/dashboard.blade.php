@@ -69,8 +69,8 @@
 
                 @if ($dashboardUser->hasStaffRole(\App\Models\User::ROLE_DIGITAL_DESIGNER))
                     <section class="staff-attention-panel staff-designer-attention" aria-labelledby="digital-attention-title">
-                        <div class="staff-attention-heading"><div><p class="staff-kicker">Designer Actions</p><h2 id="digital-attention-title">Needs Attention</h2></div><span class="staff-attention-total {{ $digitalNotStarted > 0 ? 'has-alert' : '' }}">{{ $digitalNotStarted > 0 ? $digitalNotStarted.' tasks' : 'No action required' }}</span></div>
-                        <a href="{{ route('staff.digital-designer.orders.index', ['status' => 'not_started']) }}" @class(['staff-attention-card', 'has-alert' => $digitalNotStarted > 0, 'is-clear' => $digitalNotStarted === 0])><span class="staff-attention-icon">DA</span><span><strong>Alive Card Premium</strong><small>Alive card yang belum mula dibuat</small></span><b>{{ $digitalNotStarted }}</b></a>
+                        <div class="staff-attention-heading"><div><p class="staff-kicker">Designer Actions</p><h2 id="digital-attention-title">Needs Attention</h2></div><span class="staff-attention-total {{ $digitalNotStarted > 0 ? 'has-alert' : '' }}">{{ $digitalNotStarted > 0 ? 'Action required' : 'No action required' }}</span></div>
+                        <a href="{{ route('staff.digital-designer.orders.index', ['status' => 'not_started']) }}" @class(['staff-attention-card', 'has-alert' => $digitalNotStarted > 0, 'is-pulsing' => $digitalNotStarted > 0, 'is-clear' => $digitalNotStarted === 0])><span class="staff-attention-icon">DA</span><span><strong>Alive Card Premium</strong><small>Alive card yang belum mula dibuat</small></span><b>{{ $digitalNotStarted }}</b></a>
                     </section>
                 @elseif ($dashboardUser->hasStaffRole(\App\Models\User::ROLE_DESIGNER))
                     <section class="staff-attention-panel staff-designer-attention" aria-labelledby="designer-attention-title">
