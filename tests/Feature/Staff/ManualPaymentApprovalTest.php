@@ -42,6 +42,26 @@ class ManualPaymentApprovalTest extends TestCase
         $this->get(route('staff.payments.manual.receipt', $payment))->assertOk();
     }
 
+    public function test_customer_service_can_approve_balance_before_design_starts(): void
+    {
+        Storage::fake('local');
+        $staff = User::factory()->create(['role' => User::ROLE_CUSTOMER_SERVICE, 'is_active' => true]);
+        $order = Order::query()->create(['order_id' => 'KKK-MANUAL-EARLY', 'package_count' => 1, 'customer_name' => 'Test Customer', 'status' => 'READY_FOR_DESIGN', 'booking_payment_status' => 'PAID']);
+        $order->pricingSnapshot()->create(['currency' => 'MYR', 'subtotal' => '120.00', 'postage_amount' => '0.00', 'discount_amount' => '0.00', 'total_amount' => '120.00', 'booking_amount' => '50.00', 'paid_amount' => '50.00', 'outstanding_amount' => '70.00', 'calculation_snapshot' => []]);
+        $order->payments()->create(['payment_type' => 'BOOKING_DEPOSIT', 'provider' => 'TEST', 'amount' => '50.00', 'currency' => 'MYR', 'status' => 'PAID']);
+
+        $this->actingAs($staff, 'staff')->get(route('staff.orders.show', $order->order_id))->assertOk()->assertSee('Manual Payment Approval')->assertSee('Balance Payment');
+        $this->post(route('staff.payments.manual.store', $order->id), [
+            'payment_type' => 'BALANCE', 'method' => 'Online Transaction', 'payment_date' => '2020-01-01 10:00',
+            'receipt' => UploadedFile::fake()->create('receipt.pdf', 20, 'application/pdf'),
+        ])->assertRedirect();
+
+        $this->assertSame('READY_FOR_DESIGN', $order->fresh()->status);
+        $this->assertSame('0.00', $order->pricingSnapshot()->firstOrFail()->outstanding_amount);
+        $this->assertSame('PAID', $order->payments()->where('payment_type', 'BALANCE')->firstOrFail()->status);
+        $this->assertSame(0, $order->printJobs()->count());
+    }
+
     public function test_designer_cannot_approve_or_view_manual_payments(): void
     {
         $designer = User::factory()->create(['role' => User::ROLE_DESIGNER, 'is_active' => true]);
