@@ -92,6 +92,9 @@
                 ->sort(SORT_NATURAL | SORT_FLAG_CASE);
         }
     }
+    if (! $isAdminPortal && auth()->user()->role === \App\Models\User::ROLE_OM && $workstream === 'packing') {
+        $sortedStatusOptions = $sortedStatusOptions->except(['DESIGN_APPROVED', 'DESIGN_IN_PROGRESS', 'READY_FOR_DESIGN']);
+    }
     $statusTone = static fn (string $status): string => match ($status) {
         'DETAILS_INCOMPLETE', 'CORRECTION_REQUESTED' => 'attention',
         'DESIGN_READY', 'BALANCE_PENDING', 'READY_FOR_PICKUP', 'SHIPPED' => 'waiting',
