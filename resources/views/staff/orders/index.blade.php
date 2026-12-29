@@ -61,6 +61,7 @@
         'PACKED' => 'Packing Complete',
         'READY_FOR_FULFILMENT' => 'Ready for Handover',
         'READY_FOR_PICKUP' => 'Ready for Pickup',
+        'READY_TO_SHIP' => 'Ready to Ship',
         'SHIPPED' => 'Shipped',
         'COMPLETED' => 'Order Complete',
         'CANCELLED' => 'CANCELLED',
@@ -99,6 +100,14 @@
             ->put('PACKED', 'Packing Complete')
             ->put('READY_TO_PICKUP', 'Ready to Pickup')
             ->put('READY_TO_SHIP', 'Ready to Ship')
+            ->sort(SORT_NATURAL | SORT_FLAG_CASE);
+    }
+    if (! $isAdminPortal && auth()->user()->role === \App\Models\User::ROLE_OM && $workstream === 'fulfilment') {
+        $sortedStatusOptions = $sortedStatusOptions
+            ->except(['DESIGN_APPROVED', 'PRINTED', 'DESIGN_IN_PROGRESS', 'READY_FOR_DESIGN', 'READY_FOR_PRINT'])
+            ->put('READY_FOR_PICKUP', 'Ready for Pickup')
+            ->put('READY_TO_SHIP', 'Ready to Ship')
+            ->put('COMPLETED', 'Order Complete')
             ->sort(SORT_NATURAL | SORT_FLAG_CASE);
     }
     $statusTone = static fn (string $status): string => match ($status) {

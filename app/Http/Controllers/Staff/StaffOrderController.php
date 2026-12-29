@@ -57,9 +57,13 @@ class StaffOrderController extends Controller
             && $workstream === 'printing' && $request->query('status') === 'PRINTED';
         $isCompletedPackingFilter = $user->role === User::ROLE_OM
             && $workstream === 'packing' && $request->query('status') === 'PACKED';
+        $isCompletedFulfilmentFilter = $user->role === User::ROLE_OM
+            && $workstream === 'fulfilment' && $request->query('status') === 'COMPLETED';
         $isReadyFulfilmentFilter = $user->role === User::ROLE_OM && $workstream === 'packing'
             && in_array($request->query('status'), ['READY_TO_PICKUP', 'READY_TO_SHIP'], true);
-        if ($isReadyFulfilmentFilter) {
+        if ($isCompletedFulfilmentFilter) {
+            $query->where('status', 'COMPLETED')->whereHas('fulfilmentJob');
+        } elseif ($isReadyFulfilmentFilter) {
             $query->whereNotIn('status', ['COMPLETED', ...Order::TERMINAL_OPERATIONAL_STATUSES]);
         } elseif ($isCompletedProductionFilter || $isCompletedPackingFilter) {
             $query->whereNotIn('status', Order::TERMINAL_OPERATIONAL_STATUSES);
@@ -774,6 +778,10 @@ class StaffOrderController extends Controller
                 $method = $status === 'READY_TO_PICKUP' ? 'PICKUP' : 'COURIER';
                 $query->whereHas('fulfilmentJob', fn (Builder $jobs) => $jobs
                     ->where('status', 'READY')->where('method', $method));
+            } elseif ($user->role === User::ROLE_OM && $request->query('workstream') === 'fulfilment'
+                && $status === 'READY_TO_SHIP') {
+                $query->whereHas('fulfilmentJob', fn (Builder $jobs) => $jobs
+                    ->where('status', 'READY')->where('method', 'COURIER'));
             } elseif ($status === Order::STATUS_FILTER_NOT_COMPLETED) {
                 $query->where('status', '!=', 'COMPLETED');
             } else {
