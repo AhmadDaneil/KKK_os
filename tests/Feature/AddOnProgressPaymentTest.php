@@ -45,7 +45,7 @@ class AddOnProgressPaymentTest extends TestCase
         $this->get(route('public.orders.progress', ['order_id' => $order->order_id]))
             ->assertSee('Printing Completed')
             ->assertSee('Pay remaining balance · RM 10.00 · Online Transfer')
-            ->assertSee('Pay remaining balance · RM 10.00 · DuitNow QR')
+            ->assertDontSee('Pay remaining balance · RM 10.00 · DuitNow QR')
             ->assertDontSee('Full payment confirmed')
             ->assertDontSee('customer-service-button', false);
         $this->post(route('orders.balance-payment.billplz.store', ['orderId' => $order->order_id]), [
@@ -165,7 +165,7 @@ class AddOnProgressPaymentTest extends TestCase
 
         $this->get(route('public.orders.progress', ['order_id' => $order->order_id]))
             ->assertSee('Pay remaining balance · RM 10.00 · Online Transfer')
-            ->assertSee('Pay remaining balance · RM 10.00 · DuitNow QR')
+            ->assertDontSee('Pay remaining balance · RM 10.00 · DuitNow QR')
             ->assertDontSee('Continue payment');
         $this->post(route('orders.balance-payment.billplz.store', ['orderId' => $order->order_id]))
             ->assertRedirect('https://www.billplz-sandbox.com/bills/pending-hanger');
@@ -228,7 +228,7 @@ class AddOnProgressPaymentTest extends TestCase
 
         $this->get(route('public.orders.progress', ['order_id' => $order->order_id]))
             ->assertSee('Pay remaining balance · RM 148.00 · Online Transfer')
-            ->assertSee('Pay remaining balance · RM 148.00 · DuitNow QR')
+            ->assertDontSee('Pay remaining balance · RM 148.00 · DuitNow QR')
             ->assertDontSee('Continue payment')
             ->assertDontSee('additional Add-On balance will be available');
         $this->post(route('orders.balance-payment.billplz.store', ['orderId' => $order->order_id]), ['payment_method' => $method, 'amount' => '0.01'])
