@@ -28,9 +28,14 @@ class StaffDigitalDesignerBatchCsvTest extends TestCase
         $this->get(route('staff.digital-designer.orders.index', ['status' => 'not_started']))
             ->assertOk()->assertSee($open->order_id)->assertSee($automatic->order_id)
             ->assertDontSee($claimed->order_id)->assertDontSee($completed->order_id)->assertDontSee($cancelled->order_id)
-            ->assertSee('aria-current="page"', false)->assertSee('Not Started');
+            ->assertSee('value="not_started" selected', false)->assertSee('Not Start');
         $this->get(route('staff.digital-designer.orders.index', ['status' => 'in_process']))
             ->assertOk()->assertSee($claimed->order_id)->assertDontSee($open->order_id)->assertDontSee($automatic->order_id);
+        $this->get(route('staff.digital-designer.orders.index', ['status' => 'not_started', 'search' => $automatic->order_id]))
+            ->assertOk()->assertSee($automatic->order_id)->assertDontSee($open->order_id)
+            ->assertSee('value="'.$automatic->order_id.'"', false)->assertSee('value="not_started" selected', false);
+        $this->get(route('staff.digital-designer.orders.index', ['status' => 'in_process', 'search' => $automatic->order_id]))
+            ->assertOk()->assertViewHas('orders', fn ($orders) => $orders->total() === 0);
         $this->get(route('staff.digital-designer.orders.index', ['status' => 'completed']))
             ->assertOk()->assertSee($completed->order_id)->assertDontSee($claimed->order_id)->assertDontSee('Mark as done');
 
