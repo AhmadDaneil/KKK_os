@@ -262,6 +262,12 @@ class StaffOrderVisibilityTest extends TestCase
             ->assertOk()->assertSee('value="PRINTED" selected', false)
             ->assertSee('Production Complete')->assertSee($completed->order_id)->assertDontSee($active->order_id)
             ->assertDontSee('value="READY_FOR_PICKUP"', false);
+
+        $this->get(route('staff.orders.index', ['workstream' => 'packing']))
+            ->assertOk()
+            ->assertDontSee('value="DESIGN_APPROVED"', false)
+            ->assertDontSee('value="DESIGN_IN_PROGRESS"', false)
+            ->assertDontSee('value="READY_FOR_DESIGN"', false);
     }
 
     public function test_production_attention_and_filters_show_relevant_orders(): void
