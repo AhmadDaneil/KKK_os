@@ -5,7 +5,7 @@
     $isAdminPortal = request()->routeIs('admin.orders.*') || request()->routeIs('admin.digital-designer.orders.*');
     $ordersIndexRoute = $isAdminPortal ? 'admin.orders.index' : 'staff.orders.index';
     $canMonitorOperations = $staffUser->canMonitorAllDepartments();
-    $canViewDesignQueue = $canMonitorOperations || $staffUser->role === \App\Models\User::ROLE_DESIGNER;
+    $canViewDesignQueue = ($canMonitorOperations && $staffUser->role !== \App\Models\User::ROLE_OM) || $staffUser->role === \App\Models\User::ROLE_DESIGNER;
     $canViewDigitalDesignerQueue = $staffUser->hasStaffRole(\App\Models\User::ROLE_DIGITAL_DESIGNER);
     $canViewProductionQueue = $canMonitorOperations || $staffUser->hasStaffRole(\App\Models\User::ROLE_PRODUCTION);
     $roleLabel = $staffUser->isAdmin() ? 'Admin' : match ($staffUser->role) {

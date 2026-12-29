@@ -2,7 +2,7 @@
 @php
     $dashboardUser = auth()->user();
     $canMonitorOperations = $dashboardUser->canMonitorAllDepartments();
-    $canViewDesignQueue = $canMonitorOperations || $dashboardUser->role === \App\Models\User::ROLE_DESIGNER;
+    $canViewDesignQueue = ($canMonitorOperations && $dashboardUser->role !== \App\Models\User::ROLE_OM) || $dashboardUser->role === \App\Models\User::ROLE_DESIGNER;
     $canViewDigitalDesignerQueue = $dashboardUser->hasStaffRole(\App\Models\User::ROLE_DIGITAL_DESIGNER);
     $canViewProductionQueue = $canMonitorOperations || $dashboardUser->hasStaffRole(\App\Models\User::ROLE_PRODUCTION);
     $roleLabels = [
@@ -57,6 +57,7 @@
                                 ['key' => 'printing_queue', 'label' => 'Production Tasks', 'description' => 'Paid jobs ready for or undergoing production', 'icon' => 'CT', 'params' => ['workstream' => 'printing'], 'pulse' => $attentionPulse['printing_queue']],
                                 ['key' => 'unassigned_packing', 'label' => 'Packing Queue', 'description' => 'Printed orders ready for or undergoing packing', 'icon' => 'PK', 'params' => ['workstream' => 'packing', 'attention' => 'unassigned_packing'], 'pulse' => false],
                             ] as $item)
+                                @continue($item['key'] === 'design_queue' && $dashboardUser->role === \App\Models\User::ROLE_OM)
                                 <a href="{{ route('staff.orders.index', $item['params']) }}" @class(['staff-attention-card', 'has-alert' => $attention[$item['key']] > 0, 'is-clear' => $attention[$item['key']] === 0, 'is-pulsing' => $item['pulse']])>
                                     <span class="staff-attention-icon">{{ $item['icon'] }}</span><span><strong>{{ $item['label'] }}</strong><small>{{ $item['description'] }}</small></span><b>{{ $attention[$item['key']] }}</b>
                                 </a>
