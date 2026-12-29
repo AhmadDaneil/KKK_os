@@ -155,16 +155,6 @@
                                             <small>Secure Billplz online banking checkout</small>
                                         </button>
                                     </form>
-                                    @if (config('services.billplz.duitnow_qr_enabled'))
-                                        <form method="POST" action="{{ $balancePaymentUrl }}">
-                                            @csrf
-                                            <input type="hidden" name="payment_method" value="DUITNOW_QR">
-                                            <button class="button button-primary button-duitnow-qr" type="submit">
-                                                <span class="payment-method-main"><span class="payment-method-icon" aria-hidden="true">▦</span><span><span class="desktop-payment-label">Pay remaining balance · RM {{ number_format((float) $balanceBillplzAmount, 2) }} · DuitNow QR</span><span class="mobile-payment-label">Pay RM {{ number_format((float) $balanceBillplzAmount, 2) }} · DuitNow QR</span></span></span>
-                                                <small>QR opens in Billplz; save it there to pay on this phone</small>
-                                            </button>
-                                        </form>
-                                    @endif
                                 </div>
                             @else
                                 <a href="#balance-payment">View payment details</a>
