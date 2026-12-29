@@ -46,10 +46,26 @@ class OrderStatusFilterTest extends TestCase
             ->assertSee('value="READY_FOR_PRINT" selected', false)
             ->assertSee('Ready for Production')
             ->assertDontSee('value="COMPLETED"', false)
-            ->assertDontSee('value="DETAILS_INCOMPLETE"', false)
+            ->assertSee('value="DETAILS_INCOMPLETE"', false)
             ->assertDontSee('value="NOT_COMPLETED"', false)
             ->assertSee($ready->order_id)
             ->assertDontSee($other->order_id);
+    }
+
+    public function test_all_orders_filters_incomplete_details_for_staff_and_admin(): void
+    {
+        $draft = $this->order('KKK-FILTER-DRAFT', 'DETAILS_INCOMPLETE', 'Draft Customer');
+        $other = $this->order('KKK-FILTER-PRINT', 'READY_FOR_PRINT', 'Other Customer');
+
+        foreach ([User::ROLE_OM, User::ROLE_DESIGNER, User::ROLE_PRODUCTION, User::ROLE_CUSTOMER_SERVICE, User::ROLE_ADMIN] as $role) {
+            $user = User::factory()->create(['role' => $role, 'is_active' => true]);
+            $guard = $role === User::ROLE_ADMIN ? 'admin' : 'staff';
+            $route = $role === User::ROLE_ADMIN ? 'admin.orders.index' : 'staff.orders.index';
+            $this->actingAs($user, $guard)->get(route($route, ['status' => 'DETAILS_INCOMPLETE']))
+                ->assertOk()->assertSee('value="DETAILS_INCOMPLETE" selected', false)
+                ->assertSee($draft->order_id)->assertDontSee($other->order_id);
+            auth()->guard($guard)->logout();
+        }
     }
 
     public function test_om_can_open_every_department_queue_for_monitoring(): void

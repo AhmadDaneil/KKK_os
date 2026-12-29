@@ -72,6 +72,9 @@
         ->mapWithKeys(fn ($status) => [$status => $statusLabels[$status] ?? str_replace('_', ' ', $status)])
         ->put('READY_FOR_PRINT', 'Ready for Production')
         ->sort(SORT_NATURAL | SORT_FLAG_CASE);
+    if ($workstream === null && ! $attentionLabel) {
+        $sortedStatusOptions = $sortedStatusOptions->put('DETAILS_INCOMPLETE', 'Details Incomplete')->sort(SORT_NATURAL | SORT_FLAG_CASE);
+    }
     if ($isDesignerQueue) {
         $sortedStatusOptions = collect([
             'READY_FOR_DESIGN' => 'Ready to Design',
