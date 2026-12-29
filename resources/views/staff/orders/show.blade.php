@@ -1174,42 +1174,6 @@
             <section id="payment" class="staff-section">
                 <h2 class="staff-section-title">Payments</h2>
 
-                @if (auth()->user()->isAdmin() || auth()->user()->isCustomerService())
-                    @php
-                        $manualTypes = [];
-                        if ($order->booking_payment_status !== 'PAID' && in_array($order->status, ['DETAILS_INCOMPLETE', 'DETAILS_CONFIRMED'], true)) {
-                            $manualTypes['BOOKING_DEPOSIT'] = 'Booking Deposit';
-                        }
-                        if ($order->booking_payment_status === 'PAID' && in_array($order->status, ['DESIGN_APPROVED', 'BALANCE_PENDING'], true) && (float) ($order->pricingSnapshot?->outstanding_amount ?? 0) > 0) {
-                            $manualTypes['BALANCE'] = 'Balance Payment';
-                        }
-                    @endphp
-                    @if ($manualTypes !== [])
-                        <article class="staff-card">
-                            <div class="staff-card-heading"><h3>Manual Payment Approval</h3></div>
-                            <form method="POST" enctype="multipart/form-data" action="{{ route($operationRoutePrefix.'payments.manual.store', $order->id) }}" class="staff-field">
-                                @csrf
-                                <label>Payment Type
-                                    <select name="payment_type" required>
-                                        @foreach ($manualTypes as $value => $label)
-                                            <option value="{{ $value }}">{{ $label }}</option>
-                                        @endforeach
-                                    </select>
-                                </label>
-                                <label>Receipt Upload <input type="file" name="receipt" accept=".jpg,.jpeg,.png,.pdf" required></label>
-                                <label>Method
-                                    <select name="method" required>
-                                        <option value="QR Payment">QR Payment</option>
-                                        <option value="Online Transaction">Online Transaction</option>
-                                    </select>
-                                </label>
-                                <label>Payment Date <input type="datetime-local" name="payment_date" required></label>
-                                <button type="submit" class="staff-button staff-button-primary">Approve Manual Payment</button>
-                            </form>
-                        </article>
-                    @endif
-                @endif
-
                 <div class="staff-work-grid">
                     @forelse ($order->payments as $payment)
                         <article class="staff-card">
@@ -1311,6 +1275,42 @@
                         </div>
                     @endforelse
                 </div>
+
+                @if (auth()->user()->isAdmin() || auth()->user()->isCustomerService())
+                    @php
+                        $manualTypes = [];
+                        if ($order->booking_payment_status !== 'PAID' && in_array($order->status, ['DETAILS_INCOMPLETE', 'DETAILS_CONFIRMED'], true)) {
+                            $manualTypes['BOOKING_DEPOSIT'] = 'Booking Deposit';
+                        }
+                        if ($order->booking_payment_status === 'PAID' && in_array($order->status, ['DESIGN_APPROVED', 'BALANCE_PENDING'], true) && (float) ($order->pricingSnapshot?->outstanding_amount ?? 0) > 0) {
+                            $manualTypes['BALANCE'] = 'Balance Payment';
+                        }
+                    @endphp
+                    @if ($manualTypes !== [])
+                        <article class="staff-card staff-manual-payment-card">
+                            <div class="staff-card-heading"><h3>Manual Payment Approval</h3></div>
+                            <form method="POST" enctype="multipart/form-data" action="{{ route($operationRoutePrefix.'payments.manual.store', $order->id) }}" class="staff-field">
+                                @csrf
+                                <label>Payment Type
+                                    <select name="payment_type" required>
+                                        @foreach ($manualTypes as $value => $label)
+                                            <option value="{{ $value }}">{{ $label }}</option>
+                                        @endforeach
+                                    </select>
+                                </label>
+                                <label>Receipt Upload <input type="file" name="receipt" accept=".jpg,.jpeg,.png,.pdf" required></label>
+                                <label>Method
+                                    <select name="method" required>
+                                        <option value="QR Payment">QR Payment</option>
+                                        <option value="Online Transaction">Online Transaction</option>
+                                    </select>
+                                </label>
+                                <label>Payment Date <input type="datetime-local" name="payment_date" required></label>
+                                <button type="submit" class="staff-button staff-button-primary">Approve Manual Payment</button>
+                            </form>
+                        </article>
+                    @endif
+                @endif
             </section>
             @endif
 

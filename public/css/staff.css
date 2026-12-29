@@ -974,6 +974,10 @@ a.staff-pagination-link:hover {
     gap: 18px;
 }
 
+.staff-manual-payment-card {
+    margin-top: 18px;
+}
+
 .staff-card-heading {
     display: flex;
     align-items: center;
