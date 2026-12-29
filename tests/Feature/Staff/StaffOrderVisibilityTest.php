@@ -336,6 +336,29 @@ class StaffOrderVisibilityTest extends TestCase
         $response->assertSee($other->order_id);
     }
 
+    public function test_operations_can_filter_packing_statuses(): void
+    {
+        $operations = $this->staff(User::ROLE_OM);
+        $ready = $this->printedOrder('Ready to Pack');
+        $packed = $this->printedOrder('Packing Complete');
+        app(InitializePackingJobForOrderService::class)->initialize($ready);
+        app(InitializePackingJobForOrderService::class)->initialize($packed)->update(['status' => 'PACKED']);
+        $packed->update(['status' => 'PACKED']);
+
+        $this->actingAs($operations, 'staff')
+            ->get(route('staff.orders.index', ['workstream' => 'packing', 'status' => 'READY_FOR_PACKING']))
+            ->assertOk()->assertSee('value="READY_FOR_PACKING" selected', false)
+            ->assertSee('Ready to Pack')->assertSee('Packing Complete')
+            ->assertDontSee('value="READY_FOR_PICKUP"', false)
+            ->assertDontSee('value="PRINTED"', false)
+            ->assertDontSee('value="READY_FOR_PRINT"', false)
+            ->assertSee($ready->order_id)->assertDontSee($packed->order_id);
+
+        $this->get(route('staff.orders.index', ['workstream' => 'packing', 'status' => 'PACKED']))
+            ->assertOk()->assertSee('value="PACKED" selected', false)
+            ->assertSee($packed->order_id)->assertDontSee($ready->order_id);
+    }
+
     public function test_operation_management_sees_all_packing_orders(): void
     {
         $operationManagement = $this->staff(User::ROLE_OM);

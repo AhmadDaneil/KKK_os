@@ -93,7 +93,11 @@
         }
     }
     if (! $isAdminPortal && auth()->user()->role === \App\Models\User::ROLE_OM && $workstream === 'packing') {
-        $sortedStatusOptions = $sortedStatusOptions->except(['DESIGN_APPROVED', 'DESIGN_IN_PROGRESS', 'READY_FOR_DESIGN']);
+        $sortedStatusOptions = $sortedStatusOptions
+            ->except(['DESIGN_APPROVED', 'DESIGN_IN_PROGRESS', 'READY_FOR_DESIGN', 'READY_FOR_PICKUP', 'PRINTED', 'READY_FOR_PRINT'])
+            ->put('READY_FOR_PACKING', 'Ready to Pack')
+            ->put('PACKED', 'Packing Complete')
+            ->sort(SORT_NATURAL | SORT_FLAG_CASE);
     }
     $statusTone = static fn (string $status): string => match ($status) {
         'DETAILS_INCOMPLETE', 'CORRECTION_REQUESTED' => 'attention',
