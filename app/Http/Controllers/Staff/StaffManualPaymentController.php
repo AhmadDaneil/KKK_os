@@ -60,7 +60,7 @@ class StaffManualPaymentController extends Controller
                     $amount = $bookingAmount->resolve($locked);
                 } else {
                     $snapshot = $locked->pricingSnapshot()->lockForUpdate()->firstOrFail();
-                    abort_unless($locked->booking_payment_status === 'PAID' && in_array($locked->status, ['DESIGN_APPROVED', 'BALANCE_PENDING'], true) && (float) $snapshot->outstanding_amount > 0, 422);
+                    abort_unless($locked->booking_payment_status === 'PAID' && in_array($locked->status, ['READY_FOR_DESIGN', 'DESIGN_IN_PROGRESS', 'DESIGN_READY', 'CORRECTION_REQUESTED', 'DESIGN_APPROVED', 'BALANCE_PENDING'], true) && (float) $snapshot->outstanding_amount > 0, 422);
                     $amount = ['amount' => $snapshot->outstanding_amount, 'currency' => $snapshot->currency];
                 }
 
@@ -102,9 +102,11 @@ class StaffManualPaymentController extends Controller
                     $design->advance($locked, 'MANUAL_PAYMENT_APPROVED', $request->user()->id, $request->routeIs('admin.*') ? 'ADMIN' : 'STAFF', ['payment_transaction_id' => $payment->id]);
                 } else {
                     $financials->synchronize($locked);
-                    $locked->update(['status' => 'PAID']);
-                    $initializePrint->initialize($locked->fresh());
-                    $syncPrint->sync($locked->fresh());
+                    if (in_array($locked->status, ['DESIGN_APPROVED', 'BALANCE_PENDING'], true)) {
+                        $locked->update(['status' => 'PAID']);
+                        $initializePrint->initialize($locked->fresh());
+                        $syncPrint->sync($locked->fresh());
+                    }
                 }
             });
         } catch (Throwable $exception) {
