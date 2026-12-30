@@ -29,7 +29,7 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        View::composer(['public.landing', 'orders.access', 'public.order-progress', 'public.partials.site-footer'], function (\Illuminate\View\View $view): void {
+        View::composer(['public.landing', 'public.privacy', 'public.terms', 'orders.access', 'public.order-progress', 'public.partials.site-footer'], function (\Illuminate\View\View $view): void {
             $brand = request()->route('brand') ?? $view->getData()['orderBrand'] ?? (request()->routeIs('home') ? request()->query('brand') : null) ?? 'kingkadkahwin';
             $channels = config('kingkadkahwin.booking.whatsapp_channels', []);
             $brand = is_string($brand) && isset($channels[$brand]) ? $brand : 'kingkadkahwin';
@@ -39,6 +39,8 @@ class AppServiceProvider extends ServiceProvider
                 'pageBrand' => $brand,
                 'pageBrandName' => $channels[$brand]['name'],
                 'pageBrandLogo' => config("kingkadkahwin.booking.brand_assets.{$brand}.logo"),
+                'pagePrivacy' => route($isBrandedPage ? "brand-pages.{$brand}.privacy" : 'public.privacy'),
+                'pageTerms' => route($isBrandedPage ? "brand-pages.{$brand}.terms" : 'public.terms'),
                 'pageHome' => route($isBrandedPage ? "brand-pages.{$brand}.home" : 'home'),
                 'pageAccess' => route($isBrandedPage ? "brand-pages.{$brand}.access" : 'orders.access.create'),
                 'pageAccessPost' => route($isBrandedPage ? "brand-pages.{$brand}.access.store" : 'orders.access.store'),

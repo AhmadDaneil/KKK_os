@@ -4,8 +4,8 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="robots" content="index,follow">
-    <meta name="description" content="Notis privasi KingKadKahwin menerangkan bagaimana maklumat pelanggan dikumpul dan digunakan.">
-    <title>Notis Privasi / Privacy Notice — KingKadKahwin</title>
+    <meta name="description" content="Notis privasi {{ $pageBrandName }} menerangkan bagaimana maklumat pelanggan dikumpul dan digunakan.">
+    <title>Notis Privasi / Privacy Notice — {{ $pageBrandName }}</title>
     <link rel="stylesheet" href="{{ asset('css/landing.css') }}?v={{ filemtime(public_path('css/landing.css')) }}">
     <link rel="stylesheet" href="{{ asset('css/customer-theme.css') }}?v={{ filemtime(public_path('css/customer-theme.css')) }}">
     <link rel="stylesheet" href="{{ asset('css/customer-service.css') }}?v={{ filemtime(public_path('css/customer-service.css')) }}">
@@ -16,13 +16,13 @@
 </head>
 <body class="brand-landing brand-privacy customer-order-design">
     <header class="site-header compact-header">
-        <a class="brand" href="{{ route('home') }}" aria-label="KingKadKahwin home">
-            <img class="brand-logo-image" src="{{ asset('images/landing/kingkadkahwin-logo.png') }}" alt="" width="62" height="62" decoding="async">
-            <span><b>KingKadKahwin</b><small>Kad indah, kenangan bermakna</small></span>
+        <a class="brand" href="{{ $pageHome }}" aria-label="{{ $pageBrandName }} home">
+            <img class="brand-logo-image" src="{{ asset($pageBrandLogo) }}" alt="" width="62" height="62" decoding="async">
+            <span><b>{{ $pageBrandName }}</b><small>Kad indah, kenangan bermakna</small></span>
         </a>
         <nav aria-label="Privacy notice navigation">
-            <a class="header-link nav-progress" href="{{ route('home') }}">← Back to Home</a>
-            <a class="header-link nav-progress" href="{{ route('public.orders.progress') }}">Track Order</a>
+            <a class="header-link nav-progress" href="{{ $pageHome }}">← Back to Home</a>
+            <a class="header-link nav-progress" href="{{ $pageProgress }}">Track Order</a>
         </nav>
     </header>
 
@@ -30,7 +30,7 @@
         <header class="customer-legal-page-heading">
             <p class="eyebrow">Customer information</p>
             <h1>Notis Privasi <span aria-hidden="true">/</span> Privacy Notice</h1>
-            <p>Ketahui cara maklumat anda digunakan untuk mengurus pesanan KingKadKahwin. / Learn how your information is used to manage your KingKadKahwin order.</p>
+            <p>Ketahui cara maklumat anda digunakan untuk mengurus pesanan {{ $pageBrandName }}. / Learn how your information is used to manage your {{ $pageBrandName }} order.</p>
             <p class="customer-legal-updated">Dikemas kini / Last updated: 26 October 2026</p>
             <nav class="customer-legal-language-nav" aria-label="Choose language / Pilih bahasa">
                 <a href="#notis-bm">Bahasa Melayu</a>
@@ -48,7 +48,7 @@
             <header>
                 <p class="eyebrow">Bahasa Melayu</p>
                 <h2 id="privacy-title-ms">Notis Perlindungan Data Peribadi</h2>
-                <p>Notis ini menerangkan bagaimana MASSA EMPIRE, yang menjalankan perkhidmatan KingKadKahwin, mengendalikan data peribadi anda bagi urusan komersial dan tempahan.</p>
+                <p>Notis ini menerangkan bagaimana MASSA EMPIRE, yang menjalankan perkhidmatan {{ $pageBrandName }}, mengendalikan data peribadi anda bagi urusan komersial dan tempahan.</p>
             </header>
 
             <section>
@@ -121,7 +121,7 @@
             <header>
                 <p class="eyebrow">English</p>
                 <h2 id="privacy-title-en">Personal Data Protection Notice</h2>
-                <p>This notice explains how MASSA EMPIRE, operating the KingKadKahwin service, handles your personal data in connection with our commercial services and orders.</p>
+                <p>This notice explains how MASSA EMPIRE, operating the {{ $pageBrandName }} service, handles your personal data in connection with our commercial services and orders.</p>
             </header>
 
             <section>
