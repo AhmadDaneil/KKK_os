@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="referrer" content="no-referrer">
-    <title>KKK OS - {{ $order->displayCustomerReference() ?: $order->order_id }}</title>
+    <title>{{ $previewBrandName ?? config('kingkadkahwin.booking.whatsapp_channels.'.$order->customerBrand().'.name') }} - {{ $order->displayCustomerReference() ?: $order->order_id }}</title>
     <link rel="stylesheet" href="{{ asset('css/customer-dashboard.css') }}?v={{ filemtime(public_path('css/customer-dashboard.css')) }}">
     <link rel="stylesheet" href="{{ asset('css/customer-theme.css') }}?v={{ filemtime(public_path('css/customer-theme.css')) }}">
     <link rel="stylesheet" href="{{ asset('css/customer-preview-layout.css') }}?v={{ filemtime(public_path('css/customer-preview-layout.css')) }}">
@@ -26,6 +26,10 @@
 </head>
 <body class="brand-order-dashboard customer-order-design">
 @php
+    $customerBrand = $order->customerBrand();
+    $customerBrandName = $previewBrandName ?? config("kingkadkahwin.booking.whatsapp_channels.{$customerBrand}.name");
+    $customerHomeRoute = $customerBrand === 'kingkadkahwin' ? 'home' : "brand-pages.{$customerBrand}.home";
+    $customerProgressRoute = $customerBrand === 'kingkadkahwin' ? 'public.orders.progress' : "brand-pages.{$customerBrand}.progress";
     $dashboardReference = $order->displayCustomerReference() ?: $order->order_id;
     $mobileBalanceDue = $order->invoice?->balance_due ?? $order->pricingSnapshot?->outstanding_amount;
     $mobileBalanceDue = $mobileBalanceDue === null ? 0.0 : max(0, (float) $mobileBalanceDue);
@@ -55,17 +59,17 @@
 <header class="order-summary">
     <div class="order-summary-heading">
         <div>
-            <p class="eyebrow">KING KAD KAHWIN</p>
+            <p class="eyebrow">{{ $customerBrandName }}</p>
             <h1>{{ __('ui.customer_order') }}</h1>
         </div>
 
         <div class="order-summary-actions">
-            <a href="{{ route('public.orders.progress', ['order_id' => $order->displayCustomerReference() ?: $order->order_id]) }}" class="back-home-button">
+            <a href="{{ route($customerProgressRoute, ['order_id' => $order->displayCustomerReference() ?: $order->order_id]) }}" class="back-home-button">
                 <span aria-hidden="true">&larr;</span>
                 {{ __('ui.back') }}
             </a>
 
-            <a href="{{ route('home') }}" class="back-home-button">
+            <a href="{{ route($customerHomeRoute) }}" class="back-home-button">
                 <span aria-hidden="true">&larr;</span>
                 {{ __('ui.back_to_home') }}
             </a>
@@ -166,7 +170,7 @@
                 @foreach ($order->progressUpdates as $update)
                     <li>
                         <div>
-                            <strong>{{ match ($update->uploader_role) { 'DESIGNER' => 'Designer', 'PRODUCTION' => 'Production', 'OPERATION_MANAGEMENT' => 'OM', default => 'KKK Team' } }}</strong>
+                            <strong>{{ match ($update->uploader_role) { 'DESIGNER' => 'Designer', 'PRODUCTION' => 'Production', 'OPERATION_MANAGEMENT' => 'OM', default => $customerBrandName.' Team' } }}</strong>
                             <time datetime="{{ $update->published_at->toIso8601String() }}">{{ $update->published_at->timezone(config('app.display_timezone'))->format('d/m/Y, H:i') }}</time>
                         </div>
                         <p>{{ $update->message ?: 'A new progress attachment has been uploaded.' }}</p>
@@ -751,7 +755,7 @@
             >
             <span>
                 <strong>Self Pickup</strong><br>
-                Collect your order at KKK.
+                Collect your order at {{ $customerBrandName }}.
             </span>
         </label>
     </div>
@@ -923,7 +927,7 @@
                 data-final-confirmation-acknowledgement
                 @checked(old('post_confirmation_liability_acknowledged', $confirmationAcknowledgements['post_confirmation_liability_acknowledged'] ?? false))
             >
-            <span>I understand and agree that KingKadKahwin is not responsible for errors in the information found after this final confirmation.</span>
+            <span>I understand and agree that {{ $customerBrandName }} is not responsible for errors in the information found after this final confirmation.</span>
         </label>
         @error('post_confirmation_liability_acknowledged')
             <p class="field-error confirmation-acknowledgement-error" data-confirmation-server-error role="alert">{{ $message }}</p>
@@ -970,7 +974,7 @@
                 @endif
             </div>
             @if ($mobileBalanceDue > 0)
-                <a href="{{ route('public.orders.progress', ['order_id' => $dashboardReference]) }}#balance-payment">View payment details</a>
+                <a href="{{ route($customerProgressRoute, ['order_id' => $dashboardReference]) }}#balance-payment">View payment details</a>
             @else
                 <button type="button" data-open-customer-preview>Review design</button>
             @endif

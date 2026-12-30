@@ -59,6 +59,19 @@ use App\Models\User;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', [PublicOrderController::class, 'landing'])->name('home');
+
+foreach (['royalicious', 'destinasi-raja-sehari', 'cetaking'] as $brand) {
+    Route::get("/{$brand}", [PublicOrderController::class, 'landing'])
+        ->defaults('brand', $brand)->name("brand-pages.{$brand}.home");
+    Route::get("/{$brand}/akses-tempahan", [CustomerDashboardAccessController::class, 'create'])
+        ->defaults('brand', $brand)->name("brand-pages.{$brand}.access");
+    Route::post("/{$brand}/akses-tempahan", [CustomerDashboardAccessController::class, 'store'])
+        ->defaults('brand', $brand)->middleware('throttle:20,1')->name("brand-pages.{$brand}.access.store");
+    Route::get("/{$brand}/semak-progress", [PublicOrderController::class, 'progress'])
+        ->defaults('brand', $brand)->name("brand-pages.{$brand}.progress");
+    Route::post("/{$brand}/semak-progress", [PublicOrderController::class, 'lookupProgress'])
+        ->defaults('brand', $brand)->middleware('throttle:10,1')->name("brand-pages.{$brand}.progress.lookup");
+}
 Route::view('/privasi', 'public.privacy')->name('public.privacy');
 Route::view('/terma', 'public.terms')->name('public.terms');
 

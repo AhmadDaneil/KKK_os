@@ -122,6 +122,15 @@ class Order extends Model
             });
     }
 
+    public function customerBrand(): string
+    {
+        $channel = (string) $this->wabot_channel;
+
+        return array_key_exists($channel, (array) config('kingkadkahwin.booking.whatsapp_channels', []))
+            ? $channel
+            : 'kingkadkahwin';
+    }
+
     public function displayCustomerReference(): ?string
     {
         $reference = strtoupper(trim((string) $this->customer_reference));

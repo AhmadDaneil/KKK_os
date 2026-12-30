@@ -11,6 +11,7 @@ use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\RateLimiter;
+use Illuminate\Support\Facades\View;
 use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
@@ -28,6 +29,23 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
+        View::composer(['public.landing', 'orders.access', 'public.order-progress', 'public.partials.site-footer'], function (\Illuminate\View\View $view): void {
+            $brand = request()->route('brand') ?? $view->getData()['orderBrand'] ?? (request()->routeIs('home') ? request()->query('brand') : null) ?? 'kingkadkahwin';
+            $channels = config('kingkadkahwin.booking.whatsapp_channels', []);
+            $brand = is_string($brand) && isset($channels[$brand]) ? $brand : 'kingkadkahwin';
+            $isBrandedPage = $brand !== 'kingkadkahwin' && (request()->routeIs('brand-pages.*') || isset($view->getData()['orderBrand']));
+
+            $view->with([
+                'pageBrand' => $brand,
+                'pageBrandName' => $channels[$brand]['name'],
+                'pageBrandLogo' => config("kingkadkahwin.booking.brand_assets.{$brand}.logo"),
+                'pageHome' => route($isBrandedPage ? "brand-pages.{$brand}.home" : 'home'),
+                'pageAccess' => route($isBrandedPage ? "brand-pages.{$brand}.access" : 'orders.access.create'),
+                'pageAccessPost' => route($isBrandedPage ? "brand-pages.{$brand}.access.store" : 'orders.access.store'),
+                'pageProgress' => route($isBrandedPage ? "brand-pages.{$brand}.progress" : 'public.orders.progress'),
+                'pageProgressPost' => route($isBrandedPage ? "brand-pages.{$brand}.progress.lookup" : 'public.orders.progress.lookup'),
+            ]);
+        });
         Mail::extend('gmail-api', static fn (array $config): GmailApiTransport => new GmailApiTransport(
             clientId: (string) ($config['client_id'] ?? ''),
             clientSecret: (string) ($config['client_secret'] ?? ''),

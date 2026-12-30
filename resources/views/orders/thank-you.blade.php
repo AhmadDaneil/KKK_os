@@ -18,7 +18,7 @@
             <div class="success-icon" aria-hidden="true">✓</div>
             <p class="eyebrow">Confirmation Successful</p>
             <h1>Thank You</h1>
-            <p class="success-message">Your order details have been confirmed and received by KingKadKahwin.</p>
+            <p class="success-message">Your order details have been confirmed and received by {{ config('kingkadkahwin.booking.whatsapp_channels.'.$order->customerBrand().'.name') }}.</p>
 
             <div class="thank-you-actions">
                 @if ($invoiceAvailable)
@@ -26,7 +26,7 @@
                         Download Invoice
                     </a>
                 @endif
-                <a class="progress-button" href="{{ route('public.orders.progress', ['order_id' => $order->displayCustomerReference() ?: $order->order_id]) }}#balance-payment">
+                <a class="progress-button" href="{{ route($order->customerBrand() === 'kingkadkahwin' ? 'public.orders.progress' : 'brand-pages.'.$order->customerBrand().'.progress', ['order_id' => $order->displayCustomerReference() ?: $order->order_id]) }}#balance-payment">
                     Track Order
                 </a>
             </div>

@@ -1,10 +1,11 @@
 <footer class="site-footer">
     <div class="footer-main">
         <div>
-            <a class="brand footer-brand" href="{{ route('home') }}"><img class="brand-logo-image" src="{{ asset('images/landing/kingkadkahwin-logo.png') }}" alt="" width="52" height="52" loading="lazy" decoding="async"><b>KingKadKahwin</b></a>
+            <a class="brand footer-brand" href="{{ $pageHome }}"><img class="brand-logo-image" src="{{ asset($pageBrandLogo) }}" alt="" width="52" height="52" loading="lazy" decoding="async"><b>{{ $pageBrandName }}</b></a>
             <p>Beautiful designs. A smooth process.</p>
         </div>
 
+        @if ($pageBrand === 'kingkadkahwin')
         <div class="footer-social">
             <p>Follow us</p>
             <div class="social-links">
@@ -30,9 +31,10 @@
                 @endforeach
             </div>
         </div>
+        @endif
     </div>
     <div class="footer-bottom">
-        <span>© {{ date('Y') }} KingKadKahwin</span>
+        <span>© {{ date('Y') }} {{ $pageBrandName }}</span>
         <span><a href="{{ route('public.privacy') }}">Privacy</a> · <a href="{{ route('public.terms') }}">Order Terms</a></span>
     </div>
 </footer>

@@ -19,7 +19,7 @@ class PublicOrderController extends Controller
 {
     public function landing(Request $request, CustomerOrderSessionAccessService $sessionAccess): Response
     {
-        $brand = $request->query('brand');
+        $brand = $request->route('brand') ?? $request->query('brand');
         if ($brand === null) {
             $brand = strtolower($request->getHost()) === 'order.kingkadkahwin.com'
                 ? 'kingkadkahwin'
@@ -33,7 +33,8 @@ class PublicOrderController extends Controller
 
         $activeDraft = $sessionAccess->unfinishedDraft($request);
 
-        if ($activeDraft && ! $sessionAccess->hasAccess($request, $activeDraft)) {
+        if ($activeDraft && (! $sessionAccess->hasAccess($request, $activeDraft)
+            || ($request->route('brand') !== null && $activeDraft->wabot_channel !== $brand))) {
             $activeDraft = null;
         }
 
@@ -134,8 +135,10 @@ class PublicOrderController extends Controller
         $orderId = $validated['order_id'];
         $referenceCandidates = Order::customerReferenceLookupCandidates($orderId);
         $order = Order::query()
-            ->where('order_id', $orderId)
-            ->orWhereIn('customer_reference', $referenceCandidates)
+            ->when($request->route('brand'), fn ($query, $brand) => $query->where('wabot_channel', $brand))
+            ->where(function ($query) use ($orderId, $referenceCandidates): void {
+                $query->where('order_id', $orderId)->orWhereIn('customer_reference', $referenceCandidates);
+            })
             ->first();
 
         if (! $order || ($order->source === 'WABOT' && $order->booking_payment_status !== 'PAID')) {
@@ -157,6 +160,7 @@ class PublicOrderController extends Controller
         $progressStatus = $customerProgress->resolveStatus($order);
 
         return view('public.order-progress', [
+            'orderBrand' => $order->customerBrand(),
             'orderId' => $order->order_id,
             'customerReference' => $order->displayCustomerReference(),
             'orderStatus' => $progressStatus,

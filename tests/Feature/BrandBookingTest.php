@@ -6,6 +6,8 @@ use App\Jobs\SendWabotBookingConfirmation;
 use App\Models\Order;
 use App\Models\PriceCatalogItem;
 use App\Services\Orders\BuildOrderPricingService;
+use App\Services\Orders\CreateOrderService;
+use App\Services\Orders\GenerateOrderAccessLinkService;
 use App\Services\Payments\HandlePaymentCallbackService;
 use Database\Seeders\KkkPackagePriceCatalogSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -18,6 +20,47 @@ use Tests\TestCase;
 class BrandBookingTest extends TestCase
 {
     use RefreshDatabase;
+
+    public function test_brand_pages_keep_the_selected_brand_and_navigation(): void
+    {
+        foreach (['royalicious' => 'Royalicious', 'destinasi-raja-sehari' => 'Destinasi Raja Sehari', 'cetaking' => 'Cetaking'] as $slug => $name) {
+            $this->get('/'.$slug)->assertOk()->assertSee($name)
+                ->assertSee(url('/'.$slug.'/akses-tempahan'), false)
+                ->assertSee(url('/'.$slug.'/semak-progress'), false)
+                ->assertSee(route('public.orders.brand-booking.create', ['brand' => $slug]), false);
+            $this->get('/'.$slug.'/akses-tempahan')->assertOk()->assertSee($name)
+                ->assertSee(url('/'.$slug.'/akses-tempahan'), false);
+            $this->get('/'.$slug.'/semak-progress')->assertOk()->assertSee($name)
+                ->assertSee(url('/'.$slug.'/semak-progress'), false);
+            $this->from('/'.$slug.'/akses-tempahan')->post('/'.$slug.'/akses-tempahan', [])
+                ->assertRedirect('/'.$slug.'/akses-tempahan');
+            $this->from('/'.$slug.'/semak-progress')->post('/'.$slug.'/semak-progress', [])
+                ->assertRedirect('/'.$slug.'/semak-progress');
+        }
+    }
+
+    public function test_branded_order_access_and_progress_keep_the_order_brand(): void
+    {
+        $order = app(CreateOrderService::class)->create([
+            'package_count' => 1,
+            'package_type' => 'PUTERI_MANIS',
+            'side' => 'LELAKI',
+            'customer_name' => 'Brand Customer',
+            'customer_phone' => '0123456789',
+            'wabot_channel' => 'royalicious',
+        ]);
+
+        $this->get('/royalicious/semak-progress?'.http_build_query(['order_id' => $order->order_id]))
+            ->assertOk()->assertSee('Royalicious')->assertSee(url('/royalicious/semak-progress'), false);
+        $this->post('/cetaking/akses-tempahan', [
+            'customer_reference' => $order->order_id,
+            'customer_phone' => '0123456789',
+        ])->assertSessionHasErrors('customer_reference');
+        $this->get(app(GenerateOrderAccessLinkService::class)->generate($order))->assertRedirect();
+        $this->get(route('orders.dashboard', ['orderId' => $order->order_id]))
+            ->assertOk()->assertSee('Royalicious')->assertSee(url('/royalicious'), false)
+            ->assertSee(url('/royalicious/semak-progress'), false);
+    }
 
     protected function setUp(): void
     {
