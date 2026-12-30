@@ -312,6 +312,7 @@
         $singlePackageSide = old('single_package_side') === 'PEREMPUAN' ? 'PEREMPUAN' : 'LELAKI';
         $selectedSinglePackageSide = in_array(old('single_package_side'), ['LELAKI', 'PEREMPUAN'], true) ? old('single_package_side') : '';
         $formPackageSides = $hasSelectableSinglePackageSide ? [$singlePackageSide] : $orderedPackageSides->pluck('side')->all();
+        $priorityProcessing = old('priority_processing', $order->items->contains(fn ($item) => str_starts_with((string) $item->item_code, \App\Services\Orders\OrderAddOnCatalogService::PRIORITY_PROCESSING_CODE)) ? '1' : '0');
     @endphp
     @php
         $previewPackageSides = $hasSelectableSinglePackageSide
@@ -459,6 +460,29 @@
                         <p class="field-error">{{ $message }}</p>
                     @enderror
                 </div>
+                @if ($loop->first)
+                    <section class="priority-processing" aria-labelledby="priority-processing-title">
+                        <h3 id="priority-processing-title">Prioritize your order?</h3>
+                        <p>Choose Yes to have your order prioritized for processing. An additional charge applies to each package.</p>
+                        <div class="priority-processing-choices">
+                            <label><input type="radio" name="priority_processing" value="1" @checked((string) $priorityProcessing === '1')> Yes</label>
+                            <label><input type="radio" name="priority_processing" value="0" @checked((string) $priorityProcessing !== '1')> No</label>
+                        </div>
+                        <div class="priority-processing-prices">
+                            <strong>Priority processing fee per package</strong>
+                            <dl>
+                                <div><dt>30–400 pcs</dt><dd>RM 80.00</dd></div>
+                                <div><dt>500 pcs</dt><dd>RM 100.00</dd></div>
+                                <div><dt>600 pcs</dt><dd>RM 120.00</dd></div>
+                                <div><dt>800 pcs</dt><dd>RM 160.00</dd></div>
+                                <div><dt>1000 pcs</dt><dd>RM 200.00</dd></div>
+                            </dl>
+                        </div>
+                        @error('priority_processing')
+                            <p class="field-error">{{ $message }}</p>
+                        @enderror
+                    </section>
+                @endif
                 <div data-folded-second-design="{{ ! $loop->first ? 'true' : 'false' }}" @if ($hideFoldedDesign) hidden @endif>
                 <h3>Design</h3>
 

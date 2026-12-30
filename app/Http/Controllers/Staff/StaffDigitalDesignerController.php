@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Order;
 use App\Models\User;
 use App\Services\DigitalDesigner\GenerateDigitalDesignerCsvForOrderService;
+use App\Services\Orders\OrderAddOnCatalogService;
 use App\Services\Workflow\ClaimOperationalWorkService;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Collection as EloquentCollection;
@@ -241,11 +242,15 @@ class StaffDigitalDesignerController extends Controller
         return Order::query()
             ->with('digitalDesignerAssignedUser:id,name')
             ->withExists([
+                'items as has_priority_processing' => fn (Builder $items) => $items
+                    ->where('item_type', 'ADDON')
+                    ->where('item_code', 'like', OrderAddOnCatalogService::PRIORITY_PROCESSING_CODE.'%'),
                 'statusEvents as has_auto_digital_assignment' => fn (Builder $events) => $events->where('event_type', 'DIGITAL_DESIGNER_AUTO_ASSIGNED'),
                 'statusEvents as has_digital_claim' => fn (Builder $events) => $events->where('event_type', 'DIGITAL_DESIGNER_CLAIMED'),
             ])
             ->where('booking_payment_status', 'PAID')
             ->whereNotIn('status', Order::TERMINAL_OPERATIONAL_STATUSES)
+            ->orderByDesc('has_priority_processing')
             ->latest('id');
     }
 }

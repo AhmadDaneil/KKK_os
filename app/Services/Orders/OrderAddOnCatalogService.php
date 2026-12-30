@@ -6,6 +6,31 @@ use App\Models\Order;
 
 class OrderAddOnCatalogService
 {
+    public const PRIORITY_PROCESSING_CODE = 'PRIORITY_PROCESSING';
+
+    private const PRIORITY_PROCESSING_PRICES = [
+        400 => 8000,
+        500 => 10000,
+        600 => 12000,
+        800 => 16000,
+        1000 => 20000,
+    ];
+
+    public function priorityProcessingPriceCents(int $cardQuantity): ?int
+    {
+        if ($cardQuantity < 30) {
+            return null;
+        }
+
+        foreach (self::PRIORITY_PROCESSING_PRICES as $maximumQuantity => $priceCents) {
+            if ($cardQuantity <= $maximumQuantity) {
+                return $priceCents;
+            }
+        }
+
+        return null;
+    }
+
     /**
      * @return array<string, array{
      *     code: string,

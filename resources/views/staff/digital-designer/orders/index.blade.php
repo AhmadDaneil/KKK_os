@@ -112,6 +112,9 @@
                             <article class="digital-designer-order">
                                 <div>
                                     <h2>{{ $order->displayCustomerReference() ?: $order->order_id }}</h2>
+                                    @if ($order->has_priority_processing)
+                                        <span class="staff-status staff-status--waiting">Priority processing</span>
+                                    @endif
                                     <p>{{ $order->customer_name ?: 'Customer name unavailable' }}</p>
                                     <p>{{ $order->package_count }} {{ $order->package_count === 1 ? 'package' : 'packages' }} · Deposit {{ $order->booking_payment_status === 'PAID' ? 'Paid' : 'Pending' }}</p>
                                     <p>{{ $order->digital_design_completed_at ? 'Completed' : (($order->has_auto_digital_assignment && ! $order->has_digital_claim) ? 'Open queue · ready to claim' : ($order->digitalDesignerAssignedUser ? 'Claimed by '.$order->digitalDesignerAssignedUser->name : 'Open queue · ready to claim')) }}</p>
