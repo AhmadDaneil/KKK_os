@@ -62,6 +62,23 @@
                 </ul>
             </div>
 
+            @if ($pageBrand !== 'kingkadkahwin')
+                <div class="hero-art" aria-label="{{ $pageBrandName }} wedding card designs">
+                    @foreach ([
+                        ['runner' => 'back', 'card' => 'back', 'image' => 'card-desa-ckd-008.jpg'],
+                        ['runner' => 'front', 'card' => 'front', 'image' => 'wedding-card-booking-v2.webp'],
+                        ['runner' => 'garden', 'card' => 'garden', 'image' => 'card-garden-purple.png'],
+                        ['runner' => 'islamic', 'card' => 'islamic', 'image' => 'card-islamic-gold.png'],
+                        ['runner' => 'jelata', 'card' => 'jelata', 'image' => 'card-nostalgia-ckn-008.jpg'],
+                    ] as $design)
+                        <div class="card-runner card-runner-{{ $design['runner'] }}">
+                            <article class="sample-card sample-card-{{ $design['card'] }} sample-card-image">
+                                <img src="{{ asset('images/landing/'.$design['image']) }}" alt="{{ $pageBrandName }} wedding card design" decoding="async">
+                            </article>
+                        </div>
+                    @endforeach
+                </div>
+            @else
             <div class="hero-art" aria-label="Puteri Manis wedding service promotions">
                 <div class="card-runner card-runner-back">
                     <article class="sample-card sample-card-back sample-card-image sample-card-square">
@@ -109,6 +126,7 @@
                 </div>
 
             </div>
+            @endif
         </section>
 
         <section class="feature-strip" id="kelebihan">

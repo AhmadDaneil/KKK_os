@@ -36,6 +36,24 @@ return [
         'whatsapp' => env('KKK_SOCIAL_WHATSAPP', 'https://wa.me/601165656968'),
     ],
 
+    'brand_social' => [
+        'royalicious' => [
+            'instagram' => env('ROYALICIOUS_SOCIAL_INSTAGRAM'),
+            'facebook' => env('ROYALICIOUS_SOCIAL_FACEBOOK'),
+            'tiktok' => env('ROYALICIOUS_SOCIAL_TIKTOK'),
+        ],
+        'destinasi-raja-sehari' => [
+            'instagram' => env('DESTINASI_RAJA_SEHARI_SOCIAL_INSTAGRAM'),
+            'facebook' => env('DESTINASI_RAJA_SEHARI_SOCIAL_FACEBOOK'),
+            'tiktok' => env('DESTINASI_RAJA_SEHARI_SOCIAL_TIKTOK'),
+        ],
+        'cetaking' => [
+            'instagram' => env('CETAKING_SOCIAL_INSTAGRAM'),
+            'facebook' => env('CETAKING_SOCIAL_FACEBOOK'),
+            'tiktok' => env('CETAKING_SOCIAL_TIKTOK'),
+        ],
+    ],
+
     'booking' => [
         'whatsapp_channels' => [
             'kingkadkahwin' => ['name' => 'KingKadKahwin', 'number' => '601165656968'],

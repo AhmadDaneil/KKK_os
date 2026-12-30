@@ -23,11 +23,14 @@ class BrandBookingTest extends TestCase
 
     public function test_brand_pages_keep_the_selected_brand_and_navigation(): void
     {
+        config(['kingkadkahwin.brand_social.royalicious.instagram' => 'https://example.com/royalicious']);
+
         foreach (['royalicious' => 'Royalicious', 'destinasi-raja-sehari' => 'Destinasi Raja Sehari', 'cetaking' => 'Cetaking'] as $slug => $name) {
             $this->get('/'.$slug)->assertOk()->assertSee($name)
                 ->assertSee(url('/'.$slug.'/akses-tempahan'), false)
                 ->assertSee(url('/'.$slug.'/semak-progress'), false)
-                ->assertSee(route('public.orders.brand-booking.create', ['brand' => $slug]), false);
+                ->assertSee(route('public.orders.brand-booking.create', ['brand' => $slug]), false)
+                ->assertDontSee('puteri-manis-hangers.png', false);
             $this->get('/'.$slug.'/akses-tempahan')->assertOk()->assertSee($name)
                 ->assertSee(url('/'.$slug.'/akses-tempahan'), false);
             $this->get('/'.$slug.'/semak-progress')->assertOk()->assertSee($name)
@@ -37,6 +40,9 @@ class BrandBookingTest extends TestCase
             $this->from('/'.$slug.'/semak-progress')->post('/'.$slug.'/semak-progress', [])
                 ->assertRedirect('/'.$slug.'/semak-progress');
         }
+
+        $this->get('/royalicious')->assertSee('https://example.com/royalicious', false);
+        $this->get('/cetaking')->assertDontSee('https://example.com/royalicious', false);
     }
 
     public function test_branded_order_access_and_progress_keep_the_order_brand(): void
