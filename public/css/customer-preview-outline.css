@@ -184,6 +184,13 @@
     text-transform: none !important;
 }
 
+/* CKI-802 front-card short names need the script lettering without a white halo. */
+.brand-order-dashboard .live-preview .wedding-card-front.wedding-card--master[data-preview-design-code="CKI-802"] .master-preview-text:is([data-master-preview-field="groom_display"], [data-master-preview-field="bride_display"]),
+.brand-order-dashboard .live-preview .wedding-card-front[data-design-code="CKI-802"][data-preview-artwork-slot="card-front"] :is([data-preview-field="groom_display"], [data-preview-field="bride_display"]) {
+    -webkit-text-stroke: 0 !important;
+    text-shadow: none !important;
+}
+
 /* Keep the zoom control clear of CKP-002's bottom date. */
 .brand-order-dashboard .live-preview .wedding-card--master.wedding-card-front[data-preview-design-code="CKP-002"] > .live-preview-zoom-trigger::after {
     top: .45rem;
