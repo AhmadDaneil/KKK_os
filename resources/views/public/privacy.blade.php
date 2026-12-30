@@ -56,7 +56,7 @@
                 <p><strong>Pengguna data:</strong> {{ config('invoice.business_name') }} (No. pendaftaran {{ config('invoice.registration_number') }})</p>
                 <p><strong>Alamat:</strong> {{ config('invoice.business_address') }}</p>
                 <p><strong>E-mel:</strong> <a href="mailto:{{ config('invoice.business_email') }}">{{ config('invoice.business_email') }}</a></p>
-                <p>Untuk pertanyaan atau permintaan berkaitan data peribadi, hubungi kami melalui e-mel di atas atau <a href="{{ config('kingkadkahwin.social.whatsapp') }}" target="_blank" rel="noopener noreferrer">Customer Support di WhatsApp</a>. Kami mungkin meminta maklumat yang munasabah untuk mengesahkan identiti anda sebelum memproses permintaan.</p>
+                <p>Untuk pertanyaan atau permintaan berkaitan data peribadi, hubungi kami melalui e-mel di atas atau <a href="{{ $pageWhatsApp }}" target="_blank" rel="noopener noreferrer">Customer Support di WhatsApp</a>. Kami mungkin meminta maklumat yang munasabah untuk mengesahkan identiti anda sebelum memproses permintaan.</p>
             </section>
 
             <section>
@@ -129,7 +129,7 @@
                 <p><strong>Data user:</strong> {{ config('invoice.business_name') }} (Registration No. {{ config('invoice.registration_number') }})</p>
                 <p><strong>Address:</strong> {{ config('invoice.business_address') }}</p>
                 <p><strong>Email:</strong> <a href="mailto:{{ config('invoice.business_email') }}">{{ config('invoice.business_email') }}</a></p>
-                <p>For questions or requests about your personal data, contact us at the email above or through <a href="{{ config('kingkadkahwin.social.whatsapp') }}" target="_blank" rel="noopener noreferrer">Customer Support on WhatsApp</a>. We may ask for reasonable information to verify your identity before handling a request.</p>
+                <p>For questions or requests about your personal data, contact us at the email above or through <a href="{{ $pageWhatsApp }}" target="_blank" rel="noopener noreferrer">Customer Support on WhatsApp</a>. We may ask for reasonable information to verify your identity before handling a request.</p>
             </section>
 
             <section>
