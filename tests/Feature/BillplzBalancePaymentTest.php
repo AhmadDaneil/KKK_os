@@ -5,6 +5,7 @@ namespace Tests\Feature;
 use App\Models\Order;
 use App\Models\PaymentTransaction;
 use App\Services\Orders\CreateOrderService;
+use App\Services\Orders\GenerateCustomerReferenceService;
 use App\Services\Orders\GenerateOrderAccessLinkService;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\Client\Request as ClientRequest;
@@ -43,7 +44,7 @@ class BillplzBalancePaymentTest extends TestCase
 
         Http::assertSent(fn (ClientRequest $request): bool => (int) $request->data()['amount'] === 25000
             && $request->data()['collection_id'] === 'sandbox-collection-001'
-            && $request->data()['reference_1'] === $order->order_id);
+            && $request->data()['reference_1'] === $order->displayCustomerReference());
         Http::assertSent(fn (ClientRequest $request): bool => $request->data()['callback_url'] === 'https://order.kingkadkahwin.com'.route('api.billplz.callback', [], false));
         Http::assertSent(fn (ClientRequest $request): bool => $request->data()['redirect_url'] === 'https://order.kingkadkahwin.com'.route('payments.balance.return', ['reference' => PaymentTransaction::query()
             ->where('order_id', $order->id)
@@ -362,6 +363,7 @@ class BillplzBalancePaymentTest extends TestCase
             'status' => 'DESIGN_APPROVED',
             'booking_payment_status' => 'PAID',
         ]);
+        app(GenerateCustomerReferenceService::class)->generate($order);
         $order->pricingSnapshot()->create([
             'currency' => 'MYR',
             'subtotal' => $total,
