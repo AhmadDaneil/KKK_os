@@ -1334,6 +1334,28 @@
                             </span>
                         </div>
                     </article>
+                    @if (auth()->user()->hasStaffRole(\App\Models\User::ROLE_DESIGNER))
+                        <div class="staff-work-grid staff-payment-status-grid">
+                            @forelse ($order->payments as $payment)
+                                <article class="staff-card">
+                                    <div class="staff-card-heading">
+                                        <h3>{{ $payment->payment_type }}</h3>
+                                        <span class="staff-status">{{ str_replace('_', ' ', $payment->status) }}</span>
+                                    </div>
+                                    <dl class="staff-detail-list">
+                                        <div><dt>Total</dt><dd>{{ $payment->currency }} {{ $payment->amount }}</dd></div>
+                                        <div><dt>Method</dt><dd>{{ data_get($payment->metadata, 'manual_method') ?: ($payment->provider === 'BILLPLZ' && data_get($payment->metadata, 'billplz.payment_method') === 'DUITNOW_QR' ? 'BILLPLZ DUITNOW QR' : ($payment->provider ?: '-')) }}</dd></div>
+                                        <div><dt>Payment Date</dt><dd>{{ $payment->paid_at?->timezone(config('app.display_timezone'))->format('Y-m-d H:i') ?? '-' }}</dd></div>
+                                    </dl>
+                                    @if ($billplzReceiptUrl = $payment->billplzReceiptUrl())
+                                        <a class="staff-button staff-receipt-button" target="_blank" rel="noopener noreferrer" href="{{ $billplzReceiptUrl }}">View Billplz E-Receipt</a>
+                                    @endif
+                                </article>
+                            @empty
+                                <div class="staff-empty">No payment transactions.</div>
+                            @endforelse
+                        </div>
+                    @endif
                 </section>
             @endif
 

@@ -59,6 +59,22 @@ class StaffOrderVisibilityTest extends TestCase
         }
     }
 
+    public function test_designer_can_view_payment_details_and_paid_billplz_receipt(): void
+    {
+        $order = $this->confirmedOrder();
+        $order->payments()->create([
+            'payment_type' => 'BOOKING_DEPOSIT', 'provider' => 'BILLPLZ', 'provider_reference' => 'DesignerBill123',
+            'amount' => '50.00', 'currency' => 'MYR', 'status' => 'PAID', 'paid_at' => '2026-12-29 12:12:00',
+            'metadata' => ['billplz' => ['checkout_url' => 'https://www.billplz.com/bills/DesignerBill123']],
+        ]);
+        $staff = $this->staff(User::ROLE_DESIGNER);
+        $this->actingAs($staff)->get(route('staff.orders.show', $order->order_id))
+            ->assertOk()->assertSee('Full payment status')->assertSee('BOOKING_DEPOSIT')
+            ->assertSee('MYR 50.00')->assertSee('BILLPLZ')->assertSee('2026-12-29 20:12')
+            ->assertSee('https://www.billplz.com/bills/DesignerBill123')->assertSee('View Billplz E-Receipt')
+            ->assertDontSee('Manual Payment Approval');
+    }
+
     public function test_admin_and_customer_service_see_billplz_receipts_for_paid_bills(): void
     {
         config()->set('services.billplz.base_url', 'https://www.billplz.com/api');
