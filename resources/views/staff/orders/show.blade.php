@@ -1202,6 +1202,9 @@
                                 </div>
                             </dl>
 
+                            @if ($isAdminPortal && auth()->user()->isAdmin() && ($billplzReceiptUrl = $payment->billplzReceiptUrl()))
+                                <a class="staff-button staff-receipt-button" target="_blank" rel="noopener noreferrer" href="{{ $billplzReceiptUrl }}">View Billplz E-Receipt</a>
+                            @endif
                             @if (! empty($payment->metadata['manual_method']) && (auth()->user()->isAdmin() || auth()->user()->isCustomerService()))
                                 <a class="staff-button staff-receipt-button" target="_blank" rel="noopener" href="{{ route($operationRoutePrefix.'payments.manual.receipt', $payment) }}">View Receipt</a>
                             @endif
