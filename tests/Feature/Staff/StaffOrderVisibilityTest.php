@@ -34,6 +34,50 @@ class StaffOrderVisibilityTest extends TestCase
 {
     use RefreshDatabase;
 
+    public function test_only_admin_sees_billplz_receipts_for_paid_bills(): void
+    {
+        config()->set('services.billplz.base_url', 'https://www.billplz.com/api');
+        $order = Order::query()->create([
+            'order_id' => 'KKK-BILL-RECEIPT',
+            'package_count' => 1,
+            'customer_name' => 'Receipt Customer',
+            'status' => 'DETAILS_INCOMPLETE',
+        ]);
+
+        foreach ([
+            ['BILLPLZ', 'PAID', 'PaidBill123', null],
+            ['BILLPLZ', 'PAID', 'Sandbox123', 'https://www.billplz-sandbox.com/bills/Sandbox123?auto_submit=true'],
+            ['BILLPLZ', 'PENDING', 'Pending123', null],
+            ['MANUAL_QR', 'PAID', 'Manual123', null],
+            ['BILLPLZ', 'PAID', 'Invalid123', 'https://example.com/bills/Invalid123'],
+        ] as [$provider, $status, $reference, $checkoutUrl]) {
+            $order->payments()->create([
+                'payment_type' => 'BALANCE',
+                'provider' => $provider,
+                'provider_reference' => $reference,
+                'amount' => '50.00',
+                'currency' => 'MYR',
+                'status' => $status,
+                'metadata' => $checkoutUrl ? ['billplz' => ['checkout_url' => $checkoutUrl]] : null,
+            ]);
+        }
+
+        $admin = User::factory()->create(['role' => User::ROLE_ADMIN, 'is_active' => true]);
+        $this->actingAs($admin, 'admin')->get(route('admin.orders.show', $order->order_id))
+            ->assertOk()
+            ->assertSee('https://www.billplz.com/bills/PaidBill123')
+            ->assertSee('https://www.billplz-sandbox.com/bills/Sandbox123')
+            ->assertDontSee('/bills/Pending123')
+            ->assertDontSee('/bills/Manual123')
+            ->assertDontSee('/bills/Invalid123');
+
+        auth()->guard('admin')->logout();
+        $staff = User::factory()->create(['role' => User::ROLE_OM, 'is_active' => true]);
+        $this->actingAs($staff, 'staff')->get(route('staff.orders.show', $order->order_id))
+            ->assertOk()
+            ->assertDontSee('View Billplz E-Receipt');
+    }
+
     public function test_order_details_show_the_selected_package_for_staff_and_admin(): void
     {
         $order = Order::query()->create(['order_id' => 'KKK-PACKAGE-NAME', 'package_count' => 1, 'package_type' => 'PUTERI_MANIS', 'customer_name' => 'Package Customer', 'status' => 'DETAILS_INCOMPLETE']);
