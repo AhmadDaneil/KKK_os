@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="robots" content="noindex,nofollow">
     <meta name="referrer" content="no-referrer">
-    <title>Payment Status — KingKadKahwin</title>
+    <title>Payment Status — {{ config('kingkadkahwin.booking.whatsapp_channels.'.$order->customerBrand().'.name') }}</title>
     <link rel="stylesheet" href="{{ asset('css/landing.css') }}?v={{ filemtime(public_path('css/landing.css')) }}">
     <link rel="stylesheet" href="{{ asset('css/customer-theme.css') }}?v={{ filemtime(public_path('css/customer-theme.css')) }}">
     <link rel="stylesheet" href="{{ asset('css/customer-service.css') }}?v={{ filemtime(public_path('css/customer-service.css')) }}">
@@ -14,9 +14,15 @@
 </head>
 <body class="utility-page brand-start-order brand-payment-return customer-order-design">
     <header class="site-header compact-header">
-        <a class="brand" href="{{ route('home') }}">
-            <img class="brand-logo-image" src="{{ asset('images/landing/kingkadkahwin-logo.png') }}" alt="" width="62" height="62" decoding="async">
-            <span><b>KingKadKahwin</b><small>Kad indah, kenangan bermakna</small></span>
+        @php
+            $brand = $order->customerBrand();
+            $brandName = config("kingkadkahwin.booking.whatsapp_channels.{$brand}.name");
+            $brandLogo = config("kingkadkahwin.booking.brand_assets.{$brand}.logo");
+            $homeRoute = $brand === 'kingkadkahwin' ? 'home' : "brand-pages.{$brand}.home";
+        @endphp
+        <a class="brand" href="{{ route($homeRoute) }}">
+            <img class="brand-logo-image" src="{{ asset($brandLogo) }}" alt="" width="62" height="62" decoding="async">
+            <span><b>{{ $brandName }}</b><small>Kad indah, kenangan bermakna</small></span>
         </a>
     </header>
 
@@ -42,7 +48,7 @@
                         ? route('public.orders.progress', ['order_id' => $order->displayCustomerReference() ?: $order->order_id])
                         : route('orders.dashboard', ['orderId' => $order->order_id]) }}">{{ $isFullPayment ? 'Track Order' : 'Continue To Form →' }}</a>
                 </div>
-                <a class="payment-return-merchant" href="{{ route('home') }}">Return to Merchant</a>
+                <a class="payment-return-merchant" href="{{ route($homeRoute) }}">Return to Merchant</a>
             @else
                 <span class="payment-return-icon is-pending" aria-hidden="true">…</span>
                 <p class="eyebrow">Payment confirmation</p>
@@ -50,7 +56,10 @@
                 <p class="payment-return-lead">Please wait a moment while Billplz confirms your booking payment. Do not make another payment for this order.</p>
                 <div class="payment-return-actions">
                     <a class="button button-primary" href="{{ route('payments.booking.return', ['reference' => $payment->public_reference]) }}">Check Payment Again</a>
-                    <a class="button button-secondary" href="{{ route('home') }}">Return to Merchant</a>
+                    @if ($payment->status === 'PENDING' && $receiptUrl)
+                        <a class="button button-secondary" href="{{ $receiptUrl }}">Continue to Billplz</a>
+                    @endif
+                    <a class="button button-secondary" href="{{ route($homeRoute) }}">Return to Merchant</a>
                 </div>
             @endif
         </section>

@@ -715,7 +715,7 @@
                 <h2 class="staff-section-title">Package{{ match ($order->package_type) { 'PUTERI_MANIS' => ' · Puteri Manis', 'JELATA' => ' · Jelata', default => '' } }}</h2>
 
                 <div class="staff-package-grid">
-                    @foreach ($order->packageSides as $packageSide)
+                    @forelse ($order->packageSides as $packageSide)
                         <article class="staff-card staff-package-card">
                             <div class="staff-card-heading">
                                 <h3>{{ $packageSide->side === 'LELAKI' ? 'Groom' : 'Bride' }}</h3>
@@ -867,7 +867,9 @@
                                 @endif
                             @endif
                         </article>
-                    @endforeach
+                    @empty
+                        <div class="staff-empty">No package side has been selected yet. The customer can select the side and save the order draft.</div>
+                    @endforelse
                 </div>
             </section>
 

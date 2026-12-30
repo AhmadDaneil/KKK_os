@@ -114,7 +114,8 @@ class StaffOrderVisibilityTest extends TestCase
             $user = User::factory()->create(['role' => $role, 'is_active' => true]);
             $guard = $role === User::ROLE_ADMIN ? 'admin' : 'staff';
             $route = $role === User::ROLE_ADMIN ? 'admin.orders.show' : 'staff.orders.show';
-            $this->actingAs($user, $guard)->get(route($route, $order->order_id))->assertOk()->assertSee('Package · Puteri Manis');
+            $this->actingAs($user, $guard)->get(route($route, $order->order_id))->assertOk()
+                ->assertSee('Package · Puteri Manis')->assertSee('No package side has been selected yet.');
             $order->update(['package_type' => 'JELATA']);
             $this->get(route($route, $order->order_id))->assertOk()->assertSee('Package · Jelata');
             $order->update(['package_type' => 'PUTERI_MANIS']);

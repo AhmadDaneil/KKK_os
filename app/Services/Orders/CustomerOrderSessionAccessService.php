@@ -61,6 +61,54 @@ class CustomerOrderSessionAccessService
         return $order;
     }
 
+    public function resolveDraft(Request $request, string $orderId): Order
+    {
+        $order = Order::where('order_id', $orderId)->firstOrFail();
+
+        if ($order->source === 'WABOT' && $order->booking_payment_status === 'PENDING') {
+            abort_unless($this->hasDraftAccess($request, $order), 404);
+
+            return $order;
+        }
+
+        return $this->resolve($request, $orderId);
+    }
+
+    public function hasDraftAccess(Request $request, Order $order): bool
+    {
+        if ($this->hasAccess($request, $order)) {
+            return true;
+        }
+
+        if ($order->source !== 'WABOT' || $order->booking_payment_status !== 'PENDING'
+            || $order->status !== 'DETAILS_INCOMPLETE') {
+            return false;
+        }
+
+        $grant = $request->session()->get($this->sessionKey($order->order_id));
+
+        return is_array($grant)
+            && ($grant['unpaid_draft'] ?? false) === true
+            && (int) ($grant['order_fk'] ?? 0) === (int) $order->id
+            && isset($grant['expires_at'])
+            && ! CarbonImmutable::parse($grant['expires_at'])->isPast();
+    }
+
+    public function establishFromVerifiedDraft(Request $request, Order $order): void
+    {
+        abort_unless($order->source === 'WABOT' && $order->booking_payment_status === 'PENDING'
+            && $order->status === 'DETAILS_INCOMPLETE', 404);
+
+        $expiresAt = now()->addHours(2)->toIso8601String();
+        $request->session()->regenerate();
+        $request->session()->put($this->sessionKey($order->order_id), [
+            'order_fk' => $order->id,
+            'expires_at' => $expiresAt,
+            'unpaid_draft' => true,
+        ]);
+        $this->rememberActiveDraft($request, $order, $expiresAt);
+    }
+
     public function resolveForBalancePayment(Request $request, string $orderId): Order
     {
         $order = Order::where('order_id', $orderId)->firstOrFail();
@@ -209,7 +257,7 @@ class CustomerOrderSessionAccessService
             ->where('status', 'DETAILS_INCOMPLETE')
             ->where(function ($query): void {
                 $query->where('source', '!=', 'WABOT')
-                    ->orWhere('booking_payment_status', 'PAID');
+                    ->orWhereIn('booking_payment_status', ['PAID', 'PENDING']);
             })
             ->first();
 
@@ -278,4 +326,3 @@ class CustomerOrderSessionAccessService
         ]);
     }
 }
-

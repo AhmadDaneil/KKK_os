@@ -30,6 +30,9 @@
     $customerBrandName = $previewBrandName ?? config("kingkadkahwin.booking.whatsapp_channels.{$customerBrand}.name");
     $customerHomeRoute = $customerBrand === 'kingkadkahwin' ? 'home' : "brand-pages.{$customerBrand}.home";
     $customerProgressRoute = $customerBrand === 'kingkadkahwin' ? 'public.orders.progress' : "brand-pages.{$customerBrand}.progress";
+    $pendingBookingPayment = $order->payments->where('payment_type', 'BOOKING_DEPOSIT')
+        ->where('status', 'PENDING')->where('provider', 'BILLPLZ')->sortByDesc('id')->first();
+    $isBookingPending = $order->source === 'WABOT' && $order->booking_payment_status === 'PENDING';
     $dashboardReference = $order->displayCustomerReference() ?: $order->order_id;
     $mobileBalanceDue = $order->invoice?->balance_due ?? $order->pricingSnapshot?->outstanding_amount;
     $mobileBalanceDue = $mobileBalanceDue === null ? 0.0 : max(0, (float) $mobileBalanceDue);
@@ -316,6 +319,16 @@
                 ->map(fn ($side) => (object) ['side' => $side, 'design' => null, 'parents' => null, 'event' => null])
             : $orderedPackageSides;
     @endphp
+
+    @if ($isBookingPending && $isEditable)
+        <div class="notice" role="status">
+            <strong>Booking payment is pending</strong>
+            <div>You can save your order details as a draft. Booking payment must be confirmed before final submission.</div>
+            @if ($pendingBookingPayment)
+                <a href="{{ route('payments.booking.return', ['reference' => $pendingBookingPayment->public_reference]) }}">Check booking payment</a>
+            @endif
+        </div>
+    @endif
 
     @if (! $isEditable)
         <div class="notice readonly-notice">
@@ -897,7 +910,7 @@
             </div>
         </div>
 
-@if ($isEditable)
+@if ($isEditable && ! $isBookingPending)
     <section class="customer-confirmation-card" aria-labelledby="customer-confirmation-title">
         <h2 id="customer-confirmation-title">Final Confirmation</h2>
 
@@ -944,7 +957,7 @@
             <span id="autosave-message">{{ ($isAdminPreview ?? false) ? 'Preview only — changes are not saved' : 'All changes saved' }}</span>
         </span>
 
-        @unless ($needsSinglePackageSide || ($isAdminPreview ?? false))
+        @unless ($needsSinglePackageSide || $isBookingPending || ($isAdminPreview ?? false))
             <a
                 id="review-order-link"
                 href="{{ route('orders.review.show', ['orderId' => $order->order_id]) }}"

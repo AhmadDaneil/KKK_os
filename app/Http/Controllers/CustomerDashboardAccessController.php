@@ -66,7 +66,8 @@ class CustomerDashboardAccessController extends Controller
             })
             ->first();
         $matches = $order !== null
-            && ($order->source !== 'WABOT' || $order->booking_payment_status === 'PAID')
+            && ($order->source !== 'WABOT' || $order->booking_payment_status === 'PAID'
+                || ($order->booking_payment_status === 'PENDING' && $order->status === 'DETAILS_INCOMPLETE'))
             && filled($order->customer_phone)
             && hash_equals($phone, $phones->normalize((string) $order->customer_phone));
 
@@ -81,7 +82,11 @@ class CustomerDashboardAccessController extends Controller
 
         RateLimiter::clear($key);
         $this->audit($request, $order, $identifier, $phone, 'SUCCESS');
-        $access->establishFromVerifiedOrder($request, $order);
+        if ($order->source === 'WABOT' && $order->booking_payment_status === 'PENDING') {
+            $access->establishFromVerifiedDraft($request, $order);
+        } else {
+            $access->establishFromVerifiedOrder($request, $order);
+        }
 
         return redirect()->route('orders.dashboard', ['orderId' => $order->order_id]);
     }
@@ -91,7 +96,7 @@ class CustomerDashboardAccessController extends Controller
         string $orderId,
         CustomerOrderSessionAccessService $access,
     ): RedirectResponse {
-        $order = $access->resolve($request, $orderId);
+        $order = $access->resolveDraft($request, $orderId);
         $access->revoke($request, $order);
 
         return redirect()->route('orders.access.create');

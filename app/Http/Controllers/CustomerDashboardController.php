@@ -36,7 +36,7 @@ class CustomerDashboardController extends Controller
         }
 
         try {
-            $order = $sessionAccess->resolve($request, $orderId);
+            $order = $sessionAccess->resolveDraft($request, $orderId);
         } catch (HttpException $exception) {
             if (! in_array($exception->getStatusCode(), [403, 404], true)) {
                 throw $exception;
