@@ -33,7 +33,7 @@ class PublicOrderController extends Controller
 
         $activeDraft = $sessionAccess->unfinishedDraft($request);
 
-        if ($activeDraft && (! $sessionAccess->hasAccess($request, $activeDraft)
+        if ($activeDraft && (! $sessionAccess->hasDraftAccess($request, $activeDraft)
             || ($request->route('brand') !== null && $activeDraft->wabot_channel !== $brand))) {
             $activeDraft = null;
         }

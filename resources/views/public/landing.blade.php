@@ -38,11 +38,18 @@
                 <p class="hero-text">Celebrate your love with beautifully designed wedding cards and matching wedding essentials. Choose your favourite design, personalise your details, and create lasting memories of your special day.</p>
                 @if ($activeDraft)
                     <div class="landing-resume-order" role="status">
-                        <strong>Booking payment confirmed</strong>
-                        <p>Your booking is ready. Complete your details or track your order progress below.</p>
+                        @if ($activeDraft->source === 'WABOT' && $activeDraft->booking_payment_status === 'PENDING')
+                            <strong>Booking payment pending</strong>
+                            <p>You can continue saving your order details while your booking payment is pending.</p>
+                        @else
+                            <strong>Booking payment confirmed</strong>
+                            <p>Your booking is ready. Complete your details or track your order progress below.</p>
+                        @endif
                         <div class="hero-actions">
                             <a class="button button-primary" href="{{ route('orders.dashboard', ['orderId' => $activeDraft->order_id]) }}#customer-order-form">Complete Order Details →</a>
-                            <a class="button button-secondary" href="{{ $pageProgress }}?{{ http_build_query(['order_id' => $activeDraft->order_id]) }}">Track Progress →</a>
+                            @unless ($activeDraft->source === 'WABOT' && $activeDraft->booking_payment_status === 'PENDING')
+                                <a class="button button-secondary" href="{{ $pageProgress }}?{{ http_build_query(['order_id' => $activeDraft->order_id]) }}">Track Progress →</a>
+                            @endunless
                         </div>
                     </div>
                 @endif

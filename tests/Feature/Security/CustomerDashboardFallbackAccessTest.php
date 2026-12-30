@@ -4,11 +4,78 @@ namespace Tests\Feature\Security;
 
 use App\Services\Orders\CreateOrderService;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Http;
 use Tests\TestCase;
 
 class CustomerDashboardFallbackAccessTest extends TestCase
 {
     use RefreshDatabase;
+
+    public function test_verified_customer_can_save_an_unpaid_brand_draft_without_confirming_it(): void
+    {
+        $order = app(CreateOrderService::class)->create([
+            'package_count' => 1,
+            'package_type' => 'PUTERI_MANIS',
+            'source' => 'WABOT',
+            'wabot_channel' => 'royalicious',
+            'customer_phone' => '60123456789',
+        ]);
+        $order->update(['customer_reference' => 'RYL261230-001']);
+        config()->set('services.billplz.secret_key', 'test-secret');
+        config()->set('services.billplz.collection_id', 'test-collection');
+        config()->set('services.billplz.base_url', 'https://www.billplz.com/api');
+        Http::fake(['https://www.billplz.com/api/v3/bills/TestBill' => Http::response([
+            'id' => 'TestBill', 'collection_id' => 'test-collection', 'state' => 'due',
+            'paid' => false, 'amount' => 5000, 'paid_amount' => 0,
+        ])]);
+        $payment = $order->payments()->create([
+            'payment_type' => 'BOOKING_DEPOSIT', 'provider' => 'BILLPLZ',
+            'provider_reference' => 'TestBill', 'public_reference' => 'test-booking-reference',
+            'amount' => '50.00', 'currency' => 'MYR', 'status' => 'PENDING',
+            'metadata' => ['billplz' => ['checkout_url' => 'https://www.billplz.com/bills/TestBill']],
+        ]);
+
+        $this->get(route('payments.booking.return', ['reference' => $payment->public_reference]))
+            ->assertOk()->assertSee('Royalicious')->assertSee('Continue to Billplz')
+            ->assertSee('https://www.billplz.com/bills/TestBill');
+
+        $this->get(route('orders.dashboard', ['orderId' => $order->order_id]))
+            ->assertRedirect(route('orders.access.create', ['order_id' => $order->order_id]));
+        $this->post(route('brand-pages.royalicious.access.store'), [
+            'customer_reference' => 'RYL261230-001',
+            'customer_phone' => '0199999999',
+        ])->assertSessionHasErrors('customer_reference');
+        $this->post(route('brand-pages.cetaking.access.store'), [
+            'customer_reference' => 'RYL261230-001',
+            'customer_phone' => '012-345 6789',
+        ])->assertSessionHasErrors('customer_reference');
+
+        $this->post(route('brand-pages.royalicious.access.store'), [
+            'customer_reference' => 'RYL261230-001',
+            'customer_phone' => '012-345 6789',
+        ])->assertRedirect(route('orders.dashboard', ['orderId' => $order->order_id]));
+
+        $this->get(route('orders.dashboard', ['orderId' => $order->order_id]))
+            ->assertOk()->assertSee('Booking payment is pending')->assertSee('single_package_side', false)
+            ->assertSee('Check booking payment')->assertDontSee('View Order Summary & Continue');
+        $this->get(route('brand-pages.royalicious.home'))
+            ->assertOk()->assertSee('Booking payment pending')->assertSee('Complete Order Details');
+        $this->postJson(route('orders.draft.update', ['orderId' => $order->order_id]), [
+            'single_package_side' => 'LELAKI',
+            'couple' => ['groom_name' => 'Test Groom', 'bride_name' => 'Test Bride'],
+        ])->assertOk()->assertJson(['saved' => true]);
+
+        $this->assertDatabaseHas('order_couples', ['order_id' => $order->id, 'groom_name' => 'Test Groom']);
+        $this->assertSame('PENDING', $order->fresh()->booking_payment_status);
+        $this->post(route('orders.confirm.store', ['orderId' => $order->order_id]), [
+            'responsibility_acknowledged' => true,
+            'post_confirmation_liability_acknowledged' => true,
+        ])->assertNotFound();
+        $this->post(route('orders.access.destroy', ['orderId' => $order->order_id]))
+            ->assertRedirect(route('orders.access.create'));
+        $this->get(route('orders.dashboard', ['orderId' => $order->order_id]))
+            ->assertRedirect(route('orders.access.create', ['order_id' => $order->order_id]));
+    }
 
     public function test_progress_link_prefills_the_order_id_on_the_branded_access_page(): void
     {

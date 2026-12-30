@@ -21,7 +21,7 @@ class CustomerOrderDraftController extends Controller
         SaveOrderDraftService $saveDraft,
         OrderAddOnCatalogService $addOnCatalog,
     ): RedirectResponse|JsonResponse {
-        $order = $access->resolve($request, $orderId);
+        $order = $access->resolveDraft($request, $orderId);
         $order->loadMissing('packageSides');
         $needsSinglePackageSide = $order->status === 'DETAILS_INCOMPLETE'
             && (int) $order->package_count === 1
