@@ -359,6 +359,21 @@ html[data-customer-theme="dark"] body.customer-order-design :is(.eyebrow, .summa
 .postage-price-grid dl div { display: flex; justify-content: space-between; gap: 12px; padding: 3px 0; }
 .postage-price-grid dd { margin: 0; font-weight: 600; }
 
+html[data-customer-theme="dark"] body.customer-order-design .postage-price-list {
+    border-color: var(--order-line);
+    color: var(--order-ink);
+    background: var(--order-paper);
+}
+
+html[data-customer-theme="dark"] body.customer-order-design .postage-price-list summary {
+    color: var(--order-gold);
+}
+
+html[data-customer-theme="dark"] body.customer-order-design .postage-price-grid section {
+    border-color: var(--order-line);
+    background: #292318;
+}
+
 html[data-customer-theme="dark"] body.customer-order-design .postage-price-list :is(p, h4, dt, dd) {
-    color: #3a2c1a !important;
+    color: var(--order-ink) !important;
 }
