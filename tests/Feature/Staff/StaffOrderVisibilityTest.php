@@ -34,6 +34,21 @@ class StaffOrderVisibilityTest extends TestCase
 {
     use RefreshDatabase;
 
+    public function test_order_details_show_the_selected_package_for_staff_and_admin(): void
+    {
+        $order = Order::query()->create(['order_id' => 'KKK-PACKAGE-NAME', 'package_count' => 1, 'package_type' => 'PUTERI_MANIS', 'customer_name' => 'Package Customer', 'status' => 'DETAILS_INCOMPLETE']);
+        foreach ([User::ROLE_OM, User::ROLE_CUSTOMER_SERVICE, User::ROLE_ADMIN] as $role) {
+            $user = User::factory()->create(['role' => $role, 'is_active' => true]);
+            $guard = $role === User::ROLE_ADMIN ? 'admin' : 'staff';
+            $route = $role === User::ROLE_ADMIN ? 'admin.orders.show' : 'staff.orders.show';
+            $this->actingAs($user, $guard)->get(route($route, $order->order_id))->assertOk()->assertSee('Package · Puteri Manis');
+            $order->update(['package_type' => 'JELATA']);
+            $this->get(route($route, $order->order_id))->assertOk()->assertSee('Package · Jelata');
+            $order->update(['package_type' => 'PUTERI_MANIS']);
+            auth()->guard($guard)->logout();
+        }
+    }
+
     public function test_admin_can_see_all_orders(): void
     {
         $admin = $this->staff(User::ROLE_ADMIN);

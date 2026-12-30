@@ -712,7 +712,7 @@
             @endif
 
             <section class="staff-section">
-                <h2 class="staff-section-title">Package</h2>
+                <h2 class="staff-section-title">Package{{ match ($order->package_type) { 'PUTERI_MANIS' => ' · Puteri Manis', 'JELATA' => ' · Jelata', default => '' } }}</h2>
 
                 <div class="staff-package-grid">
                     @foreach ($order->packageSides as $packageSide)
