@@ -14,6 +14,7 @@ use App\Services\Design\ResumeDesignAfterCorrectionService;
 use App\Services\Design\StartDesignJobService;
 use App\Services\Design\SyncOrderDesignStatusService;
 use App\Services\Orders\BuildCustomerProgressService;
+use App\Services\Orders\OrderAddOnCatalogService;
 use App\Services\Packing\BuildPackingChecklistService;
 use App\Services\Packing\InitializePackingJobForOrderService;
 use App\Services\Photoshop\GeneratePhotoshopCsvForOrdersService;
@@ -107,6 +108,10 @@ class StaffOrderController extends Controller
         $perPage = $workstream === 'design' ? 30 : 10;
 
         $orders = $query
+            ->withExists(['items as has_priority_processing' => fn (Builder $items) => $items
+                ->where('item_type', 'ADDON')
+                ->where('item_code', 'like', OrderAddOnCatalogService::PRIORITY_PROCESSING_CODE.'%')])
+            ->orderByDesc('has_priority_processing')
             ->latest('id')
             ->paginate($perPage)
             ->withQueryString();

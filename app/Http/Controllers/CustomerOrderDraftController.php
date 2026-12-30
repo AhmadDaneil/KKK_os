@@ -49,6 +49,7 @@ class CustomerOrderDraftController extends Controller
 
         $validated = $request->validate([
             'card_quantity' => ['sometimes', 'nullable', 'integer', 'min:1'],
+            'priority_processing' => ['sometimes', 'in:0,1'],
             'add_ons' => ['sometimes', 'array:'.implode(',', array_keys($addOnCatalog->customerOptions($order)))],
             'add_ons.*' => ['array:quantity,notes'],
             'add_ons.*.quantity' => ['required', 'integer', 'min:0', 'max:100000'],

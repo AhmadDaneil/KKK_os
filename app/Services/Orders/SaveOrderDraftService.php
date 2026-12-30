@@ -415,6 +415,8 @@ class SaveOrderDraftService
                     $this->syncAddOns($order, $data['add_ons']);
                 }
 
+                $this->syncPriorityProcessing($order, $data);
+
                 // Save Draft never confirms the order.
                 $order->forceFill([
                     'status' => 'DETAILS_INCOMPLETE',
@@ -506,6 +508,64 @@ class SaveOrderDraftService
                     'minimum_quantity' => $option['min_quantity'],
                 ],
             ]);
+        }
+    }
+
+    /** @param array<string, mixed> $data */
+    private function syncPriorityProcessing(Order $order, array $data): void
+    {
+        $priorityCode = OrderAddOnCatalogService::PRIORITY_PROCESSING_CODE;
+        $existingItems = $order->items()->where('item_type', 'ADDON')
+            ->where('item_code', 'like', $priorityCode.'%')->get()->keyBy('item_code');
+
+        if (! array_key_exists('priority_processing', $data) && $existingItems->isEmpty()) {
+            return;
+        }
+
+        if (($data['priority_processing'] ?? ($existingItems->isEmpty() ? '0' : '1')) === '0') {
+            foreach ($existingItems as $existingItem) {
+                $existingItem->delete();
+            }
+
+            return;
+        }
+
+        $sides = $order->packageSides->isEmpty() ? collect([null]) : $order->packageSides;
+        $activeCodes = [];
+
+        foreach ($sides as $side) {
+            $sideName = (int) $order->package_count === 2 ? $side?->side : null;
+            $code = $sideName === null ? $priorityCode : $priorityCode.'_'.$sideName;
+            $activeCodes[] = $code;
+            $cardQuantity = (int) ($side?->card_quantity ?? 0);
+            $priceCents = $cardQuantity > 0 ? $this->addOnCatalog->priorityProcessingPriceCents($cardQuantity) : 0;
+            if ($priceCents === null) {
+                throw ValidationException::withMessages([
+                    'priority_processing' => 'Priority processing is available for 30 to 1000 cards per package.',
+                ]);
+            }
+
+            $price = $this->addOnCatalog->formatCents($priceCents);
+            $attributes = [
+                'description' => $sideName === null ? 'Priority processing' : 'Priority processing — '.($sideName === 'LELAKI' ? "Groom's side" : "Bride's side"),
+                'side' => $sideName,
+                'quantity' => 1,
+                'unit_price' => $price,
+                'line_total' => $price,
+                'metadata' => ['source' => 'CUSTOMER', 'card_quantity' => $cardQuantity],
+            ];
+
+            if ($existingItems->has($code)) {
+                $existingItems->get($code)->update($attributes);
+            } else {
+                $order->items()->create($attributes + ['item_type' => 'ADDON', 'item_code' => $code]);
+            }
+        }
+
+        foreach ($existingItems as $code => $existingItem) {
+            if (! in_array($code, $activeCodes, true)) {
+                $existingItem->delete();
+            }
         }
     }
 

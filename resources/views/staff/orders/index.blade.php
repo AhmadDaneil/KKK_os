@@ -373,6 +373,9 @@
                                 <span class="staff-status staff-status--{{ $statusTone($order->status) }}">
                                     {{ $statusLabels[$order->status] ?? str_replace('_', ' ', $order->status) }}
                                 </span>
+                                @if ($order->has_priority_processing)
+                                    <span class="staff-status staff-status--waiting">Priority processing</span>
+                                @endif
                             </div>
 
                             <div class="staff-order-customer">
