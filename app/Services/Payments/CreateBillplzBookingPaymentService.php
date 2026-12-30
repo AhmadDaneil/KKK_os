@@ -4,6 +4,7 @@ namespace App\Services\Payments;
 
 use App\Models\Order;
 use App\Models\PaymentTransaction;
+use App\Services\Orders\GenerateCustomerReferenceService;
 use App\Services\Orders\ResolveBookingAmountService;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
@@ -15,6 +16,7 @@ class CreateBillplzBookingPaymentService
     public function __construct(
         private BillplzPaymentGateway $gateway,
         private ResolveBookingAmountService $bookingAmount,
+        private GenerateCustomerReferenceService $customerReferences,
     ) {}
 
     /** @return array{payment: PaymentTransaction, payment_url: string} */
@@ -94,6 +96,7 @@ class CreateBillplzBookingPaymentService
             }
 
             $amount = $this->bookingAmount->resolve($lockedOrder);
+            $this->customerReferences->generate($lockedOrder);
             $payment = $lockedOrder->payments()->create([
                 'payment_type' => 'BOOKING_DEPOSIT',
                 'provider' => 'BILLPLZ',

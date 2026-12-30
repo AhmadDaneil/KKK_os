@@ -106,6 +106,32 @@ class BookingPaymentJourneyTest extends TestCase
         $this->assertSame('https://www.billplz-sandbox.com/bills/booking-two', $checkout['payment_url']);
     }
 
+    public function test_billplz_booking_uses_the_three_digit_customer_reference(): void
+    {
+        $order = $this->createOrder(1);
+        $order->update(['order_id' => 'KKK-261229-0006', 'customer_reference' => 'KKK261229-003']);
+        $this->fakeBill('booking-reference', 5000);
+
+        app(CreateBillplzBookingPaymentService::class)->create($order);
+
+        Http::assertSent(fn ($request): bool => $request->data()['reference_1_label'] === 'Order ID'
+            && $request->data()['reference_1'] === 'KKK261229-003'
+            && $request->data()['description'] === 'Order booking fee KKK261229-003');
+    }
+
+    public function test_billplz_booking_allocates_a_customer_reference_before_creating_the_bill(): void
+    {
+        $order = $this->createOrder(1);
+        $this->fakeBill('booking-new-reference', 5000);
+
+        app(CreateBillplzBookingPaymentService::class)->create($order);
+
+        $reference = $order->fresh()->customer_reference;
+        $this->assertMatchesRegularExpression('/^KKK\d{6}-\d{3}$/', $reference);
+        Http::assertSent(fn ($request): bool => $request->data()['reference_1'] === $reference
+            && $request->data()['description'] === 'Order booking fee '.$reference);
+    }
+
     public function test_booking_checkout_can_start_direct_duitnow_qr_when_enabled(): void
     {
         $order = $this->createOrder(1);

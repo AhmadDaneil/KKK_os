@@ -51,6 +51,8 @@ class BillplzPaymentGateway implements PaymentGatewayContract
 
         $amountSen = $this->toSen((string) $payment->amount);
         $order = $payment->order;
+        $orderReference = $order->displayCustomerReference()
+            ?? preg_replace('/-0(\d{3})$/', '-$1', (string) $order->order_id);
         $paymentMethod = BillplzPaymentMethod::fromPayment($payment);
         BillplzPaymentMethod::assertEnabled($paymentMethod);
         $payload = [
@@ -60,7 +62,7 @@ class BillplzPaymentGateway implements PaymentGatewayContract
             'description' => Str::limit(
                 ($payment->payment_type === 'BOOKING_DEPOSIT'
                     ? (($payment->metadata['payment_plan'] ?? null) === 'FULL' ? 'Full card package payment ' : 'Order booking fee ')
-                    : 'Order balance payment ').$order->order_id,
+                    : 'Order balance payment ').$orderReference,
                 200,
                 '',
             ),
@@ -69,7 +71,7 @@ class BillplzPaymentGateway implements PaymentGatewayContract
                 ? $appUrl.route('payments.booking.return', ['reference' => $payment->public_reference], false)
                 : $appUrl.route('payments.balance.return', ['reference' => $payment->public_reference], false),
             'reference_1_label' => $paymentMethod === BillplzPaymentMethod::DUITNOW_QR ? 'Bank Code' : 'Order ID',
-            'reference_1' => $paymentMethod === BillplzPaymentMethod::DUITNOW_QR ? 'BP-RHBQR' : $order->order_id,
+            'reference_1' => $paymentMethod === BillplzPaymentMethod::DUITNOW_QR ? 'BP-RHBQR' : $orderReference,
             'reference_2_label' => 'Payment ID',
             'reference_2' => (string) $payment->id,
             'deliver' => false,
