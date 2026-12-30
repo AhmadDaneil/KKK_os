@@ -149,7 +149,7 @@ class CustomerDashboardController extends Controller
             'progress' => $customerProgress->build($order),
             'quantityOptions' => $quantityOptions,
             'validQuantityPairs' => $validQuantityPairs,
-            'customerAddOnOptions' => $addOnCatalog->options(),
+            'customerAddOnOptions' => $addOnCatalog->customerOptions($order),
             'selectedAddOns' => $order->items->where('item_type', 'ADDON')->groupBy('item_code')->map(
                 fn ($items): array => [
                     'quantity' => $items->sum('quantity'),

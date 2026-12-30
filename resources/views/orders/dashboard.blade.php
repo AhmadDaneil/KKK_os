@@ -845,7 +845,10 @@
                     <div class="customer-add-on-item" data-add-on-code="{{ $code }}" data-add-on-unit-cents="{{ $option['unit_price_cents'] }}" data-add-on-min-quantity="{{ $option['min_quantity'] }}" @if ((int) $quantity < 1) hidden @endif>
                         <div class="customer-add-on-description">
                             <strong>{{ $option['label'] }}</strong>
-                            <span>RM {{ number_format($option['unit_price_cents'] / 100, 2) }} each</span>
+                            <span>RM {{ number_format($option['unit_price_cents'] / 100, 2) }} {{ str_starts_with($code, 'STICKER_PROMO_') ? 'per set' : 'each' }}</span>
+                            @if (str_starts_with($code, 'STICKER_PROMO_'))
+                                <small>Square stickers matching your card design. Other shapes are available for orders of 500 pcs or more; contact our team before ordering.</small>
+                            @endif
                             @if ($option['postage_cents'] > 0)
                                 <small>Includes RM {{ number_format($option['postage_cents'] / 100, 2) }} postage per item.</small>
                             @endif
@@ -857,7 +860,7 @@
                             @endif
                         </div>
                         <div class="customer-add-on-inputs">
-                            <label for="add-on-quantity-{{ $code }}">Quantity</label>
+                            <label for="add-on-quantity-{{ $code }}">{{ str_starts_with($code, 'STICKER_PROMO_') ? 'Number of sets' : 'Quantity' }}</label>
                             <input id="add-on-quantity-{{ $code }}" type="number" name="add_ons[{{ $code }}][quantity]" min="0" max="100000" step="1" value="{{ $quantity }}" data-add-on-quantity>
                             @error("add_ons.$code.quantity")
                                 <p class="field-error" role="alert">{{ $message }}</p>

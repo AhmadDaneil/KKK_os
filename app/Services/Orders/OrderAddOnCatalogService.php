@@ -2,6 +2,8 @@
 
 namespace App\Services\Orders;
 
+use App\Models\Order;
+
 class OrderAddOnCatalogService
 {
     /**
@@ -68,6 +70,40 @@ class OrderAddOnCatalogService
                 'min_quantity' => $minimumQuantity,
                 'option_label' => $optionLabel,
             ];
+        }
+
+        return $options;
+    }
+
+    /** @return array<string, array<string, int|string>> */
+    public function customerOptions(Order $order): array
+    {
+        $options = $this->options();
+
+        if ($order->package_type !== 'PUTERI_MANIS') {
+            return $options;
+        }
+
+        $stickerPrices = [
+            3 => [100 => 2000, 200 => 3000, 300 => 3500, 400 => 4000, 500 => 4500, 600 => 5000, 700 => 5500, 800 => 6000, 900 => 6500, 1000 => 7000],
+            5 => [100 => 3500, 200 => 4500, 300 => 5500, 400 => 6500, 500 => 7500, 600 => 8500, 700 => 9500, 800 => 10000, 900 => 10500, 1000 => 11500],
+        ];
+
+        foreach ($stickerPrices as $size => $pricesByPieceCount) {
+            foreach ($pricesByPieceCount as $pieceCount => $priceCents) {
+                $code = "STICKER_PROMO_{$size}CM_{$pieceCount}PCS";
+                $label = "Sticker {$size}cm {$pieceCount} pcs";
+                $options[$code] = [
+                    'code' => $code,
+                    'label' => $label,
+                    'description' => $label.' (square)',
+                    'base_unit_price_cents' => $priceCents,
+                    'postage_cents' => 0,
+                    'unit_price_cents' => $priceCents,
+                    'min_quantity' => 1,
+                    'option_label' => $label.' — RM '.$this->formatCents($priceCents).' per set',
+                ];
+            }
         }
 
         return $options;
