@@ -5,7 +5,12 @@
             <p>Beautiful designs. A smooth process.</p>
         </div>
 
-        @if ($pageBrand === 'kingkadkahwin')
+        @php
+            $socialLinks = $pageBrand === 'kingkadkahwin'
+                ? config('kingkadkahwin.social', [])
+                : config("kingkadkahwin.brand_social.{$pageBrand}", []);
+        @endphp
+        @if (filled($socialLinks['instagram'] ?? null) || filled($socialLinks['facebook'] ?? null) || filled($socialLinks['tiktok'] ?? null))
         <div class="footer-social">
             <p>Follow us</p>
             <div class="social-links">
@@ -14,8 +19,8 @@
                     ['key' => 'facebook', 'label' => 'Facebook'],
                     ['key' => 'tiktok', 'label' => 'TikTok'],
                 ] as $social)
-                    @if (config('kingkadkahwin.social.'.$social['key']))
-                        <a class="social-link social-{{ $social['key'] }}" href="{{ config('kingkadkahwin.social.'.$social['key']) }}" target="_blank" rel="noopener noreferrer" aria-label="KingKadKahwin on {{ $social['label'] }}">
+                    @if (filled($socialLinks[$social['key']] ?? null))
+                        <a class="social-link social-{{ $social['key'] }}" href="{{ $socialLinks[$social['key']] }}" target="_blank" rel="noopener noreferrer" aria-label="{{ $pageBrandName }} on {{ $social['label'] }}">
                             <span aria-hidden="true">
                                 @if ($social['key'] === 'instagram')
                                     <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r="1" class="social-icon-fill"></circle></svg>
