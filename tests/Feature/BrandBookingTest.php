@@ -305,6 +305,17 @@ class BrandBookingTest extends TestCase
         Http::assertSentCount(1);
     }
 
+    public function test_brand_legal_pages_and_landing_links_use_the_selected_brand(): void
+    {
+        foreach (['royalicious' => 'Royalicious', 'destinasi-raja-sehari' => 'Destinasi Raja Sehari', 'cetaking' => 'Cetaking'] as $brand => $name) {
+            $privacy = route("brand-pages.{$brand}.privacy");
+            $terms = route("brand-pages.{$brand}.terms");
+            $this->get(route("brand-pages.{$brand}.home"))->assertOk()->assertSee($privacy, false)->assertSee($terms, false);
+            $this->get($privacy)->assertOk()->assertSee($name)->assertSee(route("brand-pages.{$brand}.home"), false);
+            $this->get($terms)->assertOk()->assertSee($name)->assertSee($privacy, false);
+        }
+    }
+
     public function test_brand_landing_pages_share_the_kingkadkahwin_animated_promotions(): void
     {
         foreach (['royalicious' => 'Royalicious', 'destinasi-raja-sehari' => 'Destinasi Raja Sehari', 'cetaking' => 'Cetaking'] as $brand => $name) {

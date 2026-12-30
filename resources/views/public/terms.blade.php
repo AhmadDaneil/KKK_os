@@ -4,8 +4,8 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="robots" content="index,follow">
-    <meta name="description" content="Terma pesanan KingKadKahwin: pengesahan butiran, bayaran, proof reka bentuk, pembetulan, pengeluaran dan penghantaran.">
-    <title>Terma Pesanan / Order Terms — KingKadKahwin</title>
+    <meta name="description" content="Terma pesanan {{ $pageBrandName }}: pengesahan butiran, bayaran, proof reka bentuk, pembetulan, pengeluaran dan penghantaran.">
+    <title>Terma Pesanan / Order Terms — {{ $pageBrandName }}</title>
     <link rel="stylesheet" href="{{ asset('css/landing.css') }}?v={{ filemtime(public_path('css/landing.css')) }}">
     <link rel="stylesheet" href="{{ asset('css/customer-theme.css') }}?v={{ filemtime(public_path('css/customer-theme.css')) }}">
     <link rel="stylesheet" href="{{ asset('css/customer-service.css') }}?v={{ filemtime(public_path('css/customer-service.css')) }}">
@@ -16,13 +16,13 @@
 </head>
 <body class="brand-landing brand-terms customer-order-design">
     <header class="site-header compact-header">
-        <a class="brand" href="{{ route('home') }}" aria-label="KingKadKahwin home">
-            <img class="brand-logo-image" src="{{ asset('images/landing/kingkadkahwin-logo.png') }}" alt="" width="62" height="62" decoding="async">
-            <span><b>KingKadKahwin</b><small>Kad indah, kenangan bermakna</small></span>
+        <a class="brand" href="{{ $pageHome }}" aria-label="{{ $pageBrandName }} home">
+            <img class="brand-logo-image" src="{{ asset($pageBrandLogo) }}" alt="" width="62" height="62" decoding="async">
+            <span><b>{{ $pageBrandName }}</b><small>Kad indah, kenangan bermakna</small></span>
         </a>
         <nav aria-label="Order terms navigation">
-            <a class="header-link nav-progress" href="{{ route('home') }}">← Back to Home</a>
-            <a class="header-link nav-progress" href="{{ route('public.privacy') }}">Privacy Notice</a>
+            <a class="header-link nav-progress" href="{{ $pageHome }}">← Back to Home</a>
+            <a class="header-link nav-progress" href="{{ $pagePrivacy }}">Privacy Notice</a>
         </nav>
     </header>
 
@@ -48,7 +48,7 @@
             <header>
                 <p class="eyebrow">Bahasa Melayu</p>
                 <h2 id="terms-title-ms">Terma dan Syarat Pesanan</h2>
-                <p>Terma ini menerangkan proses biasa pesanan KingKadKahwin. Sebelum membuat bayaran, semak ringkasan pesanan, jumlah dan kaedah serahan yang disahkan bersama pasukan kami.</p>
+                <p>Terma ini menerangkan proses biasa pesanan {{ $pageBrandName }}. Sebelum membuat bayaran, semak ringkasan pesanan, jumlah dan kaedah serahan yang disahkan bersama pasukan kami.</p>
             </header>
 
             <section>
@@ -95,7 +95,7 @@
             <header>
                 <p class="eyebrow">English</p>
                 <h2 id="terms-title-en">Order Terms and Conditions</h2>
-                <p>These terms explain the usual KingKadKahwin order process. Before paying, review the order summary, amount and handover method confirmed with our team.</p>
+                <p>These terms explain the usual {{ $pageBrandName }} order process. Before paying, review the order summary, amount and handover method confirmed with our team.</p>
             </header>
 
             <section>

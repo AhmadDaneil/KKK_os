@@ -40,6 +40,6 @@
     </div>
     <div class="footer-bottom">
         <span>© {{ date('Y') }} {{ $pageBrandName }}</span>
-        <span><a href="{{ route('public.privacy') }}">Privacy</a> · <a href="{{ route('public.terms') }}">Order Terms</a></span>
+        <span><a href="{{ $pagePrivacy }}">Privacy</a> · <a href="{{ $pageTerms }}">Order Terms</a></span>
     </div>
 </footer>

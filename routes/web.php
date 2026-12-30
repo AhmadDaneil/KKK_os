@@ -63,6 +63,8 @@ Route::get('/', [PublicOrderController::class, 'landing'])->name('home');
 foreach (['royalicious', 'destinasi-raja-sehari', 'cetaking'] as $brand) {
     Route::get("/{$brand}", [PublicOrderController::class, 'landing'])
         ->defaults('brand', $brand)->name("brand-pages.{$brand}.home");
+    Route::view("/{$brand}/privasi", 'public.privacy')->defaults('brand', $brand)->name("brand-pages.{$brand}.privacy");
+    Route::view("/{$brand}/terma", 'public.terms')->defaults('brand', $brand)->name("brand-pages.{$brand}.terms");
     Route::get("/{$brand}/akses-tempahan", [CustomerDashboardAccessController::class, 'create'])
         ->defaults('brand', $brand)->name("brand-pages.{$brand}.access");
     Route::post("/{$brand}/akses-tempahan", [CustomerDashboardAccessController::class, 'store'])
