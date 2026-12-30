@@ -82,7 +82,7 @@
             <section>
                 <h3>6. Pembatalan dan pemulangan bayaran</h3>
                 <p>Hubungi Customer Support secepat mungkin jika mahu membatalkan pesanan atau membincangkan pemulangan bayaran. Kelayakan dan jumlah yang boleh dipulangkan bergantung pada tahap reka bentuk atau pengeluaran dan komitmen kos yang telah dibuat. Kami akan menyemak keadaan pesanan dan memaklumkan keputusan serta sebarang jumlah yang berkaitan.</p>
-                <p>Terma ini tidak mengehadkan hak pengguna yang tidak boleh diketepikan di bawah undang-undang Malaysia, termasuk Akta Perlindungan Pengguna 1999 (<a href="https://www.kpdn.gov.my/images/2024/awam/akta/ttpm/Act%20599.pdf" target="_blank" rel="noopener noreferrer">Akta 599</a>). Untuk isu berkaitan pesanan, <a href="{{ config('kingkadkahwin.social.whatsapp') }}" target="_blank" rel="noopener noreferrer">hubungi Customer Support di WhatsApp</a>.</p>
+                <p>Terma ini tidak mengehadkan hak pengguna yang tidak boleh diketepikan di bawah undang-undang Malaysia, termasuk Akta Perlindungan Pengguna 1999 (<a href="https://www.kpdn.gov.my/images/2024/awam/akta/ttpm/Act%20599.pdf" target="_blank" rel="noopener noreferrer">Akta 599</a>). Untuk isu berkaitan pesanan, <a href="{{ $pageWhatsApp }}" target="_blank" rel="noopener noreferrer">hubungi Customer Support di WhatsApp</a>.</p>
             </section>
 
             <section>
@@ -129,7 +129,7 @@
             <section>
                 <h3>6. Cancellation and refunds</h3>
                 <p>Contact Customer Support as soon as possible if you want to cancel an order or discuss a refund. Eligibility and any refundable amount depend on the design or production stage and costs already committed. We will review the order and explain the decision and any applicable amount.</p>
-                <p>These terms do not limit consumer rights that cannot be excluded under Malaysian law, including under the Consumer Protection Act 1999 (<a href="https://www.kpdn.gov.my/images/2024/awam/akta/ttpm/Act%20599.pdf" target="_blank" rel="noopener noreferrer">Act 599</a>). For order-related questions, <a href="{{ config('kingkadkahwin.social.whatsapp') }}" target="_blank" rel="noopener noreferrer">contact Customer Support on WhatsApp</a>.</p>
+                <p>These terms do not limit consumer rights that cannot be excluded under Malaysian law, including under the Consumer Protection Act 1999 (<a href="https://www.kpdn.gov.my/images/2024/awam/akta/ttpm/Act%20599.pdf" target="_blank" rel="noopener noreferrer">Act 599</a>). For order-related questions, <a href="{{ $pageWhatsApp }}" target="_blank" rel="noopener noreferrer">contact Customer Support on WhatsApp</a>.</p>
             </section>
 
             <section>

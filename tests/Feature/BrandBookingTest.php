@@ -316,6 +316,19 @@ class BrandBookingTest extends TestCase
         }
     }
 
+    public function test_legal_pages_use_the_correct_brand_whatsapp_number(): void
+    {
+        foreach (['royalicious' => '601135623239', 'destinasi-raja-sehari' => '60177197596', 'cetaking' => '60175863239'] as $brand => $number) {
+            foreach (['privacy', 'terms'] as $page) {
+                $this->get(route("brand-pages.{$brand}.{$page}"))
+                    ->assertOk()->assertSee('https://wa.me/'.$number, false)
+                    ->assertDontSee('https://wa.me/601165656968', false);
+            }
+        }
+        $this->get(route('public.privacy'))->assertOk()->assertSee(config('kingkadkahwin.social.whatsapp'), false);
+        $this->get(route('public.terms'))->assertOk()->assertSee(config('kingkadkahwin.social.whatsapp'), false);
+    }
+
     public function test_brand_landing_pages_share_the_kingkadkahwin_animated_promotions(): void
     {
         foreach (['royalicious' => 'Royalicious', 'destinasi-raja-sehari' => 'Destinasi Raja Sehari', 'cetaking' => 'Cetaking'] as $brand => $name) {

@@ -39,6 +39,9 @@ class AppServiceProvider extends ServiceProvider
                 'pageBrand' => $brand,
                 'pageBrandName' => $channels[$brand]['name'],
                 'pageBrandLogo' => config("kingkadkahwin.booking.brand_assets.{$brand}.logo"),
+                'pageWhatsApp' => $brand === 'kingkadkahwin'
+                    ? config('kingkadkahwin.social.whatsapp')
+                    : 'https://wa.me/'.$channels[$brand]['number'],
                 'pagePrivacy' => route($isBrandedPage ? "brand-pages.{$brand}.privacy" : 'public.privacy'),
                 'pageTerms' => route($isBrandedPage ? "brand-pages.{$brand}.terms" : 'public.terms'),
                 'pageHome' => route($isBrandedPage ? "brand-pages.{$brand}.home" : 'home'),
