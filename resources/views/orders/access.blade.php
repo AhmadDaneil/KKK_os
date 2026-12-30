@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="robots" content="noindex,nofollow">
     <meta name="referrer" content="same-origin">
-    <title>Akses Tempahan Anda — KingKadKahwin</title>
+    <title>Akses Tempahan Anda — {{ $pageBrandName }}</title>
     <link rel="stylesheet" href="{{ asset('css/landing.css') }}?v={{ filemtime(public_path('css/landing.css')) }}">
     <link rel="stylesheet" href="{{ asset('css/customer-theme.css') }}?v={{ filemtime(public_path('css/customer-theme.css')) }}">
     <link rel="stylesheet" href="{{ asset('css/customer-service.css') }}?v={{ filemtime(public_path('css/customer-service.css')) }}">
@@ -15,15 +15,15 @@
 </head>
 <body class="utility-page brand-start-order brand-order-access customer-order-design">
     <header class="site-header compact-header">
-        <a class="brand" href="{{ route('home') }}">
-            <img class="brand-logo-image" src="{{ asset('images/landing/kingkadkahwin-logo.png') }}" alt="" width="62" height="62" decoding="async">
-            <span><b>KingKadKahwin</b><small>Beautiful cards, meaningful memories</small></span>
+        <a class="brand" href="{{ $pageHome }}">
+            <img class="brand-logo-image" src="{{ asset($pageBrandLogo) }}" alt="" width="62" height="62" decoding="async">
+            <span><b>{{ $pageBrandName }}</b><small>Beautiful cards, meaningful memories</small></span>
         </a>
         <div class="access-header-actions">
             <nav aria-label="Order access navigation">
-                <a class="header-link nav-progress" href="{{ route('public.orders.progress', array_filter(['order_id' => $prefilledOrderId])) }}">← Track Progress</a>
-                <a class="header-link nav-progress" href="{{ route('public.orders.brand-booking.create', ['brand' => 'kingkadkahwin']) }}">Book Now</a>
-                <a class="header-link nav-progress" href="{{ route('home') }}">Back to Home</a>
+                <a class="header-link nav-progress" href="{{ $pageProgress }}{{ $prefilledOrderId ? '?'.http_build_query(['order_id' => $prefilledOrderId]) : '' }}">← Track Progress</a>
+                <a class="header-link nav-progress" href="{{ route('public.orders.brand-booking.create', ['brand' => $pageBrand]) }}">Book Now</a>
+                <a class="header-link nav-progress" href="{{ $pageHome }}">Back to Home</a>
             </nav>
             @include('public.partials.theme-toggle')
         </div>
@@ -54,7 +54,7 @@
                 </div>
             @endif
 
-            <form method="POST" action="{{ route('orders.access.store') }}">
+            <form method="POST" action="{{ $pageAccessPost }}">
                 @csrf
                 <label for="customer_reference">ID tempahan atau rujukan pelanggan</label>
                 <div class="access-reference-control">

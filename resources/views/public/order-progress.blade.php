@@ -13,7 +13,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="robots" content="noindex,nofollow">
-    <title>Track Your Order — KingKadKahwin</title>
+    <title>Track Your Order — {{ $pageBrandName }}</title>
     <link rel="stylesheet" href="{{ asset('css/landing.css') }}?v={{ filemtime(public_path('css/landing.css')) }}">
     <link rel="stylesheet" href="{{ asset('css/customer-theme.css') }}?v={{ filemtime(public_path('css/customer-theme.css')) }}">
     <link rel="stylesheet" href="{{ asset('css/customer-service.css') }}?v={{ filemtime(public_path('css/customer-service.css')) }}">
@@ -24,10 +24,10 @@
 </head>
 <body class="utility-page brand-order-progress customer-order-design @if ($hasMobileBalanceAction) has-mobile-payment-bar @endif">
     <header class="site-header compact-header progress-site-header">
-        <a class="brand" href="{{ route('home') }}"><img class="brand-logo-image" src="{{ asset('images/landing/kingkadkahwin-logo.png') }}" alt="" width="62" height="62" decoding="async"><span><b>KingKadKahwin</b><small>Kad indah, kenangan bermakna</small></span></a>
+        <a class="brand" href="{{ $pageHome }}"><img class="brand-logo-image" src="{{ asset($pageBrandLogo) }}" alt="" width="62" height="62" decoding="async"><span><b>{{ $pageBrandName }}</b><small>Kad indah, kenangan bermakna</small></span></a>
         <nav aria-label="Order tracking navigation">
-            <a class="header-link nav-progress" href="{{ route('home') }}">← Back</a>
-            <a class="header-link nav-progress" href="{{ route('public.orders.brand-booking.create', ['brand' => 'kingkadkahwin']) }}">Book Now</a>
+            <a class="header-link nav-progress" href="{{ $pageHome }}">← Back</a>
+            <a class="header-link nav-progress" href="{{ route('public.orders.brand-booking.create', ['brand' => $pageBrand]) }}">Book Now</a>
         </nav>
         <div class="progress-header-tools">
             @include('public.partials.theme-toggle')
@@ -43,7 +43,7 @@
                 <p class="eyebrow">Your order status</p>
                 <h1>Track your order</h1>
                 <p>Enter the customer reference or order ID you received when placing your order.</p>
-                <form method="POST" action="{{ route('public.orders.progress.lookup') }}">
+                <form method="POST" action="{{ $pageProgressPost }}">
                     @csrf
                     <div class="progress-lookup-fields">
                         <div class="progress-lookup-field">

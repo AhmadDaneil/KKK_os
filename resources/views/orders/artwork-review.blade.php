@@ -47,7 +47,7 @@
 <div class="page-shell">
     <header class="page-header">
         <div>
-            <p class="eyebrow">KingKadKahwin</p>
+            <p class="eyebrow">{{ $previewBrandName ?? config('kingkadkahwin.booking.whatsapp_channels.'.$order->customerBrand().'.name') }}</p>
             <h1>Design Review</h1>
             <p class="header-copy">
                 Please review each package's design carefully before approving it or requesting changes.
@@ -327,7 +327,7 @@
     <div class="page-actions">
         <a
             class="button button-secondary"
-            href="{{ route('public.orders.progress', ['order_id' => $order->displayCustomerReference() ?: $order->order_id]) }}"
+            href="{{ route($order->customerBrand() === 'kingkadkahwin' ? 'public.orders.progress' : 'brand-pages.'.$order->customerBrand().'.progress', ['order_id' => $order->displayCustomerReference() ?: $order->order_id]) }}"
         >
             &larr; Back to Order Tracking
         </a>

@@ -17,12 +17,12 @@
 </head>
 <body class="utility-page brand-start-order{{ $usesBookingDesign ? ' brand-order-booking brand-order-'.$brand : '' }}">
     <header class="site-header compact-header{{ $usesBookingDesign ? ' royalicious-order-header' : '' }}">
-        <a class="brand" href="{{ route('home', ['brand' => $brand]) }}">
+        <a class="brand" href="{{ $brand === 'kingkadkahwin' ? route('home') : route("brand-pages.{$brand}.home") }}">
             <img class="brand-logo-image" src="{{ asset($brandLogo) }}" alt="" width="52" height="52" decoding="async">
             <span><b>{{ $brandName }}</b>@if (filled($brandTagline))<small>{{ $brandTagline }}</small>@endif</span>
         </a>
         <nav aria-label="{{ $usesBookingDesign ? 'Navigasi halaman tempahan' : 'Order page navigation' }}">
-            <a class="header-link nav-progress" href="{{ route('home', ['brand' => $brand]) }}">{{ $usesBookingDesign ? '← Kembali ke laman utama' : '← Back to home' }}</a>
+            <a class="header-link nav-progress" href="{{ $brand === 'kingkadkahwin' ? route('home') : route("brand-pages.{$brand}.home") }}">{{ $usesBookingDesign ? '← Kembali ke laman utama' : '← Back to home' }}</a>
         </nav>
     </header>
 

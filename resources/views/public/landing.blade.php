@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="Beautiful wedding cards, easy online ordering and live previews.">
-    <title>KingKadKahwin — Wedding Cards Made for You</title>
+    <title>{{ $pageBrandName }} — Wedding Cards Made for You</title>
     <link rel="stylesheet" href="{{ asset('css/landing.css') }}?v={{ filemtime(public_path('css/landing.css')) }}">
     <link rel="stylesheet" href="{{ asset('css/customer-theme.css') }}?v={{ filemtime(public_path('css/customer-theme.css')) }}">
     <link rel="stylesheet" href="{{ asset('css/customer-service.css') }}?v={{ filemtime(public_path('css/customer-service.css')) }}">
@@ -12,9 +12,9 @@
 </head>
 <body class="brand-landing">
     <header class="site-header">
-        <a class="brand" href="{{ route('home', $bookingBrand ? ['brand' => $bookingBrand] : []) }}" aria-label="KingKadKahwin home">
-            <img class="brand-logo-image" src="{{ asset('images/landing/kingkadkahwin-logo.png') }}" alt="" width="62" height="62" decoding="async">
-            <span><b>KingKadKahwin</b><small>Kad indah, kenangan bermakna</small></span>
+        <a class="brand" href="{{ $pageHome }}" aria-label="{{ $pageBrandName }} home">
+            <img class="brand-logo-image" src="{{ asset($pageBrandLogo) }}" alt="" width="62" height="62" decoding="async">
+            <span><b>{{ $pageBrandName }}</b><small>Kad indah, kenangan bermakna</small></span>
         </a>
         <nav class="desktop-nav" aria-label="Main navigation">
             <a href="#kelebihan">Benefits</a>
@@ -42,18 +42,18 @@
                         <p>Your booking is ready. Complete your details or track your order progress below.</p>
                         <div class="hero-actions">
                             <a class="button button-primary" href="{{ route('orders.dashboard', ['orderId' => $activeDraft->order_id]) }}#customer-order-form">Complete Order Details →</a>
-                            <a class="button button-secondary" href="{{ route('public.orders.progress', ['order_id' => $activeDraft->order_id]) }}">Track Progress →</a>
+                            <a class="button button-secondary" href="{{ $pageProgress }}?{{ http_build_query(['order_id' => $activeDraft->order_id]) }}">Track Progress →</a>
                         </div>
                     </div>
                 @endif
                 <div class="hero-actions">
                     @unless ($activeDraft)
-                        <a class="button button-secondary" href="{{ route('public.orders.progress') }}"><span>Track Order</span></a>
+                        <a class="button button-secondary" href="{{ $pageProgress }}"><span>Track Order</span></a>
                         @if ($brandBookingEnabled || $canTestOrder)
                             <a class="button button-primary" href="{{ $brandBookingEnabled ? route('public.orders.brand-booking.create', ['brand' => $bookingBrand]) : route('public.orders.test.create') }}"><span>Book Now</span><span class="button-arrow" aria-hidden="true">→</span></a>
                         @endif
                     @endunless
-                    <a class="button button-secondary" href="{{ route('orders.access.create') }}"><span>Continue Existing Order</span><span class="button-arrow" aria-hidden="true">→</span></a>
+                    <a class="button button-secondary" href="{{ $pageAccess }}"><span>Continue Existing Order</span><span class="button-arrow" aria-hidden="true">→</span></a>
                 </div>
                 <ul class="trust-list" aria-label="Key benefits">
                     <li><span>✓</span> Live preview</li>

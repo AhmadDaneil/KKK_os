@@ -59,6 +59,7 @@ class CustomerDashboardAccessController extends Controller
         $phone = $phones->normalize($validated['customer_phone']);
         $referenceCandidates = Order::customerReferenceLookupCandidates($identifier);
         $order = Order::query()
+            ->when($request->route('brand'), fn ($query, $brand) => $query->where('wabot_channel', $brand))
             ->where(function ($query) use ($identifier, $referenceCandidates): void {
                 $query->whereIn('customer_reference', $referenceCandidates)
                     ->orWhere('order_id', $identifier);
