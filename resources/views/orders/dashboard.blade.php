@@ -761,6 +761,31 @@
     class="courier-details"
     @if ($fulfilmentMethod !== 'COURIER') hidden @endif
 >
+    @php
+        $postagePackageName = match ($order->package_type) { 'PUTERI_MANIS' => 'Puteri Manis', 'JELATA' => 'Jelata', default => null };
+    @endphp
+    @if ($postagePackageName)
+        <details class="postage-price-list">
+            <summary>List postage price</summary>
+            <p>Rates for {{ $postagePackageName }} are based on the total number of cards and delivery region.</p>
+            <div class="postage-price-grid">
+                @foreach ([1, 2] as $packageCount)
+                    @foreach ([false, true] as $eastMalaysia)
+                        <section>
+                            <h4>{{ $packageCount }} {{ $packageCount === 1 ? 'package' : 'packages' }} · {{ $eastMalaysia ? 'Sabah & Sarawak' : 'Semenanjung' }}</h4>
+                            <dl>
+                                @php $previousMaximum = 0; @endphp
+                                @foreach (\App\Services\Orders\CalculateOrderPostageService::priceTiers($order->package_type, $eastMalaysia) as $maximum => $price)
+                                    <div><dt>{{ $previousMaximum + 1 }}–{{ $maximum }} pcs</dt><dd>RM {{ number_format($price, 2) }}</dd></div>
+                                    @php $previousMaximum = $maximum; @endphp
+                                @endforeach
+                            </dl>
+                        </section>
+                    @endforeach
+                @endforeach
+            </div>
+        </details>
+    @endif
     <h3>Courier Delivery Details</h3>
 
     <div class="grid">
