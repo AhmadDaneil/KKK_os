@@ -34,7 +34,7 @@ class StaffOrderVisibilityTest extends TestCase
 {
     use RefreshDatabase;
 
-    public function test_only_admin_sees_billplz_receipts_for_paid_bills(): void
+    public function test_admin_and_customer_service_see_billplz_receipts_for_paid_bills(): void
     {
         config()->set('services.billplz.base_url', 'https://www.billplz.com/api');
         $order = Order::query()->create([
@@ -62,16 +62,20 @@ class StaffOrderVisibilityTest extends TestCase
             ]);
         }
 
-        $admin = User::factory()->create(['role' => User::ROLE_ADMIN, 'is_active' => true]);
-        $this->actingAs($admin, 'admin')->get(route('admin.orders.show', $order->order_id))
-            ->assertOk()
-            ->assertSee('https://www.billplz.com/bills/PaidBill123')
-            ->assertSee('https://www.billplz-sandbox.com/bills/Sandbox123')
-            ->assertDontSee('/bills/Pending123')
-            ->assertDontSee('/bills/Manual123')
-            ->assertDontSee('/bills/Invalid123');
+        foreach ([User::ROLE_ADMIN, User::ROLE_CUSTOMER_SERVICE] as $role) {
+            $user = User::factory()->create(['role' => $role, 'is_active' => true]);
+            $guard = $role === User::ROLE_ADMIN ? 'admin' : 'staff';
+            $route = $role === User::ROLE_ADMIN ? 'admin.orders.show' : 'staff.orders.show';
+            $this->actingAs($user, $guard)->get(route($route, $order->order_id))
+                ->assertOk()
+                ->assertSee('https://www.billplz.com/bills/PaidBill123')
+                ->assertSee('https://www.billplz-sandbox.com/bills/Sandbox123')
+                ->assertDontSee('/bills/Pending123')
+                ->assertDontSee('/bills/Manual123')
+                ->assertDontSee('/bills/Invalid123');
+            auth()->guard($guard)->logout();
+        }
 
-        auth()->guard('admin')->logout();
         $staff = User::factory()->create(['role' => User::ROLE_OM, 'is_active' => true]);
         $this->actingAs($staff, 'staff')->get(route('staff.orders.show', $order->order_id))
             ->assertOk()

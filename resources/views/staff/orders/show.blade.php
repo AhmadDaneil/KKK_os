@@ -1202,7 +1202,7 @@
                                 </div>
                             </dl>
 
-                            @if ($isAdminPortal && auth()->user()->isAdmin() && ($billplzReceiptUrl = $payment->billplzReceiptUrl()))
+                            @if ((auth()->user()->isAdmin() || auth()->user()->isCustomerService()) && ($billplzReceiptUrl = $payment->billplzReceiptUrl()))
                                 <a class="staff-button staff-receipt-button" target="_blank" rel="noopener noreferrer" href="{{ $billplzReceiptUrl }}">View Billplz E-Receipt</a>
                             @endif
                             @if (! empty($payment->metadata['manual_method']) && (auth()->user()->isAdmin() || auth()->user()->isCustomerService()))
