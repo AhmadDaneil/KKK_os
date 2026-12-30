@@ -1315,6 +1315,24 @@
                     @endif
                 @endif
             </section>
+            @elseif (auth()->user()->hasStaffRole(\App\Models\User::ROLE_DESIGNER) || auth()->user()->hasStaffRole(\App\Models\User::ROLE_PRODUCTION))
+                <section id="payment" class="staff-section">
+                    <h2 class="staff-section-title">Payments</h2>
+                    <article class="staff-card">
+                        <div class="staff-card-heading">
+                            <h3>Full payment status</h3>
+                            <span class="staff-status">
+                                @if ($order->pricingSnapshot === null)
+                                    Status unavailable
+                                @elseif ($order->booking_payment_status === 'PAID' && (float) $order->pricingSnapshot->outstanding_amount <= 0)
+                                    Fully paid
+                                @else
+                                    Payment outstanding
+                                @endif
+                            </span>
+                        </div>
+                    </article>
+                </section>
             @endif
 
             @if ($order->relationLoaded('printJobs'))

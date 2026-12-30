@@ -34,6 +34,31 @@ class StaffOrderVisibilityTest extends TestCase
 {
     use RefreshDatabase;
 
+    public function test_designer_and_production_see_full_payment_status_without_payment_controls(): void
+    {
+        $order = $this->confirmedOrder();
+        $snapshot = $order->pricingSnapshot()->create([
+            'currency' => 'MYR', 'subtotal' => '100.00', 'postage_amount' => '0.00',
+            'discount_amount' => '0.00', 'total_amount' => '100.00',
+            'booking_amount' => '50.00', 'paid_amount' => '100.00',
+            'outstanding_amount' => '0.00', 'calculation_snapshot' => [],
+        ]);
+
+        foreach ([User::ROLE_DESIGNER, User::ROLE_PRODUCTION] as $role) {
+            $staff = $this->staff($role);
+            $order->update(['booking_payment_status' => 'PAID']);
+            $snapshot->update(['outstanding_amount' => '0.00']);
+            $this->actingAs($staff)->get(route('staff.orders.show', $order->order_id))
+                ->assertOk()->assertSee('Full payment status')->assertSee('Fully paid')
+                ->assertDontSee('Manual Payment Approval');
+
+            $snapshot->update(['outstanding_amount' => '25.00']);
+            $this->get(route('staff.orders.show', $order->order_id))
+                ->assertOk()->assertSee('Payment outstanding');
+            auth()->guard('staff')->logout();
+        }
+    }
+
     public function test_admin_and_customer_service_see_billplz_receipts_for_paid_bills(): void
     {
         config()->set('services.billplz.base_url', 'https://www.billplz.com/api');
