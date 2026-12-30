@@ -57,7 +57,7 @@ class CustomerFormPreviewController extends Controller
             'progress' => $progress->build($order),
             'quantityOptions' => $quantities,
             'validQuantityPairs' => $pairs,
-            'customerAddOnOptions' => $addOns->options(),
+            'customerAddOnOptions' => $addOns->customerOptions($order),
             'customerServiceAddOns' => collect(),
             'selectedAddOns' => collect(),
             'confirmationAcknowledgements' => [],

@@ -453,7 +453,7 @@ class SaveOrderDraftService
     /** @param array<string, array{quantity: int|string, notes?: string|null}> $selections */
     private function syncAddOns(Order $order, array $selections): void
     {
-        $options = $this->addOnCatalog->options();
+        $options = $this->addOnCatalog->customerOptions($order);
 
         foreach ($selections as $code => $selection) {
             $option = $options[$code] ?? null;
