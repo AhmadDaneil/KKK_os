@@ -358,3 +358,7 @@ html[data-customer-theme="dark"] body.customer-order-design :is(.eyebrow, .summa
 .postage-price-grid dl { margin: 0; }
 .postage-price-grid dl div { display: flex; justify-content: space-between; gap: 12px; padding: 3px 0; }
 .postage-price-grid dd { margin: 0; font-weight: 600; }
+
+html[data-customer-theme="dark"] body.customer-order-design .postage-price-list :is(p, h4, dt, dd) {
+    color: #3a2c1a !important;
+}
