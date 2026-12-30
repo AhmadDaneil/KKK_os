@@ -3,7 +3,10 @@
 namespace Tests\Feature\Orders;
 
 use App\Models\FulfilmentJob;
+use App\Models\Order;
+use App\Models\OrderFulfilment;
 use App\Models\PackingJob;
+use App\Services\Orders\CalculateOrderPostageService;
 use App\Services\Orders\CreateOrderService;
 use App\Services\Orders\GenerateOrderAccessLinkService;
 use App\Services\Orders\SaveOrderDraftService;
@@ -14,6 +17,34 @@ use Tests\TestCase;
 class CustomerDashboardAccessTest extends TestCase
 {
     use RefreshDatabase;
+
+    public function test_displayed_postage_tiers_match_the_calculated_rates(): void
+    {
+        $calculator = app(CalculateOrderPostageService::class);
+        foreach (['PUTERI_MANIS', 'JELATA'] as $type) {
+            foreach ([false, true] as $eastMalaysia) {
+                foreach (CalculateOrderPostageService::priceTiers($type, $eastMalaysia) as $maximum => $price) {
+                    $order = new Order(['package_type' => $type]);
+                    $order->card_quantity = $maximum;
+                    $order->setRelation('fulfilment', new OrderFulfilment(['method' => 'COURIER', 'shipping_address' => $eastMalaysia ? 'Sabah' : 'Selangor']));
+                    $this->assertSame(number_format($price, 2, '.', ''), $calculator->quote($order)['amount']);
+                }
+            }
+        }
+    }
+
+    public function test_courier_form_displays_postage_rates_for_both_package_counts_and_regions(): void
+    {
+        $order = app(CreateOrderService::class)->create([
+            'package_count' => 1, 'package_type' => 'PUTERI_MANIS', 'side' => 'LELAKI', 'customer_name' => 'Postage Customer',
+        ]);
+        $this->get(app(GenerateOrderAccessLinkService::class)->generate($order));
+
+        $this->get(route('orders.dashboard', ['orderId' => $order->order_id]))
+            ->assertOk()
+            ->assertSeeInOrder(['List postage price', '1 package · Semenanjung', '1 package · Sabah &amp; Sarawak', '2 packages · Semenanjung', '2 packages · Sabah &amp; Sarawak', 'Courier Delivery Details'], false)
+            ->assertSee('RM 25.00')->assertSee('RM 50.00')->assertSee('RM 150.00');
+    }
 
     public function test_valid_token_opens_correct_dashboard(): void
     {

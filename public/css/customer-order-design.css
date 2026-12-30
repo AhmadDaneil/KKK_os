@@ -349,3 +349,12 @@ html[data-customer-theme="dark"] body.customer-order-design :is(.eyebrow, .summa
         display: none;
     }
 }
+.postage-price-list { margin: 24px 0; padding: 16px 20px; border: 1px solid #dccba8; border-radius: 12px; background: #fcf8ef; }
+.postage-price-list summary { cursor: pointer; color: #725219; font-weight: 700; }
+.postage-price-list p { margin: 12px 0; }
+.postage-price-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+.postage-price-grid section { padding: 14px; border: 1px solid #eadfc7; border-radius: 8px; background: #fff; }
+.postage-price-grid h4 { margin: 0 0 10px; }
+.postage-price-grid dl { margin: 0; }
+.postage-price-grid dl div { display: flex; justify-content: space-between; gap: 12px; padding: 3px 0; }
+.postage-price-grid dd { margin: 0; font-weight: 600; }
