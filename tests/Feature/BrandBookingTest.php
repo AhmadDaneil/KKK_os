@@ -305,6 +305,20 @@ class BrandBookingTest extends TestCase
         Http::assertSentCount(1);
     }
 
+    public function test_brand_landing_pages_share_the_kingkadkahwin_animated_promotions(): void
+    {
+        foreach (['royalicious' => 'Royalicious', 'destinasi-raja-sehari' => 'Destinasi Raja Sehari', 'cetaking' => 'Cetaking'] as $brand => $name) {
+            $this->get(route("brand-pages.{$brand}.home"))
+                ->assertOk()->assertSee($name)
+                ->assertSee('images/landing/puteri-manis-pricing.png', false)
+                ->assertSee('images/landing/puteri-manis-hangers.png', false)
+                ->assertSee('images/landing/puteri-manis-exclusive-cheque.png', false)
+                ->assertSee('images/landing/puteri-manis-alive-card-motion-video.png', false)
+                ->assertSee('images/landing/puteri-manis-jelata.png', false)
+                ->assertSee('card-runner-garden', false)->assertSee('card-runner-islamic', false);
+        }
+    }
+
     public function test_landing_brand_switches_explicitly_and_rejects_unknown_brands(): void
     {
         Http::preventStrayRequests();
