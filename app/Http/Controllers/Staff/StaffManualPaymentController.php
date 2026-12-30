@@ -37,15 +37,22 @@ class StaffManualPaymentController extends Controller
         $validated = $request->validate([
             'payment_type' => ['required', 'in:BOOKING_DEPOSIT,BALANCE'],
             'method' => ['required', 'in:QR Payment,Online Transaction'],
-            'payment_date' => ['required', 'date', 'before_or_equal:now'],
+            'payment_date' => ['required', 'date'],
             'receipt' => ['required', 'file', 'mimes:jpg,jpeg,png,pdf', 'max:10240'],
         ]);
+
+        $paymentDate = Carbon::parse($validated['payment_date'], config('app.display_timezone'))->utc();
+        if ($paymentDate->isFuture()) {
+            throw ValidationException::withMessages([
+                'payment_date' => 'The payment date must be now or earlier in the displayed time zone.',
+            ]);
+        }
 
         $file = $request->file('receipt');
         $path = $file->store('manual-payment-receipts', 'local');
 
         try {
-            DB::transaction(function () use ($request, $order, $validated, $file, $path, $bookingAmount, $dashboard, $financials, $design, $initializePrint, $syncPrint): void {
+            DB::transaction(function () use ($request, $order, $validated, $paymentDate, $file, $path, $bookingAmount, $dashboard, $financials, $design, $initializePrint, $syncPrint): void {
                 $locked = Order::query()->whereKey($order->id)->lockForUpdate()->firstOrFail();
                 $type = $validated['payment_type'];
 
@@ -81,7 +88,7 @@ class StaffManualPaymentController extends Controller
                 ]);
                 $values = [
                     'status' => 'PAID',
-                    'paid_at' => Carbon::parse($validated['payment_date'], config('app.display_timezone'))->utc(),
+                    'paid_at' => $paymentDate,
                     'metadata' => $metadata,
                 ];
                 if ($payment) {

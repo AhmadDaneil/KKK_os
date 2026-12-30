@@ -10,12 +10,38 @@ use App\Services\Orders\ResolveBookingAmountService;
 use App\Services\Payments\SynchronizeOrderFinancialsService;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Storage;
 use Tests\TestCase;
 
 class ManualPaymentApprovalTest extends TestCase
 {
     use RefreshDatabase;
+
+    public function test_manual_payment_date_is_compared_in_the_display_timezone(): void
+    {
+        Storage::fake('local');
+        config()->set('app.display_timezone', 'Asia/Kuala_Lumpur');
+        $this->travelTo(Carbon::parse('2026-12-30 12:30:30', 'UTC'));
+        $staff = User::factory()->create(['role' => User::ROLE_CUSTOMER_SERVICE, 'is_active' => true]);
+        $order = Order::query()->create(['order_id' => 'KKK-MANUAL-TIME', 'package_count' => 1, 'customer_name' => 'Test Customer', 'status' => 'DETAILS_CONFIRMED']);
+        $payload = ['payment_type' => 'BOOKING_DEPOSIT', 'method' => 'QR Payment', 'payment_date' => '2026-12-30T20:31',
+            'receipt' => UploadedFile::fake()->create('receipt.pdf', 20, 'application/pdf')];
+
+        $this->actingAs($staff, 'staff')->post(route('staff.payments.manual.store', $order->id), $payload)
+            ->assertSessionHasErrors('payment_date');
+        $this->assertSame(0, $order->payments()->count());
+
+        $this->mock(ResolveBookingAmountService::class)->shouldReceive('resolve')->once()->andReturn(['amount' => '50.00', 'currency' => 'MYR']);
+        $this->mock(ActivateCustomerDashboardService::class)->shouldReceive('activate')->once()->andReturn('unused');
+        $this->mock(SynchronizeOrderFinancialsService::class)->shouldReceive('synchronize')->once()->andReturn(null);
+        $this->mock(AdvancePaidConfirmedOrderToDesignService::class)->shouldReceive('advance')->once()->andReturn($order);
+        $payload['payment_date'] = '2026-12-30T20:30';
+        $payload['receipt'] = UploadedFile::fake()->create('receipt.pdf', 20, 'application/pdf');
+        $this->post(route('staff.payments.manual.store', $order->id), $payload)
+            ->assertRedirect()->assertSessionHasNoErrors();
+        $this->assertSame('2026-12-30 12:30:00', $order->payments()->firstOrFail()->paid_at->format('Y-m-d H:i:s'));
+    }
 
     public function test_customer_service_can_approve_a_booking_and_view_its_receipt(): void
     {

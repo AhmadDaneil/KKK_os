@@ -1310,7 +1310,7 @@
                                         <option value="Online Transaction">Online Transaction</option>
                                     </select>
                                 </label>
-                                <label>Payment Date <input type="datetime-local" name="payment_date" required></label>
+                                <label>Payment Date ({{ config('app.display_timezone') }}) <input type="datetime-local" name="payment_date" value="{{ old('payment_date') }}" required></label>
                                 <button type="submit" class="staff-button staff-button-primary">Approve Manual Payment</button>
                             </form>
                         </article>
