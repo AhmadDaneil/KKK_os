@@ -471,6 +471,9 @@ class StaffOrderController extends Controller
 
         $order = $this->allOrdersFor($user)
             ->where('order_id', $orderId)
+            ->withExists(['items as has_priority_processing' => fn (Builder $items) => $items
+                ->where('item_type', 'ADDON')
+                ->where('item_code', 'like', OrderAddOnCatalogService::PRIORITY_PROCESSING_CODE.'%')])
             ->with([
                 'packageSides.design',
                 'packageSides.parents',
