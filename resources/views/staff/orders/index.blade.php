@@ -291,7 +291,7 @@
                     <span data-bulk-count>0 orders selected</span>
                     <span class="staff-bulk-help">Select orders you have claimed with work ready to start or finish.</span>
                     @if ($canBulkClaim)
-                        <button class="staff-button staff-button-primary" type="submit" formaction="{{ route('staff.orders.bulk-claim') }}" data-bulk-action="claim" disabled>{{ $isDesignerStaff ? 'Claim Design Task' : ($isProductionStaff ? 'Claim Production Task' : 'Claim Packing Task') }}</button>
+                        <button class="staff-button staff-button-primary" type="submit" formaction="{{ route('staff.orders.bulk-claim') }}" data-bulk-action="claim" disabled>{{ $isDesignerStaff ? 'Claim Task' : ($isProductionStaff ? 'Claim Production Task' : 'Claim Packing Task') }}</button>
                     @endif
                     @if ($canBulkComplete)
                     <button class="staff-button staff-button-primary" type="submit" formaction="{{ route('staff.orders.bulk-start') }}" data-bulk-action="start" disabled>{{ auth()->user()->role === \App\Models\User::ROLE_DESIGNER ? 'Start Design' : 'Start Printing' }}</button>
@@ -416,14 +416,19 @@
                             @if ($isDesignerQueue && ! $order->isAssignmentLocked() && $order->designJobs->count() === (int) $order->package_count && $order->designJobs->contains(fn ($job) => in_array($job->status, ['READY_FOR_DESIGN', 'CORRECTION_REQUESTED'], true) && ($job->assigned_user_id === null || ($job->has_auto_assignment && ! $job->has_staff_action))))
                                 <form method="POST" action="{{ route('staff.orders.claim-design', $order) }}">
                                     @csrf
-                                    <button class="staff-button staff-button-primary" type="submit">Claim Design Task</button>
+                                    <button class="staff-button staff-button-primary" type="submit">Claim Task</button>
                                 </form>
                             @endif
+                            <a
+                                href="{{ route($ordersShowRoute, array_merge(['orderId' => $order->order_id], $ordersReturnQuery)) }}"
+                                class="staff-order-open"
+                            >
+                                Open &rarr;
+                            </a>
                             @if ($canBulkComplete || $canBulkClaim)
                                 @if ($bulkEligible || $bulkCanClaim)
                                     <label class="staff-bulk-select">
                                         <input type="checkbox" name="order_ids[]" value="{{ $order->id }}" form="staff-bulk-complete-form" data-bulk-choice data-bulk-can-claim="{{ $bulkCanClaim ? 'true' : 'false' }}" data-bulk-can-start="{{ $bulkCanStart ? 'true' : 'false' }}" data-bulk-can-complete="{{ $bulkCanComplete ? 'true' : 'false' }}" data-order-reference="{{ $order->displayCustomerReference() ?: $order->order_id }}" aria-label="Select order {{ $order->displayCustomerReference() ?: $order->order_id }}">
-                                        <span>Select</span>
                                     </label>
                                 @else
                                     <label class="staff-bulk-select is-unavailable" title="Bulk completion only applies to work currently in progress">
@@ -432,12 +437,6 @@
                                     </label>
                                 @endif
                             @endif
-                            <a
-                                href="{{ route($ordersShowRoute, array_merge(['orderId' => $order->order_id], $ordersReturnQuery)) }}"
-                                class="staff-order-open"
-                            >
-                                Open &rarr;
-                            </a>
                             @if (auth()->user()->isProductionLeader() && $order->invoice?->issued_at && $order->booking_payment_status === 'PAID')
                                 <a href="{{ route('staff.invoices.print', $order->invoice) }}" class="staff-button staff-button-small" target="_blank" rel="noopener">View Invoice</a>
                                 <a href="{{ route('staff.invoices.download', $order->invoice) }}" class="staff-button staff-button-small">Download Invoice</a>
