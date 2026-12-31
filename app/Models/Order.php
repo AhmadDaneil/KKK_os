@@ -58,6 +58,8 @@ class Order extends Model
         'printing_assigned_user_id',
         'packing_assigned_user_id',
         'digital_designer_assigned_user_id',
+        'designer_name_id',
+        'designer_claimed_at',
         'digital_design_completed_at',
         'details_confirmed_at',
         'dashboard_activated_at',
@@ -88,6 +90,7 @@ class Order extends Model
             'details_confirmed_at' => 'datetime',
             'dashboard_activated_at' => 'datetime',
             'digital_design_completed_at' => 'datetime',
+            'designer_claimed_at' => 'datetime',
             'card_quantity' => 'integer',
         ];
     }
@@ -231,6 +234,11 @@ class Order extends Model
     public function designJobs()
     {
         return $this->hasMany(DesignJob::class);
+    }
+
+    public function designerName()
+    {
+        return $this->belongsTo(DesignerName::class)->withTrashed();
     }
 
     public function payments()

@@ -69,6 +69,9 @@
             <section class="staff-nav-section">
                 <h2>Design</h2>
                 <a href="{{ route($ordersIndexRoute, ['workstream' => 'design']) }}" @class(['staff-nav-link', 'is-active' => $activeWorkstream === 'design'])><span class="staff-nav-icon" aria-hidden="true">RB</span>{{ __('ui.design_queue') }}</a>
+                @if ($staffUser->role === \App\Models\User::ROLE_DESIGNER)
+                    <a href="{{ route('staff.designers.index') }}" @class(['staff-nav-link', 'is-active' => request()->routeIs('staff.designers.*')])><span class="staff-nav-icon" aria-hidden="true">DN</span>Designer</a>
+                @endif
             </section>
         @endif
 

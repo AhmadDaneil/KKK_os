@@ -18,7 +18,7 @@
     ];
     $workstreamLabel = $workstreamLabels[$workstream] ?? null;
     $isDesignerStaff = auth()->user()->hasStaffRole(\App\Models\User::ROLE_DESIGNER);
-    $isDesignerQueue = ! $isAdminPortal && $isDesignerStaff && $workstream === 'design';
+    $isDesignerQueue = ! $isAdminPortal && auth()->user()->role === \App\Models\User::ROLE_DESIGNER && $workstream === 'design';
     $isProductionStaff = auth()->user()->hasStaffRole(\App\Models\User::ROLE_PRODUCTION);
     $isCustomerService = auth()->user()->isCustomerService();
     $canBulkComplete = ! $isAdminPortal && in_array(auth()->user()->role, [\App\Models\User::ROLE_DESIGNER, \App\Models\User::ROLE_PRODUCTION], true);
@@ -363,12 +363,13 @@
                             } else {
                                 $claimJobs = $isDesignerStaff ? $order->designJobs : $order->printJobs;
                                 $claimStatuses = $isDesignerStaff ? ['READY_FOR_DESIGN', 'DESIGN_IN_PROGRESS', 'CORRECTION_REQUESTED'] : ['READY_FOR_PRINT', 'PRINTING'];
-                                $bulkCanClaim = $claimJobs->count() === (int) $order->package_count && $claimJobs->every(fn ($job) => $job->assigned_user_id === null && in_array($job->status, $claimStatuses, true));
+                                $bulkCanClaim = $claimJobs->count() === (int) $order->package_count && $claimJobs->every(fn ($job) => $job->assigned_user_id === null && in_array($job->status, $claimStatuses, true))
+                                    && (! $isDesignerQueue || $order->designer_name_id !== null);
                             }
                         }
                     @endphp
                     <article class="staff-order-card">
-                        <div class="staff-order-primary">
+                        <div @class(['staff-order-primary', 'staff-order-primary--with-assignment' => $isDesignerQueue])>
                             <div class="staff-order-heading">
                                 <strong class="staff-order-id">
                                     {{ $order->displayCustomerReference() ?: $order->order_id }}
@@ -405,6 +406,38 @@
                                 @endif
                             </div>
 
+                            @if ($isDesignerQueue)
+                                <div class="staff-order-assignment">
+                                    @if ($order->designerName && $order->designer_claimed_at)
+                                        <span class="staff-order-assignment-label">Claimed by</span>
+                                        <strong>{{ $order->designerName->name }}</strong>
+                                    @elseif ($order->isAssignmentLocked() || $order->designJobs->isEmpty())
+                                        <span class="staff-order-assignment-label">Assign Task</span>
+                                        <span>Unavailable</span>
+                                    @else
+                                        @if ($order->designerName)
+                                            <span class="staff-order-assignment-label">Assigned to</span>
+                                            <strong>{{ $order->designerName->name }}</strong>
+                                        @endif
+                                        @if ($designerNames->isNotEmpty())
+                                            <form method="POST" action="{{ route('staff.orders.assign-designer', $order) }}" class="staff-order-assignment-form">
+                                                @csrf
+                                                <label for="assign-designer-{{ $order->id }}">{{ $order->designerName ? 'Change Designer' : 'Assign Task' }}</label>
+                                                <select id="assign-designer-{{ $order->id }}" name="designer_name_id" required>
+                                                    <option value="">Choose Designer</option>
+                                                    @foreach ($designerNames as $designerName)
+                                                        <option value="{{ $designerName->id }}" @selected($order->designer_name_id === $designerName->id)>{{ $designerName->name }}</option>
+                                                    @endforeach
+                                                </select>
+                                                <button class="staff-button staff-button-primary staff-button-small" type="submit">Assign Task</button>
+                                            </form>
+                                        @else
+                                            <a href="{{ route('staff.designers.index') }}">Add a Designer to assign tasks</a>
+                                        @endif
+                                    @endif
+                                </div>
+                            @endif
+
                         </div>
 
                         <div class="staff-order-next-action">
@@ -413,7 +446,7 @@
                         </div>
 
                         <div class="staff-order-actions">
-                            @if ($isDesignerQueue && ! $order->isAssignmentLocked() && $order->designJobs->count() === (int) $order->package_count && $order->designJobs->contains(fn ($job) => in_array($job->status, ['READY_FOR_DESIGN', 'CORRECTION_REQUESTED'], true) && ($job->assigned_user_id === null || ($job->has_auto_assignment && ! $job->has_staff_action))))
+                            @if ($isDesignerQueue && $order->designer_name_id && ! $order->designer_claimed_at && ! $order->isAssignmentLocked() && $order->designJobs->count() === (int) $order->package_count && $order->designJobs->contains(fn ($job) => in_array($job->status, ['READY_FOR_DESIGN', 'CORRECTION_REQUESTED'], true) && ($job->assigned_user_id === null || ($job->has_auto_assignment && ! $job->has_staff_action))))
                                 <form method="POST" action="{{ route('staff.orders.claim-design', $order) }}">
                                     @csrf
                                     <button class="staff-button staff-button-primary" type="submit">Claim Task</button>
