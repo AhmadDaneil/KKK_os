@@ -105,6 +105,9 @@
                     <section class="staff-dashboard-group">
                         <div class="staff-dashboard-group-heading"><span class="staff-group-number">01</span><div><h2>Operations Management</h2><p>Monitor all departments, tasks and order statuses in one view.</p></div></div>
                         <a href="{{ route('staff.orders.index') }}" class="staff-feature-card"><span class="staff-feature-icon">TP</span><div><h3>All Orders</h3><p>View customer details, packages, payments and operational status.</p></div><span class="staff-card-arrow">→</span></a>
+                        @if ($dashboardUser->isCustomerService())
+                            <a href="{{ route('staff.orders.create') }}" class="staff-feature-card"><span class="staff-feature-icon">+</span><div><h3>Create New Order</h3><p>Create an Order ID for a customer paying outside Billplz.</p></div><span class="staff-card-arrow">→</span></a>
+                        @endif
                     </section>
                     @endif
 

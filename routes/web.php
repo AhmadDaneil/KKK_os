@@ -46,6 +46,7 @@ use App\Http\Controllers\Staff\StaffDigitalDesignerController;
 use App\Http\Controllers\Staff\StaffInvoiceController;
 use App\Http\Controllers\Staff\StaffJobClaimController;
 use App\Http\Controllers\Staff\StaffManualPaymentController;
+use App\Http\Controllers\Staff\StaffManualOrderController;
 use App\Http\Controllers\Staff\StaffOrderController;
 use App\Http\Controllers\Staff\StaffOrderDeletionController;
 use App\Http\Controllers\Staff\StaffOrderLifecycleController;
@@ -396,6 +397,10 @@ Route::middleware(['portal.session:staff', 'auth:staff', 'active.staff'])
 
         Route::get('/orders', [StaffOrderController::class, 'index'])
             ->name('orders.index');
+        Route::middleware('staff.role:'.User::ROLE_CUSTOMER_SERVICE)->group(function () {
+            Route::get('/orders/create', [StaffManualOrderController::class, 'create'])->name('orders.create');
+            Route::post('/orders', [StaffManualOrderController::class, 'store'])->name('orders.store');
+        });
         Route::post('/orders/bulk-complete', [StaffOrderController::class, 'bulkComplete'])
             ->middleware('staff.role:'.User::ROLE_DESIGNER.','.User::ROLE_PRODUCTION)
             ->name('orders.bulk-complete');

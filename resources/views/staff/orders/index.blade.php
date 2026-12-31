@@ -235,6 +235,9 @@
                 </div>
 
                 <div class="staff-page-header-actions">
+                    @if ($isCustomerService)
+                        <a class="staff-button staff-button-primary" href="{{ route('staff.orders.create') }}">+ Create New Order</a>
+                    @endif
                     <div id="staff-order-count" class="staff-page-count" data-live-search-count>
                         {{ $orders->total() }} orders
                     </div>

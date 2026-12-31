@@ -51,7 +51,10 @@
                 <h2>{{ $canViewDigitalDesignerQueue ? 'Digital Designer' : __('ui.operation_management') }}</h2>
                 <a href="{{ route('staff.dashboard') }}" @class(['staff-nav-link', 'is-active' => request()->routeIs('staff.dashboard')])><span class="staff-nav-icon" aria-hidden="true">OV</span>{{ __('ui.overview') }}</a>
                 @unless ($canViewDigitalDesignerQueue)
-                    <a href="{{ route($ordersIndexRoute) }}" @class(['staff-nav-link', 'is-active' => request()->routeIs('staff.orders.*') && ! $activeWorkstream && ! request()->query('attention')])><span class="staff-nav-icon" aria-hidden="true">OR</span>{{ __('ui.all_orders') }}</a>
+                    <a href="{{ route($ordersIndexRoute) }}" @class(['staff-nav-link', 'is-active' => request()->routeIs('staff.orders.index') && ! $activeWorkstream && ! request()->query('attention')])><span class="staff-nav-icon" aria-hidden="true">OR</span>{{ __('ui.all_orders') }}</a>
+                    @if ($staffUser->isCustomerService())
+                        <a href="{{ route('staff.orders.create') }}" @class(['staff-nav-link', 'is-active' => request()->routeIs('staff.orders.create')])><span class="staff-nav-icon" aria-hidden="true">+</span>Create New Order</a>
+                    @endif
                 @endunless
             </section>
 

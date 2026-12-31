@@ -615,6 +615,29 @@ a.staff-card:hover {
     margin-bottom: 18px;
 }
 
+.staff-manual-order-form {
+    display: block;
+    max-width: 760px;
+}
+
+.staff-manual-order-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 20px;
+}
+
+.staff-manual-order-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+@media (max-width: 600px) {
+    .staff-manual-order-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
 .staff-field label {
     display: block;
     margin-bottom: 7px;
