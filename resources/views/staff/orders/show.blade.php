@@ -1094,18 +1094,6 @@
                                             </form>
                                         @elseif ($job->status === 'DESIGN_IN_PROGRESS')
                                             <section class="staff-design-upload">
-                                                <h4>Upload Design Files</h4>
-                                                <p>Upload JPG files; Wooden Hanger accepts PSD only. Select at least one file.</p>
-                                                <form method="POST" enctype="multipart/form-data" action="{{ route('staff.design-jobs.product-files.store', $job) }}">
-                                                    @csrf
-                                                    @foreach (['arrow_kanan' => 'Arrow Kanan', 'arrow_kiri' => 'Arrow Kiri', 'banting' => 'Banting', 'banner' => 'Banner', 'kad_depan' => 'Kad Depan', 'kad_belakang' => 'Kad Belakang', 'wooden_hanger' => 'Wooden Hanger'] as $fileKey => $fileLabel)
-                                                        <label for="design-file-{{ $job->id }}-{{ $fileKey }}">{{ $fileLabel }} ({{ $fileKey === 'wooden_hanger' ? 'PSD' : 'JPG' }})</label>
-                                                        <input id="design-file-{{ $job->id }}-{{ $fileKey }}" type="file" name="files[{{ $fileKey }}]" accept="{{ $fileKey === 'wooden_hanger' ? '.psd' : '.jpg,.jpeg,image/jpeg' }}">
-                                                        @error('files.'.$fileKey)<p role="alert">{{ $message }}</p>@enderror
-                                                    @endforeach
-                                                    <button type="submit" class="staff-button staff-button-primary">Upload Files</button>
-                                                </form>
-                                                @error('files')<p role="alert">{{ $message }}</p>@enderror
                                                 @foreach ($job->events->where('event_type', 'DESIGN_PRODUCT_FILE_UPLOADED')->sortByDesc('id') as $fileEvent)
                                                     <p>{{ data_get($fileEvent->metadata, 'label') }}: {{ data_get($fileEvent->metadata, 'original_name') }} <a href="{{ route('staff.design-jobs.product-files.download', ['designJob' => $job, 'event' => $fileEvent]) }}">Download</a></p>
                                                 @endforeach
