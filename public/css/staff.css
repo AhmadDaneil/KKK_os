@@ -615,9 +615,15 @@ a.staff-card:hover {
     margin-bottom: 18px;
 }
 
+.staff-manual-order-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 760px) minmax(300px, 1fr);
+    align-items: start;
+    gap: 24px;
+}
+
 .staff-manual-order-form {
     display: block;
-    max-width: 760px;
 }
 
 .staff-manual-order-grid {
@@ -630,6 +636,60 @@ a.staff-card:hover {
     display: flex;
     flex-wrap: wrap;
     gap: 10px;
+}
+
+.staff-manual-order-paste h2 {
+    margin: 0 0 10px;
+    font-size: 21px;
+}
+
+.staff-manual-order-paste p {
+    margin: 0 0 18px;
+    color: var(--staff-muted);
+    line-height: 1.5;
+}
+
+.staff-manual-order-paste label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+}
+
+.staff-manual-order-paste textarea {
+    width: 100%;
+    min-height: 250px;
+    padding: 12px;
+    border: 1px solid var(--staff-border);
+    border-radius: 8px;
+    color: var(--staff-text);
+    background: var(--staff-surface);
+    font: inherit;
+    line-height: 1.5;
+    resize: vertical;
+}
+
+.staff-manual-order-paste .staff-manual-order-paste-note {
+    margin: 10px 0 18px;
+    font-size: 13px;
+}
+
+.staff-manual-order-paste .staff-manual-order-paste-status {
+    margin: 12px 0 0;
+    font-weight: 600;
+}
+
+.staff-manual-order-paste-status.is-error {
+    color: #a33232;
+}
+
+@media (max-width: 1400px) {
+    .staff-manual-order-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .staff-manual-order-paste {
+        order: -1;
+    }
 }
 
 @media (max-width: 600px) {

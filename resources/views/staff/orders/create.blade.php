@@ -27,6 +27,7 @@
                     </div>
                 </div>
 
+                <div class="staff-manual-order-layout">
                 <form class="staff-card staff-manual-order-form" method="POST" action="{{ route('staff.orders.store') }}" data-manual-order-form>
                     @csrf
                     <div class="staff-manual-order-grid">
@@ -83,23 +84,21 @@
                         <a class="staff-button" href="{{ route('staff.orders.index') }}">Cancel</a>
                     </div>
                 </form>
+                <aside class="staff-card staff-manual-order-paste" aria-labelledby="whatsapp-paste-title">
+                    <h2 id="whatsapp-paste-title">Paste WhatsApp details</h2>
+                    <p>Paste the customer's completed message here. The matching fields will fill automatically. Check the details before creating the order.</p>
+                    <label for="whatsapp-order-details">Customer's message</label>
+                    <textarea id="whatsapp-order-details" data-whatsapp-order-details rows="11" spellcheck="false" placeholder="1. Bilangan Pakej: Satu pakej&#10;2. Pakej kad: Puteri Manis&#10;3. Pihak pengantin: Pihak perempuan&#10;4. Nama pelanggan: Nama pelanggan&#10;5. Emel: nama@example.com&#10;6. No. Telefon: 0123456789"></textarea>
+                    <p class="staff-manual-order-paste-note">For two packages, the package side is not required.</p>
+                    <button class="staff-button staff-button-primary" type="button" data-autofill-order>Autofill Form</button>
+                    <p class="staff-manual-order-paste-status" data-autofill-status role="status" aria-live="polite"></p>
+                </aside>
+                </div>
             </main>
         </div>
     </div>
     <script src="{{ asset('js/admin-navigation.js') }}?v={{ filemtime(public_path('js/admin-navigation.js')) }}" defer></script>
     @include('staff.partials.logout-confirmation')
-    <script>
-        const packageCount = document.querySelector('[data-package-count]');
-        const sideField = document.querySelector('[data-single-package-side]');
-        const sideSelect = sideField.querySelector('select');
-        function updateSideField() {
-            const hasTwoPackages = packageCount.value === '2';
-            sideField.hidden = hasTwoPackages;
-            sideSelect.disabled = hasTwoPackages;
-            sideSelect.required = !hasTwoPackages;
-        }
-        packageCount.addEventListener('change', updateSideField);
-        updateSideField();
-    </script>
+    <script type="module" src="{{ asset('js/staff-manual-order-autofill.js') }}?v={{ filemtime(public_path('js/staff-manual-order-autofill.js')) }}"></script>
 </body>
 </html>
