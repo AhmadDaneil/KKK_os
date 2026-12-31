@@ -110,7 +110,7 @@ class StaffManualOrderTest extends TestCase
         $this->assertSame('FULL_PAYMENT', $payment->metadata['manual_payment_selection']);
 
         $order->packageSides()->firstOrFail()->update(['card_quantity' => 200]);
-        $order->update(['card_quantity' => 200]);
+        $order->forceFill(['card_quantity' => 200])->save();
         $quote = app(BuildOrderPricingService::class)->quote($order->fresh());
         $this->assertSame('188.00', $quote['deposit_amount']);
         $this->assertSame('188.00', $quote['total_amount']);
