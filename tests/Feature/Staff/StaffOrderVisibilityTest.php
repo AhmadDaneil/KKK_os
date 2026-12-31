@@ -2,6 +2,7 @@
 
 namespace Tests\Feature\Staff;
 
+use App\Models\DesignerName;
 use App\Models\Order;
 use App\Models\User;
 use App\Services\Design\ApproveArtworkService;
@@ -1486,7 +1487,7 @@ class StaffOrderVisibilityTest extends TestCase
         unlink($response->baseResponse->getFile()->getPathname());
     }
 
-    public function test_automatically_assigned_design_warns_until_claimed(): void
+    public function test_automatically_assigned_design_warns_until_designer_name_is_assigned(): void
     {
         $designer = $this->staff(User::ROLE_DESIGNER);
         $order = $this->confirmedOrder(1, 'LELAKI', 'Automatic Assignment');
@@ -1494,14 +1495,16 @@ class StaffOrderVisibilityTest extends TestCase
         $job->update(['assigned_user_id' => $designer->id, 'assigned_at' => now()]);
         $job->events()->create(['event_type' => 'DESIGNER_AUTO_ASSIGNED', 'occurred_at' => now()]);
         $context = ['workstream' => 'design', 'page' => 1];
+        $designerName = DesignerName::create(['name' => 'Aina']);
 
         $this->actingAs($designer, 'staff')
             ->get(route('staff.orders.index', $context))
-            ->assertOk()->assertSee('Claim Task');
+            ->assertOk()->assertSee('Assign Task')->assertDontSee('Claim Task');
         $this->post(route('staff.orders.photoshop.batch-csv'), $context)
             ->assertRedirect(route('staff.orders.index', $context))
             ->assertSessionHas('design_csv_confirmation.count', 1);
-        $this->post(route('staff.orders.claim-design', $order))->assertRedirect();
+        $this->post(route('staff.orders.assign-designer', $order), ['designer_name_id' => $designerName->id])
+            ->assertRedirect()->assertSessionHasNoErrors();
         $this->assertSame(1, $job->events()->where('event_type', 'DESIGNER_CLAIMED')->count());
         $response = $this->post(route('staff.orders.photoshop.batch-csv'), $context);
         $response->assertDownload();
