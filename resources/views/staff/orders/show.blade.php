@@ -1171,7 +1171,7 @@
                     @forelse ($order->payments as $payment)
                         <article class="staff-card">
                             <div class="staff-card-heading">
-                                <h3>{{ $payment->payment_type }}</h3>
+                                <h3>{{ data_get($payment->metadata, 'manual_payment_selection') === 'FULL_PAYMENT' ? 'Full Payment' : $payment->payment_type }}</h3>
 
                                 <span class="staff-status">
                                     {{ str_replace('_', ' ', $payment->status) }}
@@ -1274,26 +1274,28 @@
 
                 @if (auth()->user()->isAdmin() || auth()->user()->isCustomerService())
                     @php
-                        $manualTypes = [];
-                        if ($order->booking_payment_status !== 'PAID' && in_array($order->status, ['DETAILS_INCOMPLETE', 'DETAILS_CONFIRMED'], true)) {
-                            $manualTypes['BOOKING_DEPOSIT'] = 'Booking Deposit';
-                        }
-                        if ($order->booking_payment_status === 'PAID' && in_array($order->status, ['READY_FOR_DESIGN', 'DESIGN_IN_PROGRESS', 'DESIGN_READY', 'CORRECTION_REQUESTED', 'DESIGN_APPROVED', 'BALANCE_PENDING', 'PAID', 'READY_FOR_PRINT', 'PRINTING', 'PRINTED', 'READY_FOR_PACKING', 'PACKING', 'PACKED', 'READY_FOR_FULFILMENT', 'READY_FOR_PICKUP', 'READY_TO_SHIP', 'SHIPPED', 'COMPLETED'], true) && (float) ($order->pricingSnapshot?->outstanding_amount ?? 0) > 0) {
-                            $manualTypes['BALANCE'] = 'Balance Payment';
-                        }
+                        $canApproveDeposit = $order->booking_payment_status !== 'PAID' && in_array($order->status, ['DETAILS_INCOMPLETE', 'DETAILS_CONFIRMED'], true);
+                        $canApproveBalance = $order->booking_payment_status === 'PAID' && in_array($order->status, ['READY_FOR_DESIGN', 'DESIGN_IN_PROGRESS', 'DESIGN_READY', 'CORRECTION_REQUESTED', 'DESIGN_APPROVED', 'BALANCE_PENDING', 'PAID', 'READY_FOR_PRINT', 'PRINTING', 'PRINTED', 'READY_FOR_PACKING', 'PACKING', 'PACKED', 'READY_FOR_FULFILMENT', 'READY_FOR_PICKUP', 'READY_TO_SHIP', 'SHIPPED', 'COMPLETED'], true) && (float) ($order->pricingSnapshot?->outstanding_amount ?? 0) > 0;
+                        $manualPaymentSelection = old('payment_type', $canApproveDeposit ? 'BOOKING_DEPOSIT' : 'BALANCE');
                     @endphp
-                    @if ($manualTypes !== [])
+                    @if ($canApproveDeposit || $canApproveBalance)
                         <article class="staff-card staff-manual-payment-card">
                             <div class="staff-card-heading"><h3>Manual Payment Approval</h3></div>
                             <form method="POST" enctype="multipart/form-data" action="{{ route($operationRoutePrefix.'payments.manual.store', $order->id) }}" class="staff-field">
                                 @csrf
                                 <label>Payment Type
-                                    <select name="payment_type" required>
-                                        @foreach ($manualTypes as $value => $label)
-                                            <option value="{{ $value }}">{{ $label }}</option>
-                                        @endforeach
+                                    <select name="payment_type" required data-manual-payment-type>
+                                        <option value="BOOKING_DEPOSIT" @selected($manualPaymentSelection === 'BOOKING_DEPOSIT') @disabled(! $canApproveDeposit)>Deposit</option>
+                                        <option value="FULL_PAYMENT" @selected($manualPaymentSelection === 'FULL_PAYMENT')>Full Payment</option>
+                                        <option value="BALANCE" @selected($manualPaymentSelection === 'BALANCE') @disabled(! $canApproveBalance)>Balance Payment</option>
                                     </select>
                                 </label>
+                                <div data-manual-full-payment-amount @if ($manualPaymentSelection !== 'FULL_PAYMENT') hidden @endif>
+                                    <label>Full Payment Amount (RM)
+                                        <input type="number" name="full_payment_amount" min="0.01" max="99999999.99" step="0.01" value="{{ old('full_payment_amount', $canApproveBalance ? $order->pricingSnapshot?->outstanding_amount : '') }}" @if ($manualPaymentSelection !== 'FULL_PAYMENT') disabled @else required @endif>
+                                    </label>
+                                    <small class="staff-field-help">{{ $canApproveDeposit ? 'Enter the amount received. It will be checked against the final order total after the customer completes the form.' : 'Enter the full outstanding amount shown in the order total.' }}</small>
+                                </div>
                                 <label>Receipt Upload <input type="file" name="receipt" accept=".jpg,.jpeg,.png,.pdf" required></label>
                                 <label>Method
                                     <select name="method" required>
@@ -1304,6 +1306,19 @@
                                 <label>Payment Date ({{ config('app.display_timezone') }}) <input type="datetime-local" name="payment_date" value="{{ old('payment_date') }}" required></label>
                                 <button type="submit" class="staff-button staff-button-primary">Approve Manual Payment</button>
                             </form>
+                            <script>
+                                (() => {
+                                    const type = document.querySelector('[data-manual-payment-type]');
+                                    const amountField = document.querySelector('[data-manual-full-payment-amount]');
+                                    const amount = amountField.querySelector('input');
+                                    type.addEventListener('change', () => {
+                                        const isFullPayment = type.value === 'FULL_PAYMENT';
+                                        amountField.hidden = !isFullPayment;
+                                        amount.disabled = !isFullPayment;
+                                        amount.required = isFullPayment;
+                                    });
+                                })();
+                            </script>
                         </article>
                     @endif
                 @endif
@@ -1330,7 +1345,7 @@
                             @forelse ($order->payments as $payment)
                                 <article class="staff-card">
                                     <div class="staff-card-heading">
-                                        <h3>{{ $payment->payment_type }}</h3>
+                                        <h3>{{ data_get($payment->metadata, 'manual_payment_selection') === 'FULL_PAYMENT' ? 'Full Payment' : $payment->payment_type }}</h3>
                                         <span class="staff-status">{{ str_replace('_', ' ', $payment->status) }}</span>
                                     </div>
                                     <dl class="staff-detail-list">

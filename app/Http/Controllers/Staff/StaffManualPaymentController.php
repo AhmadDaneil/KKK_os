@@ -35,7 +35,8 @@ class StaffManualPaymentController extends Controller
     ): RedirectResponse {
         $this->authorizeStaff($request);
         $validated = $request->validate([
-            'payment_type' => ['required', 'in:BOOKING_DEPOSIT,BALANCE'],
+            'payment_type' => ['required', 'in:BOOKING_DEPOSIT,FULL_PAYMENT,BALANCE'],
+            'full_payment_amount' => ['required_if:payment_type,FULL_PAYMENT', 'nullable', 'regex:/\A(?:0|[1-9]\d{0,7})(?:\.\d{1,2})?\z/'],
             'method' => ['required', 'in:QR Payment,Online Transaction'],
             'payment_date' => ['required', 'date'],
             'receipt' => ['required', 'file', 'mimes:jpg,jpeg,png,pdf', 'max:10240'],
@@ -54,7 +55,10 @@ class StaffManualPaymentController extends Controller
         try {
             DB::transaction(function () use ($request, $order, $validated, $paymentDate, $file, $path, $bookingAmount, $dashboard, $financials, $design, $initializePrint, $syncPrint): void {
                 $locked = Order::query()->whereKey($order->id)->lockForUpdate()->firstOrFail();
-                $type = $validated['payment_type'];
+                $selection = $validated['payment_type'];
+                $type = $selection === 'FULL_PAYMENT'
+                    ? ($locked->booking_payment_status === 'PAID' ? 'BALANCE' : 'BOOKING_DEPOSIT')
+                    : $selection;
 
                 $existing = $locked->payments()->where('payment_type', $type)
                     ->whereIn('status', $type === 'BOOKING_DEPOSIT' ? ['PAID', 'PENDING'] : ['PENDING'])->lockForUpdate()->get();
@@ -65,20 +69,35 @@ class StaffManualPaymentController extends Controller
                 if ($type === 'BOOKING_DEPOSIT') {
                     abort_unless($locked->booking_payment_status !== 'PAID' && in_array($locked->status, ['DETAILS_INCOMPLETE', 'DETAILS_CONFIRMED'], true), 422);
                     $amount = $bookingAmount->resolve($locked);
+                    if ($selection === 'FULL_PAYMENT') {
+                        $fullAmount = number_format((float) $validated['full_payment_amount'], 2, '.', '');
+                        if ((int) round((float) $fullAmount * 100) < (int) round((float) $amount['amount'] * 100)) {
+                            throw ValidationException::withMessages(['full_payment_amount' => 'Full payment must be at least the required booking deposit.']);
+                        }
+                        $snapshot = $locked->pricingSnapshot()->lockForUpdate()->first();
+                        if ($snapshot && $fullAmount !== (string) $snapshot->outstanding_amount) {
+                            throw ValidationException::withMessages(['full_payment_amount' => 'Full payment must match the outstanding order balance.']);
+                        }
+                        $amount['amount'] = $fullAmount;
+                    }
                 } else {
                     $snapshot = $locked->pricingSnapshot()->lockForUpdate()->firstOrFail();
                     abort_unless($locked->booking_payment_status === 'PAID' && in_array($locked->status, ['READY_FOR_DESIGN', 'DESIGN_IN_PROGRESS', 'DESIGN_READY', 'CORRECTION_REQUESTED', 'DESIGN_APPROVED', 'BALANCE_PENDING', 'PAID', 'READY_FOR_PRINT', 'PRINTING', 'PRINTED', 'READY_FOR_PACKING', 'PACKING', 'PACKED', 'READY_FOR_FULFILMENT', 'READY_FOR_PICKUP', 'READY_TO_SHIP', 'SHIPPED', 'COMPLETED'], true) && (float) $snapshot->outstanding_amount > 0, 422);
                     $amount = ['amount' => $snapshot->outstanding_amount, 'currency' => $snapshot->currency];
+                    if ($selection === 'FULL_PAYMENT' && number_format((float) $validated['full_payment_amount'], 2, '.', '') !== (string) $amount['amount']) {
+                        throw ValidationException::withMessages(['full_payment_amount' => 'Full payment must match the outstanding order balance.']);
+                    }
                 }
 
                 $payment = $existing->first();
-                if ($type === 'BALANCE' && $payment && $payment->provider !== 'MANUAL') {
-                    throw ValidationException::withMessages(['payment' => 'An online balance payment is pending. Resolve it before approving a manual payment.']);
+                if ($payment && $payment->provider !== 'MANUAL') {
+                    throw ValidationException::withMessages(['payment' => 'An online payment is pending. Resolve it before approving a manual payment.']);
                 }
                 if ($payment && ($payment->currency !== $amount['currency'] || (float) $payment->amount !== (float) $amount['amount'])) {
                     throw ValidationException::withMessages(['payment' => 'The pending payment amount does not match the required amount.']);
                 }
                 $metadata = array_merge($payment?->metadata ?? [], [
+                    'manual_payment_selection' => $selection,
                     'manual_method' => $validated['method'],
                     'receipt_path' => $path,
                     'receipt_original_name' => $file->getClientOriginalName(),
@@ -106,7 +125,11 @@ class StaffManualPaymentController extends Controller
                 $payment->events()->create(['event_type' => 'MANUAL_PAYMENT_APPROVED', 'payload' => ['actor_user_id' => $request->user()->id], 'occurred_at' => now()]);
 
                 if ($type === 'BOOKING_DEPOSIT') {
-                    $locked->update(['booking_payment_status' => 'PAID', 'wabot_active_booking_key' => null]);
+                    $locked->update([
+                        'booking_payment_status' => 'PAID',
+                        'payment_plan' => $selection === 'FULL_PAYMENT' ? 'FULL' : 'DEPOSIT',
+                        'wabot_active_booking_key' => null,
+                    ]);
                     $dashboard->activate($locked, $payment);
                     $financials->synchronize($locked);
                     $design->advance($locked, 'MANUAL_PAYMENT_APPROVED', $request->user()->id, $request->routeIs('admin.*') ? 'ADMIN' : 'STAFF', ['payment_transaction_id' => $payment->id]);

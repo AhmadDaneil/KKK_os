@@ -4,6 +4,7 @@ namespace Tests\Feature\Staff;
 
 use App\Models\Order;
 use App\Models\User;
+use App\Services\Orders\BuildOrderPricingService;
 use Database\Seeders\KkkPackagePriceCatalogSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
@@ -78,6 +79,60 @@ class StaffManualOrderTest extends TestCase
         $this->assertSame(2, $order->package_count);
         $this->assertSame('JELATA', $order->package_type);
         $this->assertEqualsCanonicalizing(['LELAKI', 'PEREMPUAN'], $order->packageSides()->pluck('side')->all());
+        $this->assertSame(0, $order->payments()->count());
+    }
+
+    public function test_customer_service_can_record_full_payment_before_customer_completes_the_order(): void
+    {
+        Storage::fake('local');
+        $this->seed(KkkPackagePriceCatalogSeeder::class);
+        $staff = User::factory()->create(['role' => User::ROLE_CUSTOMER_SERVICE, 'is_active' => true]);
+        $this->actingAs($staff, 'staff')->post(route('staff.orders.store'), $this->orderData())->assertRedirect();
+        $order = Order::query()->firstOrFail();
+
+        $this->get(route('staff.orders.show', $order->order_id))
+            ->assertOk()->assertSee('Deposit')->assertSee('Full Payment')->assertSee('Balance Payment');
+
+        $this->post(route('staff.payments.manual.store', $order->id), [
+            'payment_type' => 'FULL_PAYMENT',
+            'full_payment_amount' => '188.00',
+            'method' => 'QR Payment',
+            'payment_date' => '2020-01-01 10:00',
+            'receipt' => UploadedFile::fake()->create('receipt.pdf', 20, 'application/pdf'),
+        ])->assertRedirect()->assertSessionHasNoErrors();
+
+        $order->refresh();
+        $payment = $order->payments()->firstOrFail();
+        $this->assertSame('FULL', $order->payment_plan);
+        $this->assertSame('PAID', $order->booking_payment_status);
+        $this->assertSame('BOOKING_DEPOSIT', $payment->payment_type);
+        $this->assertSame('188.00', $payment->amount);
+        $this->assertSame('FULL_PAYMENT', $payment->metadata['manual_payment_selection']);
+
+        $order->packageSides()->firstOrFail()->update(['card_quantity' => 200]);
+        $order->update(['card_quantity' => 200]);
+        $quote = app(BuildOrderPricingService::class)->quote($order->fresh());
+        $this->assertSame('188.00', $quote['deposit_amount']);
+        $this->assertSame('188.00', $quote['total_amount']);
+    }
+
+    public function test_full_payment_below_the_required_deposit_is_rejected(): void
+    {
+        Storage::fake('local');
+        $this->seed(KkkPackagePriceCatalogSeeder::class);
+        $staff = User::factory()->create(['role' => User::ROLE_CUSTOMER_SERVICE, 'is_active' => true]);
+        $this->actingAs($staff, 'staff')->post(route('staff.orders.store'), $this->orderData())->assertRedirect();
+        $order = Order::query()->firstOrFail();
+
+        $this->post(route('staff.payments.manual.store', $order->id), [
+            'payment_type' => 'FULL_PAYMENT',
+            'full_payment_amount' => '40.00',
+            'method' => 'QR Payment',
+            'payment_date' => '2020-01-01 10:00',
+            'receipt' => UploadedFile::fake()->create('receipt.pdf', 20, 'application/pdf'),
+        ])->assertSessionHasErrors('full_payment_amount');
+
+        $this->assertSame('PENDING', $order->fresh()->booking_payment_status);
         $this->assertSame(0, $order->payments()->count());
     }
 
