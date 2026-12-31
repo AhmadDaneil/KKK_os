@@ -1750,7 +1750,9 @@ a.staff-pagination-link:hover {
 .staff-designer-directory{max-width:780px;margin-bottom:18px;padding:24px}
 .staff-designer-directory h2{margin:0 0 18px;font-size:20px}
 .staff-designer-add-form{display:flex;align-items:end;gap:12px;flex-wrap:wrap}
-.staff-designer-add-form .staff-field{flex:1 1 250px}
+.staff-designer-add-form .staff-field{display:grid;flex:1 1 250px;gap:8px;margin:0}
+.staff-designer-add-form .staff-button{align-self:end;min-height:44px}
+@media(max-width:560px){.staff-designer-add-form .staff-button{width:100%}}
 .staff-designer-list-row{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 0;border-top:1px solid var(--staff-border)}
 .staff-designer-list-row strong{overflow-wrap:anywhere}
 @media(max-width:1300px){.staff-order-primary--with-assignment{grid-template-columns:1fr}.staff-order-assignment{grid-column:1;grid-row:auto;margin-top:12px}}
