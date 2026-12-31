@@ -58,12 +58,17 @@ class BuildOrderPricingService
         $addOnCents = $addOnItems->sum(fn (OrderItem $item): int => $this->toCents((string) $item->line_total));
         $delivery = $this->postageCalculator->quote($order);
         $postageCents = $this->toCents($delivery['amount']);
-        $depositCents = $order->source === 'WABOT' && $order->payment_plan === 'FULL'
-            ? $packageCents : $this->toCents((string) $profile->deposit_value);
+        $fullStaffPayment = $order->source === 'STAFF' && $order->payment_plan === 'FULL'
+            ? $order->payments()->where('payment_type', 'BOOKING_DEPOSIT')->where('status', 'PAID')->latest('id')->value('amount')
+            : null;
+        $depositCents = $fullStaffPayment !== null
+            ? $this->toCents((string) $fullStaffPayment)
+            : ($order->source === 'WABOT' && $order->payment_plan === 'FULL'
+                ? $packageCents : $this->toCents((string) $profile->deposit_value));
 
         if ($depositCents > ($packageCents + $addOnCents + $postageCents)) {
             throw ValidationException::withMessages([
-                'pricing' => 'The deposit cannot exceed the total order price.',
+                'pricing' => 'The amount already paid cannot exceed the final order price. Please contact customer service to correct the payment amount.',
             ]);
         }
 

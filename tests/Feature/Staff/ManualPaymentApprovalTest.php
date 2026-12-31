@@ -122,6 +122,38 @@ class ManualPaymentApprovalTest extends TestCase
         $this->assertCount(0, Storage::disk('local')->allFiles('manual-payment-receipts'));
     }
 
+    public function test_full_payment_after_a_deposit_must_match_the_outstanding_balance(): void
+    {
+        Storage::fake('local');
+        $staff = User::factory()->create(['role' => User::ROLE_CUSTOMER_SERVICE, 'is_active' => true]);
+        $order = Order::query()->create(['order_id' => 'KKK-MANUAL-FULL-BALANCE', 'package_count' => 1, 'customer_name' => 'Test Customer', 'status' => 'READY_FOR_DESIGN', 'booking_payment_status' => 'PAID']);
+        $order->pricingSnapshot()->create(['currency' => 'MYR', 'subtotal' => '120.00', 'postage_amount' => '0.00', 'discount_amount' => '0.00', 'total_amount' => '120.00', 'booking_amount' => '50.00', 'paid_amount' => '50.00', 'outstanding_amount' => '70.00', 'calculation_snapshot' => []]);
+        $order->payments()->create(['payment_type' => 'BOOKING_DEPOSIT', 'provider' => 'TEST', 'amount' => '50.00', 'currency' => 'MYR', 'status' => 'PAID']);
+
+        $this->actingAs($staff, 'staff')->get(route('staff.orders.show', $order->order_id))
+            ->assertOk()->assertSee('Full Payment')->assertSee('Balance Payment');
+
+        $payload = [
+            'payment_type' => 'FULL_PAYMENT',
+            'full_payment_amount' => '69.00',
+            'method' => 'QR Payment',
+            'payment_date' => '2020-01-01 10:00',
+            'receipt' => UploadedFile::fake()->create('receipt.pdf', 20, 'application/pdf'),
+        ];
+        $this->post(route('staff.payments.manual.store', $order->id), $payload)
+            ->assertSessionHasErrors('full_payment_amount');
+        $this->assertSame(1, $order->payments()->count());
+
+        $payload['full_payment_amount'] = '70.00';
+        $payload['receipt'] = UploadedFile::fake()->create('receipt.pdf', 20, 'application/pdf');
+        $this->post(route('staff.payments.manual.store', $order->id), $payload)
+            ->assertRedirect()->assertSessionHasNoErrors();
+        $payment = $order->payments()->where('payment_type', 'BALANCE')->firstOrFail();
+        $this->assertSame('PAID', $payment->status);
+        $this->assertSame('FULL_PAYMENT', $payment->metadata['manual_payment_selection']);
+        $this->assertSame('0.00', $order->pricingSnapshot()->firstOrFail()->outstanding_amount);
+    }
+
     public function test_designer_cannot_approve_or_view_manual_payments(): void
     {
         $designer = User::factory()->create(['role' => User::ROLE_DESIGNER, 'is_active' => true]);
