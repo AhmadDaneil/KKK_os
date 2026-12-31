@@ -25,6 +25,28 @@ class OrderStatusFilterTest extends TestCase
         $this->get(route('staff.orders.index'))->assertOk()->assertSeeInOrder([$older->order_id, $newer->order_id]);
     }
 
+    public function test_staff_and_admin_queues_support_newest_sort(): void
+    {
+        $older = $this->order('KKK-OLDER-PACKING', 'PRINTED', 'Older Customer');
+        $older->items()->create(['item_type' => 'ADDON', 'item_code' => 'PRIORITY_PROCESSING', 'description' => 'Priority', 'quantity' => 1, 'unit_price' => 80, 'line_total' => 80]);
+        $newer = $this->order('KKK-NEWER-PACKING', 'PRINTED', 'Newer Customer');
+        foreach ([$older, $newer] as $order) {
+            PackingJob::query()->create(['order_id' => $order->id, 'status' => 'READY_FOR_PACKING']);
+        }
+
+        foreach ([User::ROLE_OM, User::ROLE_ADMIN] as $role) {
+            $user = User::factory()->create(['role' => $role, 'is_active' => true]);
+            $guard = $role === User::ROLE_ADMIN ? 'admin' : 'staff';
+            $route = $role === User::ROLE_ADMIN ? 'admin.orders.index' : 'staff.orders.index';
+            $this->actingAs($user, $guard)->get(route($route, ['workstream' => 'packing', 'sort' => 'newest']))
+                ->assertOk()->assertSee('value="newest" selected', false)
+                ->assertSeeInOrder([$newer->order_id, $older->order_id]);
+            $this->get(route($route, ['workstream' => 'packing']))
+                ->assertOk()->assertSeeInOrder([$older->order_id, $newer->order_id]);
+            auth()->guard($guard)->logout();
+        }
+    }
+
     public function test_legacy_not_completed_filter_excludes_completed_orders(): void
     {
         $manager = User::factory()->create([

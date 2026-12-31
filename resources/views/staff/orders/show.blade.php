@@ -7,7 +7,7 @@
     $displayCustomerReference = $order->displayCustomerReference();
     $displayOrderIdentifier = $displayCustomerReference ?: $order->order_id;
     $displayOrderIdentifierLabel = $displayCustomerReference ? 'Customer Reference' : 'Order ID';
-    $ordersReturnQuery = array_filter(request()->only(['workstream', 'search', 'status', 'attention', 'page']), 'is_scalar');
+    $ordersReturnQuery = array_filter(request()->only(['workstream', 'search', 'status', 'attention', 'sort', 'page']), 'is_scalar');
     $customerWhatsappNumber = preg_replace('/\D+/', '', (string) $order->customer_phone);
     if (str_starts_with($customerWhatsappNumber, '0')) {
         $customerWhatsappNumber = '6'.$customerWhatsappNumber;
