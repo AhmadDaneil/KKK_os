@@ -1497,7 +1497,7 @@ class StaffOrderVisibilityTest extends TestCase
 
         $this->actingAs($designer, 'staff')
             ->get(route('staff.orders.index', $context))
-            ->assertOk()->assertSee('Claim Design Task');
+            ->assertOk()->assertSee('Claim Task');
         $this->post(route('staff.orders.photoshop.batch-csv'), $context)
             ->assertRedirect(route('staff.orders.index', $context))
             ->assertSessionHas('design_csv_confirmation.count', 1);
