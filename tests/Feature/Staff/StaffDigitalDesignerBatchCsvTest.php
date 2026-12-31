@@ -13,6 +13,41 @@ class StaffDigitalDesignerBatchCsvTest extends TestCase
 {
     use RefreshDatabase;
 
+    public function test_staff_and_admin_can_sort_digital_orders_by_newest(): void
+    {
+        [$older, $newer] = $this->createPaidOrders(2);
+        $older->items()->create(['item_type' => 'ADDON', 'item_code' => 'PRIORITY_PROCESSING', 'description' => 'Priority', 'quantity' => 1, 'unit_price' => 80, 'line_total' => 80]);
+
+        foreach ([User::ROLE_DIGITAL_DESIGNER, User::ROLE_ADMIN] as $role) {
+            $user = User::factory()->create(['role' => $role, 'is_active' => true]);
+            $guard = $role === User::ROLE_ADMIN ? 'admin' : 'staff';
+            $route = $role === User::ROLE_ADMIN ? 'admin.digital-designer.orders.index' : 'staff.digital-designer.orders.index';
+            $this->actingAs($user, $guard)->get(route($route, ['sort' => 'newest']))
+                ->assertOk()->assertSee('value="newest" selected', false)
+                ->assertSeeInOrder([$newer->order_id, $older->order_id]);
+            $this->get(route($route))->assertOk()->assertSeeInOrder([$older->order_id, $newer->order_id]);
+            auth()->guard($guard)->logout();
+        }
+    }
+
+    public function test_bulk_csv_uses_the_selected_newest_sort_for_the_requested_page(): void
+    {
+        $designer = User::factory()->create(['role' => User::ROLE_DIGITAL_DESIGNER, 'is_active' => true]);
+        Storage::fake('local');
+        $orders = $this->createPaidOrders(21, $designer);
+        $orders[0]->items()->create(['item_type' => 'ADDON', 'item_code' => 'PRIORITY_PROCESSING', 'description' => 'Priority', 'quantity' => 1, 'unit_price' => 80, 'line_total' => 80]);
+
+        $response = $this->actingAs($designer, 'staff')
+            ->get(route('staff.digital-designer.orders.page-csv', ['page' => 2, 'sort' => 'newest']));
+        $response->assertDownload('ALIVE_CARD_MOTION_CUSTOMERS_PAGE_2.csv');
+        $rows = $this->readCsvRows($response);
+        $headers = array_shift($rows);
+        $invoiceIndex = array_search('noinvoice', $headers, true);
+        $this->assertIsInt($invoiceIndex);
+        $this->assertCount(1, $rows);
+        $this->assertSame('DD-BATCH-001', $rows[0][$invoiceIndex]);
+    }
+
     public function test_digital_status_filters_and_attention_follow_task_progress(): void
     {
         $designer = User::factory()->create(['role' => User::ROLE_DIGITAL_DESIGNER, 'is_active' => true]);

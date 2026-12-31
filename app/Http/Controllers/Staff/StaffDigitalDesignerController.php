@@ -36,6 +36,7 @@ class StaffDigitalDesignerController extends Controller
             : $this->paidOrdersQuery();
 
         $orders = $query
+            ->when($request->query('sort') === 'newest', fn (Builder $orders) => $orders->reorder('id', 'desc'))
             ->when($search !== '', function (Builder $query) use ($search): void {
                 $normalizedId = str_replace(['-', ' '], '', $search);
                 $query->where(function (Builder $matches) use ($search, $normalizedId): void {
@@ -159,9 +160,13 @@ class StaffDigitalDesignerController extends Controller
         $validated = $request->validate([
             'page' => ['sometimes', 'integer', 'min:1'],
             'confirmed' => ['sometimes', 'boolean'],
+            'sort' => ['sometimes', 'string', 'in:newest'],
         ]);
         $page = (int) ($validated['page'] ?? 1);
-        $orders = $this->paidOrdersQuery()->paginate(self::PAGE_SIZE, ['*'], 'page', $page);
+        $sort = $validated['sort'] ?? null;
+        $orders = $this->paidOrdersQuery()
+            ->when($sort === 'newest', fn (Builder $orders) => $orders->reorder('id', 'desc'))
+            ->paginate(self::PAGE_SIZE, ['*'], 'page', $page);
 
         abort_if($orders->isEmpty(), 404);
 
@@ -173,8 +178,8 @@ class StaffDigitalDesignerController extends Controller
             )->count();
 
             if ($ordersWithoutClaim > 0) {
-                return redirect()->route('staff.digital-designer.orders.index', ['page' => $page])
-                    ->with('digital_csv_confirmation', ['page' => $page, 'count' => $ordersWithoutClaim]);
+                return redirect()->route('staff.digital-designer.orders.index', array_filter(['page' => $page, 'sort' => $sort]))
+                    ->with('digital_csv_confirmation', ['page' => $page, 'sort' => $sort, 'count' => $ordersWithoutClaim]);
             }
         }
 

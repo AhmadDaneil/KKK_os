@@ -71,25 +71,26 @@
                         @endphp
                         <div class="staff-alert staff-alert-error" role="alert">
                             <p>{{ $csvConfirmation['count'] }} {{ $csvConfirmation['count'] === 1 ? 'order contains a task' : 'orders contain tasks' }} you have not claimed. You can claim the tasks first or continue downloading.</p>
-                            <a class="staff-button staff-button-primary" href="{{ route($pageCsvRoute, ['page' => $csvConfirmation['page'], 'confirmed' => 1]) }}">Continue CSV Download</a>
-                            <a class="staff-button" href="{{ route('staff.digital-designer.orders.index', ['page' => $csvConfirmation['page']]) }}">Cancel</a>
+                            <a class="staff-button staff-button-primary" href="{{ route($pageCsvRoute, array_filter(['page' => $csvConfirmation['page'], 'sort' => $csvConfirmation['sort'] ?? null, 'confirmed' => 1])) }}">Continue CSV Download</a>
+                            <a class="staff-button" href="{{ route('staff.digital-designer.orders.index', array_filter(['page' => $csvConfirmation['page'], 'sort' => $csvConfirmation['sort'] ?? null])) }}">Cancel</a>
                         </div>
                     @endif
                     <div class="staff-section-title digital-designer-queue-heading">
                         <h2>Paid booking queue</h2>
                         @if ($status === null && $search === '' && $orders->isNotEmpty())
-                            <a href="{{ route($pageCsvRoute, ['page' => $orders->currentPage()]) }}" class="staff-button staff-button-primary">Download CSV for 20 customers</a>
+                            <a href="{{ route($pageCsvRoute, array_filter(['page' => $orders->currentPage(), 'sort' => request('sort') === 'newest' ? 'newest' : null])) }}" class="staff-button staff-button-primary">Download CSV for 20 customers</a>
                         @endif
                     </div>
                     <p class="digital-designer-note">Orders appear here after the booking deposit is paid. The separate Digital Designer CSV follows the Alive Card V1 format and reflects the information saved by the customer; fields not filled yet remain blank.</p>
 
-                    <form class="staff-order-filter" method="GET" action="{{ route($indexRoute) }}">
+                    <form class="staff-order-filter staff-order-filter--sortable" method="GET" action="{{ route($indexRoute) }}">
                         <label><span>Search orders or customers</span><input type="search" name="search" value="{{ $search }}" placeholder="Customer reference, order ID, name or phone"></label>
                         <label><span>Order status</span><select name="status">
                             @foreach (['' => 'All statuses', 'not_started' => 'Not Start', 'in_process' => 'In Process', 'completed' => 'Completed'] as $value => $label)
                                 <option value="{{ $value }}" @selected(($status ?? '') === $value)>{{ $label }}</option>
                             @endforeach
                         </select></label>
+                        <label><span>Sort orders</span><select name="sort"><option value="">Priority first</option><option value="newest" @selected(request('sort') === 'newest')>Newest first</option></select></label>
                         <div class="staff-filter-actions"><button class="staff-button staff-button-primary" type="submit">Filter Orders</button></div>
                     </form>
 
