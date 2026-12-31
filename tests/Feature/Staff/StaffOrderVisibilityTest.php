@@ -59,6 +59,27 @@ class StaffOrderVisibilityTest extends TestCase
         }
     }
 
+    public function test_order_details_show_priority_processing_for_admin_and_staff_only_when_added(): void
+    {
+        $order = $this->confirmedOrder();
+        $item = $order->items()->create([
+            'item_type' => 'ADDON', 'item_code' => 'PRIORITY_PROCESSING_LELAKI',
+            'description' => 'Priority processing', 'quantity' => 1, 'unit_price' => '80.00', 'line_total' => '80.00',
+        ]);
+        foreach ([User::ROLE_ADMIN, User::ROLE_CUSTOMER_SERVICE] as $role) {
+            $user = User::factory()->create(['role' => $role, 'is_active' => true]);
+            $guard = $role === User::ROLE_ADMIN ? 'admin' : 'staff';
+            $route = $role === User::ROLE_ADMIN ? 'admin.orders.show' : 'staff.orders.show';
+            $this->actingAs($user, $guard)->get(route($route, $order->order_id))
+                ->assertOk()->assertSee('Priority processing');
+            auth()->guard($guard)->logout();
+        }
+        $item->delete();
+        $user = User::factory()->create(['role' => User::ROLE_ADMIN, 'is_active' => true]);
+        $this->actingAs($user, 'admin')->get(route('admin.orders.show', $order->order_id))
+            ->assertOk()->assertDontSee('Priority processing');
+    }
+
     public function test_designer_can_view_payment_details_and_paid_billplz_receipt(): void
     {
         $order = $this->confirmedOrder();
