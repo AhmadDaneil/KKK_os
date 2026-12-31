@@ -6,11 +6,13 @@ use App\Http\Controllers\Controller;
 use App\Models\DesignerName;
 use App\Models\Order;
 use App\Models\User;
+use App\Services\Workflow\ClaimOperationalWorkService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\Rule;
 use Illuminate\View\View;
+use RuntimeException;
 
 class StaffDesignerNameController extends Controller
 {
@@ -43,14 +45,15 @@ class StaffDesignerNameController extends Controller
         return back()->with('status', 'Designer removed from the assignment list. Existing orders keep the name.');
     }
 
-    public function assign(Request $request, Order $order): RedirectResponse
+    public function assign(Request $request, Order $order, ClaimOperationalWorkService $claims): RedirectResponse
     {
         $this->ensureDesigner($request);
         $validated = $request->validate([
             'designer_name_id' => ['required', 'integer', Rule::exists('designer_names', 'id')->whereNull('deleted_at')],
         ]);
 
-        $result = DB::transaction(function () use ($order, $validated, $request): ?string {
+        try {
+            $result = DB::transaction(function () use ($order, $validated, $request, $claims): ?string {
             $order = Order::query()->whereKey($order->id)->lockForUpdate()->firstOrFail();
             $jobs = $order->designJobs()->orderBy('id')->lockForUpdate()->get();
             if ($order->isAssignmentLocked() || $jobs->count() !== (int) $order->package_count
@@ -63,20 +66,20 @@ class StaffDesignerNameController extends Controller
             if (! $designer) {
                 return 'This designer is no longer available.';
             }
-            if ($order->designer_claimed_at && $order->designer_name_id !== $designer->id) {
-                return 'A claimed task cannot be reassigned to another designer.';
+            if ($order->designer_name_id !== $designer->id && $jobs->contains(fn ($job) => $job->started_at !== null || in_array($job->status, ['DESIGN_IN_PROGRESS', 'DESIGN_APPROVED'], true))) {
+                return 'A design task that has started cannot be reassigned.';
             }
-            if ($order->designer_name_id === $designer->id) {
-                return null;
-            }
-
             $previousId = $order->designer_name_id;
-            $alreadyClaimed = $jobs->contains(fn ($job) => $job->events()->where('event_type', 'DESIGNER_CLAIMED')->exists());
-            $order->update([
-                'designer_name_id' => $designer->id,
-                'designer_claimed_at' => $alreadyClaimed ? now() : null,
-            ]);
-            $jobs->first()->events()->create([
+            $needsAssignmentEvent = $previousId !== $designer->id || ! $order->designer_claimed_at;
+            $order->update(['designer_name_id' => $designer->id]);
+            foreach ($jobs as $job) {
+                if ($job->status !== 'DESIGN_APPROVED') {
+                    $claims->claimDesign($job, $request->user());
+                }
+            }
+            $order->update(['designer_claimed_at' => now()]);
+            if ($needsAssignmentEvent) {
+                $jobs->first()->events()->create([
                 'event_type' => 'DESIGNER_NAME_ASSIGNED',
                 'from_status' => $jobs->first()->status,
                 'to_status' => $jobs->first()->status,
@@ -87,10 +90,14 @@ class StaffDesignerNameController extends Controller
                     'designer_name_id' => $designer->id,
                     'designer_name' => $designer->name,
                 ],
-            ]);
+                ]);
+            }
 
             return null;
-        }, 3);
+            }, 3);
+        } catch (RuntimeException $exception) {
+            return back()->withErrors(['orders' => $exception->getMessage()]);
+        }
 
         return $result ? back()->withErrors(['orders' => $result]) : back()->with('status', 'Design task assigned.');
     }

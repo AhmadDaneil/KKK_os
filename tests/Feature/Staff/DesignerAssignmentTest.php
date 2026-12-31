@@ -28,7 +28,7 @@ class DesignerAssignmentTest extends TestCase
         $this->assertDatabaseCount('designer_names', 1);
     }
 
-    public function test_assigned_name_is_shown_after_claim_for_a_two_package_order(): void
+    public function test_assigning_a_name_immediately_claims_both_packages_and_shows_the_name(): void
     {
         $designer = User::factory()->create(['role' => User::ROLE_DESIGNER, 'is_active' => true]);
         $order = $this->readyOrder(2);
@@ -38,20 +38,15 @@ class DesignerAssignmentTest extends TestCase
         $name = DesignerName::query()->sole();
         $this->post(route('staff.orders.assign-designer', $order), ['designer_name_id' => $name->id])
             ->assertRedirect()->assertSessionHasNoErrors();
-        $this->get(route('staff.orders.index', ['workstream' => 'design']))
-            ->assertOk()->assertSee('Assigned to')->assertSee('Aina');
-
-        $this->post(route('staff.orders.claim-design', $order))
-            ->assertRedirect()->assertSessionHasNoErrors();
         $this->assertNotNull($order->fresh()->designer_claimed_at);
         $this->assertSame(2, $order->designJobs()->where('assigned_user_id', $designer->id)->count());
         $this->get(route('staff.orders.index', ['workstream' => 'design']))
-            ->assertOk()->assertSee('Claimed by')->assertSee('Aina');
+            ->assertOk()->assertSee('Assigned to')->assertSee('Aina')->assertDontSee('Claim Task');
 
         $this->delete(route('staff.designers.destroy', $name))->assertRedirect();
         $this->assertSoftDeleted($name);
         $this->get(route('staff.orders.index', ['workstream' => 'design']))
-            ->assertOk()->assertSee('Claimed by')->assertSee('Aina');
+            ->assertOk()->assertSee('Assigned to')->assertSee('Aina');
     }
 
     public function test_claimed_order_cannot_be_reassigned_to_another_name(): void
@@ -63,7 +58,7 @@ class DesignerAssignmentTest extends TestCase
         $this->actingAs($designer, 'staff');
 
         $this->post(route('staff.orders.assign-designer', $order), ['designer_name_id' => $first->id]);
-        $this->post(route('staff.orders.claim-design', $order))->assertSessionHasNoErrors();
+        $order->designJobs()->update(['status' => 'DESIGN_IN_PROGRESS', 'started_at' => now()]);
         $this->post(route('staff.orders.assign-designer', $order), ['designer_name_id' => $second->id])
             ->assertSessionHasErrors('orders');
         $this->assertSame($first->id, $order->fresh()->designer_name_id);
