@@ -146,6 +146,7 @@ html[data-operations-theme="dark"] :is(.staff-order-filter input,.staff-order-fi
     .admin-form input,.admin-form select,.admin-filter input,.admin-filter select,.admin-password-form input,.staff-reject-payment-form textarea) { color: var(--operations-text); border-color: #887650; background: #211c15; }
 html[data-operations-theme="dark"] .staff-workspace :is(input:not([type=checkbox]):not([type=radio]),textarea,select) { color: var(--operations-text); border-color: #887650; background: #211c15; }
 html[data-operations-theme="dark"] .staff-manual-payment-card :is(input,select) { color: var(--operations-text); border-color: #887650; background: #211c15; color-scheme: dark; }
+html[data-operations-theme="dark"] .staff-manual-order-form :is(input,select) { color: var(--operations-text); border-color: #887650; background: #211c15; color-scheme: dark; }
 html[data-operations-theme="dark"] .staff-manual-payment-card input[type="file"]::file-selector-button { color: #261d10; border: 1px solid #e0b95c; border-radius: 5px; background: #e0b95c; }
 html[data-operations-theme="dark"] :is(.staff-packing-checklist .staff-contact-row,.staff-packing-checklist .staff-contact-row.is-verified,.staff-file-add,.staff-file-delete,.staff-file-cancel) { color: var(--operations-text); border-color: var(--operations-line); background: var(--operations-soft); }
 html[data-operations-theme="dark"] .staff-packing-item-name>small { color: var(--operations-muted); }

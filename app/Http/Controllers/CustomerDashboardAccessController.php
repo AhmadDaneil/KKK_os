@@ -66,8 +66,8 @@ class CustomerDashboardAccessController extends Controller
             })
             ->first();
         $matches = $order !== null
-            && ($order->source !== 'WABOT' || $order->booking_payment_status === 'PAID'
-                || ($order->booking_payment_status === 'PENDING' && $order->status === 'DETAILS_INCOMPLETE'))
+            && (! $order->isUnpaidBooking()
+                || ($order->source === 'WABOT' && $order->booking_payment_status === 'PENDING' && $order->status === 'DETAILS_INCOMPLETE'))
             && filled($order->customer_phone)
             && hash_equals($phone, $phones->normalize((string) $order->customer_phone));
 

@@ -97,6 +97,12 @@ class Order extends Model
         return in_array($this->status, self::TERMINAL_OPERATIONAL_STATUSES, true);
     }
 
+    public function isUnpaidBooking(): bool
+    {
+        return in_array($this->source, ['WABOT', 'STAFF'], true)
+            && $this->booking_payment_status !== 'PAID';
+    }
+
     public function isAssignmentLocked(): bool
     {
         return $this->status === 'COMPLETED' || $this->isTerminalOperationalStatus();

@@ -45,7 +45,7 @@ class CustomerOrderSessionAccessService
     public function resolve(Request $request, string $orderId): Order
     {
         $order = Order::where('order_id', $orderId)->firstOrFail();
-        abort_if($order->source === 'WABOT' && $order->booking_payment_status !== 'PAID', 404);
+        abort_if($order->isUnpaidBooking(), 404);
         $grant = $request->session()->get($this->sessionKey($orderId));
 
         abort_if(! is_array($grant), 404);
@@ -112,7 +112,7 @@ class CustomerOrderSessionAccessService
     public function resolveForBalancePayment(Request $request, string $orderId): Order
     {
         $order = Order::where('order_id', $orderId)->firstOrFail();
-        abort_if($order->source === 'WABOT' && $order->booking_payment_status !== 'PAID', 404);
+        abort_if($order->isUnpaidBooking(), 404);
 
         if (URL::hasValidSignature($request, false)) {
             return $order;
@@ -139,7 +139,7 @@ class CustomerOrderSessionAccessService
 
     public function hasAccess(Request $request, Order $order): bool
     {
-        if ($order->source === 'WABOT' && $order->booking_payment_status !== 'PAID') {
+        if ($order->isUnpaidBooking()) {
             return false;
         }
 
@@ -162,7 +162,7 @@ class CustomerOrderSessionAccessService
 
     public function establishFromProgressLookup(Request $request, Order $order): CarbonImmutable
     {
-        abort_if($order->source === 'WABOT' && $order->booking_payment_status !== 'PAID', 404);
+        abort_if($order->isUnpaidBooking(), 404);
 
         $expiresAt = CarbonImmutable::now()->addMinutes(30);
         $request->session()->put($this->proofingSessionKey($order->order_id), [
@@ -176,7 +176,7 @@ class CustomerOrderSessionAccessService
     public function resolveProofing(Request $request, string $orderId): Order
     {
         $order = Order::where('order_id', $orderId)->firstOrFail();
-        abort_if($order->source === 'WABOT' && $order->booking_payment_status !== 'PAID', 404);
+        abort_if($order->isUnpaidBooking(), 404);
 
         if (URL::hasValidSignature($request, false)) {
             return $order;
@@ -203,7 +203,7 @@ class CustomerOrderSessionAccessService
 
     public function establishFromVerifiedOrder(Request $request, Order $order): void
     {
-        abort_if($order->source === 'WABOT' && $order->booking_payment_status !== 'PAID', 404);
+        abort_if($order->isUnpaidBooking(), 404);
 
         $request->session()->regenerate();
         $request->session()->put($this->sessionKey($order->order_id), [
