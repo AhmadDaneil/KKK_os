@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Staff;
 
 use App\Http\Controllers\Controller;
+use App\Models\DesignerName;
 use App\Models\DesignJob;
 use App\Models\Order;
 use App\Models\PriceCatalogItem;
@@ -105,6 +106,10 @@ class StaffOrderController extends Controller
             $query->with('packingJob');
         }
 
+        if ($user->role === User::ROLE_DESIGNER && $workstream === 'design') {
+            $query->with('designerName');
+        }
+
         $perPage = $workstream === 'design' ? 30 : 10;
 
         $orders = $query
@@ -121,6 +126,9 @@ class StaffOrderController extends Controller
 
         return view('staff.orders.index', [
             'orders' => $orders,
+            'designerNames' => $user->role === User::ROLE_DESIGNER && $workstream === 'design'
+                ? DesignerName::query()->orderBy('name')->get()
+                : collect(),
             'workstream' => $workstream,
             'statusOptions' => $statusOptions
                 ->distinct()

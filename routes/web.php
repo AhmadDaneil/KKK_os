@@ -41,12 +41,13 @@ use App\Http\Controllers\Staff\StaffBatchArtworkController;
 use App\Http\Controllers\Staff\StaffCorrectionPaymentController;
 use App\Http\Controllers\Staff\StaffDashboardController;
 use App\Http\Controllers\Staff\StaffDepositPaymentController;
+use App\Http\Controllers\Staff\StaffDesignerNameController;
 use App\Http\Controllers\Staff\StaffDesignWorkflowController;
 use App\Http\Controllers\Staff\StaffDigitalDesignerController;
 use App\Http\Controllers\Staff\StaffInvoiceController;
 use App\Http\Controllers\Staff\StaffJobClaimController;
-use App\Http\Controllers\Staff\StaffManualPaymentController;
 use App\Http\Controllers\Staff\StaffManualOrderController;
+use App\Http\Controllers\Staff\StaffManualPaymentController;
 use App\Http\Controllers\Staff\StaffOrderController;
 use App\Http\Controllers\Staff\StaffOrderDeletionController;
 use App\Http\Controllers\Staff\StaffOrderLifecycleController;
@@ -397,6 +398,12 @@ Route::middleware(['portal.session:staff', 'auth:staff', 'active.staff'])
 
         Route::get('/orders', [StaffOrderController::class, 'index'])
             ->name('orders.index');
+        Route::middleware('staff.role:'.User::ROLE_DESIGNER)->group(function () {
+            Route::get('/designers', [StaffDesignerNameController::class, 'index'])->name('designers.index');
+            Route::post('/designers', [StaffDesignerNameController::class, 'store'])->name('designers.store');
+            Route::delete('/designers/{designerName}', [StaffDesignerNameController::class, 'destroy'])->name('designers.destroy');
+            Route::post('/orders/{order}/assign-designer', [StaffDesignerNameController::class, 'assign'])->name('orders.assign-designer');
+        });
         Route::middleware('staff.role:'.User::ROLE_CUSTOMER_SERVICE)->group(function () {
             Route::get('/orders/create', [StaffManualOrderController::class, 'create'])->name('orders.create');
             Route::post('/orders', [StaffManualOrderController::class, 'store'])->name('orders.store');

@@ -32,6 +32,11 @@ class ClaimOperationalWorkService
                 && ! $designJob->events()->whereIn('event_type', ['DESIGNER_CLAIMED', 'DESIGNER_ASSIGNED', 'DESIGN_STARTED'])->exists();
 
             if ($previousAssigneeId === $actor->id && ! $automaticAssignmentNeedsClaim) {
+                if ($order->designer_name_id && ! $order->designer_claimed_at
+                    && $designJob->events()->where('event_type', 'DESIGNER_CLAIMED')->exists()) {
+                    $order->update(['designer_claimed_at' => now()]);
+                }
+
                 return $designJob;
             }
 
@@ -53,6 +58,10 @@ class ClaimOperationalWorkService
                     'assignment_mode' => 'STAFF_CLAIM',
                 ],
             ]);
+
+            if ($order->designer_name_id && ! $order->designer_claimed_at) {
+                $order->update(['designer_claimed_at' => now()]);
+            }
 
             return $designJob->fresh();
         }, 3);
