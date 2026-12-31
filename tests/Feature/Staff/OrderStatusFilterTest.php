@@ -14,6 +14,17 @@ class OrderStatusFilterTest extends TestCase
 {
     use RefreshDatabase;
 
+    public function test_newest_sort_places_recent_order_before_older_priority_order(): void
+    {
+        $staff = User::factory()->create(['role' => User::ROLE_CUSTOMER_SERVICE, 'is_active' => true]);
+        $older = $this->order('KKK-OLDER-PRIORITY', 'DETAILS_INCOMPLETE', 'Older Customer');
+        $older->items()->create(['item_type' => 'ADDON', 'item_code' => 'PRIORITY_PROCESSING', 'description' => 'Priority', 'quantity' => 1, 'unit_price' => 80, 'line_total' => 80]);
+        $newer = $this->order('KKK-NEWER-ORDER', 'DETAILS_INCOMPLETE', 'Newer Customer');
+        $this->actingAs($staff, 'staff')->get(route('staff.orders.index', ['sort' => 'newest']))
+            ->assertOk()->assertSee('value="newest" selected', false)->assertSeeInOrder([$newer->order_id, $older->order_id]);
+        $this->get(route('staff.orders.index'))->assertOk()->assertSeeInOrder([$older->order_id, $newer->order_id]);
+    }
+
     public function test_legacy_not_completed_filter_excludes_completed_orders(): void
     {
         $manager = User::factory()->create([
