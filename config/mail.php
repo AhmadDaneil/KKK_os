@@ -16,6 +16,8 @@ return [
 
     'default' => env('MAIL_MAILER', 'log'),
 
+    'admin_password_reset_mailer' => env('ADMIN_PASSWORD_RESET_MAILER', 'customer-reminders'),
+
     /*
     |--------------------------------------------------------------------------
     | Mailer Configurations
