@@ -12,6 +12,29 @@ class CustomerFormPreviewTest extends TestCase
 {
     use RefreshDatabase;
 
+    public function test_full_view_opens_the_selected_preview_document_or_summary_in_a_new_tab(): void
+    {
+        $admin = User::factory()->create(['role' => User::ROLE_ADMIN, 'is_active' => true]);
+        $selection = ['brand' => 'cetaking', 'package' => 'PUTERI_MANIS', 'packages' => 2, 'side' => 'PEREMPUAN'];
+
+        $this->actingAs($admin, 'admin')
+            ->get(route('admin.customer-form-preview', $selection + ['view' => 'form']))
+            ->assertOk()
+            ->assertSee('Full View (new tab)')
+            ->assertSee('formaction="'.route('admin.customer-form-preview.document').'" formtarget="_blank"', false)
+            ->assertSee('value="cetaking" selected', false);
+
+        $this->get(route('admin.customer-form-preview', $selection + ['view' => 'summary', 'payment' => 'pending']))
+            ->assertOk()
+            ->assertSee('formaction="'.route('admin.customer-form-preview.summary').'" formtarget="_blank"', false)
+            ->assertSee('value="pending" selected', false);
+
+        $this->get(route('admin.customer-form-preview.document', $selection))
+            ->assertOk()->assertSee('Event 1 – Bride')->assertHeader('X-Robots-Tag', 'noindex, nofollow');
+        $this->assertDatabaseCount('orders', 0);
+        $this->assertDatabaseCount('payment_transactions', 0);
+    }
+
     public function test_guests_and_non_admin_staff_cannot_open_the_preview(): void
     {
         $this->get(route('admin.customer-form-preview'))->assertRedirect(route('admin.login'));
@@ -43,7 +66,7 @@ class CustomerFormPreviewTest extends TestCase
             ->assertSee('Event 1 – Bride')
             ->assertSee('Event 2 – Groom')
             ->assertSee('Preview only — changes are not saved')
-            ->assertSee('if (true)', false);
+            ->assertSee('disabled>Save Draft', false);
 
         $this->assertDatabaseCount('orders', 0);
         $this->assertDatabaseCount('payment_transactions', 0);
@@ -99,7 +122,7 @@ class CustomerFormPreviewTest extends TestCase
         $this->actingAs($admin, 'admin')
             ->get(route('admin.customer-form-preview', ['view' => 'summary']))
             ->assertOk()
-            ->assertSee(route('admin.customer-form-preview.summary', ['package' => 'JELATA', 'packages' => 1, 'side' => 'LELAKI']));
+            ->assertSee(route('admin.customer-form-preview.summary', ['brand' => 'kingkadkahwin', 'package' => 'JELATA', 'packages' => 1, 'side' => 'LELAKI', 'payment' => 'paid']));
 
         $this->get(route('admin.customer-form-preview.summary'))
             ->assertOk()
