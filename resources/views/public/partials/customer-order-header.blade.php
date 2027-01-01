@@ -11,10 +11,11 @@
         <span><strong>{{ $previewBrandName ?? $customerBrandName }}</strong><small>Kad indah, kenangan bermakna</small></span>
     </a>
     <nav aria-label="Customer navigation">
-        <a href="{{ route($customerProgressRoute, ['order_id' => $order->displayCustomerReference() ?: $order->order_id]) }}">Track Progress</a>
         @if ($isAdminPreview ?? false)
-            <button type="button" disabled>← Back to home</button>
+            <button type="button" class="preview-navigation-disabled" disabled>Track Progress</button>
+            <button type="button" class="preview-navigation-disabled" disabled>← Back to home</button>
         @else
+            <a href="{{ route($customerProgressRoute, ['order_id' => $order->displayCustomerReference() ?: $order->order_id]) }}">Track Progress</a>
             <a href="{{ route($customerHomeRoute) }}">← Back to home</a>
         @endif
     </nav>

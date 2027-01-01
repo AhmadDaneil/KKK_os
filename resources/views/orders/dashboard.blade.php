@@ -67,15 +67,25 @@
         </div>
 
         <div class="order-summary-actions">
-            <a href="{{ route($customerProgressRoute, ['order_id' => $order->displayCustomerReference() ?: $order->order_id]) }}" class="back-home-button">
-                <span aria-hidden="true">&larr;</span>
-                {{ __('ui.back') }}
-            </a>
-
-            <a href="{{ route($customerHomeRoute) }}" class="back-home-button">
-                <span aria-hidden="true">&larr;</span>
-                {{ __('ui.back_to_home') }}
-            </a>
+            @if ($isAdminPreview ?? false)
+                <button type="button" class="back-home-button preview-navigation-disabled" disabled>
+                    <span aria-hidden="true">&larr;</span>
+                    {{ __('ui.back') }}
+                </button>
+                <button type="button" class="back-home-button preview-navigation-disabled" disabled>
+                    <span aria-hidden="true">&larr;</span>
+                    {{ __('ui.back_to_home') }}
+                </button>
+            @else
+                <a href="{{ route($customerProgressRoute, ['order_id' => $order->displayCustomerReference() ?: $order->order_id]) }}" class="back-home-button">
+                    <span aria-hidden="true">&larr;</span>
+                    {{ __('ui.back') }}
+                </a>
+                <a href="{{ route($customerHomeRoute) }}" class="back-home-button">
+                    <span aria-hidden="true">&larr;</span>
+                    {{ __('ui.back_to_home') }}
+                </a>
+            @endif
 
             <span class="status-badge">
                 {{ $progress['label'] }}
