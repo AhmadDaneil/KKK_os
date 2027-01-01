@@ -158,7 +158,7 @@
         return {scale: low, matrix: result};
     }
 
-    function pointText(text, field, fonts, value) {
+    function pointText(text, field, fonts, value, maximumSize) {
         const box = field.bounds.px;
         const style = field.style;
         const matrix = field.transform.slice();
@@ -179,6 +179,7 @@
                 box.bottom - size * 0.08);
         }
 
+        if (maximumSize !== undefined) size = Math.min(size, maximumSize);
         const fitted = fitPoint(matrix, box, function (scale) {
             return textMetrics(value, size * scale, fonts, style.letterSpacingEm, alignment);
         });
@@ -188,6 +189,7 @@
         text.style.fontSize = (size * Math.max(scale, 0.001)) + 'px';
         text.style.letterSpacing = style.letterSpacingEm + 'em';
         if (text.textContent !== value) text.textContent = value;
+        return size * Math.max(scale, 0.001);
     }
 
     function paragraphText(text, field, fonts, value) {
@@ -242,6 +244,7 @@
 
     function fit(container) {
         if (!context) return;
+        const parentNames = [];
         container.querySelectorAll('.ckp002-layout text').forEach(function (text) {
             const field = text._ckp002Field;
             if (!field) return;
@@ -250,9 +253,18 @@
             if (field.shapeType === 1) {
                 paragraphText(text, field, text._ckp002Font, value);
             } else {
-                pointText(text, field, text._ckp002Font, value);
+                const size = pointText(text, field, text._ckp002Font, value);
+                if (container.matches('.wedding-card-back') && ['father_name', 'mother_name'].includes(field.field)) {
+                    parentNames.push({text: text, field: field, value: value, size: size});
+                }
             }
         });
+        if (parentNames.length === 2) {
+            const sharedSize = Math.min.apply(null, parentNames.map(function (parent) { return parent.size; }));
+            parentNames.forEach(function (parent) {
+                pointText(parent.text, parent.field, parent.text._ckp002Font, parent.value, sharedSize);
+            });
+        }
     }
 
     function loadFonts(container) {
