@@ -262,32 +262,30 @@
 
             @php
                 $hasActiveFilters = request()->filled('search') || request()->filled('status') || request()->filled('attention');
-                $hasActiveSort = request('sort') === 'newest';
+                $isNewestSort = request('sort') === 'newest';
             @endphp
             <form class="staff-order-filter staff-order-filter--sortable" method="GET" action="{{ route($ordersIndexRoute) }}" data-live-search data-live-search-list="staff-order-list" data-live-search-pagination="staff-order-pagination" data-live-search-count="staff-order-count" data-live-search-notice="staff-order-filter-notice">
                 @if ($workstream)<input type="hidden" name="workstream" value="{{ $workstream }}">@endif
                 @if (request('attention'))<input type="hidden" name="attention" value="{{ request('attention') }}">@endif
                 <label><span>Search orders or customers</span><input type="search" name="search" value="{{ request('search') }}" placeholder="Customer reference, order ID, name or phone"></label>
                 <label><span>Order status</span><select name="status"><option value="">All statuses</option>@foreach ($sortedStatusOptions as $status => $label)<option value="{{ $status }}" @selected(request('status') === $status)>{{ $label }}</option>@endforeach</select></label>
-                <label><span>Sort orders</span><select name="sort"><option value="">Priority first</option><option value="newest" @selected(request('sort') === 'newest')>Newest first</option></select></label>
-                <div class="staff-filter-actions"><button class="staff-button staff-button-primary" type="submit">Filter Orders</button>@if ($hasActiveFilters || $hasActiveSort)<a class="staff-button" href="{{ route($ordersIndexRoute, array_filter(['workstream' => $workstream])) }}">Clear</a>@endif</div>
+                <label><span>Sort orders</span><select name="sort"><option value="priority" @selected(! $isNewestSort)>Priority first</option><option value="newest" @selected($isNewestSort)>Newest first</option></select></label>
+                <div class="staff-filter-actions"><button class="staff-button staff-button-primary" type="submit">Filter Orders</button>@if ($hasActiveFilters || $isNewestSort)<a class="staff-button" href="{{ route($ordersIndexRoute, array_filter(['workstream' => $workstream])) }}">Clear</a>@endif</div>
             </form>
 
             <div id="staff-order-filter-notice">
-                @if ($hasActiveFilters || $hasActiveSort)
-                    <div class="staff-filter-notice">
-                        @if ($hasActiveFilters)
-                            <span>Active filters:</span>
-                            @if (request()->filled('search'))<strong>“{{ request('search') }}”</strong>@endif
-                            @if (request('status'))<strong>{{ $statusLabels[request('status')] ?? str_replace('_', ' ', request('status')) }}</strong>@endif
-                            @if ($attention)<strong>{{ $attentionLabel ?? str_replace('_', ' ', $attention) }}</strong>@endif
-                        @endif
-                        @if ($hasActiveSort)
-                            <span>Active sort:</span><strong>Newest first</strong>
-                        @endif
-                        <a href="{{ route($ordersIndexRoute, array_filter(['workstream' => $workstream])) }}">{{ $hasActiveFilters && $hasActiveSort ? 'Clear all' : ($hasActiveSort ? 'Clear sort' : 'Clear filters') }}</a>
-                    </div>
-                @endif
+                <div class="staff-filter-notice">
+                    @if ($hasActiveFilters)
+                        <span>Active filters:</span>
+                        @if (request()->filled('search'))<strong>“{{ request('search') }}”</strong>@endif
+                        @if (request('status'))<strong>{{ $statusLabels[request('status')] ?? str_replace('_', ' ', request('status')) }}</strong>@endif
+                        @if ($attention)<strong>{{ $attentionLabel ?? str_replace('_', ' ', $attention) }}</strong>@endif
+                    @endif
+                    <span>Active sort:</span><strong>{{ $isNewestSort ? 'Newest first' : 'Priority first' }}</strong>
+                    @if ($hasActiveFilters || $isNewestSort)
+                        <a href="{{ route($ordersIndexRoute, array_filter(['workstream' => $workstream])) }}">{{ $hasActiveFilters && $isNewestSort ? 'Clear all' : ($isNewestSort ? 'Clear sort' : 'Clear filters') }}</a>
+                    @endif
+                </div>
             </div>
 
             @if ($canBulkComplete || $canBulkClaim)
