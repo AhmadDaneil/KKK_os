@@ -66,15 +66,12 @@ class StaffDesignerNameController extends Controller
                 if (! $designer) {
                     return 'This designer is no longer available.';
                 }
-                if ($order->designer_name_id !== null && $order->designer_name_id !== $designer->id
-                    && $jobs->contains(fn ($job) => $job->started_at !== null || in_array($job->status, ['DESIGN_IN_PROGRESS', 'DESIGN_APPROVED'], true))) {
-                    return 'A design task that has started cannot be reassigned.';
-                }
                 $previousId = $order->designer_name_id;
                 $needsAssignmentEvent = $previousId !== $designer->id || ! $order->designer_claimed_at;
+                $needsClaim = ! $order->designer_claimed_at;
                 $order->update(['designer_name_id' => $designer->id]);
                 foreach ($jobs as $job) {
-                    if ($job->status !== 'DESIGN_APPROVED') {
+                    if ($needsClaim && $job->status === 'READY_FOR_DESIGN') {
                         $claims->claimDesign($job, $request->user());
                     }
                 }
