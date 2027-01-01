@@ -64,6 +64,28 @@ class DesignerAssignmentTest extends TestCase
         $this->assertSame($first->id, $order->fresh()->designer_name_id);
     }
 
+    public function test_legacy_design_in_progress_can_receive_its_first_designer_name(): void
+    {
+        $designer = User::factory()->create(['role' => User::ROLE_DESIGNER, 'is_active' => true]);
+        $name = DesignerName::create(['name' => 'Aina']);
+        $order = $this->readyOrder();
+        $order->designJobs()->update([
+            'status' => 'DESIGN_IN_PROGRESS',
+            'assigned_user_id' => $designer->id,
+            'started_at' => now(),
+        ]);
+        $order->update(['status' => 'DESIGN_IN_PROGRESS']);
+
+        $this->actingAs($designer, 'staff')
+            ->get(route('staff.orders.index', ['workstream' => 'design']))
+            ->assertOk()->assertSee('Choose Designer')->assertDontSee('Add a Designer to assign tasks');
+        $this->post(route('staff.orders.assign-designer', $order), ['designer_name_id' => $name->id])
+            ->assertRedirect()->assertSessionHasNoErrors();
+        $this->assertSame($name->id, $order->fresh()->designer_name_id);
+        $this->get(route('staff.orders.index', ['workstream' => 'design']))
+            ->assertOk()->assertSee('Assigned to')->assertSee('Aina');
+    }
+
     private function readyOrder(int $packageCount = 1): Order
     {
         $order = Order::create([
