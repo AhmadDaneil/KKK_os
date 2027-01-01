@@ -71,14 +71,14 @@
                         @endphp
                         <div class="staff-alert staff-alert-error" role="alert">
                             <p>{{ $csvConfirmation['count'] }} {{ $csvConfirmation['count'] === 1 ? 'order contains a task' : 'orders contain tasks' }} you have not claimed. You can claim the tasks first or continue downloading.</p>
-                            <a class="staff-button staff-button-primary" href="{{ route($pageCsvRoute, array_filter(['page' => $csvConfirmation['page'], 'sort' => $csvConfirmation['sort'] ?? null, 'confirmed' => 1])) }}">Continue CSV Download</a>
-                            <a class="staff-button" href="{{ route('staff.digital-designer.orders.index', array_filter(['page' => $csvConfirmation['page'], 'sort' => $csvConfirmation['sort'] ?? null])) }}">Cancel</a>
+                            <a class="staff-button staff-button-primary" href="{{ route($pageCsvRoute, array_filter(['page' => $csvConfirmation['page'], 'sort' => $csvConfirmation['sort'] ?? null, 'side' => $csvConfirmation['side'] ?? null, 'confirmed' => 1])) }}">Continue CSV Download</a>
+                            <a class="staff-button" href="{{ route('staff.digital-designer.orders.index', array_filter(['page' => $csvConfirmation['page'], 'sort' => $csvConfirmation['sort'] ?? null, 'side' => $csvConfirmation['side'] ?? null])) }}">Cancel</a>
                         </div>
                     @endif
                     <div class="staff-section-title digital-designer-queue-heading">
                         <h2>Paid booking queue</h2>
                         @if ($status === null && $search === '' && $orders->isNotEmpty())
-                            <a href="{{ route($pageCsvRoute, array_filter(['page' => $orders->currentPage(), 'sort' => request('sort') === 'newest' ? 'newest' : null])) }}" class="staff-button staff-button-primary">Download CSV for 20 customers</a>
+                            <a href="{{ route($pageCsvRoute, array_filter(['page' => $orders->currentPage(), 'sort' => request('sort') === 'newest' ? 'newest' : null, 'side' => $side])) }}" class="staff-button staff-button-primary">Download CSV for 20 customers</a>
                         @endif
                     </div>
                     <p class="digital-designer-note">Orders appear here after the booking deposit is paid. The separate Digital Designer CSV follows the Alive Card V1 format and reflects the information saved by the customer; fields not filled yet remain blank.</p>
@@ -90,6 +90,13 @@
                                 <option value="{{ $value }}" @selected(($status ?? '') === $value)>{{ $label }}</option>
                             @endforeach
                         </select></label>
+                        @if (! $isAdminPortal)
+                            <label><span>Order side</span><select name="side">
+                                @foreach (['' => 'All sides', 'bride' => 'Bride', 'groom' => 'Groom'] as $value => $label)
+                                    <option value="{{ $value }}" @selected(($side ?? '') === $value)>{{ $label }}</option>
+                                @endforeach
+                            </select></label>
+                        @endif
                         <label><span>Sort orders</span><select name="sort"><option value="">Priority first</option><option value="newest" @selected(request('sort') === 'newest')>Newest first</option></select></label>
                         <div class="staff-filter-actions"><button class="staff-button staff-button-primary" type="submit">Filter Orders</button></div>
                     </form>

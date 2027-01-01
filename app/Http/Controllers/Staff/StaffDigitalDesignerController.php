@@ -25,17 +25,22 @@ class StaffDigitalDesignerController extends Controller
 {
     private const PAGE_SIZE = 20;
 
+    private const SIDE_FILTERS = ['bride' => 'PEREMPUAN', 'groom' => 'LELAKI'];
+
     public function index(Request $request): View
     {
         $status = $request->query('status');
         $status = in_array($status, ['not_started', 'in_process', 'completed'], true) ? $status : null;
         $search = is_string($request->query('search'))
             ? trim($request->query('search')) : '';
+        $side = $request->routeIs('staff.digital-designer.orders.index') && is_string($request->query('side'))
+            && array_key_exists($request->query('side'), self::SIDE_FILTERS) ? $request->query('side') : null;
         $query = $status === 'completed'
             ? $this->digitalOrdersQuery()->whereNotNull('digital_design_completed_at')
             : $this->paidOrdersQuery();
 
         $orders = $query
+            ->when($side !== null, fn (Builder $orders) => $this->filterBySide($orders, self::SIDE_FILTERS[$side]))
             ->when($request->query('sort') === 'newest', fn (Builder $orders) => $orders->reorder('id', 'desc'))
             ->when($search !== '', function (Builder $query) use ($search): void {
                 $normalizedId = str_replace(['-', ' '], '', $search);
@@ -57,7 +62,7 @@ class StaffDigitalDesignerController extends Controller
             ->paginate(self::PAGE_SIZE)
             ->withQueryString();
 
-        return view('staff.digital-designer.orders.index', compact('orders', 'status', 'search'));
+        return view('staff.digital-designer.orders.index', compact('orders', 'status', 'search', 'side'));
     }
 
     public function claim(Request $request, Order $order, ClaimOperationalWorkService $claims): RedirectResponse
@@ -161,10 +166,13 @@ class StaffDigitalDesignerController extends Controller
             'page' => ['sometimes', 'integer', 'min:1'],
             'confirmed' => ['sometimes', 'boolean'],
             'sort' => ['sometimes', 'string', 'in:newest'],
+            'side' => ['sometimes', 'string', 'in:bride,groom'],
         ]);
         $page = (int) ($validated['page'] ?? 1);
         $sort = $validated['sort'] ?? null;
+        $side = $request->routeIs('staff.digital-designer.orders.page-csv') ? ($validated['side'] ?? null) : null;
         $orders = $this->paidOrdersQuery()
+            ->when($side !== null, fn (Builder $orders) => $this->filterBySide($orders, self::SIDE_FILTERS[$side]))
             ->when($sort === 'newest', fn (Builder $orders) => $orders->reorder('id', 'desc'))
             ->paginate(self::PAGE_SIZE, ['*'], 'page', $page);
 
@@ -178,8 +186,8 @@ class StaffDigitalDesignerController extends Controller
             )->count();
 
             if ($ordersWithoutClaim > 0) {
-                return redirect()->route('staff.digital-designer.orders.index', array_filter(['page' => $page, 'sort' => $sort]))
-                    ->with('digital_csv_confirmation', ['page' => $page, 'sort' => $sort, 'count' => $ordersWithoutClaim]);
+                return redirect()->route('staff.digital-designer.orders.index', array_filter(['page' => $page, 'sort' => $sort, 'side' => $side]))
+                    ->with('digital_csv_confirmation', ['page' => $page, 'sort' => $sort, 'side' => $side, 'count' => $ordersWithoutClaim]);
             }
         }
 
@@ -233,6 +241,16 @@ class StaffDigitalDesignerController extends Controller
         return response()
             ->download($absolutePath, $downloadName, ['Content-Type' => 'text/csv; charset=UTF-8'])
             ->deleteFileAfterSend(true);
+    }
+
+    private function filterBySide(Builder $orders, string $side): Builder
+    {
+        return $orders->where(function (Builder $matches) use ($side): void {
+            $matches->whereHas('packageSides', fn (Builder $sides) => $sides->where('side', $side))
+                ->orWhere(function (Builder $legacy) use ($side): void {
+                    $legacy->whereDoesntHave('packageSides')->where('first_event_side', $side);
+                });
+        });
     }
 
     private function paidOrdersQuery(): Builder
