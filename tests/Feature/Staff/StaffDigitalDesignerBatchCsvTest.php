@@ -13,6 +13,31 @@ class StaffDigitalDesignerBatchCsvTest extends TestCase
 {
     use RefreshDatabase;
 
+    public function test_staff_can_filter_digital_orders_by_bride_or_groom_side(): void
+    {
+        $designer = User::factory()->create(['role' => User::ROLE_DIGITAL_DESIGNER, 'is_active' => true]);
+        [$bride, $groom, $both, $legacy] = $this->createPaidOrders(4);
+        $bride->packageSides()->create(['side' => 'PEREMPUAN']);
+        $groom->packageSides()->create(['side' => 'LELAKI']);
+        $both->packageSides()->createMany([['side' => 'PEREMPUAN'], ['side' => 'LELAKI']]);
+        $legacy->update(['first_event_side' => 'PEREMPUAN']);
+
+        $this->actingAs($designer, 'staff')
+            ->get(route('staff.digital-designer.orders.index', ['side' => 'bride']))
+            ->assertOk()
+            ->assertSee('value="bride" selected', false)
+            ->assertViewHas('orders', fn ($orders): bool => $orders->pluck('id')->sort()->values()->all() === collect([$bride->id, $both->id, $legacy->id])->sort()->values()->all());
+
+        $this->get(route('staff.digital-designer.orders.index', ['side' => 'groom']))
+            ->assertOk()
+            ->assertSee('value="groom" selected', false)
+            ->assertViewHas('orders', fn ($orders): bool => $orders->pluck('id')->sort()->values()->all() === collect([$groom->id, $both->id])->sort()->values()->all());
+
+        $this->get(route('staff.digital-designer.orders.page-csv', ['side' => 'bride']))
+            ->assertRedirect(route('staff.digital-designer.orders.index', ['page' => 1, 'side' => 'bride']))
+            ->assertSessionHas('digital_csv_confirmation', fn (array $confirmation): bool => $confirmation['side'] === 'bride' && $confirmation['count'] === 3);
+    }
+
     public function test_staff_and_admin_can_sort_digital_orders_by_newest(): void
     {
         [$older, $newer] = $this->createPaidOrders(2);
