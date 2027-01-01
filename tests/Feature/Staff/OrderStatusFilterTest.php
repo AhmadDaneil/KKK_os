@@ -14,6 +14,21 @@ class OrderStatusFilterTest extends TestCase
 {
     use RefreshDatabase;
 
+    public function test_order_list_distinguishes_active_sort_from_filters(): void
+    {
+        $staff = User::factory()->create(['role' => User::ROLE_CUSTOMER_SERVICE, 'is_active' => true]);
+
+        $this->actingAs($staff, 'staff')->get(route('staff.orders.index', ['search' => '', 'status' => '', 'sort' => 'newest']))
+            ->assertOk()->assertSee('Active sort:')->assertSee('Newest first')->assertSee('Clear sort')
+            ->assertDontSee('Active filters:');
+
+        $this->get(route('staff.orders.index', ['search' => 'Customer', 'sort' => 'newest']))
+            ->assertOk()->assertSee('Active filters:')->assertSee('Active sort:')->assertSee('Clear all');
+
+        $this->get(route('staff.orders.index', ['search' => '', 'status' => '', 'sort' => '']))
+            ->assertOk()->assertDontSee('Active filters:')->assertDontSee('Active sort:');
+    }
+
     public function test_newest_sort_places_recent_order_before_older_priority_order(): void
     {
         $staff = User::factory()->create(['role' => User::ROLE_CUSTOMER_SERVICE, 'is_active' => true]);
