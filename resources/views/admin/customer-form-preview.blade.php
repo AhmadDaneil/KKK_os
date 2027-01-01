@@ -26,7 +26,7 @@
            href="{{ route('admin.customer-form-preview', $previewOptions + ['view' => 'summary', 'payment' => $payment]) }}">Order Summary</a>
     </nav>
 
-    <form method="GET" action="{{ route('admin.customer-form-preview') }}" class="admin-filter-form" style="display:flex;flex-wrap:wrap;gap:1rem;align-items:end;margin:1rem 0">
+    <form method="GET" action="{{ route('admin.customer-form-preview') }}" rel="noopener noreferrer" class="admin-filter-form" style="display:flex;flex-wrap:wrap;gap:1rem;align-items:end;margin:1rem 0">
         <input type="hidden" name="view" value="{{ $preview }}">
         <div>
             <label for="preview-brand">Brand</label>
@@ -68,6 +68,7 @@
             </div>
         @endif
         <button class="admin-button admin-button-gold" type="submit">Update preview</button>
+        <button class="admin-button" type="submit" formaction="{{ route($documentRoute) }}" formtarget="_blank">Full View (new tab)</button>
     </form>
 
     <iframe
