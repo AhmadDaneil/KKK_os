@@ -417,7 +417,7 @@
                                         <span>Unavailable</span>
                                         @endunless
                                     @else
-                                        @if ($designerNames->isNotEmpty() && ! $order->designJobs->contains(fn ($job) => $job->started_at !== null || in_array($job->status, ['DESIGN_IN_PROGRESS', 'DESIGN_APPROVED'], true)))
+                                        @if ($designerNames->isNotEmpty() && (! $order->designerName || ! $order->designJobs->contains(fn ($job) => $job->started_at !== null || in_array($job->status, ['DESIGN_IN_PROGRESS', 'DESIGN_APPROVED'], true))))
                                             <form method="POST" action="{{ route('staff.orders.assign-designer', $order) }}" class="staff-order-assignment-form">
                                                 @csrf
                                                 <label for="assign-designer-{{ $order->id }}">{{ $order->designerName ? 'Change Designer' : 'Assign Task' }}</label>
@@ -429,7 +429,7 @@
                                                 </select>
                                                 <button class="staff-button staff-button-primary staff-button-small" type="submit">Assign Task</button>
                                             </form>
-                                        @elseif (! $order->designerName)
+                                        @elseif ($designerNames->isEmpty() && ! $order->designerName)
                                             <a href="{{ route('staff.designers.index') }}">Add a Designer to assign tasks</a>
                                         @endif
                                     @endif
