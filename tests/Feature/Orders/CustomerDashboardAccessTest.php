@@ -74,7 +74,7 @@ class CustomerDashboardAccessTest extends TestCase
             ->assertSee($order->order_id)
             ->assertSee('Back to Home')
             ->assertSee('href="'.route('public.orders.progress', ['order_id' => $order->order_id]).'"', false)
-            ->assertSee('Live Card Preview')
+            ->assertSee('Live Preview')
             ->assertSee('Order Form')
             ->assertSee('Product previews')
             ->assertSee('Banner, Bunting, Arrow Posters, Sticker &amp; Wooden Hanger', false)
@@ -85,7 +85,7 @@ class CustomerDashboardAccessTest extends TestCase
             ->assertSee('data-card-preview="LELAKI"', false)
             ->assertSee('data-preview-face-target="front"', false)
             ->assertSee('data-preview-face-target="back"', false)
-            ->assertSee('data-preview-field="card_title_jawi"', false)
+            ->assertSee('data-preview-field="card_title_malay"', false)
             ->assertDontSee('name="jumlah_hantaran"', false)
             ->assertDontSee('token=');
     }
@@ -244,9 +244,7 @@ class CustomerDashboardAccessTest extends TestCase
         ]))
             ->assertOk()
             ->assertDontSee('Review Design')
-            ->assertDontSee(route('orders.artwork.review', [
-                'orderId' => $order->order_id,
-            ]), false);
+            ->assertDontSee(url('/order/'.$order->order_id.'/artwork'), false);
     }
 
     public function test_two_package_dashboard_orders_majlis_and_keeps_designs_separate(): void
@@ -263,7 +261,7 @@ class CustomerDashboardAccessTest extends TestCase
             ->assertOk()
             ->assertSee('Back to Home')
             ->assertSee('href="'.route('public.orders.progress', ['order_id' => $order->order_id]).'"', false)
-            ->assertSee('Separate Packages')
+            ->assertSee('Two-Package Settings')
             ->assertDontSee('Combined Package – Folded Card')
             ->assertDontSee('<select id="package-format"', false)
             ->assertSee('name="package_format" type="hidden" value="SEPARATE"', false)
@@ -274,7 +272,7 @@ class CustomerDashboardAccessTest extends TestCase
             ->assertSee("Bride's Parents")
             ->assertSee("Groom's Parents")
             ->assertSee('data-folded-second-design="true"', false)
-            ->assertSee('data-preview-field="card_title_jawi"', false);
+            ->assertSee('data-preview-field="card_title_malay"', false);
     }
 
     public function test_selected_event_title_is_saved_and_shown_for_each_package_side(): void
@@ -353,7 +351,7 @@ class CustomerDashboardAccessTest extends TestCase
         $this->get(app(GenerateOrderAccessLinkService::class)->generate($order));
         $this->get(route('orders.dashboard', ['orderId' => $order->order_id]))
             ->assertOk()
-            ->assertSee('Separate Packages')
+            ->assertSee('Two-Package Settings')
             ->assertDontSee('<option value="FOLDED"', false)
             ->assertDontSee('<select id="package-format"', false)
             ->assertSee('name="package_format" type="hidden" value="SEPARATE"', false);
@@ -457,7 +455,7 @@ class CustomerDashboardAccessTest extends TestCase
             ->assertSee('data-preview-folded-side="LELAKI" data-preview-folded-face="back"', false)
             ->assertSee('name="sides[PEREMPUAN][design][design_code]"', false)
             ->assertSee('data-folded-second-design="true"', false)
-            ->assertSee('@kingkadkahwin');
+            ->assertSee('data-preview-artwork-slot="card-back"', false);
     }
 
     public function test_folded_card_reuses_the_first_majlis_design_for_the_second_back_page(): void
@@ -513,9 +511,7 @@ class CustomerDashboardAccessTest extends TestCase
         ]))
             ->assertOk()
             ->assertDontSee('Review Design')
-            ->assertDontSee(route('orders.artwork.review', [
-                'orderId' => $order->order_id,
-            ]), false);
+            ->assertDontSee(url('/order/'.$order->order_id.'/artwork'), false);
     }
 
     public function test_correction_requested_dashboard_does_not_show_customer_artwork_review(): void
@@ -537,9 +533,7 @@ class CustomerDashboardAccessTest extends TestCase
         ]))
             ->assertOk()
             ->assertDontSee('Lihat Status Hasil Design')
-            ->assertDontSee(route('orders.artwork.review', [
-                'orderId' => $order->order_id,
-            ]), false);
+            ->assertDontSee(url('/order/'.$order->order_id.'/artwork'), false);
     }
 
     public function test_design_approved_dashboard_does_not_show_customer_artwork_review(): void
@@ -561,9 +555,7 @@ class CustomerDashboardAccessTest extends TestCase
         ]))
             ->assertOk()
             ->assertDontSee('Lihat Hasil Design')
-            ->assertDontSee(route('orders.artwork.review', [
-                'orderId' => $order->order_id,
-            ]), false);
+            ->assertDontSee(url('/order/'.$order->order_id.'/artwork'), false);
     }
 
     public function test_details_confirmed_dashboard_shows_artwork_waiting_state_without_review_cta(): void
@@ -584,14 +576,12 @@ class CustomerDashboardAccessTest extends TestCase
             'orderId' => $order->order_id,
         ]))
             ->assertOk()
-            ->assertSee('Live Card Preview')
+            ->assertSee('Live Preview')
             ->assertSee('Details Received')
             ->assertSee('35%')
             ->assertSee('data-progress-tone="red"', false)
             ->assertDontSee('Review Design')
-            ->assertDontSee(route('orders.artwork.review', [
-                'orderId' => $order->order_id,
-            ]), false);
+            ->assertDontSee(url('/order/'.$order->order_id.'/artwork'), false);
     }
 
     public function test_completed_courier_tracking_is_available_to_authorized_customer_dashboard(): void
@@ -669,13 +659,11 @@ class CustomerDashboardAccessTest extends TestCase
             'orderId' => $order->order_id,
         ]))
             ->assertOk()
-            ->assertSee('Live Card Preview')
+            ->assertSee('Live Preview')
             ->assertSee('Waiting for Design')
             ->assertSee('40%')
             ->assertSee('data-progress-tone="yellow"', false)
             ->assertDontSee('Review Design')
-            ->assertDontSee(route('orders.artwork.review', [
-                'orderId' => $order->order_id,
-            ]), false);
+            ->assertDontSee(url('/order/'.$order->order_id.'/artwork'), false);
     }
 }
