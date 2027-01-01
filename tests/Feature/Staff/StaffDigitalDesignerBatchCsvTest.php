@@ -13,6 +13,52 @@ class StaffDigitalDesignerBatchCsvTest extends TestCase
 {
     use RefreshDatabase;
 
+    public function test_digital_csv_matches_each_template_header_and_motion_date(): void
+    {
+        $designer = User::factory()->create(['role' => User::ROLE_DIGITAL_DESIGNER, 'is_active' => true]);
+        Storage::fake('local');
+        [$order] = $this->createPaidOrders(1, $designer);
+        $side = $order->packageSides()->create(['side' => 'PEREMPUAN']);
+        $side->event()->create(['event_date' => '2027-03-13', 'day_name' => 'SABTU']);
+
+        $aliveHeaders = explode(',', 'noinvoice,qtykad,tema,designcode,gambar,majlis,namapengantinlelaki,namapengantinperempuan,singkatanlelaki,singkatanperempuan,namaayah,namaibu,hari,tarikh,tarikhhari,bulan,bulanislam,masabersanding,masajamuanmakan,alamat,qrlink,nama1,notel1,nama2,notel2,nama3,notel3,flaggambar,pagetitle,slug,wa1,wa2,wa3,calllink1,calllink2,calllink3');
+        $motionHeaders = explode(',', 'noinvoice,qtykad,tema,designcode,gambar,majlis,namapengantinlelaki,namapengantinperempuan,singkatanlelaki,singkatanperempuan,namaayah,namaibu,hari,tarikh,tarikhhari,bulan,fulltarikh,bulanislam,masabersanding,masajamuanmakan,alamat,qrlink,nama1,notel1,nama2,notel2,nama3,notel3,flaggambar,pagetitle,slug,wa1,wa2,wa3,calllink1,calllink2,calllink3');
+
+        $this->actingAs($designer, 'staff');
+        $alive = $this->get(route('staff.digital-designer.orders.csv', $order))->assertDownload();
+        $aliveRows = $this->readCsvRows($alive);
+        $this->assertSame($aliveHeaders, $aliveRows[0]);
+
+        $motion = $this->get(route('staff.digital-designer.orders.page-csv', ['side' => 'bride', 'batch' => 30, 'format' => 'motion-video']))
+            ->assertDownload('MOTION_VIDEO_V4_30_BRIDE.csv');
+        $motionRows = $this->readCsvRows($motion);
+        $this->assertSame($motionHeaders, $motionRows[0]);
+        $this->assertSame('SABTU | 13 MAC 2027', $motionRows[1][16]);
+        $this->assertSame('PEREMPUAN', $motionRows[1][5]);
+
+        $singleMotion = $this->get(route('staff.digital-designer.orders.csv', ['order' => $order, 'format' => 'motion-video']))->assertDownload();
+        $this->assertSame($motionHeaders, $this->readCsvRows($singleMotion)[0]);
+        $this->getJson(route('staff.digital-designer.orders.page-csv', ['format' => 'invalid']))->assertUnprocessable();
+    }
+
+    public function test_motion_video_format_is_preserved_when_download_requires_confirmation(): void
+    {
+        $designer = User::factory()->create(['role' => User::ROLE_DIGITAL_DESIGNER, 'is_active' => true]);
+        Storage::fake('local');
+        $this->createPaidOrders(1);
+
+        $this->actingAs($designer, 'staff')
+            ->get(route('staff.digital-designer.orders.page-csv', ['format' => 'motion-video']))
+            ->assertRedirect(route('staff.digital-designer.orders.index', ['page' => 1]))
+            ->assertSessionHas('digital_csv_confirmation.format', 'motion-video');
+
+        $this->get(route('staff.digital-designer.orders.index', ['page' => 1]))
+            ->assertOk()->assertSee('format=motion-video', false);
+        $response = $this->get(route('staff.digital-designer.orders.page-csv', ['format' => 'motion-video', 'confirmed' => 1]))
+            ->assertDownload('MOTION_VIDEO_V4_PAGE_1.csv');
+        $this->assertContains('fulltarikh', $this->readCsvRows($response)[0]);
+    }
+
     public function test_staff_can_download_thirty_orders_for_the_selected_side(): void
     {
         $designer = User::factory()->create(['role' => User::ROLE_DIGITAL_DESIGNER, 'is_active' => true]);

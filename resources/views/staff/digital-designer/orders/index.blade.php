@@ -71,20 +71,24 @@
                         @endphp
                         <div class="staff-alert staff-alert-error" role="alert">
                             <p>{{ $csvConfirmation['count'] }} {{ $csvConfirmation['count'] === 1 ? 'order contains a task' : 'orders contain tasks' }} you have not claimed. You can claim the tasks first or continue downloading.</p>
-                            <a class="staff-button staff-button-primary" href="{{ route($pageCsvRoute, array_filter(['page' => $csvConfirmation['page'], 'sort' => $csvConfirmation['sort'] ?? null, 'side' => $csvConfirmation['side'] ?? null, 'batch' => $csvConfirmation['batch'] ?? null, 'confirmed' => 1])) }}">Continue CSV Download</a>
+                            <a class="staff-button staff-button-primary" href="{{ route($pageCsvRoute, array_filter(['page' => $csvConfirmation['page'], 'sort' => $csvConfirmation['sort'] ?? null, 'side' => $csvConfirmation['side'] ?? null, 'batch' => $csvConfirmation['batch'] ?? null, 'format' => $csvConfirmation['format'] ?? null, 'confirmed' => 1])) }}">Continue CSV Download</a>
                             <a class="staff-button" href="{{ route('staff.digital-designer.orders.index', array_filter(['page' => $csvConfirmation['page'], 'sort' => $csvConfirmation['sort'] ?? null, 'side' => $csvConfirmation['side'] ?? null])) }}">Cancel</a>
                         </div>
                     @endif
                     <div class="staff-section-title digital-designer-queue-heading">
                         <h2>Paid booking queue</h2>
                         @if ($status === null && $search === '' && $orders->isNotEmpty())
-                            <a href="{{ route($pageCsvRoute, array_filter(['page' => $orders->currentPage(), 'sort' => request('sort') === 'newest' ? 'newest' : null, 'side' => $side])) }}" class="staff-button staff-button-primary">Download CSV for 20 customers</a>
+                            <div class="digital-designer-order-actions">
+                                <a href="{{ route($pageCsvRoute, array_filter(['page' => $orders->currentPage(), 'sort' => request('sort') === 'newest' ? 'newest' : null, 'side' => $side])) }}" class="staff-button staff-button-primary">Download CSV for 20 customers · Alive Card V1</a>
+                                <a href="{{ route($pageCsvRoute, array_filter(['page' => $orders->currentPage(), 'sort' => request('sort') === 'newest' ? 'newest' : null, 'side' => $side, 'format' => 'motion-video'])) }}" class="staff-button">Download CSV for 20 customers · Motion Video V4</a>
                             @if (! $isAdminPortal && $side !== null)
-                                <a href="{{ route($pageCsvRoute, array_filter(['batch' => 30, 'side' => $side, 'sort' => request('sort') === 'newest' ? 'newest' : null])) }}" class="staff-button staff-button-primary">Download 30 orders CSV · {{ ucfirst($side) }}</a>
+                                <a href="{{ route($pageCsvRoute, array_filter(['batch' => 30, 'side' => $side, 'sort' => request('sort') === 'newest' ? 'newest' : null])) }}" class="staff-button staff-button-primary">Download 30 orders CSV · {{ ucfirst($side) }} · Alive Card V1</a>
+                                <a href="{{ route($pageCsvRoute, array_filter(['batch' => 30, 'side' => $side, 'sort' => request('sort') === 'newest' ? 'newest' : null, 'format' => 'motion-video'])) }}" class="staff-button">Download 30 orders CSV · {{ ucfirst($side) }} · Motion Video V4</a>
                             @endif
+                            </div>
                         @endif
                     </div>
-                    <p class="digital-designer-note">Orders appear here after the booking deposit is paid. The separate Digital Designer CSV follows the Alive Card V1 format and reflects the information saved by the customer; fields not filled yet remain blank.</p>
+                    <p class="digital-designer-note">Orders appear here after the booking deposit is paid. Choose Alive Card V1 or Motion Video V4 for the matching CSV template. Fields not filled yet remain blank.</p>
 
                     <form class="staff-order-filter staff-order-filter--sortable" method="GET" action="{{ route($indexRoute) }}">
                         <label><span>Search orders or customers</span><input type="search" name="search" value="{{ $search }}" placeholder="Customer reference, order ID, name or phone"></label>
@@ -140,6 +144,7 @@
                                     @endif
                                     <a href="{{ route($orderShowRoute, $order->order_id) }}" class="staff-button">View Order</a>
                                     <a href="{{ route($orderCsvRoute, $order) }}" class="staff-button staff-button-primary">Download Digital Designer CSV</a>
+                                    <a href="{{ route($orderCsvRoute, ['order' => $order, 'format' => 'motion-video']) }}" class="staff-button">Motion Video V4 CSV</a>
                                 </div>
                             </article>
                         @empty

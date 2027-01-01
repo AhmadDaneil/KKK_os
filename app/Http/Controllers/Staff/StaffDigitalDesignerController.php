@@ -8,6 +8,7 @@ use App\Models\User;
 use App\Services\DigitalDesigner\GenerateDigitalDesignerCsvForOrderService;
 use App\Services\Orders\OrderAddOnCatalogService;
 use App\Services\Workflow\ClaimOperationalWorkService;
+use App\Support\DigitalDesigner\DigitalDesignerCsvContract;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Collection as EloquentCollection;
 use Illuminate\Http\JsonResponse;
@@ -170,7 +171,9 @@ class StaffDigitalDesignerController extends Controller
             'sort' => ['sometimes', 'string', 'in:newest'],
             'side' => ['sometimes', 'string', 'in:bride,groom'],
             'batch' => ['sometimes', 'integer', 'in:30'],
+            'format' => ['sometimes', 'string', 'in:alive-card,motion-video'],
         ]);
+        $format = $validated['format'] ?? DigitalDesignerCsvContract::ALIVE_CARD;
         $page = (int) ($validated['page'] ?? 1);
         $sort = $validated['sort'] ?? null;
         $side = $request->routeIs('staff.digital-designer.orders.page-csv') ? ($validated['side'] ?? null) : null;
@@ -195,7 +198,7 @@ class StaffDigitalDesignerController extends Controller
 
             if ($ordersWithoutClaim > 0) {
                 return redirect()->route('staff.digital-designer.orders.index', array_filter(['page' => $page, 'sort' => $sort, 'side' => $side]))
-                    ->with('digital_csv_confirmation', ['page' => $page, 'sort' => $sort, 'side' => $side, 'batch' => $sideBatch ? self::SIDE_BATCH_SIZE : null, 'count' => $ordersWithoutClaim]);
+                    ->with('digital_csv_confirmation', ['page' => $page, 'sort' => $sort, 'side' => $side, 'batch' => $sideBatch ? self::SIDE_BATCH_SIZE : null, 'format' => $validated['format'] ?? null, 'count' => $ordersWithoutClaim]);
             }
         }
 
@@ -208,6 +211,7 @@ class StaffDigitalDesignerController extends Controller
                 new EloquentCollection($orders->items()),
                 $absolutePath,
                 $sideBatch ? self::SIDE_FILTERS[$side] : null,
+                $format,
             );
         } catch (RuntimeException $exception) {
             Storage::disk('local')->delete($relativePath);
@@ -219,15 +223,21 @@ class StaffDigitalDesignerController extends Controller
             ? 'ALIVE_CARD_MOTION_30_'.strtoupper($side).'.csv'
             : 'ALIVE_CARD_MOTION_CUSTOMERS_PAGE_'.$page.'.csv';
 
+        if ($format === DigitalDesignerCsvContract::MOTION_VIDEO) {
+            $downloadName = 'MOTION_VIDEO_V4_'.($sideBatch ? '30_'.strtoupper($side) : 'PAGE_'.$page).'.csv';
+        }
+
         return response()
             ->download($absolutePath, $downloadName, ['Content-Type' => 'text/csv; charset=UTF-8'])
             ->deleteFileAfterSend(true);
     }
 
     public function downloadCsv(
+        Request $request,
         Order $order,
         GenerateDigitalDesignerCsvForOrderService $service,
     ): BinaryFileResponse|RedirectResponse {
+        $validated = $request->validate(['format' => ['sometimes', 'string', 'in:alive-card,motion-video']]);
         abort_unless(
             $order->booking_payment_status === 'PAID'
                 && ! $order->isTerminalOperationalStatus(),
@@ -239,7 +249,7 @@ class StaffDigitalDesignerController extends Controller
         $absolutePath = Storage::disk('local')->path($relativePath);
 
         try {
-            $service->generate($order, $absolutePath);
+            $service->generate($order, $absolutePath, $validated['format'] ?? DigitalDesignerCsvContract::ALIVE_CARD);
         } catch (RuntimeException $exception) {
             Storage::disk('local')->delete($relativePath);
 
@@ -247,7 +257,8 @@ class StaffDigitalDesignerController extends Controller
         }
 
         $reference = $order->displayCustomerReference() ?: $order->order_id;
-        $downloadName = (Str::slug($reference) ?: $order->order_id).'_DIGITAL_DESIGNER.csv';
+        $suffix = ($validated['format'] ?? null) === DigitalDesignerCsvContract::MOTION_VIDEO ? '_MOTION_VIDEO_V4.csv' : '_DIGITAL_DESIGNER.csv';
+        $downloadName = (Str::slug($reference) ?: $order->order_id).$suffix;
 
         return response()
             ->download($absolutePath, $downloadName, ['Content-Type' => 'text/csv; charset=UTF-8'])
