@@ -287,7 +287,7 @@
         return true;
     }
 
-    function syncProducts(scope, base) {
+    function syncProducts(scope, base, side, groomName, brideName) {
         const products = scope.querySelectorAll('[data-desa-product]');
         products.forEach(function (product) {
             if (product.dataset.designCode !== 'CKP-002') {
@@ -323,6 +323,10 @@
                         });
                     }
                     if (text.textContent !== value) text.textContent = value;
+                });
+                const names = svg.querySelectorAll('text[data-ckp002-field="groom_display"], text[data-ckp002-field="bride_display"]');
+                window.CustomerPreviewCoupleOrder.apply(names, side, groomName, brideName, function (text) {
+                    return text._ckp002Field.bounds.px;
                 });
                 fit(product);
             });

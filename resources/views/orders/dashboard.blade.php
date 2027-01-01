@@ -1762,6 +1762,7 @@ document.addEventListener('DOMContentLoaded', function () {
 <script src="{{ asset('js/qrcode-generator-core.js') }}?v={{ filemtime(public_path('js/qrcode-generator-core.js')) }}"></script>
 <script src="{{ asset('js/qrcode-generator-utf8.js') }}?v={{ filemtime(public_path('js/qrcode-generator-utf8.js')) }}"></script>
 <script src="{{ asset('js/customer-event-title-locations.js') }}?v={{ filemtime(public_path('js/customer-event-title-locations.js')) }}"></script>
+<script src="{{ asset('js/customer-preview-couple-order.js') }}?v={{ filemtime(public_path('js/customer-preview-couple-order.js')) }}"></script>
 <script src="{{ asset('js/customer-ckp-002-preview.js') }}?v={{ filemtime(public_path('js/customer-ckp-002-preview.js')) }}"></script>
 <script src="{{ asset('js/customer-event-title-artwork.js') }}?v={{ filemtime(public_path('js/customer-event-title-artwork.js')) }}"></script>
 <script>
@@ -1902,8 +1903,12 @@ document.addEventListener('DOMContentLoaded', function () {
                     ? Number(first.dataset.masterSourceLeft) - Number(second.dataset.masterSourceLeft)
                     : topDifference;
             });
-            names[0].textContent = firstName;
-            names[1].textContent = secondName;
+            [firstName, secondName].forEach(function (name, index) {
+                if (names[index].matches && names[index].matches('text[data-ckp002-field]')) {
+                    names[index].dataset.layoutText = name;
+                }
+                names[index].textContent = name;
+            });
         }
 
         function masterFontFamily(fontName) {
@@ -2061,7 +2066,7 @@ document.addEventListener('DOMContentLoaded', function () {
             }
         }
 
-        function applyCkm002ProductLayout(scope, designCode, base) {
+        function applyCkm002ProductLayout(scope, designCode, base, side, groomName, brideName) {
             const normalizedDesignCode = String(designCode || '').trim().toUpperCase();
             scope.dataset.previewDesignCode = normalizedDesignCode;
             if (normalizedDesignCode !== 'CKM-002') {
@@ -2138,6 +2143,11 @@ document.addEventListener('DOMContentLoaded', function () {
                             setCkm002ProductStyle(element, style[0], style[1]);
                         });
                         fitCkm002ProductText(element, field);
+                    });
+
+                    const names = customCopy.querySelectorAll('[data-preview-field="groom_display"], [data-preview-field="bride_display"]');
+                    window.CustomerPreviewCoupleOrder.apply(names, side, groomName, brideName, function (element) {
+                        return item.fields[element.dataset.previewField].boundsPercent;
                     });
 
                     customCopy.querySelectorAll('.desa-couple-ampersand-spacer').forEach(function (element) {
@@ -2857,13 +2867,10 @@ document.addEventListener('DOMContentLoaded', function () {
             setMasterText(scope, 'bride_name', brideName);
             setMasterText(scope, 'groom_display', groomDisplay);
             setMasterText(scope, 'bride_display', brideDisplay);
-            // Portrait PSD fields keep each short name at its role-specific anchor.
-            if (theme !== 'portrait') {
-                scope.querySelectorAll('[data-preview-design-face="front"]').forEach(function (card) {
-                    setMasterCoupleOrder(card, ['groom_display', 'bride_display'],
-                        hostIsGroom ? groomDisplay : brideDisplay, hostIsGroom ? brideDisplay : groomDisplay);
-                });
-            }
+            scope.querySelectorAll('[data-preview-design-face="front"]').forEach(function (card) {
+                setMasterCoupleOrder(card, ['groom_display', 'bride_display'],
+                    hostIsGroom ? groomDisplay : brideDisplay, hostIsGroom ? brideDisplay : groomDisplay);
+            });
             scope.querySelectorAll('[data-preview-design-face="back"]').forEach(function (card) {
                 setMasterCoupleOrder(card, ['groom_name', 'bride_name'],
                     hostIsGroom ? groomName : brideName, hostIsGroom ? brideName : groomName);
@@ -2891,10 +2898,11 @@ document.addEventListener('DOMContentLoaded', function () {
             scope.querySelectorAll('[data-live-product-theme], .wedding-card-front').forEach(function (item) {
                 item.setAttribute('data-theme', theme);
             });
+            window.CustomerPreviewCoupleOrder.applyProducts(scope, side, groomDisplay, brideDisplay);
             syncDesignArtwork(scope, theme, designCode);
-            applyCkm002ProductLayout(scope, designCode, preview.dataset.previewMasterBase);
+            applyCkm002ProductLayout(scope, designCode, preview.dataset.previewMasterBase, side, groomDisplay, brideDisplay);
             if (window.Ckp002PreviewLayout) {
-                window.Ckp002PreviewLayout.syncProducts(scope, preview.dataset.previewMasterBase);
+                window.Ckp002PreviewLayout.syncProducts(scope, preview.dataset.previewMasterBase, side, groomDisplay, brideDisplay);
             }
             syncCustomerEventTitleArtwork(scope, designCardTitle(cardTitle));
 
