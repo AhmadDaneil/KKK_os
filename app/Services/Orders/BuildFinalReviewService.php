@@ -40,6 +40,7 @@ class BuildFinalReviewService
             'first_event_side' => $order->first_event_side,
             'jumlah_hantaran' => (int) $order->package_count === 2 ? $order->jumlah_hantaran : null,
             'status' => $order->status,
+            'has_second_couple' => (bool) $order->has_second_couple,
             'pricing' => [
                 'currency' => $pricing['currency'],
                 'package_amount' => $pricing['package_amount'],
@@ -57,6 +58,7 @@ class BuildFinalReviewService
                 'groom_abbreviation' => $couple?->groom_abbreviation,
                 'bride_name' => $couple?->bride_name,
                 'bride_abbreviation' => $couple?->bride_abbreviation,
+                'additional_note' => $couple?->additional_note,
             ],
 
             'second_couple' => [
@@ -84,6 +86,9 @@ class BuildFinalReviewService
                         'parents' => [
                             'father_name' => $side->parents?->father_name,
                             'mother_name' => $side->parents?->mother_name,
+                            'second_father_name' => $side->parents?->second_father_name,
+                            'second_mother_name' => $side->parents?->second_mother_name,
+                            'additional_note' => $side->parents?->additional_note,
                         ],
 
                         'event' => [

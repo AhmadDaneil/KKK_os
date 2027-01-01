@@ -53,6 +53,27 @@ class SaveOrderDraftService
                     'fulfilment',
                 ]);
 
+                if (array_key_exists('has_second_couple', $data)) {
+                    $order->has_second_couple = (string) $data['has_second_couple'] === '1';
+                    $order->save();
+
+                    if (! $order->has_second_couple) {
+                        $order->couples->firstWhere('couple_number', 2)?->update([
+                            'groom_name' => null,
+                            'groom_abbreviation' => null,
+                            'bride_name' => null,
+                            'bride_abbreviation' => null,
+                        ]);
+
+                        foreach ($order->packageSides as $packageSide) {
+                            $packageSide->parents?->update([
+                                'second_father_name' => null,
+                                'second_mother_name' => null,
+                            ]);
+                        }
+                    }
+                }
+
                 if ((int) $order->package_count === 2) {
                     $order->forceFill([
                         'package_format' => $data['package_format']
@@ -85,6 +106,7 @@ class SaveOrderDraftService
                             Arr::get($data, 'couple.bride_name')
                         ),
                         'bride_abbreviation' => $this->normalizeShortName(Arr::get($data, 'couple.bride_abbreviation')),
+                        'additional_note' => $this->cleanMultiline(Arr::get($data, 'couple.additional_note')),
                     ]);
                 }
 
@@ -212,6 +234,13 @@ class SaveOrderDraftService
                             'mother_name' => $this->cleanString(
                                 Arr::get($sideData, 'parents.mother_name')
                             ),
+                            'second_father_name' => $order->has_second_couple
+                                ? $this->cleanString(Arr::get($sideData, 'parents.second_father_name'))
+                                : null,
+                            'second_mother_name' => $order->has_second_couple
+                                ? $this->cleanString(Arr::get($sideData, 'parents.second_mother_name'))
+                                : null,
+                            'additional_note' => $this->cleanMultiline(Arr::get($sideData, 'parents.additional_note')),
                         ]);
                     }
 
@@ -735,4 +764,3 @@ class SaveOrderDraftService
         return $value === '' ? null : $value;
     }
 }
-

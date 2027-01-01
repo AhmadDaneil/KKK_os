@@ -171,6 +171,9 @@
                         <dt>Groom's Short Name</dt><dd>{{ $review['couple']['groom_abbreviation'] ?: '-' }}</dd>
                         <dt>Bride's Full Name</dt><dd>{{ $review['couple']['bride_name'] ?: '-' }}</dd>
                         <dt>Bride's Short Name</dt><dd>{{ $review['couple']['bride_abbreviation'] ?: '-' }}</dd>
+                        @if ($review['couple']['additional_note'])
+                            <dt>Couple additional note</dt><dd>{{ $review['couple']['additional_note'] }}</dd>
+                        @endif
                         @if ($review['package_count'] === 2)
                             <dt>Package Format</dt><dd>{{ $review['package_format'] === 'FOLDED' ? 'Combined Package – Folded Card' : 'Separate Packages' }}</dd>
                             <dt>First Event</dt><dd>{{ $review['first_event_side'] === 'LELAKI' ? "Groom's Side" : "Bride's Side" }}</dd>
@@ -199,6 +202,13 @@
                             <dt>Couple Photo</dt><dd>{{ $side['design']['has_card_image'] ? 'Photo uploaded' : 'No photo uploaded' }}</dd>
                             <dt>Father's Name</dt><dd>{{ $side['parents']['father_name'] ?: '-' }}</dd>
                             <dt>Mother's Name</dt><dd>{{ $side['parents']['mother_name'] ?: '-' }}</dd>
+                            @if ($review['has_second_couple'])
+                                <dt>Second Father's Name</dt><dd>{{ $side['parents']['second_father_name'] ?: '-' }}</dd>
+                                <dt>Second Mother's Name</dt><dd>{{ $side['parents']['second_mother_name'] ?: '-' }}</dd>
+                            @endif
+                            @if ($side['parents']['additional_note'])
+                                <dt>Parents additional note</dt><dd>{{ $side['parents']['additional_note'] }}</dd>
+                            @endif
                             <dt>Day</dt><dd>{{ ['Ahad' => 'Sunday', 'Isnin' => 'Monday', 'Selasa' => 'Tuesday', 'Rabu' => 'Wednesday', 'Khamis' => 'Thursday', 'Jumaat' => 'Friday', 'Sabtu' => 'Saturday'][$side['event']['day_name'] ?? ''] ?? '-' }}</dd>
                             <dt>Hijri Date</dt><dd>{{ $side['event']['hijri_date'] ?: '-' }}</dd>
                             <dt>Event Venue</dt><dd>{{ $side['event']['venue_name'] ?: '-' }}</dd>

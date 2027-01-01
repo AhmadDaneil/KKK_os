@@ -45,6 +45,7 @@ class Order extends Model
         'wabot_idempotency_key',
         'wabot_package_code',
         'package_count',
+        'has_second_couple',
         'payment_plan',
         'package_type',
         'package_format',
@@ -87,6 +88,7 @@ class Order extends Model
     {
         return [
             'package_count' => 'integer',
+            'has_second_couple' => 'boolean',
             'details_confirmed_at' => 'datetime',
             'dashboard_activated_at' => 'datetime',
             'digital_design_completed_at' => 'datetime',

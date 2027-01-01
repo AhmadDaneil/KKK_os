@@ -18,6 +18,29 @@ class CustomerDashboardAccessTest extends TestCase
 {
     use RefreshDatabase;
 
+    public function test_second_couple_names_are_required_only_when_selected(): void
+    {
+        $order = app(CreateOrderService::class)->create([
+            'package_count' => 1,
+            'side' => 'LELAKI',
+            'customer_name' => 'Second Couple Validation',
+        ]);
+
+        app(SaveOrderDraftService::class)->save($order, ['has_second_couple' => '1']);
+
+        $missing = app(ValidateOrderCompletionService::class)->validate($order->fresh())['missing'];
+        $this->assertContains('Second groom name', $missing);
+        $this->assertContains('Second bride name', $missing);
+        $this->assertContains("Groom's package: Second father's name", $missing);
+        $this->assertContains("Groom's package: Second mother's name", $missing);
+
+        app(SaveOrderDraftService::class)->save($order->fresh(), ['has_second_couple' => '0']);
+
+        $missing = app(ValidateOrderCompletionService::class)->validate($order->fresh())['missing'];
+        $this->assertNotContains('Second groom name', $missing);
+        $this->assertNotContains("Groom's package: Second father's name", $missing);
+    }
+
     public function test_displayed_postage_tiers_match_the_calculated_rates(): void
     {
         $calculator = app(CalculateOrderPostageService::class);
