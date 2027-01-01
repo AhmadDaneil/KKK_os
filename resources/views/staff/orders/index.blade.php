@@ -19,6 +19,7 @@
     $workstreamLabel = $workstreamLabels[$workstream] ?? null;
     $isDesignerStaff = auth()->user()->hasStaffRole(\App\Models\User::ROLE_DESIGNER);
     $isDesignerQueue = ! $isAdminPortal && auth()->user()->role === \App\Models\User::ROLE_DESIGNER && $workstream === 'design';
+    $showDesignerAssignment = $workstream === 'design' && ($isAdminPortal || $isDesignerQueue);
     $isProductionStaff = auth()->user()->hasStaffRole(\App\Models\User::ROLE_PRODUCTION);
     $isCustomerService = auth()->user()->isCustomerService();
     $canBulkComplete = ! $isAdminPortal && in_array(auth()->user()->role, [\App\Models\User::ROLE_DESIGNER, \App\Models\User::ROLE_PRODUCTION], true);
@@ -375,7 +376,7 @@
                         }
                     @endphp
                     <article class="staff-order-card">
-                        <div @class(['staff-order-primary', 'staff-order-primary--with-assignment' => $isDesignerQueue])>
+                        <div @class(['staff-order-primary', 'staff-order-primary--with-assignment' => $showDesignerAssignment])>
                             <div class="staff-order-heading">
                                 <strong class="staff-order-id">
                                     {{ $order->displayCustomerReference() ?: $order->order_id }}
@@ -412,7 +413,12 @@
                                 @endif
                             </div>
 
-                            @if ($isDesignerQueue)
+                            @if ($isAdminPortal && $workstream === 'design')
+                                <div class="staff-order-assignment">
+                                    <span class="staff-order-assignment-label">Assigned to</span>
+                                    <strong>{{ $order->designerName?->name ?? 'Not assigned' }}</strong>
+                                </div>
+                            @elseif ($isDesignerQueue)
                                 <div class="staff-order-assignment">
                                     @if ($order->designerName)
                                         <span class="staff-order-assignment-label">Assigned to</span>

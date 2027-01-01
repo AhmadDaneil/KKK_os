@@ -73,6 +73,20 @@ class DesignerAssignmentTest extends TestCase
             ->assertOk()->assertSee('Assigned to')->assertSee('Sara');
     }
 
+    public function test_admin_design_queue_shows_assigned_designer_without_assignment_controls(): void
+    {
+        $designer = User::factory()->create(['role' => User::ROLE_DESIGNER, 'is_active' => true]);
+        $admin = User::factory()->create(['role' => User::ROLE_ADMIN, 'is_active' => true]);
+        $name = DesignerName::create(['name' => 'Aina']);
+        $assignedOrder = $this->readyOrder();
+        $this->actingAs($designer, 'staff')->post(route('staff.orders.assign-designer', $assignedOrder), ['designer_name_id' => $name->id])
+            ->assertSessionHasNoErrors();
+
+        $this->actingAs($admin, 'admin')
+            ->get(route('admin.orders.index', ['workstream' => 'design']))
+            ->assertOk()->assertSee('Assigned to')->assertSee('Aina')->assertDontSee('Change Designer');
+    }
+
     public function test_legacy_design_in_progress_can_receive_its_first_designer_name(): void
     {
         $designer = User::factory()->create(['role' => User::ROLE_DESIGNER, 'is_active' => true]);
