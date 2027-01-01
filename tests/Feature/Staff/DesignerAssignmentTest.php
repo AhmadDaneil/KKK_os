@@ -49,7 +49,7 @@ class DesignerAssignmentTest extends TestCase
             ->assertOk()->assertSee('Assigned to')->assertSee('Aina');
     }
 
-    public function test_claimed_order_cannot_be_reassigned_to_another_name(): void
+    public function test_designer_name_can_be_changed_after_design_started_without_resetting_work(): void
     {
         $designer = User::factory()->create(['role' => User::ROLE_DESIGNER, 'is_active' => true]);
         $first = DesignerName::create(['name' => 'Aina']);
@@ -59,9 +59,18 @@ class DesignerAssignmentTest extends TestCase
 
         $this->post(route('staff.orders.assign-designer', $order), ['designer_name_id' => $first->id]);
         $order->designJobs()->update(['status' => 'DESIGN_IN_PROGRESS', 'started_at' => now()]);
+        $order->update(['status' => 'DESIGN_IN_PROGRESS']);
+        $startedAt = $order->designJobs()->sole()->started_at;
+        $this->get(route('staff.orders.index', ['workstream' => 'design']))
+            ->assertOk()->assertSee('Change Designer')->assertSee('Aina');
         $this->post(route('staff.orders.assign-designer', $order), ['designer_name_id' => $second->id])
-            ->assertSessionHasErrors('orders');
-        $this->assertSame($first->id, $order->fresh()->designer_name_id);
+            ->assertRedirect()->assertSessionHasNoErrors();
+        $this->assertSame($second->id, $order->fresh()->designer_name_id);
+        $this->assertSame('DESIGN_IN_PROGRESS', $order->designJobs()->sole()->status);
+        $this->assertSame($designer->id, $order->designJobs()->sole()->assigned_user_id);
+        $this->assertSame($startedAt->timestamp, $order->designJobs()->sole()->started_at->timestamp);
+        $this->get(route('staff.orders.index', ['workstream' => 'design']))
+            ->assertOk()->assertSee('Assigned to')->assertSee('Sara');
     }
 
     public function test_legacy_design_in_progress_can_receive_its_first_designer_name(): void

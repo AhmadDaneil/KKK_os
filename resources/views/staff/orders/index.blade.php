@@ -417,7 +417,7 @@
                                         <span>Unavailable</span>
                                         @endunless
                                     @else
-                                        @if ($designerNames->isNotEmpty() && (! $order->designerName || ! $order->designJobs->contains(fn ($job) => $job->started_at !== null || in_array($job->status, ['DESIGN_IN_PROGRESS', 'DESIGN_APPROVED'], true))))
+                                        @if ($designerNames->isNotEmpty() && $order->designJobs->contains(fn ($job) => in_array($job->status, ['READY_FOR_DESIGN', 'DESIGN_IN_PROGRESS', 'CORRECTION_REQUESTED'], true)))
                                             <form method="POST" action="{{ route('staff.orders.assign-designer', $order) }}" class="staff-order-assignment-form">
                                                 @csrf
                                                 <label for="assign-designer-{{ $order->id }}">{{ $order->designerName ? 'Change Designer' : 'Assign Task' }}</label>
