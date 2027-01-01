@@ -25,6 +25,8 @@ class StaffDigitalDesignerController extends Controller
 {
     private const PAGE_SIZE = 20;
 
+    private const SIDE_BATCH_SIZE = 30;
+
     private const SIDE_FILTERS = ['bride' => 'PEREMPUAN', 'groom' => 'LELAKI'];
 
     public function index(Request $request): View
@@ -167,14 +169,20 @@ class StaffDigitalDesignerController extends Controller
             'confirmed' => ['sometimes', 'boolean'],
             'sort' => ['sometimes', 'string', 'in:newest'],
             'side' => ['sometimes', 'string', 'in:bride,groom'],
+            'batch' => ['sometimes', 'integer', 'in:30'],
         ]);
         $page = (int) ($validated['page'] ?? 1);
         $sort = $validated['sort'] ?? null;
         $side = $request->routeIs('staff.digital-designer.orders.page-csv') ? ($validated['side'] ?? null) : null;
+        $sideBatch = $request->routeIs('staff.digital-designer.orders.page-csv') && isset($validated['batch']);
+        abort_if($sideBatch && $side === null, 422);
+        if ($sideBatch) {
+            $page = 1;
+        }
         $orders = $this->paidOrdersQuery()
             ->when($side !== null, fn (Builder $orders) => $this->filterBySide($orders, self::SIDE_FILTERS[$side]))
             ->when($sort === 'newest', fn (Builder $orders) => $orders->reorder('id', 'desc'))
-            ->paginate(self::PAGE_SIZE, ['*'], 'page', $page);
+            ->paginate($sideBatch ? self::SIDE_BATCH_SIZE : self::PAGE_SIZE, ['*'], 'page', $page);
 
         abort_if($orders->isEmpty(), 404);
 
@@ -187,7 +195,7 @@ class StaffDigitalDesignerController extends Controller
 
             if ($ordersWithoutClaim > 0) {
                 return redirect()->route('staff.digital-designer.orders.index', array_filter(['page' => $page, 'sort' => $sort, 'side' => $side]))
-                    ->with('digital_csv_confirmation', ['page' => $page, 'sort' => $sort, 'side' => $side, 'count' => $ordersWithoutClaim]);
+                    ->with('digital_csv_confirmation', ['page' => $page, 'sort' => $sort, 'side' => $side, 'batch' => $sideBatch ? self::SIDE_BATCH_SIZE : null, 'count' => $ordersWithoutClaim]);
             }
         }
 
@@ -199,6 +207,7 @@ class StaffDigitalDesignerController extends Controller
             $service->generateForOrders(
                 new EloquentCollection($orders->items()),
                 $absolutePath,
+                $sideBatch ? self::SIDE_FILTERS[$side] : null,
             );
         } catch (RuntimeException $exception) {
             Storage::disk('local')->delete($relativePath);
@@ -206,7 +215,9 @@ class StaffDigitalDesignerController extends Controller
             return back()->withErrors(['digital_designer' => $exception->getMessage()]);
         }
 
-        $downloadName = 'ALIVE_CARD_MOTION_CUSTOMERS_PAGE_'.$page.'.csv';
+        $downloadName = $sideBatch
+            ? 'ALIVE_CARD_MOTION_30_'.strtoupper($side).'.csv'
+            : 'ALIVE_CARD_MOTION_CUSTOMERS_PAGE_'.$page.'.csv';
 
         return response()
             ->download($absolutePath, $downloadName, ['Content-Type' => 'text/csv; charset=UTF-8'])

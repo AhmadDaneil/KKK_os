@@ -13,6 +13,57 @@ class StaffDigitalDesignerBatchCsvTest extends TestCase
 {
     use RefreshDatabase;
 
+    public function test_staff_can_download_thirty_orders_for_the_selected_side(): void
+    {
+        $designer = User::factory()->create(['role' => User::ROLE_DIGITAL_DESIGNER, 'is_active' => true]);
+        Storage::fake('local');
+        $orders = $this->createPaidOrders(32, $designer);
+
+        foreach (array_slice($orders, 0, 31) as $order) {
+            $order->packageSides()->create(['side' => 'PEREMPUAN']);
+        }
+        $orders[30]->packageSides()->create(['side' => 'LELAKI']);
+        $orders[31]->packageSides()->create(['side' => 'LELAKI']);
+
+        $this->actingAs($designer, 'staff')
+            ->get(route('staff.digital-designer.orders.index', ['side' => 'bride']))
+            ->assertOk()->assertSee('Download 30 orders CSV · Bride');
+
+        $response = $this->get(route('staff.digital-designer.orders.page-csv', ['side' => 'bride', 'batch' => 30]));
+        $response->assertDownload('ALIVE_CARD_MOTION_30_BRIDE.csv');
+        $rows = $this->readCsvRows($response);
+        $headers = array_shift($rows);
+        $sideIndex = array_search('majlis', $headers, true);
+        $orderIndex = array_search('noinvoice', $headers, true);
+        $this->assertIsInt($sideIndex);
+        $this->assertIsInt($orderIndex);
+        $this->assertCount(30, $rows);
+        $this->assertSame(['PEREMPUAN'], array_values(array_unique(array_column($rows, $sideIndex))));
+        $this->assertNotContains($orders[0]->order_id, array_column($rows, $orderIndex));
+
+        $response = $this->get(route('staff.digital-designer.orders.page-csv', ['side' => 'groom', 'batch' => 30]));
+        $response->assertDownload('ALIVE_CARD_MOTION_30_GROOM.csv');
+        $rows = $this->readCsvRows($response);
+        array_shift($rows);
+        $this->assertCount(2, $rows);
+        $this->assertSame(['LELAKI'], array_values(array_unique(array_column($rows, $sideIndex))));
+    }
+
+    public function test_side_batch_confirmation_preserves_the_selected_side_and_batch_size(): void
+    {
+        $designer = User::factory()->create(['role' => User::ROLE_DIGITAL_DESIGNER, 'is_active' => true]);
+        $orders = $this->createPaidOrders(31);
+        foreach ($orders as $order) {
+            $order->packageSides()->create(['side' => 'LELAKI']);
+        }
+
+        $this->actingAs($designer, 'staff')
+            ->get(route('staff.digital-designer.orders.page-csv', ['side' => 'groom', 'batch' => 30]))
+            ->assertRedirect(route('staff.digital-designer.orders.index', ['page' => 1, 'side' => 'groom']))
+            ->assertSessionHas('digital_csv_confirmation', fn (array $confirmation): bool => $confirmation['side'] === 'groom'
+                && $confirmation['batch'] === 30 && $confirmation['count'] === 30);
+    }
+
     public function test_staff_can_filter_digital_orders_by_bride_or_groom_side(): void
     {
         $designer = User::factory()->create(['role' => User::ROLE_DIGITAL_DESIGNER, 'is_active' => true]);
