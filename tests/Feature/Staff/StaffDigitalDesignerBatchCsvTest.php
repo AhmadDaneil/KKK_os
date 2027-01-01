@@ -13,6 +13,35 @@ class StaffDigitalDesignerBatchCsvTest extends TestCase
 {
     use RefreshDatabase;
 
+    public function test_export_dropdown_downloads_the_selected_format_and_batch(): void
+    {
+        $designer = User::factory()->create(['role' => User::ROLE_DIGITAL_DESIGNER, 'is_active' => true]);
+        Storage::fake('local');
+        [$order] = $this->createPaidOrders(1, $designer);
+        $order->packageSides()->createMany([['side' => 'PEREMPUAN'], ['side' => 'LELAKI']]);
+
+        $this->actingAs($designer, 'staff')
+            ->get(route('staff.digital-designer.orders.index', ['side' => 'bride']))
+            ->assertOk()->assertSee('name="export"', false)
+            ->assertSee('30 orders · Bride · Motion Video V4');
+
+        foreach ([
+            'alive-card-page' => 'ALIVE_CARD_MOTION_CUSTOMERS_PAGE_1.csv',
+            'motion-video-page' => 'MOTION_VIDEO_V4_PAGE_1.csv',
+            'alive-card-side' => 'ALIVE_CARD_MOTION_30_BRIDE.csv',
+            'motion-video-side' => 'MOTION_VIDEO_V4_30_BRIDE.csv',
+        ] as $export => $filename) {
+            $response = $this->get(route('staff.digital-designer.orders.page-csv', ['export' => $export, 'side' => 'bride']))
+                ->assertDownload($filename);
+            $rows = $this->readCsvRows($response);
+            $this->assertSame(str_starts_with($export, 'motion-video'), in_array('fulltarikh', $rows[0], true));
+            $this->assertCount(str_ends_with($export, '-side') ? 2 : 3, $rows);
+        }
+
+        $this->getJson(route('staff.digital-designer.orders.page-csv', ['export' => 'invalid']))->assertUnprocessable();
+        $this->getJson(route('staff.digital-designer.orders.page-csv', ['export' => 'alive-card-side']))->assertUnprocessable();
+    }
+
     public function test_digital_csv_matches_each_template_header_and_motion_date(): void
     {
         $designer = User::factory()->create(['role' => User::ROLE_DIGITAL_DESIGNER, 'is_active' => true]);
@@ -73,7 +102,8 @@ class StaffDigitalDesignerBatchCsvTest extends TestCase
 
         $this->actingAs($designer, 'staff')
             ->get(route('staff.digital-designer.orders.index', ['side' => 'bride']))
-            ->assertOk()->assertSee('Download 30 orders CSV · Bride');
+            ->assertOk()->assertSee('30 orders · Bride · Alive Card V1')
+            ->assertSee('30 orders · Bride · Motion Video V4');
 
         $response = $this->get(route('staff.digital-designer.orders.page-csv', ['side' => 'bride', 'batch' => 30]));
         $response->assertDownload('ALIVE_CARD_MOTION_30_BRIDE.csv');
@@ -298,16 +328,19 @@ class StaffDigitalDesignerBatchCsvTest extends TestCase
         $this->actingAs($designer, 'staff')
             ->get(route('staff.digital-designer.orders.index'))
             ->assertSee('Showing 1–20 of 21 orders')
-            ->assertSee('Download CSV for 20 customers')
+            ->assertSee('20 customers · Alive Card V1')
+            ->assertSee('20 customers · Motion Video V4')
             ->assertSee('Select all orders on this page')
             ->assertSee('data-bulk-select-all', false);
 
         $this->actingAs($designer, 'staff')
             ->get(route('staff.digital-designer.orders.index', ['page' => 2]))
             ->assertSee('Showing 21–21 of 21 orders')
-            ->assertSee('Download CSV for 20 customers')
+            ->assertSee('20 customers · Alive Card V1')
             ->assertSee('data-bulk-select-all', false)
-            ->assertSee(route('staff.digital-designer.orders.page-csv', ['page' => 2]), false);
+            ->assertSee('name="page" value="2"', false)
+            ->assertSee('name="export"', false)
+            ->assertSee('type="submit">Download</button>', false);
     }
 
     public function test_bulk_csv_warns_before_downloading_orders_not_claimed_by_the_designer(): void
@@ -352,7 +385,8 @@ class StaffDigitalDesignerBatchCsvTest extends TestCase
             ->assertOk()
             ->assertSee('Motion Video & Alive Card Premium')
             ->assertSee($order->order_id)
-            ->assertSee(route('admin.digital-designer.orders.page-csv', ['page' => 1]), false)
+            ->assertSee('name="export"', false)
+            ->assertDontSee('value="alive-card-side"', false)
             ->assertSee(route('admin.digital-designer.orders.csv', $order), false)
             ->assertSee(route('admin.orders.show', $order->order_id), false)
             ->assertDontSee('data-bulk-select-all', false);

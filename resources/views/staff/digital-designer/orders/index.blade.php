@@ -26,6 +26,9 @@
         .digital-designer-order p { margin:4px 0; color:var(--staff-muted); font-size:13px; }
         .digital-designer-order-actions { display:flex; flex-wrap:wrap; align-items:center; gap:10px; }
         .digital-designer-queue-heading { display:flex; align-items:center; justify-content:space-between; gap:14px; }
+        .digital-designer-export { display:flex; flex-wrap:wrap; align-items:end; gap:10px; }
+        .digital-designer-export label { display:grid; gap:5px; font-size:12px; font-weight:700; }
+        .digital-designer-export select { min-height:42px; max-width:100%; padding:8px 12px; border:1px solid var(--staff-border); border-radius:8px; background:var(--staff-surface); color:var(--staff-text); font:inherit; }
         .digital-designer-order-actions .staff-button { white-space:nowrap; }
         .digital-designer-note { margin:0 0 18px; color:var(--staff-muted); }
         @media (max-width:700px) { .digital-designer-order { grid-template-columns:1fr; } .digital-designer-order-actions { justify-content:flex-start; } .digital-designer-queue-heading { align-items:flex-start; flex-direction:column; } }
@@ -78,14 +81,27 @@
                     <div class="staff-section-title digital-designer-queue-heading">
                         <h2>Paid booking queue</h2>
                         @if ($status === null && $search === '' && $orders->isNotEmpty())
-                            <div class="digital-designer-order-actions">
-                                <a href="{{ route($pageCsvRoute, array_filter(['page' => $orders->currentPage(), 'sort' => request('sort') === 'newest' ? 'newest' : null, 'side' => $side])) }}" class="staff-button staff-button-primary">Download CSV for 20 customers · Alive Card V1</a>
-                                <a href="{{ route($pageCsvRoute, array_filter(['page' => $orders->currentPage(), 'sort' => request('sort') === 'newest' ? 'newest' : null, 'side' => $side, 'format' => 'motion-video'])) }}" class="staff-button">Download CSV for 20 customers · Motion Video V4</a>
-                            @if (! $isAdminPortal && $side !== null)
-                                <a href="{{ route($pageCsvRoute, array_filter(['batch' => 30, 'side' => $side, 'sort' => request('sort') === 'newest' ? 'newest' : null])) }}" class="staff-button staff-button-primary">Download 30 orders CSV · {{ ucfirst($side) }} · Alive Card V1</a>
-                                <a href="{{ route($pageCsvRoute, array_filter(['batch' => 30, 'side' => $side, 'sort' => request('sort') === 'newest' ? 'newest' : null, 'format' => 'motion-video'])) }}" class="staff-button">Download 30 orders CSV · {{ ucfirst($side) }} · Motion Video V4</a>
-                            @endif
-                            </div>
+                            <form class="digital-designer-export" method="GET" action="{{ route($pageCsvRoute) }}">
+                                <input type="hidden" name="page" value="{{ $orders->currentPage() }}">
+                                @if (request('sort') === 'newest')
+                                    <input type="hidden" name="sort" value="newest">
+                                @endif
+                                @if ($side !== null)
+                                    <input type="hidden" name="side" value="{{ $side }}">
+                                @endif
+                                <label>
+                                    <span>CSV export</span>
+                                    <select name="export">
+                                        <option value="alive-card-page">20 customers · Alive Card V1</option>
+                                        <option value="motion-video-page">20 customers · Motion Video V4</option>
+                                        @if (! $isAdminPortal && $side !== null)
+                                            <option value="alive-card-side">30 orders · {{ ucfirst($side) }} · Alive Card V1</option>
+                                            <option value="motion-video-side">30 orders · {{ ucfirst($side) }} · Motion Video V4</option>
+                                        @endif
+                                    </select>
+                                </label>
+                                <button class="staff-button staff-button-primary" type="submit">Download</button>
+                            </form>
                         @endif
                     </div>
                     <p class="digital-designer-note">Orders appear here after the booking deposit is paid. Choose Alive Card V1 or Motion Video V4 for the matching CSV template. Fields not filled yet remain blank.</p>
