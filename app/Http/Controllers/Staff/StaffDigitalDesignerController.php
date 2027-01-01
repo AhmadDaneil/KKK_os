@@ -30,6 +30,13 @@ class StaffDigitalDesignerController extends Controller
 
     private const SIDE_FILTERS = ['bride' => 'PEREMPUAN', 'groom' => 'LELAKI'];
 
+    private const CSV_EXPORTS = [
+        'alive-card-page' => [DigitalDesignerCsvContract::ALIVE_CARD, null],
+        'motion-video-page' => [DigitalDesignerCsvContract::MOTION_VIDEO, null],
+        'alive-card-side' => [DigitalDesignerCsvContract::ALIVE_CARD, 30],
+        'motion-video-side' => [DigitalDesignerCsvContract::MOTION_VIDEO, 30],
+    ];
+
     public function index(Request $request): View
     {
         $status = $request->query('status');
@@ -172,12 +179,16 @@ class StaffDigitalDesignerController extends Controller
             'side' => ['sometimes', 'string', 'in:bride,groom'],
             'batch' => ['sometimes', 'integer', 'in:30'],
             'format' => ['sometimes', 'string', 'in:alive-card,motion-video'],
+            'export' => ['sometimes', 'string', 'in:'.implode(',', array_keys(self::CSV_EXPORTS))],
         ]);
-        $format = $validated['format'] ?? DigitalDesignerCsvContract::ALIVE_CARD;
+        [$format, $batch] = isset($validated['export'])
+            ? self::CSV_EXPORTS[$validated['export']]
+            : [$validated['format'] ?? DigitalDesignerCsvContract::ALIVE_CARD, $validated['batch'] ?? null];
         $page = (int) ($validated['page'] ?? 1);
         $sort = $validated['sort'] ?? null;
         $side = $request->routeIs('staff.digital-designer.orders.page-csv') ? ($validated['side'] ?? null) : null;
-        $sideBatch = $request->routeIs('staff.digital-designer.orders.page-csv') && isset($validated['batch']);
+        abort_if($batch !== null && ! $request->routeIs('staff.digital-designer.orders.page-csv'), 422);
+        $sideBatch = $batch !== null;
         abort_if($sideBatch && $side === null, 422);
         if ($sideBatch) {
             $page = 1;
@@ -198,7 +209,7 @@ class StaffDigitalDesignerController extends Controller
 
             if ($ordersWithoutClaim > 0) {
                 return redirect()->route('staff.digital-designer.orders.index', array_filter(['page' => $page, 'sort' => $sort, 'side' => $side]))
-                    ->with('digital_csv_confirmation', ['page' => $page, 'sort' => $sort, 'side' => $side, 'batch' => $sideBatch ? self::SIDE_BATCH_SIZE : null, 'format' => $validated['format'] ?? null, 'count' => $ordersWithoutClaim]);
+                    ->with('digital_csv_confirmation', ['page' => $page, 'sort' => $sort, 'side' => $side, 'batch' => $sideBatch ? self::SIDE_BATCH_SIZE : null, 'format' => isset($validated['export']) ? $format : ($validated['format'] ?? null), 'count' => $ordersWithoutClaim]);
             }
         }
 
