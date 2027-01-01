@@ -71,7 +71,7 @@
                         @endphp
                         <div class="staff-alert staff-alert-error" role="alert">
                             <p>{{ $csvConfirmation['count'] }} {{ $csvConfirmation['count'] === 1 ? 'order contains a task' : 'orders contain tasks' }} you have not claimed. You can claim the tasks first or continue downloading.</p>
-                            <a class="staff-button staff-button-primary" href="{{ route($pageCsvRoute, array_filter(['page' => $csvConfirmation['page'], 'sort' => $csvConfirmation['sort'] ?? null, 'side' => $csvConfirmation['side'] ?? null, 'confirmed' => 1])) }}">Continue CSV Download</a>
+                            <a class="staff-button staff-button-primary" href="{{ route($pageCsvRoute, array_filter(['page' => $csvConfirmation['page'], 'sort' => $csvConfirmation['sort'] ?? null, 'side' => $csvConfirmation['side'] ?? null, 'batch' => $csvConfirmation['batch'] ?? null, 'confirmed' => 1])) }}">Continue CSV Download</a>
                             <a class="staff-button" href="{{ route('staff.digital-designer.orders.index', array_filter(['page' => $csvConfirmation['page'], 'sort' => $csvConfirmation['sort'] ?? null, 'side' => $csvConfirmation['side'] ?? null])) }}">Cancel</a>
                         </div>
                     @endif
@@ -79,6 +79,9 @@
                         <h2>Paid booking queue</h2>
                         @if ($status === null && $search === '' && $orders->isNotEmpty())
                             <a href="{{ route($pageCsvRoute, array_filter(['page' => $orders->currentPage(), 'sort' => request('sort') === 'newest' ? 'newest' : null, 'side' => $side])) }}" class="staff-button staff-button-primary">Download CSV for 20 customers</a>
+                            @if (! $isAdminPortal && $side !== null)
+                                <a href="{{ route($pageCsvRoute, array_filter(['batch' => 30, 'side' => $side, 'sort' => request('sort') === 'newest' ? 'newest' : null])) }}" class="staff-button staff-button-primary">Download 30 orders CSV · {{ ucfirst($side) }}</a>
+                            @endif
                         @endif
                     </div>
                     <p class="digital-designer-note">Orders appear here after the booking deposit is paid. The separate Digital Designer CSV follows the Alive Card V1 format and reflects the information saved by the customer; fields not filled yet remain blank.</p>

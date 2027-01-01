@@ -30,7 +30,7 @@ class GenerateDigitalDesignerCsvForOrderService
     /**
      * @param  EloquentCollection<int, Order>  $orders
      */
-    public function generateForOrders(EloquentCollection $orders, string $absolutePath): string
+    public function generateForOrders(EloquentCollection $orders, string $absolutePath, ?string $side = null): string
     {
         if ($orders->isEmpty()) {
             throw new RuntimeException('There are no customer orders available for this CSV.');
@@ -56,13 +56,13 @@ class GenerateDigitalDesignerCsvForOrderService
             $orderIds,
         ));
 
-        return $this->writeOrders($orderedOrders, $absolutePath);
+        return $this->writeOrders($orderedOrders, $absolutePath, $side);
     }
 
     /**
      * @param  EloquentCollection<int, Order>  $orders
      */
-    private function writeOrders(EloquentCollection $orders, string $absolutePath): string
+    private function writeOrders(EloquentCollection $orders, string $absolutePath, ?string $side = null): string
     {
         $handle = fopen($absolutePath, 'wb');
 
@@ -76,7 +76,9 @@ class GenerateDigitalDesignerCsvForOrderService
 
             foreach ($orders as $order) {
                 $packageSides = $order->packageSides->sortBy('id')->values();
-                $rows = $packageSides->isEmpty() ? [null] : $packageSides;
+                $rows = $packageSides->isEmpty()
+                    ? ($side === null || $order->first_event_side === $side ? [null] : [])
+                    : ($side === null ? $packageSides : $packageSides->where('side', $side));
 
                 foreach ($rows as $packageSide) {
                     $row = $this->rowBuilder->build($order, $packageSide);
