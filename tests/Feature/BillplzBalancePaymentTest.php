@@ -4,6 +4,8 @@ namespace Tests\Feature;
 
 use App\Models\Order;
 use App\Models\PaymentTransaction;
+use App\Models\User;
+use App\Services\Orders\AddPostOrderAddOnsService;
 use App\Services\Orders\CreateOrderService;
 use App\Services\Orders\GenerateCustomerReferenceService;
 use App\Services\Orders\GenerateOrderAccessLinkService;
@@ -28,6 +30,32 @@ class BillplzBalancePaymentTest extends TestCase
         config()->set('services.billplz.x_signature_key', 'billplz-sandbox-signature');
         config()->set('services.billplz.collection_id', 'sandbox-collection-001');
         config()->set('services.billplz.duitnow_qr_enabled', false);
+    }
+
+    public function test_balance_checkout_includes_a_post_order_add_on_after_the_deposit(): void
+    {
+        $order = $this->createApprovedOrder(1, '109.00', '50.00', '59.00');
+        $actor = User::factory()->create(['role' => User::ROLE_CUSTOMER_SERVICE]);
+
+        app(AddPostOrderAddOnsService::class)->add($order, $actor, [], manualAddOn: [
+            'name' => 'Welcome Board',
+            'quantity' => 1,
+            'unit_price' => '114.00',
+        ]);
+
+        $snapshot = $order->pricingSnapshot()->firstOrFail();
+        $this->assertSame('223.00', $snapshot->total_amount);
+        $this->assertSame('50.00', $snapshot->paid_amount);
+        $this->assertSame('173.00', $snapshot->outstanding_amount);
+        $this->assertSame('173.00', $order->invoice()->value('balance_due'));
+
+        $this->fakeBillCreation('bill-with-add-on', 17300);
+        $this->lookupOrder($order)->assertOk();
+        $this->post(route('orders.balance-payment.billplz.store', ['orderId' => $order->order_id]))
+            ->assertRedirect('https://www.billplz-sandbox.com/bills/bill-with-add-on');
+
+        Http::assertSent(fn (ClientRequest $request): bool => (int) $request->data()['amount'] === 17300);
+        $this->assertSame('173.00', $order->payments()->where('payment_type', 'BALANCE')->value('amount'));
     }
 
     public function test_one_package_checkout_uses_snapshot_balance_as_sen(): void
