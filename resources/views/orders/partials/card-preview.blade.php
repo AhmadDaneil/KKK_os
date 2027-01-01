@@ -58,11 +58,12 @@
                 'KENDURI KESYUKURAN', 'MAJLIS KESYUKURAN' => 'MAJLIS KESYUKURAN',
                 default => 'MAJLIS PERKAHWINAN',
             };
-            $previewTheme = strtoupper((string) $packageSide->design?->theme);
-            $previewTheme = array_key_exists($previewTheme, config('kingkadkahwin.design_codes', []))
-                ? strtolower($previewTheme)
+            $storedTheme = strtoupper((string) $packageSide->design?->theme);
+            $hasSupportedTheme = array_key_exists($storedTheme, config('kingkadkahwin.design_codes', []));
+            $previewTheme = $hasSupportedTheme
+                ? strtolower($storedTheme)
                 : 'songket';
-            $designCode = strtoupper(trim((string) $packageSide->design?->design_code));
+            $designCode = $hasSupportedTheme ? strtoupper(trim((string) $packageSide->design?->design_code)) : '';
         @endphp
         <div class="card-preview-wrap @if (! $loop->first) is-hidden @endif" data-card-preview="{{ $packageSide->side }}">
             <article class="wedding-card wedding-card-front" data-card-face="front" data-preview-artwork-slot="card-front" data-preview-design-face="front" data-preview-design-code="{{ $designCode }}" data-theme="{{ $previewTheme }}">
