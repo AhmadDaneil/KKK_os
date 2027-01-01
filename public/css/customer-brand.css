@@ -2554,3 +2554,9 @@ body.brand-order-progress .tracking-copy-button:disabled {
     opacity: .6;
     cursor: wait;
 }
+
+html[data-customer-theme="dark"] body.brand-order-dashboard .customer-confirmation-card .customer-confirmation-note {
+    border: 1px solid #6b5934 !important;
+    background: #3a3020 !important;
+    color: #f4eddb !important;
+}
