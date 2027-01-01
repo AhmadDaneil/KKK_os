@@ -106,7 +106,7 @@ class StaffOrderController extends Controller
             $query->with('packingJob');
         }
 
-        if ($user->role === User::ROLE_DESIGNER && $workstream === 'design') {
+        if (($user->isAdmin() || $user->role === User::ROLE_DESIGNER) && $workstream === 'design') {
             $query->with('designerName');
         }
 
