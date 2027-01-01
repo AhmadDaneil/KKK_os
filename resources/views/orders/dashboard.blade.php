@@ -2490,7 +2490,7 @@ document.addEventListener('DOMContentLoaded', function () {
                 }
             });
 
-            if (card.matches('.wedding-card-back[data-preview-design-code="CKD-001"]')) {
+            if (card.matches('.wedding-card-back')) {
                 const parentNames = Array.from(card.querySelectorAll(
                     '.master-preview-point-text[data-master-preview-field="father_name"], ' +
                     '.master-preview-point-text[data-master-preview-field="mother_name"]'
