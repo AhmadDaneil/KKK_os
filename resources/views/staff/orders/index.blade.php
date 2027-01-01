@@ -25,7 +25,7 @@
     $canBulkComplete = ! $isAdminPortal && in_array(auth()->user()->role, [\App\Models\User::ROLE_DESIGNER, \App\Models\User::ROLE_PRODUCTION], true);
     $canBulkClaim = ! $isAdminPortal && (($isProductionStaff && $workstream === 'printing') || (auth()->user()->role === \App\Models\User::ROLE_OM && $workstream === 'packing'));
     $showWorkDuration = $isAdminPortal || $isDesignerStaff || $isProductionStaff || $isCustomerService;
-    $ordersReturnQuery = array_filter(request()->only(['workstream', 'search', 'status', 'attention', 'sort', 'page']), 'is_scalar');
+    $ordersReturnQuery = array_filter(request()->only(['workstream', 'search', 'status', 'attention', 'sort', 'page', 'couple_type']), 'is_scalar');
     $attentionLabels = [
         'pending_payment' => 'Pending Payments',
         'pending_orders' => 'Pending Orders',
@@ -262,7 +262,8 @@
             </div>
 
             @php
-                $hasActiveFilters = request()->filled('search') || request()->filled('status') || request()->filled('attention');
+                $coupleType = request('couple_type');
+                $hasActiveFilters = request()->filled('search') || request()->filled('status') || request()->filled('attention') || in_array($coupleType, ['second', 'single'], true);
                 $isNewestSort = request('sort') === 'newest';
             @endphp
             <form class="staff-order-filter staff-order-filter--sortable" method="GET" action="{{ route($ordersIndexRoute) }}" data-live-search data-live-search-list="staff-order-list" data-live-search-pagination="staff-order-pagination" data-live-search-count="staff-order-count" data-live-search-notice="staff-order-filter-notice">
@@ -270,6 +271,7 @@
                 @if (request('attention'))<input type="hidden" name="attention" value="{{ request('attention') }}">@endif
                 <label><span>Search orders or customers</span><input type="search" name="search" value="{{ request('search') }}" placeholder="Customer reference, order ID, name or phone"></label>
                 <label><span>Order status</span><select name="status"><option value="">All statuses</option>@foreach ($sortedStatusOptions as $status => $label)<option value="{{ $status }}" @selected(request('status') === $status)>{{ $label }}</option>@endforeach</select></label>
+                <label><span>Bridal couples</span><select name="couple_type"><option value="">All orders</option><option value="second" @selected($coupleType === 'second')>Two bridal couples</option><option value="single" @selected($coupleType === 'single')>One bridal couple</option></select></label>
                 <label><span>Sort orders</span><select name="sort"><option value="priority" @selected(! $isNewestSort)>Priority first</option><option value="newest" @selected($isNewestSort)>Newest first</option></select></label>
                 <div class="staff-filter-actions"><button class="staff-button staff-button-primary" type="submit">Filter Orders</button>@if ($hasActiveFilters || $isNewestSort)<a class="staff-button" href="{{ route($ordersIndexRoute, array_filter(['workstream' => $workstream])) }}">Clear</a>@endif</div>
             </form>
@@ -281,6 +283,7 @@
                         @if (request()->filled('search'))<strong>“{{ request('search') }}”</strong>@endif
                         @if (request('status'))<strong>{{ $statusLabels[request('status')] ?? str_replace('_', ' ', request('status')) }}</strong>@endif
                         @if ($attention)<strong>{{ $attentionLabel ?? str_replace('_', ' ', $attention) }}</strong>@endif
+                        @if (in_array($coupleType, ['second', 'single'], true))<strong>{{ $coupleType === 'second' ? 'Two bridal couples' : 'One bridal couple' }}</strong>@endif
                     @endif
                     <span>Active sort:</span><strong>{{ $isNewestSort ? 'Newest first' : 'Priority first' }}</strong>
                     @if ($hasActiveFilters || $isNewestSort)
@@ -387,6 +390,9 @@
                                 </span>
                                 @if ($order->has_priority_processing)
                                     <span class="staff-status staff-status--waiting">Priority processing</span>
+                                @endif
+                                @if ($order->has_second_couple)
+                                    <span class="staff-status staff-status--second-couple">Two bridal couples</span>
                                 @endif
                             </div>
 

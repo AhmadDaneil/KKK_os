@@ -14,6 +14,31 @@ class OrderStatusFilterTest extends TestCase
 {
     use RefreshDatabase;
 
+    public function test_staff_and_admin_can_filter_by_second_bridal_couple(): void
+    {
+        $secondCouple = $this->order('KKK-SECOND-COUPLE', 'DETAILS_CONFIRMED', 'Second Couple');
+        $secondCouple->update(['has_second_couple' => true]);
+        $singleCouple = $this->order('KKK-SINGLE-COUPLE', 'DETAILS_CONFIRMED', 'Single Couple');
+        $singleCouple->update(['package_count' => 2]);
+
+        foreach ([User::ROLE_CUSTOMER_SERVICE, User::ROLE_ADMIN] as $role) {
+            $user = User::factory()->create(['role' => $role, 'is_active' => true]);
+            $guard = $role === User::ROLE_ADMIN ? 'admin' : 'staff';
+            $route = $role === User::ROLE_ADMIN ? 'admin.orders.index' : 'staff.orders.index';
+
+            $this->actingAs($user, $guard)->get(route($route))
+                ->assertOk()->assertSee($secondCouple->order_id)->assertSee($singleCouple->order_id)
+                ->assertSee('Two bridal couples');
+            $this->get(route($route, ['couple_type' => 'second']))
+                ->assertOk()->assertSee($secondCouple->order_id)->assertDontSee($singleCouple->order_id)
+                ->assertSee('value="second" selected', false)->assertSee('Two bridal couples');
+            $this->get(route($route, ['couple_type' => 'single']))
+                ->assertOk()->assertSee($singleCouple->order_id)->assertDontSee($secondCouple->order_id)
+                ->assertSee('value="single" selected', false);
+            auth()->guard($guard)->logout();
+        }
+    }
+
     public function test_order_list_distinguishes_active_sort_from_filters(): void
     {
         $staff = User::factory()->create(['role' => User::ROLE_CUSTOMER_SERVICE, 'is_active' => true]);

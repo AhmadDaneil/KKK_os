@@ -744,6 +744,11 @@ class StaffOrderController extends Controller
 
     private function applyFilters(Builder $query, Request $request, User $user): void
     {
+        $coupleType = $request->query('couple_type');
+        if (in_array($coupleType, ['second', 'single'], true)) {
+            $query->where('has_second_couple', $coupleType === 'second');
+        }
+
         if ($request->filled('search')) {
             $search = $request->string('search')->trim()->toString();
             $orderIdSearch = str_replace(['-', ' '], '', $search);
