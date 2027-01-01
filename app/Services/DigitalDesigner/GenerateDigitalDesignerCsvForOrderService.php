@@ -13,7 +13,7 @@ class GenerateDigitalDesignerCsvForOrderService
         private readonly BuildDigitalDesignerCsvRowService $rowBuilder,
     ) {}
 
-    public function generate(Order $order, string $absolutePath): string
+    public function generate(Order $order, string $absolutePath, string $format = DigitalDesignerCsvContract::ALIVE_CARD): string
     {
         $order->refresh();
 
@@ -24,13 +24,13 @@ class GenerateDigitalDesignerCsvForOrderService
         $orders = new EloquentCollection([$order]);
         $orders->load($this->relations());
 
-        return $this->writeOrders($orders, $absolutePath);
+        return $this->writeOrders($orders, $absolutePath, format: $format);
     }
 
     /**
      * @param  EloquentCollection<int, Order>  $orders
      */
-    public function generateForOrders(EloquentCollection $orders, string $absolutePath, ?string $side = null): string
+    public function generateForOrders(EloquentCollection $orders, string $absolutePath, ?string $side = null, string $format = DigitalDesignerCsvContract::ALIVE_CARD): string
     {
         if ($orders->isEmpty()) {
             throw new RuntimeException('There are no customer orders available for this CSV.');
@@ -56,13 +56,13 @@ class GenerateDigitalDesignerCsvForOrderService
             $orderIds,
         ));
 
-        return $this->writeOrders($orderedOrders, $absolutePath, $side);
+        return $this->writeOrders($orderedOrders, $absolutePath, $side, $format);
     }
 
     /**
      * @param  EloquentCollection<int, Order>  $orders
      */
-    private function writeOrders(EloquentCollection $orders, string $absolutePath, ?string $side = null): string
+    private function writeOrders(EloquentCollection $orders, string $absolutePath, ?string $side = null, string $format = DigitalDesignerCsvContract::ALIVE_CARD): string
     {
         $handle = fopen($absolutePath, 'wb');
 
@@ -72,7 +72,8 @@ class GenerateDigitalDesignerCsvForOrderService
 
         try {
             fwrite($handle, "\xEF\xBB\xBF");
-            fputcsv($handle, DigitalDesignerCsvContract::HEADERS);
+            $headers = DigitalDesignerCsvContract::headers($format);
+            fputcsv($handle, $headers);
 
             foreach ($orders as $order) {
                 $packageSides = $order->packageSides->sortBy('id')->values();
@@ -84,7 +85,7 @@ class GenerateDigitalDesignerCsvForOrderService
                     $row = $this->rowBuilder->build($order, $packageSide);
                     $values = array_map(
                         fn (string $header): string => (string) ($row[$header] ?? ''),
-                        DigitalDesignerCsvContract::HEADERS,
+                        $headers,
                     );
 
                     if (fputcsv($handle, $values) === false) {

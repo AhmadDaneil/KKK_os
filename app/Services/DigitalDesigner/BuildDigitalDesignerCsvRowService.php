@@ -107,6 +107,9 @@ class BuildDigitalDesignerCsvRowService
             'bulan' => $eventDate !== null
                 ? self::MONTH_SHORT_MS[$eventDate->month].' '.$eventDate->year
                 : '',
+            'fulltarikh' => $eventDate !== null
+                ? $dayName.' | '.$this->fullMalayDate($eventDate)
+                : '',
             'bulanislam' => $this->uppercaseText($event?->hijri_date),
             'masabersanding' => $this->formatTime($event?->bersanding_time),
             'masajamuanmakan' => $this->formatTime($event?->meal_time)
