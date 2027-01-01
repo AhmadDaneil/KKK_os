@@ -2490,6 +2490,21 @@ document.addEventListener('DOMContentLoaded', function () {
                 }
             });
 
+            if (card.matches('.wedding-card-back[data-preview-design-code="CKD-001"]')) {
+                const parentNames = Array.from(card.querySelectorAll(
+                    '.master-preview-point-text[data-master-preview-field="father_name"], ' +
+                    '.master-preview-point-text[data-master-preview-field="mother_name"]'
+                ));
+                if (parentNames.length === 2) {
+                    const sharedSize = Math.min(...parentNames.map(function (name) {
+                        return parseFloat(window.getComputedStyle(name).fontSize);
+                    }));
+                    parentNames.forEach(function (name) {
+                        setTextFontSize(name, sharedSize + 'px');
+                    });
+                }
+            }
+
             [
                 ['groom_display', 'bride_display'],
                 ['groom_name', 'bride_name'],
