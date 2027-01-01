@@ -26,7 +26,12 @@ class OrderStatusFilterTest extends TestCase
             ->assertOk()->assertSee('Active filters:')->assertSee('Active sort:')->assertSee('Clear all');
 
         $this->get(route('staff.orders.index', ['search' => '', 'status' => '', 'sort' => '']))
-            ->assertOk()->assertDontSee('Active filters:')->assertDontSee('Active sort:');
+            ->assertOk()->assertDontSee('Active filters:')->assertSee('Active sort:')->assertSee('Priority first')
+            ->assertSee('value="priority" selected', false)->assertDontSee('Clear sort');
+
+        $this->get(route('staff.orders.index', ['search' => 'Customer', 'sort' => 'priority']))
+            ->assertOk()->assertSee('Active filters:')->assertSee('Active sort:')->assertSee('Priority first')
+            ->assertSee('Clear filters');
     }
 
     public function test_newest_sort_places_recent_order_before_older_priority_order(): void
