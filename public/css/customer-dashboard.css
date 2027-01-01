@@ -460,6 +460,15 @@ textarea::placeholder {
     font-weight: 700;
 }
 
+.customer-form-subsection,
+[data-second-couple-fields] {
+    margin-top: 20px;
+}
+
+.customer-form-subsection textarea {
+    width: 100%;
+}
+
 .notice {
     padding: 14px 16px;
     border: 1px solid #cfe5d5;

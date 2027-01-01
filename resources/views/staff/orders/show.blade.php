@@ -778,6 +778,23 @@
                                             <dd>{{ $packageCouple?->bride_abbreviation ?: $packageCouple?->bride_name ?: '-' }}</dd>
                                         </div>
                                     @endif
+                                    @if ($order->has_second_couple)
+                                        @php $secondPackageCouple = $order->couples->firstWhere('couple_number', 2); @endphp
+                                        <div>
+                                            <dt>Second Groom</dt>
+                                            <dd>{{ $secondPackageCouple?->groom_abbreviation ?: $secondPackageCouple?->groom_name ?: '-' }}</dd>
+                                        </div>
+                                        <div>
+                                            <dt>Second Bride</dt>
+                                            <dd>{{ $secondPackageCouple?->bride_abbreviation ?: $secondPackageCouple?->bride_name ?: '-' }}</dd>
+                                        </div>
+                                    @endif
+                                    @if ($packageCouple?->additional_note)
+                                        <div>
+                                            <dt>Couple additional note</dt>
+                                            <dd>{{ $packageCouple->additional_note }}</dd>
+                                        </div>
+                                    @endif
                                 </dl>
                             </div>
 
@@ -795,6 +812,22 @@
                                             <dt>Mother's Name</dt>
                                             <dd>{{ $packageSide->parents->mother_name ?? '-' }}</dd>
                                         </div>
+                                        @if ($order->has_second_couple)
+                                            <div>
+                                                <dt>Second Father's Name</dt>
+                                                <dd>{{ $packageSide->parents->second_father_name ?: '-' }}</dd>
+                                            </div>
+                                            <div>
+                                                <dt>Second Mother's Name</dt>
+                                                <dd>{{ $packageSide->parents->second_mother_name ?: '-' }}</dd>
+                                            </div>
+                                        @endif
+                                        @if ($packageSide->parents->additional_note)
+                                            <div>
+                                                <dt>Parents additional note</dt>
+                                                <dd>{{ $packageSide->parents->additional_note }}</dd>
+                                            </div>
+                                        @endif
                                     </dl>
                                 </div>
                             @endif

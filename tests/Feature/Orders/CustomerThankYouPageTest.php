@@ -43,6 +43,73 @@ class CustomerThankYouPageTest extends TestCase
         ]);
     }
 
+    public function test_customer_can_save_and_remove_second_couple_and_additional_notes(): void
+    {
+        $order = app(CreateOrderService::class)->create([
+            'package_count' => 1,
+            'side' => 'LELAKI',
+            'customer_name' => 'Second Couple Customer',
+        ]);
+        $this->establishCustomerSession($order);
+
+        $this->postJson(route('orders.draft.update', ['orderId' => $order->order_id]), [
+            'has_second_couple' => '1',
+            'couple' => [
+                'groom_name' => 'First Groom',
+                'bride_name' => 'First Bride',
+                'additional_note' => 'Use both couples on the card.',
+            ],
+            'second_couple' => [
+                'groom_name' => 'Second Groom',
+                'groom_abbreviation' => 'groom',
+                'bride_name' => 'Second Bride',
+                'bride_abbreviation' => 'bride',
+            ],
+            'sides' => [
+                'LELAKI' => ['parents' => [
+                    'father_name' => 'First Father',
+                    'mother_name' => 'First Mother',
+                    'second_father_name' => 'Second Father',
+                    'second_mother_name' => 'Second Mother',
+                    'additional_note' => 'Mention both families.',
+                ]],
+            ],
+        ])->assertOk()->assertJson(['saved' => true]);
+
+        $this->assertTrue($order->fresh()->has_second_couple);
+        $this->assertDatabaseHas('order_couples', [
+            'order_id' => $order->id,
+            'couple_number' => 2,
+            'groom_name' => 'Second Groom',
+            'groom_abbreviation' => 'Groom',
+            'bride_name' => 'Second Bride',
+            'bride_abbreviation' => 'Bride',
+        ]);
+        $this->assertDatabaseHas('order_parents', [
+            'second_father_name' => 'Second Father',
+            'second_mother_name' => 'Second Mother',
+            'additional_note' => 'Mention both families.',
+        ]);
+
+        $this->get(route('orders.dashboard', ['orderId' => $order->order_id]))
+            ->assertOk()
+            ->assertSee('Is there a second bridal couple?')
+            ->assertSee('name="has_second_couple" value="1" checked', false)
+            ->assertSee('Second Groom')
+            ->assertSee('Second Father')
+            ->assertSee('Use both couples on the card.')
+            ->assertSee('Mention both families.');
+
+        $this->postJson(route('orders.draft.update', ['orderId' => $order->order_id]), [
+            'has_second_couple' => '0',
+        ])->assertOk();
+
+        $this->assertFalse($order->fresh()->has_second_couple);
+        $this->assertNull($order->couples()->where('couple_number', 2)->value('groom_name'));
+        $this->assertNull($order->packageSides()->first()->parents->fresh()->second_father_name);
+        $this->assertSame('Use both couples on the card.', $order->couples()->where('couple_number', 1)->value('additional_note'));
+    }
+
     public function test_customer_can_save_draft_without_creating_another_order(): void
     {
         $order = app(CreateOrderService::class)->create([

@@ -36,6 +36,18 @@ class ValidateOrderCompletionService
             $missing[] = 'Bride name';
         }
 
+        if ($order->has_second_couple) {
+            $secondCouple = $order->couples->firstWhere('couple_number', 2);
+
+            if (! $secondCouple?->groom_name) {
+                $missing[] = 'Second groom name';
+            }
+
+            if (! $secondCouple?->bride_name) {
+                $missing[] = 'Second bride name';
+            }
+        }
+
         foreach ($order->packageSides as $packageSide) {
             $label = $packageSide->side === 'LELAKI'
                 ? "Groom's package"
@@ -62,6 +74,14 @@ class ValidateOrderCompletionService
 
             if (! $parents?->mother_name) {
                 $missing[] = "{$label}: Mother's name";
+            }
+
+            if ($order->has_second_couple && ! $parents?->second_father_name) {
+                $missing[] = "{$label}: Second father's name";
+            }
+
+            if ($order->has_second_couple && ! $parents?->second_mother_name) {
+                $missing[] = "{$label}: Second mother's name";
             }
 
             if (! $event?->event_date) {

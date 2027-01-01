@@ -50,6 +50,7 @@ class CustomerOrderDraftController extends Controller
         $validated = $request->validate([
             'card_quantity' => ['sometimes', 'nullable', 'integer', 'min:1'],
             'priority_processing' => ['sometimes', 'in:0,1'],
+            'has_second_couple' => ['sometimes', 'in:0,1'],
             'add_ons' => ['sometimes', 'array:'.implode(',', array_keys($addOnCatalog->customerOptions($order)))],
             'add_ons.*' => ['array:quantity,notes'],
             'add_ons.*.quantity' => ['required', 'integer', 'min:0', 'max:100000'],
@@ -59,6 +60,7 @@ class CustomerOrderDraftController extends Controller
             'couple.groom_abbreviation' => ['nullable', 'string', 'max:6'],
             'couple.bride_name' => ['nullable', 'string', 'max:255'],
             'couple.bride_abbreviation' => ['nullable', 'string', 'max:6'],
+            'couple.additional_note' => ['nullable', 'string', 'max:2000'],
 
             'second_couple' => ['sometimes', 'array'],
             'second_couple.groom_name' => ['nullable', 'string', 'max:255'],
@@ -95,6 +97,9 @@ class CustomerOrderDraftController extends Controller
             'sides.LELAKI.additional_products.*.instructions' => ['nullable', 'string', 'max:1000'],
             'sides.LELAKI.parents.father_name' => ['nullable', 'string', 'max:255'],
             'sides.LELAKI.parents.mother_name' => ['nullable', 'string', 'max:255'],
+            'sides.LELAKI.parents.second_father_name' => ['nullable', 'string', 'max:255'],
+            'sides.LELAKI.parents.second_mother_name' => ['nullable', 'string', 'max:255'],
+            'sides.LELAKI.parents.additional_note' => ['nullable', 'string', 'max:2000'],
             'sides.LELAKI.event.day_name' => ['nullable', 'string', 'max:50'],
             'sides.LELAKI.event.event_date' => ['nullable', 'date'],
             'sides.LELAKI.event.hijri_date' => ['nullable', 'string', 'max:100'],
@@ -124,6 +129,9 @@ class CustomerOrderDraftController extends Controller
             'sides.PEREMPUAN.additional_products.*.instructions' => ['nullable', 'string', 'max:1000'],
             'sides.PEREMPUAN.parents.father_name' => ['nullable', 'string', 'max:255'],
             'sides.PEREMPUAN.parents.mother_name' => ['nullable', 'string', 'max:255'],
+            'sides.PEREMPUAN.parents.second_father_name' => ['nullable', 'string', 'max:255'],
+            'sides.PEREMPUAN.parents.second_mother_name' => ['nullable', 'string', 'max:255'],
+            'sides.PEREMPUAN.parents.additional_note' => ['nullable', 'string', 'max:2000'],
             'sides.PEREMPUAN.event.day_name' => ['nullable', 'string', 'max:50'],
             'sides.PEREMPUAN.event.event_date' => ['nullable', 'date'],
             'sides.PEREMPUAN.event.hijri_date' => ['nullable', 'string', 'max:100'],
@@ -151,6 +159,10 @@ class CustomerOrderDraftController extends Controller
             'responsibility_acknowledged.accepted' => 'You must confirm that you have reviewed all details.',
             'post_confirmation_liability_acknowledged.accepted' => 'You must agree to the post-confirmation liability statement.',
         ]);
+
+        if (array_key_exists('has_second_couple', $validated) && (string) $validated['has_second_couple'] === '0') {
+            unset($validated['second_couple']);
+        }
 
         if ($needsSinglePackageSide) {
             $selectedSide = $validated['single_package_side'];

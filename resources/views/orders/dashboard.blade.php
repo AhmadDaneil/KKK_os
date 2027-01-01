@@ -302,6 +302,7 @@
     @php
         $couple = $order->couples->firstWhere('couple_number', 1);
         $secondCouple = $order->couples->firstWhere('couple_number', 2);
+        $hasSecondCouple = (string) old('has_second_couple', $order->has_second_couple || filled($secondCouple?->groom_name) || filled($secondCouple?->bride_name) ? '1' : '0') === '1';
         $isEditable = $order->status === 'DETAILS_INCOMPLETE';
         $firstEventSide = (int) $order->package_count === 2
             ? old('first_event_side', $order->first_event_side ?: 'PEREMPUAN')
@@ -421,6 +422,26 @@
                 <div><label>Groom's Short Name (max 6 characters)</label><input name="couple[groom_abbreviation]" maxlength="6" placeholder="Example: Syafiq" value="{{ old('couple.groom_abbreviation', $couple?->groom_abbreviation) }}"></div>
                 <div><label>Bride's Full Name <span class="required-marker" aria-hidden="true">*</span></label><input name="couple[bride_name]" placeholder="Example: Nur Awanis Binti Azman" value="{{ old('couple.bride_name', $couple?->bride_name) }}"></div>
                 <div><label>Bride's Short Name (max 6 characters)</label><input name="couple[bride_abbreviation]" maxlength="6" placeholder="Example: Awanis" value="{{ old('couple.bride_abbreviation', $couple?->bride_abbreviation) }}"></div>
+            </div>
+            <div class="customer-form-subsection">
+                <span class="field-label">Is there a second bridal couple?</span>
+                <div class="priority-processing-choices">
+                    <label><input type="radio" name="has_second_couple" value="1" @checked($hasSecondCouple)> Yes</label>
+                    <label><input type="radio" name="has_second_couple" value="0" @checked(! $hasSecondCouple)> No</label>
+                </div>
+            </div>
+            <div data-second-couple-fields @if (! $hasSecondCouple) hidden @endif>
+                <h3>Second Bridal Couple</h3>
+                <div class="grid">
+                    <div><label>Second Groom's Full Name <span class="required-marker" aria-hidden="true">*</span></label><input name="second_couple[groom_name]" value="{{ old('second_couple.groom_name', $secondCouple?->groom_name) }}" @disabled(! $hasSecondCouple)></div>
+                    <div><label>Second Groom's Short Name (max 6 characters)</label><input name="second_couple[groom_abbreviation]" maxlength="6" value="{{ old('second_couple.groom_abbreviation', $secondCouple?->groom_abbreviation) }}" @disabled(! $hasSecondCouple)></div>
+                    <div><label>Second Bride's Full Name <span class="required-marker" aria-hidden="true">*</span></label><input name="second_couple[bride_name]" value="{{ old('second_couple.bride_name', $secondCouple?->bride_name) }}" @disabled(! $hasSecondCouple)></div>
+                    <div><label>Second Bride's Short Name (max 6 characters)</label><input name="second_couple[bride_abbreviation]" maxlength="6" value="{{ old('second_couple.bride_abbreviation', $secondCouple?->bride_abbreviation) }}" @disabled(! $hasSecondCouple)></div>
+                </div>
+            </div>
+            <div class="customer-form-subsection">
+                <label for="couple-additional-note">Additional note</label>
+                <textarea id="couple-additional-note" name="couple[additional_note]" rows="3" maxlength="2000" placeholder="Any additional details about the bridal couple">{{ old('couple.additional_note', $couple?->additional_note) }}</textarea>
             </div>
         </fieldset>
         @foreach ($formPackageSides as $side)
@@ -642,6 +663,17 @@
                 <div class="grid">
                     <div><label>Father's Name <span class="required-marker" aria-hidden="true">*</span></label><input name="sides[{{ $side }}][parents][father_name]" placeholder="Example: Mr Rahim Bin Abdullah" value="{{ old("sides.$side.parents.father_name", $packageSide?->parents?->father_name) }}"></div>
                     <div><label>Mother's Name <span class="required-marker" aria-hidden="true">*</span></label><input name="sides[{{ $side }}][parents][mother_name]" placeholder="Example: Mrs Aminah Binti Ismail" value="{{ old("sides.$side.parents.mother_name", $packageSide?->parents?->mother_name) }}"></div>
+                </div>
+                <div data-second-couple-fields @if (! $hasSecondCouple) hidden @endif>
+                    <h3>Second Couple's Parents</h3>
+                    <div class="grid">
+                        <div><label>Second Father's Name <span class="required-marker" aria-hidden="true">*</span></label><input name="sides[{{ $side }}][parents][second_father_name]" value="{{ old("sides.$side.parents.second_father_name", $packageSide?->parents?->second_father_name) }}" @disabled(! $hasSecondCouple)></div>
+                        <div><label>Second Mother's Name <span class="required-marker" aria-hidden="true">*</span></label><input name="sides[{{ $side }}][parents][second_mother_name]" value="{{ old("sides.$side.parents.second_mother_name", $packageSide?->parents?->second_mother_name) }}" @disabled(! $hasSecondCouple)></div>
+                    </div>
+                </div>
+                <div class="customer-form-subsection">
+                    <label for="parents-additional-note-{{ strtolower($side) }}">Additional note</label>
+                    <textarea id="parents-additional-note-{{ strtolower($side) }}" name="sides[{{ $side }}][parents][additional_note]" rows="3" maxlength="2000" placeholder="Any additional details about the parents">{{ old("sides.$side.parents.additional_note", $packageSide?->parents?->additional_note) }}</textarea>
                 </div>
                 <h3>Event</h3>
                 <div class="grid">
@@ -1021,6 +1053,27 @@
 <script type="application/json" id="valid-package-quantity-pairs">@json($validQuantityPairs)</script>
 <script>
 document.addEventListener('DOMContentLoaded', function () {
+    const form = document.getElementById('customer-order-form');
+    if (!form) return;
+
+    function syncSecondCoupleFields() {
+        const enabled = form.querySelector('[name="has_second_couple"]:checked')?.value === '1';
+        form.querySelectorAll('[data-second-couple-fields]').forEach(function (section) {
+            section.hidden = !enabled;
+            section.querySelectorAll('input').forEach(function (input) {
+                input.disabled = !enabled;
+            });
+        });
+    }
+
+    form.querySelectorAll('[name="has_second_couple"]').forEach(function (radio) {
+        radio.addEventListener('change', syncSecondCoupleFields);
+    });
+    syncSecondCoupleFields();
+});
+</script>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
     const list = document.querySelector('[data-customer-add-ons]');
     const total = list?.querySelector('[data-add-ons-total]');
     if (!list || !total) return;
@@ -1305,6 +1358,16 @@ document.addEventListener('DOMContentLoaded', function () {
             }
         });
 
+        const hasSecondCouple = document.querySelector('[name="has_second_couple"]:checked')?.value === '1';
+        if (hasSecondCouple) {
+            [
+                ['[name="second_couple[groom_name]"]', "the second groom's name"],
+                ['[name="second_couple[bride_name]"]', "the second bride's name"],
+            ].forEach(function (item) {
+                if (!validateRequiredField(item[0], item[1])) valid = false;
+            });
+        }
+
         document
             .querySelectorAll('[data-final-confirmation-acknowledgement]')
             .forEach(function (checkbox) {
@@ -1352,6 +1415,13 @@ document.addEventListener('DOMContentLoaded', function () {
                     ['event][contacts][3][contact_name]', 'contact 3 name'],
                     ['event][contacts][3][contact_phone]', 'contact 3 phone']
                 ];
+
+                if (hasSecondCouple) {
+                    sideRequiredFields.push(
+                        ['parents][second_father_name]', "second father's name"],
+                        ['parents][second_mother_name]', "second mother's name"],
+                    );
+                }
 
                 sideRequiredFields.forEach(function (item) {
                     const field = fieldset.querySelector(
