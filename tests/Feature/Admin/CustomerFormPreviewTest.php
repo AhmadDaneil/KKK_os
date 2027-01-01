@@ -30,7 +30,10 @@ class CustomerFormPreviewTest extends TestCase
             ->assertSee('value="pending" selected', false);
 
         $this->get(route('admin.customer-form-preview.document', $selection))
-            ->assertOk()->assertSee('Event 1 – Bride')->assertHeader('X-Robots-Tag', 'noindex, nofollow');
+            ->assertOk()->assertSee('Event 1 – Bride')->assertHeader('X-Robots-Tag', 'noindex, nofollow')
+            ->assertSee('<button type="button" class="preview-navigation-disabled" disabled>Track Progress</button>', false)
+            ->assertSee('<button type="button" class="preview-navigation-disabled" disabled>← Back to home</button>', false)
+            ->assertSee('<button type="button" class="back-home-button preview-navigation-disabled" disabled>', false);
         $this->assertDatabaseCount('orders', 0);
         $this->assertDatabaseCount('payment_transactions', 0);
     }
@@ -126,6 +129,7 @@ class CustomerFormPreviewTest extends TestCase
 
         $this->get(route('admin.customer-form-preview.summary'))
             ->assertOk()
+            ->assertSee('<button type="button" class="preview-navigation-disabled" disabled>Track Progress</button>', false)
             ->assertSee('ORDER SUMMARY')
             ->assertSee('Muhammad Syafiq Bin Rahim')
             ->assertSee('RM 109.00')

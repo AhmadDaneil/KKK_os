@@ -104,6 +104,16 @@ body.customer-order-design :is(.customer-order-header nav a, .site-header .heade
     background: var(--order-gold);
 }
 
+body.customer-order-design .preview-navigation-disabled:disabled,
+body.customer-order-design .preview-navigation-disabled:disabled:hover {
+    border-color: var(--order-line);
+    color: var(--order-gold);
+    background: var(--order-paper);
+    opacity: .65;
+    cursor: not-allowed;
+    transform: none;
+}
+
 body.customer-order-design :is(.progress-page, .access-page, .order-summary-page) {
     width: min(1024px, calc(100% - 40px));
     margin-right: auto;
